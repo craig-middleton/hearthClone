@@ -231,7 +231,10 @@ namespace HearthstoneClone.UI
             Transform targetViewTransform = target != null ? ResolveViewTransform(target) : null;
 
             PlayerHand hand = actingPlayer == playerOne ? playerOneHand : playerTwoHand;
-            bool success = hand.PlayCard(card, context, target);
+            int? boardPosition = card.Data.cardType == CardType.Minion && friendlyBoard != null
+                ? friendlyBoard.GetInsertionPosition(actingPlayer.BoardMinions, eventData.position.x)
+                : (int?)null;
+            bool success = hand.PlayCard(card, context, target, boardPosition);
             if (success)
             {
                 TriggerSpellAnimation(card, sourcePosition, targetViewTransform, enemyBoard);

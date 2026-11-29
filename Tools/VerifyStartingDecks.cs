@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using HearthstoneClone.Cards;
+using HearthstoneClone.Core;
 using HearthstoneClone.UI;
 using UnityEditor;
 using UnityEngine;
@@ -13,18 +14,32 @@ public static class VerifyStartingDecks
     static string Counts(EffectTester e)
     {
         var one=Hand(e,"playerOneHand");var two=Hand(e,"playerTwoHand");var a=one.Deck.Concat(one.Hand).ToArray();var b=two.Deck.Concat(two.Hand).ToArray();
-        Check(a.Length==30&&b.Length==30,"Deck plus hand must be exactly 30 for both players, including Coin");
-        Check(a.Concat(b).Distinct().Count()==60,"A CardInstance was shared between slots or players");
-        Check(a.GroupBy(c=>c.Data).All(g=>g.Count()<=e.copiesPerCard)&&b.Where(c=>c.Data!=e.coinCard).GroupBy(c=>c.Data).All(g=>g.Count()<=e.copiesPerCard),"Deck exceeds the per-card copy limit");
-        return $"P1={one.Deck.Count} deck + {one.Hand.Count} hand; P2={two.Deck.Count} deck + {two.Hand.Count} hand";
+        Check(e.coinCard!=null,"Playable match is missing The Coin");
+        Check(a.Count(c=>c.Data!=e.coinCard)==30&&b.Count(c=>c.Data!=e.coinCard)==30,"Each constructed deck must contain thirty regular cards, separate from Coin");
+        bool mulligan=e.mulliganPanel.gameObject.activeSelf;
+        int coinCount=a.Concat(b).Count(c=>c.Data==e.coinCard);
+        Check(coinCount==(mulligan?0:1)&&a.Length+b.Length==(mulligan?60:61),"Coin must appear only after mulligan as one extra instance");
+        var turns=(TurnManager)typeof(EffectTester).GetField("turnManager",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(e);
+        bool oneFirst=turns.CurrentPlayer==one.CorePlayer;
+        // Manual control keeps both openings unplayed, whichever random side starts.
+        Check(turns.TurnNumber==1&&one.Hand.Count==(oneFirst?(mulligan?3:4):(mulligan?4:5))&&
+            two.Hand.Count==(oneFirst?(mulligan?4:5):(mulligan?3:4)),"Random starter's 3/4 opening, first draw or Coin hand count is wrong");
+        Check(mulligan||a.Count(c=>c.Data==e.coinCard)==(oneFirst?0:1),"Coin was granted to the starter");
+        Check(a.Concat(b).Distinct().Count()==a.Length+b.Length,"A CardInstance was shared between slots or players");
+        Check(a.Where(c=>c.Data!=e.coinCard).GroupBy(c=>c.Data).All(g=>g.Count()<=e.copiesPerCard)&&b.Where(c=>c.Data!=e.coinCard).GroupBy(c=>c.Data).All(g=>g.Count()<=e.copiesPerCard),"Deck exceeds the per-card copy limit");
+        Check((oneFirst?one:two).CorePlayer.MaxMana==1&&(oneFirst?two:one).CorePlayer.MaxMana==0,"Opening mana did not follow the actual starter");
+        return $"starter={(oneFirst?"P1":"P2")}; P1={one.Deck.Count} deck + {one.Hand.Count} hand; P2={two.Deck.Count} deck + {two.Hand.Count} hand; Coin={coinCount}";
     }
     public static string[] Main()
     {
         if(!EditorApplication.isPlaying)throw new InvalidOperationException("Run this in a fresh Play-mode match.");
         var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
-        if(e.frontEnd!=null&&e.frontEnd.gameObject.activeSelf)e.frontEnd.Play();
-        if(e.mulliganPanel.gameObject.activeSelf)e.confirmMulliganButton.onClick.Invoke();
-        string turnOne=Counts(e);Check(e.faceView.Player.MaxMana==1,"Fixture must start on turn one");
+        bool oldManual=e.manualControlMode;
+        try
+        {
+        e.manualControlMode=true;e.frontEnd.ShowMenu();e.frontEnd.Play();
+        string initialOpening=Counts(e);e.confirmMulliganButton.onClick.Invoke();
+        string turnOne=Counts(e);
         int previous=e.boardThemes.CurrentIndex;
         e.playAgainButton.onClick.Invoke();Check(e.mulliganPanel.gameObject.activeSelf,"Restart skipped mulligan");
         string opening=Counts(e);
@@ -32,6 +47,8 @@ public static class VerifyStartingDecks
         Check(e.boardThemes.boards.Count(b=>b!=null&&b.activeSelf)==1,"Restart must show exactly one board");
         if(e.boardThemes.boards.Count>1)Check(e.boardThemes.CurrentIndex!=previous,"Restart did not choose a different board");
         e.confirmMulliganButton.onClick.Invoke();string restarted=Counts(e);
-        return new[]{"Turn one: "+turnOne,"Restart opening: "+opening,"Restart turn one: "+restarted,"All 60 card instances distinct; copy limits preserved; restart selects a valid board"};
+        return new[]{"Initial opening: "+initialOpening,"Turn one: "+turnOne,"Restart opening: "+opening,"Restart turn one: "+restarted,"Thirty regular cards per deck plus second player's extra Coin; all60/61 instances distinct; actual starter, copy limits and restart board preserved"};
+        }
+        finally{e.frontEnd.ShowMenu();e.manualControlMode=oldManual;}
     }
 }

@@ -53,9 +53,13 @@ namespace HearthstoneClone.AI
             {
                 playedSomething = false;
 
-                foreach (var card in new List<CardInstance>(aiHand.Hand))
+                // A winning spell must be considered before an earlier hand entry can
+                // consume its mana. This is a local policy, not original client AI logic.
+                var candidates = aiHand.Hand.FindAll(card => IsHeroLethal(card, aiPlayer, opponent));
+                candidates.AddRange(aiHand.Hand.FindAll(card => !IsHeroLethal(card, aiPlayer, opponent)));
+                foreach (var card in candidates)
                 {
-                    if (card == null) continue;
+                    if (card?.Data == null) continue;
                     if (card.Data.manaCost > aiPlayer.CurrentMana)
                         continue;
 
@@ -63,8 +67,9 @@ namespace HearthstoneClone.AI
                     if (card.Data.onPlayEffect != null)
                     {
                         target = SelectEffectTarget(card.Data, aiPlayer, opponent);
-                        if (target == null && card.Data.targetRequirement == TargetRequirement.AnyMinion)
+                        if (target == null && CardTargeting.RequiresChosenTarget(card.Data))
                             continue;
+                        if (!UsefulEffect(card.Data, target, aiPlayer, opponent)) continue;
                         if (card.Data.onPlayEffect is IAreaDamageEffect area &&
                             area.GetAffectedMinions(context, target, aiPlayer).Count == 0)
                             continue;
@@ -104,9 +109,26 @@ namespace HearthstoneClone.AI
             }
             else if (cardData.targetRequirement == TargetRequirement.AnyMinion)
             {
+                if (cardData.onPlayEffect is IAreaDamageEffect area)
+                {
+                    Minion best = null; float bestValue = float.NegativeInfinity;
+                    foreach (var enemy in opponent.BoardMinions)
+                    {
+                        if (enemy == null || enemy.IsDead) continue;
+                        float value = 0;
+                        foreach (var hit in area.GetAffectedMinions(context, new Target(enemy), aiPlayer))
+                        {
+                            value += System.Math.Min(hit.CurrentHealth, area.DamageAmount);
+                            if (hit.CurrentHealth <= area.DamageAmount) value += hit.CurrentAttack + 3;
+                            if (cardData.onPlayEffect is ConeOfColdEffect && !hit.IsFrozen) value += 1;
+                        }
+                        if (value > bestValue) { best = enemy; bestValue = value; }
+                    }
+                    return best != null ? new Target(best) : null;
+                }
                 if (cardData.onPlayEffect is IDamageEffect)
                 {
-                    Minion enemy = FindLethalDamageTarget(cardData, opponent) ?? FirstLivingMinion(opponent);
+                    Minion enemy = FindLethalDamageTarget(cardData, aiPlayer, opponent) ?? FirstLivingMinion(opponent);
                     return enemy != null ? new Target(enemy) : null;
                 }
                 // No friendly minion to buff - return null so the caller skips this card rather
@@ -118,9 +140,19 @@ namespace HearthstoneClone.AI
             }
             else if (cardData.targetRequirement == TargetRequirement.Friendly)
             {
-                // A valid Friendly target always exists (the caster's own face, if nothing
-                // else), so this never actually skips today - but prefers a friendly minion
-                // over the AI's own face, matching AnyMinion's preference above.
+                if (cardData.onPlayEffect is HealEffect heal)
+                {
+                    Target best = null;
+                    int benefit = System.Math.Min(heal.healAmount, aiPlayer.MaxHealth - aiPlayer.Health);
+                    if (benefit > 0) best = new Target(aiPlayer);
+                    foreach (var friendly in aiPlayer.BoardMinions)
+                    {
+                        if (friendly == null || friendly.IsDead) continue;
+                        int restored = System.Math.Min(heal.healAmount, friendly.MaxHealth - friendly.CurrentHealth);
+                        if (restored > benefit) { benefit = restored; best = new Target(friendly); }
+                    }
+                    return best;
+                }
                 Minion healTarget = FirstLivingMinion(aiPlayer);
                 return healTarget != null
                     ? new Target(healTarget)
@@ -132,7 +164,9 @@ namespace HearthstoneClone.AI
                 // finish off an enemy minion, take the minion instead of defaulting to face.
                 // Simple "can I get a kill" check, no wider value scoring - mirrors the
                 // lethal-check pattern already used in AttackPhase below.
-                Minion killTarget = FindLethalDamageTarget(cardData, opponent);
+                int damage = CardDamage.GetAmount(cardData.onPlayEffect, aiPlayer);
+                if (damage > 0 && damage >= opponent.Health + opponent.Armor) return new Target(opponent);
+                Minion killTarget = FindLethalDamageTarget(cardData, aiPlayer, opponent);
                 if (killTarget != null) return new Target(killTarget);
 
                 return new Target(opponent);
@@ -147,10 +181,10 @@ namespace HearthstoneClone.AI
         // null if none exists or the effect isn't a damage effect. Classified via IDamageEffect
         // - the same check CardDragResolver uses for the flash/hold - and reads its
         // DamageAmount rather than simulating Execute.
-        private Minion FindLethalDamageTarget(CardData cardData, Player opponent)
+        private Minion FindLethalDamageTarget(CardData cardData, Player caster, Player opponent)
         {
-            if (!(cardData.onPlayEffect is IDamageEffect damageEffect)) return null;
-            int damageAmount = damageEffect.DamageAmount;
+            if (!(cardData.onPlayEffect is IDamageEffect)) return null;
+            int damageAmount = CardDamage.GetAmount(cardData.onPlayEffect, caster);
 
             foreach (var enemyMinion in opponent.BoardMinions)
             {
@@ -163,6 +197,36 @@ namespace HearthstoneClone.AI
             return null;
         }
 
+        private static bool IsHeroLethal(CardInstance card, Player caster, Player opponent)
+            => card?.Data != null && card.Data.cardType == CardType.Spell &&
+                card.Data.targetRequirement == TargetRequirement.Any && card.Data.manaCost <= caster.CurrentMana &&
+                CardDamage.GetAmount(card.Data.onPlayEffect, caster) >= opponent.Health + opponent.Armor;
+
+        private bool UsefulEffect(CardData card, Target target, Player aiPlayer, Player opponent)
+        {
+            if (card.onPlayEffect is FreezeAllEffect)
+                return opponent.BoardMinions.Exists(m => m != null && !m.IsDead && !m.IsFrozen);
+            if (!(card.onPlayEffect is GainManaEffect gain) || card.cardType != CardType.Spell) return true;
+            int after = System.Math.Min(TurnManager.MaxManaCap, aiPlayer.CurrentMana - card.manaCost + gain.manaAmount);
+            if (after <= aiPlayer.CurrentMana) return false;
+            // Preserve temporary mana unless it enables a legal card or this turn's power.
+            if (aiPlayer.CurrentMana < HeroPower.Cost && after >= HeroPower.Cost && !aiPlayer.HasUsedHeroPowerThisTurn) return true;
+            foreach (var candidate in aiHand.Hand)
+            {
+                if (candidate?.Data == null || candidate.Data == card || candidate.Data.onPlayEffect is GainManaEffect) continue;
+                var data = candidate.Data;
+                if (data.manaCost <= aiPlayer.CurrentMana || data.manaCost > after) continue;
+                if (data.cardType == CardType.Minion && aiPlayer.BoardMinions.Count >= 7) continue;
+                var chosen = SelectEffectTarget(data, aiPlayer, opponent);
+                if (!CardTargeting.TryResolveTarget(data, aiPlayer, board, chosen, out _)) continue;
+                if (data.onPlayEffect is HealEffect && chosen == null) continue;
+                if (data.onPlayEffect is FreezeAllEffect && !opponent.BoardMinions.Exists(m => m != null && !m.IsDead && !m.IsFrozen)) continue;
+                if (data.onPlayEffect is IAreaDamageEffect area && area.GetAffectedMinions(context, chosen, aiPlayer).Count == 0) continue;
+                return true;
+            }
+            return false;
+        }
+
         // First living minion on the player's board, or null. Used by the AnyMinion/Friendly
         // spell-targeting branches, for the same reason FindLethalDamageTarget skips corpses.
         private static Minion FirstLivingMinion(Player player)
@@ -172,23 +236,16 @@ namespace HearthstoneClone.AI
 
         private void AttackPhase(Player aiPlayer, Player opponent)
         {
-            bool lethalAvailable = false;
-            if (board.GetTauntMinions(opponent).Count == 0)
-            {
-                int unblockedDamage = 0;
-                foreach (var minion in aiPlayer.BoardMinions)
-                {
-                    if (minion == null || !minion.CanAttack) continue;
-                    unblockedDamage += minion.CurrentAttack;
-                }
-                lethalAvailable = unblockedDamage >= opponent.Health + opponent.Armor;
-            }
-
             foreach (var minion in new List<Minion>(aiPlayer.BoardMinions))
             {
                 if (aiPlayer.Health <= 0 || opponent.Health <= 0) break;
                 if (minion == null || !minion.CanAttack) continue;
 
+                // Clearing the last Taunt can expose lethal for the remaining attackers.
+                int unblockedDamage = 0;
+                foreach (var remaining in aiPlayer.BoardMinions)
+                    if (remaining != null && remaining.CanAttack) unblockedDamage += remaining.CurrentAttack;
+                bool lethalAvailable = board.GetTauntMinions(opponent).Count == 0 && unblockedDamage >= opponent.Health + opponent.Armor;
                 Target attackTarget = SelectAttackTarget(minion, opponent, lethalAvailable);
 
                 if (!Combat.TryAttack(minion, attackTarget, board, out string failReason))

@@ -18,4 +18,18 @@ namespace HearthstoneClone.Effects
     {
         int DamageAmount { get; }
     }
+
+    // Effects such as Manathirst depend on the caster's current match state.
+    // Preview, AI and resolution must read the same value rather than static base damage.
+    public interface ICasterDamageEffect : IDamageEffect
+    {
+        int GetDamageAmount(Player caster);
+    }
+
+    public static class CardDamage
+    {
+        public static int GetAmount(CardEffect effect, Player caster)
+            => effect is ICasterDamageEffect conditional ? conditional.GetDamageAmount(caster)
+                : effect is IDamageEffect damage ? damage.DamageAmount : 0;
+    }
 }

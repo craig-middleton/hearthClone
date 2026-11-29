@@ -26,8 +26,10 @@ code does not certify every asset parameter or exact original GPU/audio behavior
 | Frontend fixture | Wait for original intro to enable menu controls before simulated clicks | VerifyFrontEnd |
 
 Freeze evidence: [Blizzard patch note](https://hearthstone.blizzard.com/en-us/news/11868609).
-The supported model has one attack plus Charge; this is not a new Windfury/freeze-
-hero implementation. Source client metadata confirms tags but not server thaw logic.
+The supported model has one attack plus Charge; general Windfury/hero-attack rules
+remain absent. The29November current-live pass subsequently added hero Freeze state
+and owner-phase thaw hooks; it does not add weapons or a hero-attack interface.
+Source client metadata confirms tags but not server thaw logic.
 
 ## Actual verification
 
@@ -87,9 +89,13 @@ Only Fireball/Frostbolt original spell VFX are installed; compiled shader/noise/
 bloom/distortion/compositor/shake and full lighting remain partial. Grizzly-only
 summon/Taunt study does not cover all cards or remaining shield/death/VO sequences.
 UI-projected actors/text raster/blur are compatibility. Original hero intro/opening
-deal and menu/mulligan motion/composition remain incomplete. Chosen minion placement
-is unimplemented. Existing custom/prototype card balance remains, including Fireball3
-and Frostbolt1/minion-only freeze. User's30inclusive/Coin deck rule remains unchanged.
+deal and menu/mulligan motion/composition remain incomplete. The29November current-live
+pass adds chosen minion placement, corrects confirmed original card values/effects,
+randomizes the starter and grants Coin separately from both thirty-card decks. Fifteen
+playable identities remain unmapped or uncertain; class/format legality and broader
+rules are still absent. See Current-live-parity-audit.md for the detailed comparison
+and actual verification; older custom-balance/inclusive-Coin preferences were
+superseded by Craig's explicit current-live target after the comparison report.
 
 Rope uses standard local75seconds, not the original server's opening/AFK/card-modified
 policy. Its source10-joint rig/transforms/UVs/particles/WAVs are preserved; missing
@@ -97,8 +103,8 @@ mask kernel's doubled horizontalUV2 is an explicit compatibility inference. Shad
 alignment, original lighting, camera shake and mixer ducking aren't certified.
 Details: Turn-timer-source-audit.md and NativeTurnTimer source configuration/manifest.
 
-Standing workflow: recommend High for playtest and routine layout; Ultra for complex
-source reconstruction. Pause at a switch and wait for Craig. High was recommended for this review/fix pass;
-actual UI effort cannot be inspected by the agent. Craig then continued the recommended
-Ultra source attack recovery; recommend High next for its visual/playtest review and
-pause for the switch. Rolling HANDOFF is in this commit.
+Standing workflow: recommend High for review/routine fixes; Ultra for complex source
+reconstruction. Pause at a switch and wait for Craig. The current-live rules/flow pass
+is High work; next major original graphics/sequence/shader recovery requires an Ultra
+recommendation and pause. Actual UI effort cannot be inspected by the agent. Rolling
+HANDOFF is updated in the same commit as each checkpoint.

@@ -14,6 +14,7 @@ namespace HearthstoneClone.Effects
         {
             target.TakeDamage(damageAmount);
             target.TargetMinion?.Freeze();
+            target.TargetPlayer?.Freeze();
             Debug.Log($"Dealt {damageAmount} frost damage to target. Remaining health: {target.GetCurrentHealth()}");
         }
     }

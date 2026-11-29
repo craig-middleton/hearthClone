@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Flamestrike
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
   cardName: Flamestrike
-  description: Deal 4 damage to all enemy minions.
+  sourceCardId: CS2_032
+  description: Deal 5 damage to all enemy minions.
   artwork: {fileID: 21300000, guid: 97f1b564193cdd4a587527e435ec26af, type: 3}
   manaCost: 7
   cardType: 1
@@ -21,7 +22,7 @@ MonoBehaviour:
   health: 0
   hasTaunt: 0
   hasCharge: 0
-  onPlayEffect: {fileID: 11400000, guid: 036a3aa96efd49641975cda2868e3417, type: 2}
+  onPlayEffect: {fileID: 11400000, guid: d822540253bd37429b1ed89a798b288d, type: 2}
   targetRequirement: 1
   spellSchool: 1
   visualShape: 1

@@ -34,6 +34,8 @@ namespace HearthstoneClone.UI
         private Texture2D glowTexture, shardTexture;
         private int castSequence;
         private readonly List<CastStage> stages = new List<CastStage>();
+        public bool IsBusy => stages.Count > 0;
+        public event System.Action Completed;
 
         private sealed class Hit
         {
@@ -175,6 +177,7 @@ namespace HearthstoneClone.UI
                 yield return null;
             }
             Release(stage); stages.Remove(stage);
+            if(stages.Count==0)Completed?.Invoke();
         }
 
         private TMP_Text Label(CastStage stage, string text, Vector2 screen, float size, Color color)
@@ -315,6 +318,7 @@ namespace HearthstoneClone.UI
             if(stage.overlay!=null)Destroy(stage.overlay);
             if(stage.root!=null)Destroy(stage.root);
         }
+        private void OnDisable()=>ClearEffects();
         private void OnDestroy()
         {
             foreach(var stage in stages)Release(stage);

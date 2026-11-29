@@ -34,6 +34,7 @@ namespace HearthstoneClone.UI
         private Player winner = null;
 
         public bool GameOver { get; private set; } = false;
+        public bool OpponentTurnPendingCompletion { get; private set; }
 
         public GameManager(
             Board board, TurnManager turnManager, Player playerOne, Player playerTwo,
@@ -90,7 +91,7 @@ namespace HearthstoneClone.UI
 
         public void OnEndTurnClicked()
         {
-            if (GameOver) return;
+            if (GameOver || OpponentTurnPendingCompletion) return;
             if(IsPresentationBusy!=null&&IsPresentationBusy())return;
             if (!isMulliganComplete()) return;
 
@@ -100,23 +101,37 @@ namespace HearthstoneClone.UI
             Debug.Log($"Turn {turnManager.TurnNumber}: {turnManager.CurrentPlayer.PlayerName}'s turn. Mana: {turnManager.CurrentPlayer.CurrentMana}/{turnManager.CurrentPlayer.MaxMana}");
             CheckWinCondition();
 
+            PlayOpponentTurnIfNeeded();
+            AfterGameAction();
+        }
+
+        private void PlayOpponentTurnIfNeeded()
+        {
             if (!GameOver && !isManualControlMode() && turnManager.CurrentPlayer == playerTwo)
             {
+                OpponentTurnPendingCompletion = true;
                 aiController.TakeTurn();
                 CheckWinCondition();
                 if(!GameOver&&CanUseHeroPower(playerTwo,true))TryUseHeroPower(playerTwo,new Target(playerTwo),true);
                 CheckWinCondition();
 
-                if (!GameOver)
-                {
-                    turnManager.EndTurn();
-                    DrawForCurrentPlayer();
-                    Debug.Log($"Turn {turnManager.TurnNumber}: {turnManager.CurrentPlayer.PlayerName}'s turn. Mana: {turnManager.CurrentPlayer.CurrentMana}/{turnManager.CurrentPlayer.MaxMana}");
-                    CheckWinCondition();
-                }
+                if(GameOver)OpponentTurnPendingCompletion=false;
+                else TryCompleteOpponentTurn();
             }
+        }
 
+        // Retain the opponent's turn while accepted presentation plays. Human decision
+        // time starts only after the queue drains; pure-rule callers still finish inline.
+        public bool TryCompleteOpponentTurn()
+        {
+            if(!OpponentTurnPendingCompletion||GameOver)return false;
+            if(IsPresentationBusy!=null&&IsPresentationBusy())return false;
+            OpponentTurnPendingCompletion=false;
+            turnManager.EndTurn();
+            DrawForCurrentPlayer();
+            Debug.Log($"Turn {turnManager.TurnNumber}: {turnManager.CurrentPlayer.PlayerName}'s turn. Mana: {turnManager.CurrentPlayer.CurrentMana}/{turnManager.CurrentPlayer.MaxMana}");
             AfterGameAction();
+            return true;
         }
 
         // RULE CHANGE (turn-1 draw), self-contained so it can be reverted on its own: the first
@@ -135,6 +150,7 @@ namespace HearthstoneClone.UI
             DrawForCurrentPlayer();
             Debug.Log($"Turn {turnManager.TurnNumber}: {turnManager.CurrentPlayer.PlayerName}'s turn. Mana: {turnManager.CurrentPlayer.CurrentMana}/{turnManager.CurrentPlayer.MaxMana}");
             CheckWinCondition();
+            PlayOpponentTurnIfNeeded();
         }
 
         private void DrawForCurrentPlayer()

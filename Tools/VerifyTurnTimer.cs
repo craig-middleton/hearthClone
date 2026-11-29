@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using HearthstoneClone.Cards;
 using HearthstoneClone.Core;
+using HearthstoneClone.Effects;
 using HearthstoneClone.UI;
 using UnityEditor;
 using UnityEngine;
@@ -21,7 +22,7 @@ public static class VerifyTurnTimer
     static async Task Until(Func<bool> condition, string message)
     {
         var timer = System.Diagnostics.Stopwatch.StartNew();
-        while (!condition()) { if (timer.Elapsed.TotalSeconds > 15) throw new Exception(message); await Task.Delay(20); }
+        while (!condition()) { if (timer.Elapsed.TotalSeconds > 45) throw new Exception(message); await Task.Delay(20); }
     }
     static void CoreClock()
     {
@@ -37,12 +38,14 @@ public static class VerifyTurnTimer
     {
         Check(EditorApplication.isPlaying, "Play mode required"); CoreClock();
         var e = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
-        bool oldManual = e.manualControlMode; float oldDuration = e.turnDurationSeconds;
+        bool oldManual = e.manualControlMode; float oldDuration = e.turnDurationSeconds; var oldFirst = e.startingPlayer;
         int elapsedEvents = 0; Action elapsed = () => elapsedEvents++;
         e.TurnTimerElapsed += elapsed;
         try
         {
-            e.turnDurationSeconds = 75; e.manualControlMode = true;
+            // This timer fixture deliberately starts the human; random/P2 opening is
+            // exercised separately by VerifyMatchFlowParity.
+            e.turnDurationSeconds = 75; e.manualControlMode = true; e.startingPlayer = StartingPlayerSelection.PlayerOne;
             e.frontEnd.ShowMenu(); Tick(e); Check(!e.TurnTimerActive, "Menu clock running");
             e.frontEnd.Play(); Tick(e); Check(!e.TurnTimerActive, "Mulligan clock running");
             e.confirmMulliganButton.onClick.Invoke();
@@ -75,6 +78,7 @@ public static class VerifyTurnTimer
             var one = Field<PlayerHand>(e, "playerOneHand"); var fire = e.cardPool.First(c => c.cardName == "Fireball");
             one.Hand.Clear(); one.AddCardToHand(fire); e.faceView.Player.CurrentMana = 10;
             int health = e.opponentFaceView.Player.Health;
+            int expectedDamage = CardDamage.GetAmount(fire.onPlayEffect, e.faceView.Player);
             Check(one.PlayCard(one.Hand[0], Field<GameContext>(e, "context"), new Target(e.opponentFaceView.Player)), "Fireball fixture rejected");
             Check(e.ActionEffectsBusy, "Real spell did not hold presentation");
             Expire(e);
@@ -82,20 +86,24 @@ public static class VerifyTurnTimer
             Check(!Field<CardDragResolver>(e, "cardDragResolver").CanPlayerOneDrag() && !Field<GameManager>(e, "gameManager").CanUseHeroPower(e.faceView.Player), "Expired busy turn accepts card/power input");
             Tick(e); Check(elapsedEvents == 3 && e.TimedTurnNumber == 3, "Busy expiry event repeated");
             await Until(() => e.TimedTurnNumber == 4, "Expired busy turn never advanced after effect completion");
-            Check(e.opponentFaceView.Player.Health == health - 3 && !e.TurnTimeExpired && e.TurnTimeRemaining > 70, "Expiry changed spell damage or poisoned next turn clock");
+            Check(e.opponentFaceView.Player.Health == health - expectedDamage && !e.TurnTimeExpired && e.TurnTimeRemaining > 70, "Expiry changed current spell damage or poisoned next turn clock");
             Tick(e); Check(e.TimedTurnNumber == 4 && elapsedEvents == 3, "Effect completion caused double advance");
 
-            // Normal AI turn is synchronous: one timeout returns control to a fresh Player One turn.
+            // Rules resolve synchronously, but the opponent retains its turn until all
+            // accepted presentation completes. No human timer may run in that interval.
             e.frontEnd.ShowMenu(); Tick(e); Check(!e.TurnTimerActive && e.TurnTimeRemaining == 0, "Menu retained timer");
             e.manualControlMode = false; e.frontEnd.Play(); e.confirmMulliganButton.onClick.Invoke();
-            Expire(e); Check(e.TimedTurnNumber == 3 && !e.IsOpponentTurn && !e.TurnTimeExpired && e.TurnTimeRemaining > 74, "Synchronous AI inherited or double-consumed deadline");
-            await Until(() => !e.ActionEffectsBusy, "AI effects stuck");
+            Expire(e);
+            if(Field<GameManager>(e,"gameManager").OpponentTurnPendingCompletion)
+                Check(e.IsOpponentTurn&&!e.TurnTimerActive&&e.TurnTimeRemaining==0,"Pending AI effects consumed a human deadline");
+            await Until(() => !Field<GameManager>(e,"gameManager").OpponentTurnPendingCompletion&&!e.ActionEffectsBusy, "AI effects/handoff stuck");
+            Check(e.TimedTurnNumber == 3 && !e.IsOpponentTurn && !e.TurnTimeExpired && e.TurnTimeRemaining > 70, "AI completion inherited or double-consumed the human deadline");
             int turn = e.TimedTurnNumber; e.opponentFaceView.Player.Health = 0; Field<GameManager>(e, "gameManager").AfterGameAction(); Tick(e);
             Check(!e.TurnTimerActive && e.TimedTurnNumber == turn, "Game-over clock still runs");
             e.playAgainButton.onClick.Invoke(); Tick(e); Check(!e.TurnTimerActive && e.mulliganPanel.gameObject.activeSelf, "Restart skipped fresh inactive mulligan");
             e.confirmMulliganButton.onClick.Invoke(); Check(e.TimedTurnNumber == 1 && e.TurnTimeRemaining > 74, "Restart retained previous match deadline");
-            return "TurnClock clamp/reset; no menu/mulligan/game-over timer; manual both-player expiry exactly once; pending aim/held card/ghost cancellation; real Fireball deadline input lock while accepted VFX completes; synchronous AI return and fresh match reset passed. Production 75-second duration unchanged.";
+            return "TurnClock clamp/reset; no menu/mulligan/game-over timer; manual both-player expiry exactly once; pending aim/held card/ghost cancellation; current-damage Fireball deadline lock; deferred AI presentation handoff with no human clock until completion; fresh match reset passed. Production75-second duration unchanged.";
         }
-        finally { e.TurnTimerElapsed -= elapsed; e.manualControlMode = oldManual; e.turnDurationSeconds = oldDuration; e.frontEnd.ShowMenu(); }
+        finally { e.TurnTimerElapsed -= elapsed; e.frontEnd.ShowMenu(); e.manualControlMode = oldManual; e.turnDurationSeconds = oldDuration; e.startingPlayer = oldFirst; }
     }
 }

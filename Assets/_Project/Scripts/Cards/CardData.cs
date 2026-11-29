@@ -132,6 +132,9 @@ namespace HearthstoneClone.Cards
     {
         [Header("Identity")]
         public string cardName;
+        // Original stable CardID, independent of translated names or local asset filenames.
+        // Empty means this prototype has not been mapped to an original collectible card.
+        public string sourceCardId;
         [TextArea] public string description;
         public Sprite artwork;
 

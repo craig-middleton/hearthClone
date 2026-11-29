@@ -151,6 +151,35 @@ namespace HearthstoneClone.UI
             return minionViewTransforms.TryGetValue(minion, out Transform t) ? t : null;
         }
 
+        // Resolve a drop against current living model entries, never hierarchy children:
+        // held dead views and pending-destroy objects can still occupy visual slots.
+        // Positions are actual screen pixels in this project's overlay Canvas.
+        public int GetInsertionPosition(IReadOnlyList<Minion> minions, float screenX)
+        {
+            if (minions == null) return 0;
+            float firstX = 0, lastX = 0;
+            bool hasView = false;
+            for (int i = 0; i < minions.Count; i++)
+            {
+                var minion = minions[i];
+                if (minion == null || minion.IsDead) continue;
+                var view = GetViewTransform(minion);
+                if (view == null || !view.gameObject.activeInHierarchy) continue;
+                if (!hasView) { firstX = view.position.x; hasView = true; }
+                lastX = view.position.x;
+            }
+            bool leftToRight = firstX <= lastX;
+            for (int i = 0; i < minions.Count; i++)
+            {
+                var minion = minions[i];
+                if (minion == null || minion.IsDead) continue;
+                var view = GetViewTransform(minion);
+                if (view == null || !view.gameObject.activeInHierarchy) continue;
+                if (leftToRight ? screenX < view.position.x : screenX > view.position.x) return i;
+            }
+            return minions.Count;
+        }
+
         // Screen-space bounds of this board's panel, for board-wide effects (e.g. Blizzard's
         // sweep) that need a region rather than a single minion's Transform. GameCorners are
         // already screen-space pixels here, same convention CardDragResolver/SpellAnimation-

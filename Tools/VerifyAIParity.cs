@@ -1,0 +1,176 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HearthstoneClone.AI;
+using HearthstoneClone.Cards;
+using HearthstoneClone.Core;
+using HearthstoneClone.Effects;
+using UnityEngine;
+
+// Isolated model scenarios: no live scene, source assets or saved preferences touched.
+// Checks outcome/retained resources, not the implementation's scoring formula.
+public static class VerifyAIParity
+{
+    static void Check(bool value, string message) { if (!value) throw new Exception(message); }
+    sealed class Match
+    {
+        public readonly Player Human = new Player("AI test opponent");
+        public readonly Player Bot = new Player("AI test bot") { CurrentMana = 10, MaxMana = 10 };
+        public readonly Board Board;
+        public readonly PlayerHand Hand;
+        public readonly AIController AI;
+        public Match()
+        {
+            Board = new Board(Human, Bot);
+            Hand = new PlayerHand(Bot, new List<CardData>());
+            AI = new AIController(Hand, new GameContext(Board), Board);
+        }
+        public Minion Add(Player owner, string name, int attack, int health, bool taunt = false, bool ready = false)
+        {
+            var minion = new Minion(name, attack, health, taunt);
+            if (ready) minion.ResetForNewTurn();
+            owner.BoardMinions.Add(minion); return minion;
+        }
+    }
+    static T Effect<T>(List<UnityEngine.Object> created) where T : CardEffect
+    {
+        var effect = ScriptableObject.CreateInstance<T>(); created.Add(effect); return effect;
+    }
+    static CardData Card(List<UnityEngine.Object> created, string name, CardEffect effect,
+        TargetRequirement target, int cost = 1, CardType type = CardType.Spell)
+    {
+        var card = ScriptableObject.CreateInstance<CardData>(); created.Add(card);
+        card.cardName = name; card.onPlayEffect = effect; card.targetRequirement = target;
+        card.manaCost = cost; card.cardType = type; card.attack = 2; card.health = 3;
+        return card;
+    }
+    static void SpellLethal(List<UnityEngine.Object> created, List<string> results)
+    {
+        var m = new Match(); m.Human.Health = 3; m.Human.Armor = 2;
+        var decoy = m.Add(m.Human, "Killable decoy", 1, 1);
+        var body = Card(created, "Earlier expensive body", null, TargetRequirement.None, 10, CardType.Minion);
+        var damage = Effect<DealDamageEffect>(created); damage.damageAmount = 5;
+        var lethal = Card(created, "Armored hero lethal", damage, TargetRequirement.Any, 2);
+        m.Hand.AddCardToHand(body); m.Hand.AddCardToHand(lethal);
+        m.AI.TakeTurn();
+        Check(m.Human.Health == 0 && m.Human.Armor == 0 && decoy.CurrentHealth == 1,
+            "AI missed immediate hero lethal through Armor for a minion kill");
+        Check(m.Hand.Hand.Count == 1 && m.Hand.Hand[0].Data == body && m.Bot.CurrentMana == 8 && m.Bot.BoardMinions.Count == 0,
+            "AI spent an earlier hand entry before winning or continued playing after lethal");
+        results.Add("Immediate spell lethal through Armor precedes hand-order spending and killable decoys; no actions after the win");
+    }
+    static void ConditionalDamage(List<UnityEngine.Object> created, List<string> results)
+    {
+        var effect = Effect<ManathirstDamageEffect>(created);
+        effect.damageAmount = 2; effect.upgradedDamageAmount = 3; effect.manaThreshold = 8;
+        var card = Card(created, "Conditional damage", effect, TargetRequirement.Any);
+        var m = new Match(); m.Bot.MaxMana = 8; m.Human.Health = 2; m.Human.Armor = 1;
+        var decoy = m.Add(m.Human, "Conditional decoy", 1, 2);
+        m.Hand.AddCardToHand(card); m.AI.TakeTurn();
+        Check(m.Human.Health == 0 && decoy.CurrentHealth == 2, "AI lethal ignored current caster-dependent damage");
+        m = new Match(); m.Bot.MaxMana = 7; m.Human.Health = 2; m.Human.Armor = 1;
+        decoy = m.Add(m.Human, "Below threshold decoy", 1, 2);
+        m.Hand.AddCardToHand(card); m.AI.TakeTurn();
+        Check(m.Human.Health == 2 && m.Human.Armor == 1 && decoy.IsDead,
+            "AI assumed upgraded damage below the Manathirst threshold");
+        results.Add("Conditional damage uses current MaxMana for both armored hero lethal and below-threshold minion selection");
+    }
+    static void Healing(List<UnityEngine.Object> created, List<string> results)
+    {
+        var heal = Effect<HealEffect>(created); heal.healAmount = 6;
+        var card = Card(created, "Useful heal", heal, TargetRequirement.Friendly, 3);
+        var m = new Match(); m.Bot.Health = 20;
+        var full = m.Add(m.Bot, "Healthy decoy", 2, 10);
+        m.Hand.AddCardToHand(card); m.AI.TakeTurn();
+        Check(m.Bot.Health == 26 && full.CurrentHealth == 10 && m.Hand.Hand.Count == 0,
+            "AI healed an undamaged minion instead of its injured hero");
+        m = new Match(); m.Bot.Health = 29;
+        var wounded = m.Add(m.Bot, "Wounded body", 2, 10); wounded.CurrentHealth = 1;
+        m.Hand.AddCardToHand(card); m.AI.TakeTurn();
+        Check(m.Bot.Health == 29 && wounded.CurrentHealth == 7, "AI ignored the larger useful healing target");
+        m = new Match(); m.Add(m.Bot, "All healthy", 2, 10);
+        m.Hand.AddCardToHand(card); m.AI.TakeTurn();
+        Check(m.Hand.Hand.Count == 1 && m.Bot.CurrentMana == 10, "AI wasted healing with no injured friendly character");
+        results.Add("Healing restores injured hero/minion health and retains the card/mana when every friendly character is healthy");
+    }
+    static void Freeze(List<UnityEngine.Object> created, List<string> results)
+    {
+        var effect = Effect<FreezeAllEffect>(created);
+        var card = Card(created, "Freeze usefulness", effect, TargetRequirement.Self, 4);
+        var m = new Match(); m.Hand.AddCardToHand(card); m.AI.TakeTurn();
+        Check(m.Hand.Hand.Count == 1 && m.Bot.CurrentMana == 10, "AI froze an empty board");
+        var frozen = m.Add(m.Human, "Already frozen", 2, 3); frozen.Freeze();
+        m.AI.TakeTurn();
+        Check(m.Hand.Hand.Count == 1 && m.Bot.CurrentMana == 10, "AI spent a redundant all-frozen effect");
+        var fresh = m.Add(m.Human, "New freeze target", 2, 3);
+        m.AI.TakeTurn();
+        Check(fresh.IsFrozen && m.Hand.Hand.Count == 0 && m.Bot.CurrentMana == 6, "AI retained freeze despite an unfrozen enemy");
+        results.Add("Freeze-only cards are retained on empty/already-frozen boards and used on a fresh enemy");
+    }
+    static void Mana(List<UnityEngine.Object> created, List<string> results)
+    {
+        var gain = Effect<GainManaEffect>(created); gain.manaAmount = 1;
+        var coin = Card(created, "Temporary mana", gain, TargetRequirement.Self, 0);
+        var body = Card(created, "Four mana body", null, TargetRequirement.None, 4, CardType.Minion);
+        var m = new Match(); m.Hand.AddCardToHand(coin); m.AI.TakeTurn();
+        Check(m.Hand.Hand.Count == 1 && m.Bot.CurrentMana == 10, "AI wasted capped temporary mana");
+        m = new Match(); m.Bot.CurrentMana = m.Bot.MaxMana = 3;
+        m.Hand.AddCardToHand(coin); m.AI.TakeTurn();
+        Check(m.Hand.Hand.Count == 1 && m.Bot.CurrentMana == 3, "AI wasted temporary mana without a usable follow-up");
+        m = new Match(); m.Bot.CurrentMana = m.Bot.MaxMana = 3;
+        m.Hand.AddCardToHand(body); m.Hand.AddCardToHand(coin); m.AI.TakeTurn();
+        Check(m.Hand.Hand.Count == 0 && m.Bot.BoardMinions.Count == 1 && m.Bot.CurrentMana == 0,
+            "AI did not use temporary mana to enable a legal body");
+        m = new Match(); m.Bot.CurrentMana = m.Bot.MaxMana = 3;
+        for (int i = 0; i < 7; i++) m.Add(m.Bot, "Full slot " + i, 1, 2);
+        m.Hand.AddCardToHand(body); m.Hand.AddCardToHand(coin); m.AI.TakeTurn();
+        Check(m.Hand.Hand.Count == 2 && m.Bot.CurrentMana == 3, "AI used mana for a summon blocked by the board cap");
+        m = new Match(); m.Bot.CurrentMana = m.Bot.MaxMana = 1;
+        m.Hand.AddCardToHand(coin); m.AI.TakeTurn();
+        Check(m.Hand.Hand.Count == 0 && m.Bot.CurrentMana == 2, "AI retained temporary mana that enables its unused hero power");
+        results.Add("Temporary mana is retained at cap/without a legal follow-up, enables a valid card/power, and respects the full board");
+    }
+    static void TauntLethal(List<string> results)
+    {
+        var m = new Match(); m.Human.Health = 3;
+        var taunt = m.Add(m.Human, "Last Taunt", 1, 1, true);
+        var decoy = m.Add(m.Human, "Favorable-trade decoy", 1, 1);
+        m.Add(m.Bot, "Taunt clearer", 2, 3, ready: true);
+        m.Add(m.Bot, "Hero finisher", 3, 4, ready: true);
+        var spare = m.Add(m.Bot, "Must not attack after win", 1, 3, ready: true);
+        var targets = new List<Target>(); m.AI.AttackResolved += (_, target) => targets.Add(target);
+        m.AI.TakeTurn();
+        Check(taunt.IsDead && m.Human.Health == 0 && !decoy.IsDead && targets.Count == 2 &&
+            targets[0].TargetMinion == taunt && targets[1].TargetPlayer == m.Human && !spare.HasAttackedThisTurn,
+            "AI failed to recompute lethal after clearing Taunt or continued attacking after the win");
+        results.Add("Removing the last Taunt exposes immediate hero lethal for remaining attackers; favourable decoys and later attacks are skipped");
+    }
+    static void Cone(List<UnityEngine.Object> created, List<string> results)
+    {
+        var effect = Effect<ConeOfColdEffect>(created); effect.damageAmount = 1;
+        var card = Card(created, "Area target scoring", effect, TargetRequirement.AnyMinion, 4);
+        var m = new Match();
+        var a = m.Add(m.Human, "Left edge", 0, 10);
+        var b = m.Add(m.Human, "Left kill", 1, 1);
+        var c = m.Add(m.Human, "Middle kill", 1, 1);
+        var d = m.Add(m.Human, "Right kill", 1, 1);
+        var e = m.Add(m.Human, "Right edge", 0, 10);
+        Target selected = null; m.Hand.CardResolved += (_, target) => selected = target;
+        m.Hand.AddCardToHand(card); m.AI.TakeTurn();
+        Check(selected?.TargetMinion == c && b.IsDead && c.IsDead && d.IsDead && a.CurrentHealth == 10 && e.CurrentHealth == 10 &&
+            m.Human.BoardMinions.Count == 2 && m.Bot.CurrentMana == 6,
+            "AI aimed Cone at the first kill instead of the three-minion group");
+        results.Add("Cone selects the three-removal middle target; adjacency and immediate death sweep remain correct");
+    }
+    public static string[] Main()
+    {
+        var created = new List<UnityEngine.Object>(); var results = new List<string>();
+        try
+        {
+            SpellLethal(created, results); ConditionalDamage(created, results); Healing(created, results);
+            Freeze(created, results); Mana(created, results); TauntLethal(results); Cone(created, results);
+            return results.ToArray();
+        }
+        finally { foreach (var item in created) UnityEngine.Object.DestroyImmediate(item); }
+    }
+}

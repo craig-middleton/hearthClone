@@ -17,9 +17,13 @@ public static class VerifyFrontEnd
     {
         if(!EditorApplication.isPlaying)throw new Exception("Play mode required");
         const string key="HearthClone.SelectedDeck.v1";bool had=PlayerPrefs.HasKey(key);string previous=PlayerPrefs.GetString(key,"");
+        var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var ui=e.frontEnd;
+        var oldFirst=e.startingPlayer;bool oldManual=e.manualControlMode;
         try
         {
-            var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var ui=e.frontEnd;
+            // Deck editing/composition is independent of random first-player selection.
+            // Freeze only this fixture's opening choice; flow parity covers both sides.
+            e.startingPlayer=StartingPlayerSelection.PlayerOne;e.manualControlMode=true;
             Check(ui.mainMenu.activeInHierarchy&&!ui.tableSurface.activeSelf,"Project must start at its menu");
             // Original TheBox intro intentionally disables its buttons while opening.
             var intro=System.Diagnostics.Stopwatch.StartNew();
@@ -50,6 +54,15 @@ public static class VerifyFrontEnd
             ui.ShowMenu();Click(ui.playButton);await Frame();Check(e.faceView.Player.Health==30&&e.mulliganPanel.gameObject.activeSelf,"Play from menu reused a stale match");
             return new[]{"Menu opens first; empty/29-card decks rejected", "Real collection clicks add copies; third copies/31st card blocked; deck rows remove one", "Save persists 30 selected IDs; Play uses the exact selected composition and normal opening draws", "Returning to menu then Play creates a new game"};
         }
-        finally{if(had)PlayerPrefs.SetString(key,previous);else PlayerPrefs.DeleteKey(key);PlayerPrefs.Save();}
+        finally
+        {
+            if(had)PlayerPrefs.SetString(key,previous);else PlayerPrefs.DeleteKey(key);PlayerPrefs.Save();
+            // Restore both persisted and in-memory deck selection; otherwise the next
+            // normal Play could silently use this fixture's chosen thirty cards.
+            var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+            typeof(FrontEndController).GetField("savedDeck",flags).SetValue(ui,null);
+            typeof(FrontEndController).GetMethod("LoadDeck",flags).Invoke(ui,null);
+            ui.ShowMenu();e.startingPlayer=oldFirst;e.manualControlMode=oldManual;
+        }
     }
 }

@@ -8,6 +8,7 @@ using HearthstoneClone.AI;
 
 namespace HearthstoneClone.UI
 {
+    public enum StartingPlayerSelection { Random, PlayerOne, PlayerTwo }
     public class EffectTester : MonoBehaviour
     {
         public const int StartingCardCount = DeckSelection.DeckSize;
@@ -16,6 +17,8 @@ namespace HearthstoneClone.UI
         public List<CardData> cardPool;
         public int copiesPerCard = 2;
         public CardData coinCard;
+        public StartingPlayerSelection startingPlayer = StartingPlayerSelection.Random;
+        private Player secondPlayer;
 
         [Header("Testing")]
         public bool manualControlMode = false;
@@ -32,7 +35,8 @@ namespace HearthstoneClone.UI
         private bool powerPending;
         // Draws hide/block only their own live card. They must not lock End Turn,
         // powers or other hand cards; combat effects retain their existing action lock.
-        private bool PresentationBusy => battleEffects!=null&&battleEffects.IsBusy;
+        private bool PresentationBusy => (battleEffects!=null&&battleEffects.IsBusy)||
+            (areaSpellAnimator!=null&&areaSpellAnimator.IsBusy);
         public bool ActionEffectsBusy => PresentationBusy;
         [Header("Turn timer")]
         [Min(.1f)] public float turnDurationSeconds = 75;
@@ -48,7 +52,8 @@ namespace HearthstoneClone.UI
         public bool TurnTimeExpired => TurnTimerActive && turnClock.Expired;
         public int TimedTurnNumber => turnManager != null ? turnManager.TurnNumber : 0;
         public event System.Action TurnTimerElapsed;
-        private bool InputBlocked => PresentationBusy || TurnTimeExpired;
+        private bool InputBlocked => PresentationBusy || TurnTimeExpired ||
+            (gameManager!=null&&gameManager.OpponentTurnPendingCompletion);
         public bool IsOpponentTurn => turnManager!=null&&turnManager.CurrentPlayer==playerTwo;
         // Conservative visual hint: affordable cards may still require a valid target.
         public bool HasVisibleActions => playerOne!=null&&(playerOne.BoardMinions.Exists(m=>m.CanAttack)||
@@ -119,6 +124,7 @@ namespace HearthstoneClone.UI
             if(opponentHeroPowerButton!=null)opponentHeroPowerButton.onClick.AddListener(()=>OnPowerPressed(true));
             if(targetingRibbon!=null)targetingRibbon.CancelRequested=CancelPendingInput;
             if(battleEffects!=null)battleEffects.Completed+=()=>{if(gameManager!=null&&(frontEnd==null||frontEnd.tableSurface.activeSelf))RefreshAll();};
+            if(areaSpellAnimator!=null)areaSpellAnimator.Completed+=()=>{if(gameManager!=null&&(frontEnd==null||frontEnd.tableSurface.activeSelf))RefreshAll();};
             if(handDisplay!=null&&handDisplay.drawPresentation!=null)handDisplay.drawPresentation.Completed+=()=>{if(gameManager!=null&&(frontEnd==null||frontEnd.tableSurface.activeSelf))RefreshAll();};
 
             if (endTurnButton != null)
@@ -150,6 +156,17 @@ namespace HearthstoneClone.UI
                 RefreshHandDisplay();
             }
             if (!MatchPlayable) { StopTurnClock(); return; }
+            if(gameManager.OpponentTurnPendingCompletion)
+            {
+                StopTurnClock();
+                if(!gameManager.TryCompleteOpponentTurn())return;
+                StartTurnClock();
+                var button=endTurnButton!=null?endTurnButton.GetComponent<NativeTurnButtonPresentation>():null;
+                if(button!=null&&!button.IsTransitioning)button.TurnEnded();
+                // The elapsed frame belonged to the opponent's presentation, not
+                // to this newly started human decision clock.
+                return;
+            }
             if (timedTurnManager != turnManager || timedTurnNumber != turnManager.TurnNumber)
                 StartTurnClock();
             // Original TurnTimer uses realtimeSinceStartup/ignoreTimeScale: accepted
@@ -168,7 +185,7 @@ namespace HearthstoneClone.UI
         }
         private void StartTurnClock()
         {
-            if (!MatchPlayable) { StopTurnClock(); return; }
+            if (!MatchPlayable || gameManager.OpponentTurnPendingCompletion) { StopTurnClock(); return; }
             timedTurnManager = turnManager;
             timedTurnNumber = turnManager.TurnNumber;
             expiredInputCancelled = false;
@@ -303,24 +320,25 @@ namespace HearthstoneClone.UI
             context = new GameContext(board);
 
             turnManager = new TurnManager(board);
-            turnManager.StartGame();
+            var first = startingPlayer==StartingPlayerSelection.PlayerOne?playerOne:
+                startingPlayer==StartingPlayerSelection.PlayerTwo?playerTwo:
+                (Random.value<.5f?playerOne:playerTwo);
+            secondPlayer=first==playerOne?playerTwo:playerOne;
+            turnManager.StartGame(first);
 
             var playerOneDeck = selectedDeck==null?BuildDeck(cardPool, StartingCardCount):new List<CardData>(selectedDeck);
             // Captured before the opening draw so the deck pile's thresholds use the true starting size.
             playerOneStartingDeckSize = playerOneDeck.Count;
             playerOneHand = new PlayerHand(playerOne, playerOneDeck);
             playerOneHand.Shuffle();
-            playerOneHand.DrawOpeningHand(3);
+            playerOneHand.DrawOpeningHand(first==playerOne?3:4);
 
-            // Craig's limit includes cards already in hand and the second player's Coin.
-            int playerTwoDeckCount = StartingCardCount - (coinCard != null ? 1 : 0);
+            // Both constructed decks contain thirty regular cards. Coin is granted
+            // separately to the second player after mulligan, never replacing a card.
+            int playerTwoDeckCount = StartingCardCount;
             playerTwoHand = new PlayerHand(playerTwo, BuildDeck(cardPool, playerTwoDeckCount));
             playerTwoHand.Shuffle();
-            playerTwoHand.DrawOpeningHand(4);
-            if (coinCard != null)
-            {
-                playerTwoHand.AddCardToHand(coinCard);
-            }
+            playerTwoHand.DrawOpeningHand(first==playerTwo?3:4);
 
             aiController = new AIController(playerTwoHand, context, board);
 
@@ -453,6 +471,7 @@ namespace HearthstoneClone.UI
 
         private void OnMulliganComplete()
         {
+            if(coinCard!=null)(secondPlayer==playerOne?playerOneHand:playerTwoHand).AddCardToHand(coinCard);
             if (endTurnButton != null)
             {
                 endTurnButton.gameObject.SetActive(true);
@@ -469,6 +488,8 @@ namespace HearthstoneClone.UI
             // Debug.Log($"Turn {turnManager.TurnNumber}: {turnManager.CurrentPlayer.PlayerName}'s turn. Mana: {turnManager.CurrentPlayer.CurrentMana}/{turnManager.CurrentPlayer.MaxMana}");
             gameManager.BeginFirstTurn();
             StartTurnClock();
+            if(gameManager.OpponentTurnPendingCompletion)
+                endTurnButton?.GetComponent<NativeTurnButtonPresentation>()?.TurnEnded();
             RefreshAll();
         }
 
@@ -550,7 +571,7 @@ namespace HearthstoneClone.UI
 
             if (opponentFaceView != null)
             {
-                opponentFaceView.SetPlayer(playerTwo, OnFaceTarget, playerTwoHand.Deck.Count, StartingCardCount-(coinCard!=null?1:0));
+                opponentFaceView.SetPlayer(playerTwo, OnFaceTarget, playerTwoHand.Deck.Count, StartingCardCount);
             }
         }
     }

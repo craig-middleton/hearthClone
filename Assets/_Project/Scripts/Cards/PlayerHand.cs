@@ -111,7 +111,7 @@ namespace HearthstoneClone.Cards
             UnityEngine.Debug.Log($"{CorePlayer.PlayerName} mulliganed {setAside.Count} card(s).");
         }
 
-        public bool PlayCard(CardInstance card, GameContext context, Target effectTarget = null)
+        public bool PlayCard(CardInstance card, GameContext context, Target effectTarget = null, int? boardPosition = null)
         {
             if (card == null || card.Data == null || CorePlayer == null || context?.Board == null)
                 return false;
@@ -140,6 +140,17 @@ namespace HearthstoneClone.Cards
                 return false;
             }
 
+            // Omitted positions preserve append behavior for AI and existing callers.
+            // Reject malformed chosen slots before spending mana, removing the card,
+            // running effects or notifying presentation observers.
+            int insertionPosition = boardPosition ?? CorePlayer.BoardMinions.Count;
+            if (boardPosition.HasValue && (card.Data.cardType != CardType.Minion ||
+                insertionPosition < 0 || insertionPosition > CorePlayer.BoardMinions.Count))
+            {
+                UnityEngine.Debug.Log($"{CorePlayer.PlayerName} cannot play {card.Data.cardName} - invalid board position.");
+                return false;
+            }
+
             // Both human and AI callers share this pre-mutation boundary. An omitted
             // None/Self target resolves to the caster; chosen targets must be living,
             // in this match, and satisfy the card's declared requirement.
@@ -161,7 +172,7 @@ namespace HearthstoneClone.Cards
             if (card.Data.cardType == CardType.Minion)
             {
                 var minion = new Minion(card.Data.cardName, card.Data.attack, card.Data.health, card.Data.hasTaunt, card.Data.artwork, card.Data.hasCharge);
-                CorePlayer.BoardMinions.Add(minion);
+                CorePlayer.BoardMinions.Insert(insertionPosition, minion);
                 UnityEngine.Debug.Log($"{minion.MinionName} summoned to {CorePlayer.PlayerName}'s board.");
             }
 

@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using HearthstoneClone.UI;
 using HearthstoneClone.Core;
 using HearthstoneClone.Cards;
+using HearthstoneClone.Effects;
 using UnityEngine;
 using UnityEngine.UI;
 public static class VerifyNativeSpells
@@ -40,7 +41,12 @@ public static class VerifyNativeSpells
  }
  public static async Task<string> Main()
  {
-  await Task.Delay(150);var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();e.frontEnd.ShowMenu();e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();
+  await Task.Delay(150);var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
+  var oldFirst=e.startingPlayer;bool oldManual=e.manualControlMode;
+  try
+  {
+  e.startingPlayer=StartingPlayerSelection.PlayerOne;e.manualControlMode=true;
+  e.frontEnd.ShowMenu();e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();
   await Until(()=>!e.ActionEffectsBusy&&!e.handDisplay.drawPresentation.IsBusy,10000,"Opening draw did not finish");
   var native=e.battleEffects.originalSpells;Check(native!=null&&native.library.entries.Length==2,"Original spell library not installed");
   foreach(var entry in native.library.entries)
@@ -57,7 +63,9 @@ public static class VerifyNativeSpells
   var tint=core.GetColor("_TintColor");
   Check(core.shader.isSupported&&Mathf.Abs(tint.r-1)<.00001f&&Mathf.Abs(tint.g-.08208954f)<.00001f&&Mathf.Abs(tint.a-.45882353f)<.00001f,
    "Original Fireball tint was lost while adapting its missing source shader");
-  int health=e.opponentFaceView.Player.Health;await Cast(e,"Fireball",new Target(e.opponentFaceView.Player));Check(e.opponentFaceView.Player.Health<health,"Actual Fireball did not damage hero");
+  int health=e.opponentFaceView.Player.Health;
+  int expected=CardDamage.GetAmount(e.cardPool.First(c=>c.cardName=="Fireball").onPlayEffect,e.faceView.Player);
+  await Cast(e,"Fireball",new Target(e.opponentFaceView.Player));Check(e.opponentFaceView.Player.Health==health-expected,"Actual Fireball did not apply its current data-driven damage exactly once");
   var enemy=e.opponentFaceView.Player;var art=e.cardPool.First(c=>c.cardType==CardType.Minion&&c.artwork!=null).artwork;var minion=new Minion("Original frost lethal fixture",2,1,false,art);enemy.BoardMinions.Add(minion);typeof(EffectTester).GetMethod("RefreshAll",Flags).Invoke(e,null);await Task.Delay(50);
   await Cast(e,"Frostbolt",new Target(minion));Check(minion.IsDead,"Actual Frostbolt did not resolve lethal damage");
   await Until(()=>native.ActiveCount==0,20000,"Source spell tails/cameras did not release after original lifetimes");
@@ -66,5 +74,7 @@ public static class VerifyNativeSpells
   Check(!UnityEngine.Object.FindObjectsByType<Camera>().Any(c=>c.name=="Original spell source viewport camera"&&c.enabled),"Menu left capture camera active");
   e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();Check(native.PlayedCount==0,"New match retained source spell history");
   return "Actual Fireball hero damage and Frostbolt lethal-minion casts, source .4s/ease0 paths, real source geometry/particle paint, exact audio bindings, capture isolation/input, queue release and independent original tails, lethal snapshot/menu/new-game cleanup passed.";
+  }
+  finally{e.frontEnd.ShowMenu();e.startingPlayer=oldFirst;e.manualControlMode=oldManual;}
  }
 }

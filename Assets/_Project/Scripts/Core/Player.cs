@@ -13,6 +13,8 @@ namespace HearthstoneClone.Core
         public List<Minion> BoardMinions = new List<Minion>();
         public int FatigueDamage = 0;
         public bool HasUsedHeroPowerThisTurn = false;
+        public bool IsFrozen;
+        public bool HasAttackedThisTurn;
 
         public Player(string playerName, int startingHealth = 30)
         {
@@ -27,5 +29,16 @@ namespace HearthstoneClone.Core
             int absorbed=System.Math.Min(Armor,amount);
             Armor-=absorbed;Health-=amount-absorbed;
         }
+
+        public void Freeze() => IsFrozen = true;
+
+        // Same owner-end rule as minions. A hero frozen after attacking must miss
+        // its next owner attack phase; a ready frozen hero thaws at this turn end.
+        public void EndTurn()
+        {
+            if (IsFrozen && !HasAttackedThisTurn) IsFrozen = false;
+        }
+
+        public void ResetForNewTurn() => HasAttackedThisTurn = false;
     }
 }

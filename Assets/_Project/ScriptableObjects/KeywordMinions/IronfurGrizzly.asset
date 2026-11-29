@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: IronfurGrizzly
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
   cardName: Ironfur Grizzly
+  sourceCardId: CS2_125
   description: <b>Taunt</b>
   artwork: {fileID: 21300000, guid: df2460857a02ceb3180b5ccba337a994, type: 2}
   manaCost: 3

@@ -13,15 +13,18 @@ namespace HearthstoneClone.Core
             CurrentPlayer = board.PlayerOne;
         }
 
-        public void StartGame()
+        public void StartGame(Player firstPlayer = null)
         {
             TurnNumber = 1;
-            CurrentPlayer = Board.PlayerOne;
+            if(firstPlayer!=null&&firstPlayer!=Board.PlayerOne&&firstPlayer!=Board.PlayerTwo)
+                throw new System.ArgumentException("First player must belong to this board",nameof(firstPlayer));
+            CurrentPlayer = firstPlayer ?? Board.PlayerOne;
             StartTurnFor(CurrentPlayer);
         }
 
         public void EndTurn()
         {
+            CurrentPlayer.EndTurn();
             foreach (var minion in CurrentPlayer.BoardMinions)
             {
                 minion.EndTurn();
@@ -33,6 +36,7 @@ namespace HearthstoneClone.Core
 
         private void StartTurnFor(Player player)
         {
+            player.ResetForNewTurn();
             RefillMana(player);
             ResetMinionsForNewTurn(player);
             player.HasUsedHeroPowerThisTurn = false;

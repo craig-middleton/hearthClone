@@ -156,7 +156,7 @@ namespace HearthstoneClone.UI
                 var enemy=board.GetOpponent(caster);var targets=new List<Target>();foreach(var minion in enemy.BoardMinions)if(!minion.IsDead)targets.Add(new Target(minion));
                 Enqueue(Sweep(targets,card.spellSchool));return;
             }
-            int damage=card.onPlayEffect is IDamageEffect effect?effect.DamageAmount:0;
+            int damage=CardDamage.GetAmount(card.onPlayEffect,caster);
             PlayProjectile((caster==board.PlayerOne?oneFace:twoFace).transform.position,target,card.spellSchool,damage);
         }
         public void PlayPower(Player caster,HeroPowerKind kind,Target target,Transform button)

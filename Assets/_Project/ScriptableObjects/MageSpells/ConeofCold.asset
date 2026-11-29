@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: ConeofCold
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
   cardName: Cone of Cold
-  description: Deal 1 damage to a minion and the minions next to it, and <b>Freeze</b> them.
+  sourceCardId: EX1_275
+  description: <b>Freeze</b> a minion and the minions next to it, and deal 1 damage to them.
   artwork: {fileID: 21300000, guid: 3272684a39b5b914586d94ee49f9dc26, type: 2}
-  manaCost: 4
+  manaCost: 3
   cardType: 1
   attack: 0
   health: 0

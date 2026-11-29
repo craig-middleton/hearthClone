@@ -1139,3 +1139,53 @@ exact-parity approval claimed. The rolling HANDOFF records these limits and the 
 effort boundary. Preserve the three unrelated material,
 meta and rejected preview changes. Next recommended step is High for review/playtest;
 original impact/shader/state reconstruction remains Ultra work after that review.
+
+
+## 29 November 2026 — current-live comparison and supported-match corrections
+
+Craig stopped the previous roadmap and requested a fresh detailed comparison with
+current live Hearthstone, then fixes using only original assets already on his laptop.
+He selected current live explicitly, later stressed that mechanics/graphics still look
+unlike the real game, and asked to resume where saved when credits refresh. A detailed
+report was delivered before production edits. Current-live-parity-audit.md records
+all26playable cards and the wider interaction/rules/client/presentation gaps; the
+card source note distinguishes the14October local database from29November primary
+Blizzard text/renders. Announced37.2 on1December was not treated as already live.
+
+The chosen target superseded old custom-balance/inclusive-Coin preferences. Targeted
+migration changes only intended card data/effects: Fireball6; Frostbolt3+character
+Freeze; Blizzard6mana2+Freeze; Flamestrike5; ArcaneBolt1mana2/Manathirst8=3; Wisp0mana;
+Shieldbearer1mana0/4Taunt; Cone3mana. Shared historical damage assets stay unchanged.
+Stable sourceCardId is recorded for11confirmed identities;15uncertain/prototype
+identities remain explicit. Official images were reference-only outside the Unity
+project; original artwork/fonts/models/sounds/curves were not replaced or invented.
+
+Both regular decks now contain30cards; actual starter is random with deterministic
+fixture options, opening3/4and separate second-player Coin after mulligan. Minion
+drops insert at the chosen live board position, with validation before spending or
+mutating state. Area stages now participate in the shared action lock. GameManager
+retains the AI turn until accepted battle/area presentation drains, then starts the
+human turn/clock once; Update does not charge the preceding AI frame. AI selection
+improves immediate spell lethal, conditional damage, useful heal/Freeze/Coin, Cone
+adjacency and lethal after removing Taunt. AI model selection is still synchronous;
+this is not the original server pipeline or a complete modern rules engine.
+
+Actual Unity6000.6.9f1 checks passed: CurrentCardParity; CoreRules11groups; lifecycle;
+AIParity7groups; placement0/1/2; MatchFlowParityall6reportedresults; updated FrontEnd,
+StartingDecks, TurnTimer and NativeSpells. ObserveMatchParity(2) completed two normal
+UI-driven games with44humanactions, AIwinTurn19, PlayAgain, humanwinTurn16 and clean
+menu reset. No injected health/mana/deck/deadline; unchanged75seconds/timeScale1.
+Both random seeded games were AI-first; focused forced openings cover both sides.
+This is automated UI evidence, not physical manual play. A mulligan raycast fixture
+needed a one-frame registration wait; no production layout change was warranted.
+An attempted concurrent capture timed out without running; the later screen capture
+was inspected after commands completed. Final active14root HearthstoneTable clean,
+Play stopped, auto-tickoff, compilationcompleted/falseerrors, Console0errors/warnings.
+
+Current custom impacts/damage splats/power/area effects and incomplete original
+summon/death/targeting/inspect/lighting/shaders remain substantial graphics gaps.
+No exact-parity approval, standalone build or speaker test claimed. RootHANDOFF
+is overwritten in this same checkpoint commit; three unrelated local files preserved
+and excluded. High suits this routine correction pass; next recommendUltra and pause
+before major original graphics/sequence/shader reconstruction. No per-part approval
+is needed for already authorised implementation after Craig confirms that switch.
