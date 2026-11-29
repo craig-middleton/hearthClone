@@ -79,7 +79,9 @@ or performance profile claimed. One small owner component was added to the previ
 
 ## Remaining exact-game gaps
 
-Existing synthetic attack motion, generic power/projectile/burst/area-spell paths,
+Normal minion attack motion has since been replaced by the source adapter documented
+in Native-attack-integration.md (29November; focused attack scenarios pass). Generic
+attack impact markers/audio and power/projectile/burst/area-spell paths,
 hero idle/flash and damage-number timing still need original-source replacement.
 Only Fireball/Frostbolt original spell VFX are installed; compiled shader/noise/glow,
 bloom/distortion/compositor/shake and full lighting remain partial. Grizzly-only
@@ -97,5 +99,6 @@ Details: Turn-timer-source-audit.md and NativeTurnTimer source configuration/man
 
 Standing workflow: recommend High for playtest and routine layout; Ultra for complex
 source reconstruction. Pause at a switch and wait for Craig. High was recommended for this review/fix pass;
-actual UI effort cannot be inspected by the agent. Recommend Ultra next for original
-attack sequence recovery and pause for Craig to switch and say continue. Rolling HANDOFF is in this commit.
+actual UI effort cannot be inspected by the agent. Craig then continued the recommended
+Ultra source attack recovery; recommend High next for its visual/playtest review and
+pause for the switch. Rolling HANDOFF is in this commit.

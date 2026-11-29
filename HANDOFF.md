@@ -1,197 +1,169 @@
-# HearthClone — fresh-chat handoff
+# HearthClone — rolling handoff
 
-Prepared 28 November 2026. Burst resource-lifetime fixes and focused review completed.
-Read this and AGENTS.md first. Use git log -1 to identify the containing checkpoint;
-this handoff is included in the same main commit as the code and verifier.
-Previous game/code baseline: 7b6abfb (rope and production-code audit fixes), followed
-by documentation-only 79cdc0e. Push verification is performed after the commit;
-this document does not claim its own future push has already succeeded.
+Updated 29 November 2026: original normal-minion attack motion and exact launch
+WAV integrated and verified. Use git log -1 to identify the containing checkpoint.
+This ONE handoff is included in the same main commit as the code/assets/verifiers.
+Previous verified checkpoint: 39e8dfa (burst Material/RenderTexture lifetime fixes),
+following 7b6abfb (original rope and production-code audit). A push is verified after
+committing; this document does not claim its own future push already succeeded.
 
-## Incoming-chat instructions
+## Incoming agent / next effort boundary
 
-1. Use the existing project folder below; do not create another clone or checkout.
-   Read AGENTS.md, this file, PROJECT_STATUS.md, Docs/Recovery/Code-audit.md, then
-   relevant PROJECT_HISTORY.md sections. Inspect git status before any edits.
-2. Start with a short status and next-step recommendation. Craig resumed on
-   28 November and authorised the focused review and two resource-lifetime fixes.
-   Those are complete. Next complex source reconstruction awaits an Ultra switch;
-   pause for Craig to switch and say continue before starting that dependent work.
-3. Recommend High for the initial review/playtest and routine fixes. Recommend
-   Ultra before complex source shader/animation reconstruction. At useful switches,
-   explain why, stop dependent work and wait for Craig. This standing preference is
-   in AGENTS.md and must persist across chats/compactions; agents cannot switch it.
-4. Use original Hearthstone assets, sounds, animation curves and transforms. Custom
-   compatibility rendering is authorized, with limits disclosed. No invented artwork,
-   substitute motion or full-board background overlays. Preserve approved board,
-   mana recess, deck pockets and card typography. Do not silently rebalance content.
-5. Give brief progress updates explaining what/why. Significant work goes directly
-   to main/GitHub; overwrite this ONE HANDOFF.md in the SAME commit every time.
-   Stage only intended files. Do not discard the three unrelated local files below.
+1. Read AGENTS.md, this file, PROJECT_STATUS.md, Docs/Recovery/Code-audit.md and
+   relevant PROJECT_HISTORY.md sections. Inspect git status; preserve the three
+   unrelated changes listed at the end. Use this existing checkout, not a new clone.
+2. Craig continued after the Ultra recommendation for source attack reconstruction,
+   then resumed after credits refilled. The motion/launch checkpoint is complete.
+   The agent cannot inspect or change his actual effort UI setting.
+3. Recommend **High next for visual review/playtest** of this checkpoint. Pause for
+   Craig to switch and say continue. Review both directions, hero/minion targets,
+   lethal retaliation, repeated turns and the original windup/return feel.
+4. Recommend **Ultra again before impact shader/state reconstruction**. Explain why,
+   stop dependent work, and wait for the switch. Do not silently drop these reminders
+   after compaction. Continue routine review/layout/small fixes at High.
+5. Significant work goes directly to main/GitHub. Stage intended files only. Before
+   EVERY main commit overwrite this root HANDOFF.md and include it in that SAME commit.
+   No dated handoff copies or follow-up commit just to add its own hash.
 
-## Next actions / effort switch
+## Original-assets requirements
 
-- High was recommended for this resumed review and the routine lifetime fixes.
-  The agent cannot inspect or change Craig's actual effort setting.
-- Baseline rope/deadline/card-cancellation/native-snapshot focused checks passed;
-  the two resource leaks are now fixed and verified. No full manual match claimed.
-- Recommend Ultra next for original attack sequence recovery: trace the source
-  transforms, curves, timing, sounds and effect dependencies, then replace the
-  existing generic attack presentation with an honestly scoped source adapter.
-  Stop for Craig to switch and say continue before that investigation/implementation.
-- Prioritize broad visible improvements. Power/area-spell presentation and shared
-  card rendering also remain. Return to High for routine review/layout fixes;
-  remind Craig and pause at useful effort-switch boundaries.
-- Do not rerun historical broad card/board installers: they can overwrite approved
-  bindings. Use the targeted installer/check documented for each subsystem.
+Use recovered original assets, sounds, curves, transforms and effect settings. No
+invented replacement animation or full-board image overlays. Ubuntu compatibility
+rendering is authorised, with limits disclosed; original shader bodies are missing.
+Preserve approved native board/mana recess, deck pockets, geometry and card typography.
+Do not silently rebalance prototype cards: Fireball remains3damage, Frostbolt1 with
+minion-only freeze; inclusive30/Coin deck policy remains. No original client gameplay
+code is executed/imported. Continue in Codex; no alternate-model handover setup needed.
 
-## Current local access and verification limits
+## Installed attack checkpoint
 
-On 28 November the authenticated Unity API was used for actual runtime checks in
-HearthClone, Unity 6000.6.9f1. Network permission was granted for localhost/GitHub
-in this chat; another chat may need its own permission. Final state: Play stopped,
-auto-tick off, active HearthstoneTable loaded/not dirty, Console 0 errors/0 warnings.
-No scene or source-art changes. Trust repository evidence over presumed chat memory.
+- BattleEffects captures independent source/lethal-victim snapshots and native minion
+  target Card pivots synchronously at acceptance, before sweeps/refreshes. AI queue
+  items retain their original models, portrait Materials and coordinates.
+- NativeAttackPresentation/NativeAttackLibrary separate original Card-container world
+  travel from Actor-root local clips. ReadyAttack curves run during .53333336s birth;
+  ACTION plays the exact launch WAV and .12s linear lunge. Contact uses the recentered
+  main-mesh AABB diameter and source-impact-offset-.25, replacing the old .82 fraction.
+- Original FinishAttack curves run concurrently with the normal1s outExpo zone-layout
+  return. Opponent uses the same source local clips, without a guessed mirror.
+  The disposable native snapshot owns its world pose; UI root/gem labels follow the
+  source model. Live models stay hidden through refreshes and restore on completion/reset.
+- Targeted InstallNativeAttacks saves only its library and intended HearthstoneTable
+  bindings. No new root actor or preview fixture is saved. Existing broad installers
+  must NOT be rerun over approved bindings.
+- PrepareNativeAttacks recovered51source records plus exact WAVs, safe builtin-only
+  hierarchy/rendering copies, original material values, state settings and hashes.
+  Existing GUID assets are reused without rewriting them. SourceConfiguration.json
+  and SourceManifest.json are under Assets/_Project/Art/NativeAttacks.
 
-## Completed changes
+Durable implementation/scope: Docs/Recovery/Native-attack-integration.md.
+Exact source identities/methods/IL evidence: Attack-motion-source-audit.md and
+Attack-impact-source-audit.md in the same folder. Inspect metadata only; never run
+original managed client logic or AnimationClip.SampleAnimation on mixed exports.
 
-- Resumed resource cleanup: SpellBurstMaterialOwner owns each fallback burst's
-  runtime Material and destroys it with the particle object (natural stop or
-  interrupted cleanup). Renderer uses sharedMaterial to avoid hidden material copies.
-- UIParticleBurstRenderer detaches only its own camera/image bindings, releases GPU
-  storage and destroys its RenderTexture on resize and component teardown. External
-  replacement bindings are preserved. No new artwork, motion, timing or rebalance.
-- VerifySpellBurstResources reproduced the pre-fix leaks and now passes all five
-  builders, natural/forced cleanup, point reuse, region resize/release, point restore,
-  component-only destruction with surviving camera/image, and external binding checks.
+## Actual verification and stopping state
 
-- Original turn rope installed: source10-joint skin, spiral/rollout curves, particles,
-  texture/mask inputs and exact WAVs.75-second configurable local turn limit; rope
-  appears in final20seconds. Source client uses server TIMEOUT; special opening,
-  AFK and card-modified limits are not implemented. Debug30 is not used.
-- Source .87s birth, correct controller speeds2/1/2, linear spark/mask movement over
-  remaining time after birth. Real unscaled deadline, source fuse volume.4 and fades.
-  Original standard settings disable ticks (tick assets retained). Friendly timeout
-  uses safely baked ENDTURN_YOUR_TIMER_DONE pose/atlas/visibility; no double flip.
-  Export stop marker1s differs from Unity's effective.85s clip length; adapter uses
-  actual imported length. Opponent timeout doesn't use friendly button animation.
-- Timeout cancels pending powers/combat/held-card ghost, locks new input, waits for
-  already accepted VFX, then advances exactly once. Menu/mulligan/game-over/restart
-  and synchronous AI return have explicit timer resets. No original client code runs.
-- Code audit corrections: zero-attack eligibility; owner-end Freeze semantics;
-  AI stops after lethal and sweeps between cards; win/draw before HUD refresh and
-  before further AI power; invalid/off-board/dual targets rejected before mutation.
-- Drag requires accepted left pointer; foreign pointer/button cannot resolve it.
-  CardView alone owns fan lock. Escape/right-click cancel through EffectTester.
-- Native combat snapshots own separate original model stages and portrait materials.
-  Disabling/deleting a ghost no longer destroys the live model. Actual attacker hides
-  while its snapshot moves, survives refresh, and restores; lethal spell snapshots
-  keep their model/material to impact. Existing attack trajectory is unchanged.
+29 November, actual Unity6000.6.9f1 Editor:
 
-## Verification and stopping state
+- Final production compilation completed cleanly, compilationFailed=false.
+- All SEVEN VerifyNativeAttacks scenarios passed: original source key poses and
+  independent known AABB-contact cases; real clicks both directions to hero/minion;
+  source phase/world-pivot/Actor pose and label projection; full return ownership;
+  live hide/restore and disposal; queued/mutual lethal snapshots; menu reset separately
+  in Birth/Travel/Return; accepted-attack timeout input lock and exactly-once handoff.
+- VerifyNativeCombatSnapshots, VerifyPowersAndBattle and VerifyNativeSpells all passed
+  afterward, including actual attack/retaliation, lethal original Frostbolt, Fireball,
+  source viewport/audio bindings, independent tails and menu/new-game cleanup.
+- Read-only review verified51manifest source hashes, copied audio hashes, safe prefab
+  component sets, retained source-material null shaders and unique new metadata GUIDs.
+- Actual source=screen capture inspected: Docs/Previews/Native-attack-return.png.
+  This is a frozen disposable mid-return fixture with existing generic damage markers,
+  not user visual approval or a saved match. Preview was discarded; no fixture saved.
+- Final active HearthstoneTable loaded/not dirty,14roots, Play STOPPED, auto-tick OFF,
+  Console0errors/0warnings, compiling=false. No full manual match, standalone build,
+  performance profile, physical speaker listening or exact-parity approval claimed.
 
-This resume: baseline VerifyTurnTimer, VerifyCardDragInput, VerifyNativeTurnTimer
-and VerifyNativeCombatSnapshots passed. Fresh production compilation completed
-without errors after the lifetime changes. Post-fix VerifySpellBurstResources,
-VerifyNativeSpells (real Fireball/Frostbolt) and VerifyTurnTimer passed. These were
-the checks rerun this resume; earlier broad audit checks below remain prior evidence.
-A fresh source=screen mid-burn rope capture was inspected in this chat's work folder;
-it is temporary external evidence, not a tracked deliverable or saved fixture.
-No full manual match, standalone build, performance profile or physical audio review.
+Earlier development checks were interrupted by a one-frame/sec background Editor.
+The motion fixture now supports separate scenarios, timeScale.1 and longer waits;
+production timing and75s deadline remain unchanged. Prior fixture mistakes were
+corrected: snapshot identity cannot use a cloned private Minion reference, and audio
+cleanup must inspect the presenter's own launch AudioSource rather than menu music.
+An ineffective frame-pump experiment was removed. A temporary Editor preference probe
+restored its previous values. Safe transform-only legacy playback retained ReadyAttack's
+endpoint on modern Unity; this is not original-client engine certification.
 
-Prior checkpoint: fresh Unity compilation passed after its production edits. Focused verifiers:
-VerifyCoreRules(11groups), VerifyGameManagerLifecycle, VerifyCardDragInput,
-VerifyTurnTimer, VerifyNativeTurnTimer, VerifyNativeCombatSnapshots. Actual results
-and final scene/Console state are recorded in Docs/Recovery/Code-audit.md.
-Earlier in this session, native spells/cards/starting decks/match controls passed.
-VerifyFrontEnd also passed after waiting for the original menu intro. Final saved
-HearthstoneTable was clean Edit, auto-tick off, Console0errors/0warnings. The inspected
-mid-burn Game-view is Docs/Previews/Native-turn-rope.png. No full manual match,
-standalone build or user visual approval of this checkpoint is claimed.
+Scenario numbers:0 friendly->hero,1 friendly->minion,2 opponent->hero,
+3 opponent->minion,4 queued/mutual-lethal,5 phase cancellation,6 deadline; -1 all.
+On a slow Editor use a sufficient script AND HTTP timeout; Tools/editor_api.py's
+normal request timeout is65s, so long runs need its request(...,timeout=...) helper.
+Run each lifecycle fixture in its documented state and never save Play previews.
 
-Source evidence: Docs/Recovery/Turn-timer-source-audit.md. Assets under
-Assets/_Project/Art/NativeTurnTimer with safe source prefab/configuration/manifest.
-Installer destroys its disposable actor BEFORE saving scene; never save preview
-fixtures. PreviewNativeTurnTimer uses injected remaining time only in Play.
-Tools/editor_api.py privately reads ignored localhost credentials; never print them.
-Wait for script recompile_status COMPLETED before dynamic verification: running
-immediately after triggering compilation can execute stale types or lose connection.
+## Remaining presentation / exact-game gaps
 
-## Remaining work — do not call this exact parity
+This installs source motion and launch audio, NOT complete original combat effects.
 
-Runtime89 C# files,20 custom shaders and6 Editor helpers inspected across this audit;
-historical tools reviewed selectively, not all78 scripts. See Code-audit.md.
-The two resource ownership issues deferred at the previous stop are now fixed.
-The new SpellBurstMaterialOwner adds one small production C# component; this resume
-is not a repeat of the full 89-file audit or a certification that no other leaks exist.
+- Birth runs after accepted clicks. The original proposed/held-target workflow can
+  run it before acceptance; that aiming/proposal presentation remains unimplemented.
+- Queue ownership waits for the full1s layout return, while source spell finish is
+  .51666665s after contact. Final layout is snapped to its starting pivot at cleanup.
+  This safety scheduling/cleanup adaptation is explicit. Special transition overrides,
+  hero attacks and full original actor/zone composition are not reconstructed.
+- Current UI-sized native actor/projection is preserved. Native minion targets use
+  captured Card pivots; hero targets use the existing UI-to-board-plane adapter.
+  Target damage/Taunt reactions and damage splats still need source recovery.
+- Existing generic impact bursts, damage numbers and hit audio remain at contact.
+  Original small/medium/mega world-impact prefabs and sounds are recovered but NOT
+  installed. Large attack6-7 visual prefab is absent from searched Box/Interface
+  exports; do not silently replace it with medium/mega and claim parity.
+- Retained ACTION event clip had an unavailable original AudioClip reference nulled.
+  Exact launch WAV is independently proven by its embedded SoundDef and bound directly.
+  Original launch/death particles, card VO, shader/shake/compositor/mixer kernels and
+  other spell/power/area effects remain work. Only Fireball/Frostbolt source spell VFX
+  are installed. Prior hero idle/flash, intro/deal/menu/mulligan and chosen minion
+  placement gaps remain. The broader89-file audit is not repeated by this checkpoint.
 
-Original shader bodies are unavailable. Rope UV2 mask kernel (horizontal doubling
-inferred from endpoints/gradient) and unlit response are compatibility. Original
-shadow mesh/transform retained but shadow alignment isn't certified; original camera
-shake/compositor/ducking kernels unported. Source smoke/audio/button motion present.
+## Earlier verified work retained
 
-Wider exact-game gaps remain: generic attack/power/area-spell fallback motion and
-bursts, hero idle/flash; only Fireball/Frostbolt original VFX installed; partial
-lighting/bloom/distortion; other Taunt sequences; original intro/deal/menu motions;
-chosen minion placement; prototype/custom card balance. Fireball remains3damage,
-Frostbolt1/minionfreeze; don't silently rebalance approved existing content. User
-still wants these closer to the original; prioritize broad visible gains next.
+Original turn rope:10-joint skin, source spiral/rollout curves/particles/masks/WAVs;
+75s configurable local deadline, final20s rope; source birth .87s/speeds2/1/2,
+unscaled deadline, friendly-only timeout pose using actual .85s imported clip,
+source fuse volume.4/fades and standard no-tick settings. Input expiry cancels aim,
+combat selection and held ghost, locks new input, waits accepted VFX, advances once.
+Opening/AFK/card-modified server timeout policy and exact rope mask/shader/shadow/
+shake/compositor/ducking remain disclosed gaps. See Turn-timer-source-audit.md.
 
-Prior approved work preserved: native board/mana recess, deck pockets, cards/source
-fonts. Beast/Fire labels matched, stat gems above tribe plate. All47 card assets
-already share approved FranklinGothic body typography; original rich-text retained.
+Core/input audit fixes (7b6abfb) and resource ownership fixes (39e8dfa) are preserved.
+VerifySpellBurstResources previously proved all five fallback builders/natural stop,
+texture reuse/resize/release, component teardown and external-binding preservation;
+it was not rerun for this independent motion checkpoint. All47card assets retain
+approved FranklinGothic body typography, original rich text and stat-gem layering.
 
-## Workspace/source access
+## Workspace / Editor / source access
 
-Project root:
-/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/outputs/HearthClone
-Workspace root:
-/home/craig-middleton/Documents/Codex/2026-11-12/if-x20
+Project: /home/craig-middleton/Documents/Codex/2026-11-12/if-x20/outputs/HearthClone
+Workspace: /home/craig-middleton/Documents/Codex/2026-11-12/if-x20
 GitHub: https://github.com/craig-middleton/hearthClone.git — main, Git LFS.
 Scene: Assets/Scenes/HearthstoneTable.unity. Unity6000.6.9f1.
-Editor binary: /home/craig-middleton/Unity/Hub/Editor/6000.6.9f1/Editor/Unity
-Open through Unity Hub; never launch from a restricted tool shell (past preferences/
-GI-cache failures). Never AnimationClip.SampleAnimation exported mixed bindings
-(known native crash). Safely bake/evaluate specific original data channels.
+Editor: /home/craig-middleton/Unity/Hub/Editor/6000.6.9f1/Editor/Unity
+Open through Unity Hub; never launch from a restricted tool shell (prior preferences/
+GI-cache failures). Never sample exported mixed clips; bake/evaluate selected channels.
 
-Original source roots (external to Git):
+External original source roots (not supplied by a GitHub clone):
 /home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets
 /home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Interface-native-source/ExportedProject/Assets
 /home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/ORG-native-source
 /home/craig-middleton/Desktop/Hearthstone Export
 /home/craig-middleton/Desktop/Hearthstone Extraction
 /home/craig-middleton/Desktop/Hearthstone Card Database
-Installed original client:
-/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone
+Installed client managed metadata:
+/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed
 
-Selected playable assets/source manifests are tracked. A GitHub clone alone does
-not supply external exports, this Editor or laptop access. Temporary /tmp audit
-scripts/IL are not required handoff artifacts and may disappear; durable findings
-are in Docs/Recovery. Original managed client is inspected as metadata only, never
-executed/imported as gameplay logic. No alternate-model setup is needed.
-
-## Editor commands / credentials
-
-Run from the project root. Tools/editor_api.py validates the project and privately
-reads the ignored Library/Pipeline descriptor/token. Never print, copy into a prompt
-or commit credentials. A new environment may need network permission for localhost
-and GitHub. Do not treat missing permissions as a Unity/code defect.
-
-python3 Tools/editor_api.py get /api/editor_status
-python3 Tools/editor_api.py 'script recompile'
-python3 Tools/editor_api.py 'script recompile_status'
-# Wait until status COMPLETED and compilationFailed=false before further commands.
-python3 Tools/editor_api.py 'editor.playmode start'
-python3 Tools/editor_api.py 'editor set_auto_tick' '{"enabled":true,"interval-ms":0,"persist":false}'
-python3 Tools/editor_api.py 'script run' '{"file":"Tools/VerifyTurnTimer.cs"}'
-python3 Tools/editor_api.py 'capture game_view' '{"output-path":"Docs/Previews/review.png","source":"screen"}'
-python3 Tools/editor_api.py 'editor.playmode stop'
-python3 Tools/editor_api.py 'editor set_auto_tick' '{"enabled":false,"persist":false}'
-
-Run each lifecycle verifier in its documented state; fixtures can leave a match/menu
-changed. VerifyFrontEnd starts at the menu; its original intro initially disables
-buttons. Preview fixtures are disposable: stop Play before normal tests/play and
-never save them. Always inspect actual source=screen captures for visual claims.
-No new tests are required merely for this documentation handover.
+Tools/editor_api.py validates the project and PRIVATELY reads ignored localhost
+credentials from Library/Pipeline. Never print/copy/commit credentials. Network access
+was renewed for localhost/GitHub in this chat; another session may need permission.
+Wait for completed/up_to_date recompile_status with compilationFailed=false before
+dynamic verification. Check actual screen captures for visual claims. Temporary chat
+work scripts/probes are external evidence, not required tracked recovery artifacts.
 
 ## Unrelated local files — preserve/exclude
 
@@ -199,6 +171,5 @@ Assets/_Project/RecoveredDecks/Deck_75_mesh.mat (tracked edit)
 Assets/_Recovery.meta (untracked)
 Docs/Previews/Native-hero-powers-first.png (untracked rejected early proof)
 
-These remain the only pre-existing unrelated local changes and are excluded from
-this resource-fix checkpoint. Prior game/audit work is in 7b6abfb. Incoming agents
-must not discard or accidentally commit these files, or claim the whole tree clean.
+These remain the only pre-existing unrelated changes and are excluded from this
+checkpoint. Do not discard/commit them or claim the whole working tree is clean.

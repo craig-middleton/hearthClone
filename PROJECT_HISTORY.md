@@ -1091,3 +1091,51 @@ Updated the single rolling HANDOFF in this code commit. Next recommendation is
 Ultra for tracing/recovering original attack sequences and their rendering/sound
 dependencies; pause for Craig's effort switch and continue before dependent work.
 The agent cannot inspect/change the actual effort UI setting.
+
+
+## 29 November 2026 — original minion attack motion and source recovery
+
+Craig continued after the Ultra recommendation, then resumed after credits refilled.
+The source investigation traced normal attack state/curve/controller settings and
+ZonePlay layout return in original serialized assets and managed metadata only.
+No original client method was executed or imported into gameplay. Precise source
+hashes, bindings, methods/IL offsets and limits are in Attack-motion-source-audit.md
+and Attack-impact-source-audit.md under Docs/Recovery.
+
+The playable normal-minion branch now separates original Card-container travel from
+Actor-local animation. ReadyAttack's exact curves run during the .53333336-second
+birth state; ACTION plays the exact launch WAV and .12-second linear travel; contact
+uses the original recentered main-mesh AABB diameter and -.25 offset. FinishAttack
+runs with the normal one-second outExpo zone return. Opponent uses the same source
+local clips. Native minion target pivots are captured at acceptance, before sweep or
+refresh; hero positions use the existing UI-to-board adapter. Only disposable combat
+snapshots receive the pose override; live source stage/material ownership is preserved.
+The queue owns the full return for input safety, longer than source spell finish .5167.
+Birth occurs after acceptance rather than restoring original proposed/held targeting.
+
+PrepareNativeAttacks preserves safe source data, GUID reuse and hashes:51source
+records plus exact WAVs. Small/medium/mega impacts were recovered but remain uninstalled.
+Large6–7 visual is absent from the searched exports. The retained launch event's
+unavailable AudioClip reference is nulled; its exact WAV is independently bound from
+the embedded SoundDef. No invented effects or movement were added. Existing generic
+impact markers, damage numbers and hit audio remain explicit unfinished work.
+
+All seven VerifyNativeAttacks scenarios passed on29November: source keys/contact,
+actual attacks both directions against hero/minion, world travel/Actor pose projection,
+live hide/restore, queued and mutual lethal snapshots, menu reset in every phase,
+and busy expiry input lock/exactly-once handoff. During development, fixtures were
+corrected to identify snapshots without private model references and to check only
+owned launch audio rather than intentional menu music. A prior one-frame/sec Editor
+required separate slowed scenarios and longer wall-clock waits; production timing
+was retained. An ineffective temporary frame-pump experiment was removed, and the
+Editor preference probe restored the prior values. Safe transform-only legacy playback
+confirmed endpoint retention in modern Unity, not original engine certification.
+
+VerifyNativeCombatSnapshots, VerifyPowersAndBattle and VerifyNativeSpells passed
+afterward. Actual Game-view Native-attack-return.png was inspected; its fixture
+was discarded. Final HearthstoneTable loaded/not dirty with14roots, Play stopped,
+auto-tick off, Console0errors/0warnings. No full manual match/build/listening or
+exact-parity approval claimed. The rolling HANDOFF records these limits and the next
+effort boundary. Preserve the three unrelated material,
+meta and rejected preview changes. Next recommended step is High for review/playtest;
+original impact/shader/state reconstruction remains Ultra work after that review.

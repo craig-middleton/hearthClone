@@ -18,7 +18,7 @@ namespace HearthstoneClone.UI
         Texture portraitFallback;
         // A cloned UI view initially retains references to the source's external world
         // stage. Only the presenter that created/adopted a stage may change its lifetime.
-        bool ownsStage,snapshot,presentationVisible=true;
+        bool ownsStage,snapshot,presentationVisible=true,sourceAttackPose;
         public bool IsPresentationVisible=>presentationVisible;
         readonly Vector3[] corners=new Vector3[4];
         void Awake(){view=GetComponent<MinionView>();}
@@ -70,6 +70,31 @@ namespace HearthstoneClone.UI
             presentationVisible=visible;
             if(ownsStage&&stage!=null)stage.gameObject.SetActive(visible&&isActiveAndEnabled);
         }
+        public Bounds AttackMeshBounds=>actor.Find("RootObject/Card_InPlay_Ally/Mesh").GetComponent<Renderer>().bounds;
+        public void BeginSourceAttack()
+        {
+            LateUpdate();
+            sourceAttackPose=true;
+        }
+        public bool TryGetCardPivot(out Vector3 pivot)
+        {
+            LateUpdate();
+            pivot=stage!=null?stage.position:Vector3.zero;
+            return stage!=null;
+        }
+        public Vector3 AttackTargetPivot(Vector3 screenPosition)
+        {
+            var ray=boardCamera.ScreenPointToRay(screenPosition);
+            var plane=new Plane(Vector3.up,new Vector3(0,1.3304632f,0));
+            return plane.Raycast(ray,out float distance)?ray.GetPoint(distance)-stage.TransformVector(sourceCenter):stage.position;
+        }
+        public void ApplySourceAttack(Vector3 position,NativeAttackLibrary.Pose pose,float age)
+        {
+            stage.position=position;
+            pose.Apply(actor,age);
+            // The world actor owns its pose during combat; UI remains its label/input adapter.
+            transform.position=boardCamera.WorldToScreenPoint(AttackMeshBounds.center);
+        }
         void LateUpdate()
         {
             if(view==null||(!snapshot&&view.Minion==null))return;
@@ -77,13 +102,16 @@ namespace HearthstoneClone.UI
             // SetMinion rebinds this legacy artwork after every refresh. It must stay hidden.
             if(view.artworkImage!=null)view.artworkImage.enabled=false;
             if(view.tauntVisual!=null)view.tauntVisual.SetActive(false);
-            var rect=(RectTransform)transform;rect.GetWorldCorners(corners);
-            var centerScreen=rect.TransformPoint(rect.rect.center);var ray=boardCamera.ScreenPointToRay(centerScreen);
-            // Original Card_Play_Ally root's source height, rather than an arbitrary overlay.
-            var plane=new Plane(Vector3.up,new Vector3(0,1.3304632f,0));if(!plane.Raycast(ray,out float d))return;
-            var center=ray.GetPoint(d);float pixels=Vector3.Distance(corners[0],corners[3]);
-            float sourcePixels=Vector3.Distance(boardCamera.WorldToScreenPoint(center-Vector3.right*sourceWidth*.5f),boardCamera.WorldToScreenPoint(center+Vector3.right*sourceWidth*.5f));
-            stage.localScale=Vector3.one*pixels/sourcePixels;stage.position=center-stage.TransformVector(sourceCenter);
+            if(!sourceAttackPose)
+            {
+                var rect=(RectTransform)transform;rect.GetWorldCorners(corners);
+                var centerScreen=rect.TransformPoint(rect.rect.center);var ray=boardCamera.ScreenPointToRay(centerScreen);
+                // Original Card_Play_Ally root's source height, rather than an arbitrary overlay.
+                var plane=new Plane(Vector3.up,new Vector3(0,1.3304632f,0));if(!plane.Raycast(ray,out float d))return;
+                var center=ray.GetPoint(d);float pixels=Vector3.Distance(corners[0],corners[3]);
+                float sourcePixels=Vector3.Distance(boardCamera.WorldToScreenPoint(center-Vector3.right*sourceWidth*.5f),boardCamera.WorldToScreenPoint(center+Vector3.right*sourceWidth*.5f));
+                stage.localScale=Vector3.one*pixels/sourcePixels;stage.position=center-stage.TransformVector(sourceCenter);
+            }
             if(snapshot)
             {
                 highlight.enabled=false;

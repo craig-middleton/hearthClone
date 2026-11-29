@@ -40,9 +40,9 @@ public static class VerifyNativeCombatSnapshots
         {
             match.frontEnd.ShowMenu();match.frontEnd.Play();match.confirmMulliganButton.onClick.Invoke();
             await Until(()=>!match.ActionEffectsBusy&&!match.handDisplay.drawPresentation.IsBusy,15000,"Opening presentation did not finish");
-            // Slow only this disposable fixture so brief travel phases remain observable
-            // while the background Editor yields. Production durations are unchanged.
-            Time.timeScale=.1f;
+            // Retain normal scaled time: a throttled background Editor otherwise stretches
+            // the original birth/full layout return beyond this fixture's wall-clock waits.
+            Time.timeScale=1;
             var owner=match.faceView.Player;var enemy=match.opponentFaceView.Player;
             owner.BoardMinions.Clear();enemy.BoardMinions.Clear();
             var art=match.cardPool.First(c=>c.cardType==CardType.Minion&&c.artwork!=null).artwork;
@@ -68,7 +68,7 @@ public static class VerifyNativeCombatSnapshots
             match.opponentBoardDisplay.GetViewTransform(defender).GetComponent<MinionView>().button.onClick.Invoke();
             await Until(()=>Snapshots(match).Any(n=>n.gameObject.activeInHierarchy&&n.stage!=null&&n.stage.gameObject.activeInHierarchy),3000,"Actual attack did not show its native combat snapshot");
             copy=Snapshots(match).Single(n=>n.gameObject.activeInHierarchy);var attackRoot=copy.transform;var from=attackRoot.position;
-            await Until(()=>Vector3.Distance(attackRoot.position,from)>4,3000,"Actual native attack snapshot never moved");
+            await Until(()=>Vector3.Distance(attackRoot.position,from)>4,6000,"Actual native attack snapshot never moved after its source windup");
             Check(Vector2.Distance(copy.boardCamera.WorldToScreenPoint(Body(copy).bounds.center),attackRoot.position)<8,"Attack model detached from its moving snapshot");
             Refresh(match);
             await Until(()=>

@@ -1,0 +1,564 @@
+{
+  "purpose": "Original minion attack source recovery; compatibility/runtime integration remains separate.",
+  "sourceRoot": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets",
+  "files": [
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyInPlay_ReadyAttack.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyInPlay_ReadyAttack.anim",
+      "guid": "285e57284a0100a429d84ad52bb4a702",
+      "sourceSha256": "189bfa3d6010edfba308fc8e45eae639f38b4429a94b0cf3a547e09978fd78b8",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_Freindly_BIRTH_AnimEvents.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_Freindly_BIRTH_AnimEvents.anim",
+      "guid": "9a04a612ab4e28c4982f0c38805fae0e",
+      "sourceSha256": "8d3322b7e026acb8dac07a91e7e723c4ff84e3adec51678f70619f2fdbbf6200",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_Freindly_ACTION_AnimEvents.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_Freindly_ACTION_AnimEvents.anim",
+      "guid": "1e0c05e79b8b0204eb42d835198a19ce",
+      "sourceSha256": "1f183c7daaf97b387a60a6d81153dbaf1eb589330f573b066a7b1a490f80de28",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_Freindly_ACTION.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_Freindly_ACTION.anim",
+      "guid": "121cd2d95136d1e43bb40e0a7b5b3da9",
+      "sourceSha256": "eda3d248d83b3c25c3cba55c637e430e322989f6629462ca0af3d7aa4d919afd",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_FXRock1.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_FXRock1.anim",
+      "guid": "3de21a6a5c54a934aacba3a3df42af31",
+      "sourceSha256": "b3f0bed5733c874d510d9ee31eef810ae851053c71216b25a958b0e23070ec5d",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_Freindly_BIRTH_AnimEvents_sound.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_Freindly_BIRTH_AnimEvents_sound.anim",
+      "guid": "23a62512ec0f9c441ae75475c0b51c9a",
+      "sourceSha256": "01c67fcebe31e43802f256c2a30595542be3c8516686f5405f5e8eeebf8263e1",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyInPlay_FinishAttack.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyInPlay_FinishAttack.anim",
+      "guid": "72f59f8299e919a4e9bcb3105bd587e6",
+      "sourceSha256": "dea5b04da142fe15413efd9ee6e3c389edaf50920c15493470b1aabffd9510cb",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_Freindly_CANCEL_AnimEvents.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_Freindly_CANCEL_AnimEvents.anim",
+      "guid": "453c972e604344c4a95677596bec7ee6",
+      "sourceSha256": "7705ada0be02eee263196919c88492f4fffb5ed76cdbbdfec6ac76721d479a1d",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_FXDust1.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_FXDust1.anim",
+      "guid": "ac32a0ebf5d540e439ec400d875bad1e",
+      "sourceSha256": "6a3516ab83c2ae46aa5753d55b5ed768d5eea01269d0997bbdf21cf002ba5dd2",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_DEATH_AnimEvents.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_DEATH_AnimEvents.anim",
+      "guid": "963850182de50b747b1f8ad4e0a71364",
+      "sourceSha256": "9310073d3b11ac282e77b9e78f035afcd050ce15b40041db0736c8bd04acd4c9",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_DEATH_FXDust1.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_DEATH_FXDust1.anim",
+      "guid": "f423a076919e20b45a3440c9b67ee38b",
+      "sourceSha256": "7f84735a8dee81456db9ad4a9bdfbcf0631b347641781b1e2869ba5843d1e42f",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_DustA_2x2.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_DustA_2x2.png",
+      "guid": "a148dc9dcf4f3b446bb7df785c4fe9f3",
+      "sourceSha256": "efb15a725005d937a6f4132b51237945655574faf4809f52f7a92d598e22e83a",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_DustA_2x2.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_DustA_2x2.mat",
+      "guid": "3e682f2b42e85104e9561705643c70ea",
+      "sourceSha256": "8cd7774b3e2585d710461552c208cae35c4c4ce1af5576cd7ad611be040a72a4",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_Rock_Single1.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_Rock_Single1.png",
+      "guid": "19473acbeb9958c4f9fbfe44eb551d06",
+      "sourceSha256": "18a6f9dd6e6ea248f2b956c47164f71569471a6102e56ae51733571b88bab764",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_Rock1.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_Rock1.mat",
+      "guid": "661871ce6a9aa524eb18ddad2c4d02df",
+      "sourceSha256": "478d6e597fa90a0d64059cf9367f6b2a271f403512fa141e9057baafbac1b484",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/RingMeshEmitter.asset",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/RingMeshEmitter.asset",
+      "guid": "69168279916095a4782451f68d01a9a2",
+      "sourceSha256": "0c6e5af9ecc6fb619402cb8853ad97e0fe53041bb7a506e29c07618c254ea0c2",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_Freindly_DEATH.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_Freindly_DEATH.anim",
+      "guid": "79d9264df2334a34ea5ebd40ed88687d",
+      "sourceSha256": "04929f2d9bb5c6090602586ccaea199b213774b7cc6e9aec6c1d01e01eaff39e",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-1.unity3d/MotionStreaksTP_B.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/MotionStreaksTP_B.png",
+      "guid": "c4cf30b47ea5ef64ab2f5d022f120e00",
+      "sourceSha256": "e805e2fdc5bc9c4a78d9922d46567d2f8d0c185cd6e92d0f5da8861bb6c18137",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/FX_DustKickUp1.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/FX_DustKickUp1.mat",
+      "guid": "f6808d53712a97f48bff9c570ba25c25",
+      "sourceSha256": "99528165067d9cc453223303d695a75d0f593adb9fb2fccdae1ee53e4947a9d8",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Play_Ally_Friendly_Attack.prefab",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/Card_Play_Ally_Friendly_Attack.prefab",
+      "guid": "1339094eef58a834dba756a6a1abc2da",
+      "sourceSha256": "6947d8263b49e77743073f44e927e33296d4be62ee0b34c1e186f5f278d9d0fa",
+      "reused": true,
+      "treatment": "builtin hierarchy/rendering components only"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_WorldImpact_AnimEvents.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_WorldImpact_AnimEvents.anim",
+      "guid": "377d4be714deb044881309bba3828813",
+      "sourceSha256": "d0106235f1601b46f2f25bae6baa9c90d40fd090268435800d69efeba86ae39e",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/FX_PlayNewParticlesChildsFrame0.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/FX_PlayNewParticlesChildsFrame0.anim",
+      "guid": "3e7d201f40c207d46abc9dd92fbaf4bf",
+      "sourceSha256": "d9ed276a1d5e6cbcc5a59a555432aa5bfa3cb66a799d8428b5285790d358d4a7",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_elecdot.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_elecdot.png",
+      "guid": "25c7ba6049a391043920f640115eb202",
+      "sourceSha256": "f2a334b023e2c8ad47f72a39a23d57b203140f744beec4e014c245555f36198a",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_ManaMotes1.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_ManaMotes1.mat",
+      "guid": "29633d748a5e7a34ca87090e4349e93f",
+      "sourceSha256": "f31f559d3faea1007a088808e14b9748b53d0a2ae38b39e8c1b42df1cb64fc76",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_debris2.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_debris2.png",
+      "guid": "b15b7e474a5d85848b84425a3372325c",
+      "sourceSha256": "7f0e5ab3ec0424c09803f90ec0312d67b311b4c327e95f6bb202bd22edfc6fe3",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_Debris2.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_Debris2.mat",
+      "guid": "73e6b6a6a15f1064293b762c43088596",
+      "sourceSha256": "79fa1125e5aaf871432243a81590c2b25c98203a2e1fd78bc0dbbe78b619e8d3",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_RaysDirectional_1.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_RaysDirectional_1.png",
+      "guid": "16e2e41e2700d9945aabde425a09d2f4",
+      "sourceSha256": "c43a6de1be0b4c72db63d20ed67e0f811507170c7011a89cca056c7d79a05b46",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_RedSplat1.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_RedSplat1.mat",
+      "guid": "78c1b974cd202fa47b8ce91a8a0ac39e",
+      "sourceSha256": "11914f09990c26e5e22e25e71f38902d40925d62f87f14e6db52c1b1ec74a601",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_HitSpike1b2_TP.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_HitSpike1b2_TP.png",
+      "guid": "4c0f4bdb22a692d4aa6520e8da520357",
+      "sourceSha256": "a92ef7c10da9ec25e5744dc7d0724f9557c2442f1450165a59d51972c9ec5b4f",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_SpikeHit2.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_SpikeHit2.mat",
+      "guid": "c04e05c4faa350f4bb8ab68bd9d673c3",
+      "sourceSha256": "2c913fffc8fcb96e1fc51c944d90d7ba47213e3380683e85fb51d1c6e2a0fc81",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_FlareTP_A.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_FlareTP_A.png",
+      "guid": "2b06fd0d34376664982d5123084400f7",
+      "sourceSha256": "92953fbfbad4f20eb07ced06bc36664924c8f9c9bd61ec676e75dd125064f43d",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_FlareTP_A.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_FlareTP_A.mat",
+      "guid": "cc00cb194f4661d41ab87b953bedb9bf",
+      "sourceSha256": "7ae6951f084fd5ebc16c42315ab3d0d077afc35c469b4025ee0c2059ba4aae89",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/ReuseFX_Ally_Attack_Impact_Small_PREFAB.prefab",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/ReuseFX_Ally_Attack_Impact_Small_PREFAB.prefab",
+      "guid": "4d10e0c2ee12f5c4985721ca3b57bb07",
+      "sourceSha256": "46010eedfd0885f7bb9026c5223fb0bdb04099d0f3616d2d457b18e1ff051ac0",
+      "reused": true,
+      "treatment": "builtin hierarchy/rendering components only"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_DEATH_Flare1.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_DEATH_Flare1.anim",
+      "guid": "69c847088c2183d4a9084e199d6a14ac",
+      "sourceSha256": "23d922db6a64019f6196f309eb44d9c74e746378276b1583e9ab8c5a521225a3",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_DEATH_HitSpike1.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_DEATH_HitSpike1.anim",
+      "guid": "b4fefdd8bdff9014fa579db30c542ba9",
+      "sourceSha256": "10cb040959109096574e64f4d59f524181b0b4a95576964cdf3ad38caaaa4e50",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_WorldImpact_Decal.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_WorldImpact_Decal.anim",
+      "guid": "fb309ed8118eb5f4da7d40dc0c466ba4",
+      "sourceSha256": "a0304310ee5b0609c70ef1b03f97cd3bf6bcddba3f2bb46c37d06612accbed6e",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_debris1.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_debris1.png",
+      "guid": "9a313334caed11946898ff06fb5e5218",
+      "sourceSha256": "9098115963fc5258503f89f482817dee1dc2328e931ac4570ad5709d15c8800e",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_Debris02.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_Debris02.mat",
+      "guid": "42b13b334ec73c24f8998e1878761345",
+      "sourceSha256": "e0798de42ff69a46b03b420de4f75e0c8cd46fc7e54fa3b79ffa4902c6fa5001",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_Decal_Splat2.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_Decal_Splat2.png",
+      "guid": "e86190ffb2395554dbc746eeeae5bc52",
+      "sourceSha256": "e3c2a927071d72c773409379fb18d64b463f54d5c7a9fea116b66abb58ef6d10",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/Decal_Splat1.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/Decal_Splat1.mat",
+      "guid": "d1934817ab31a2d4ba90268c9c029fb4",
+      "sourceSha256": "c0e0b967269c5f0e2bf92271f7b4e9012f4add5b835612dc2e3e7c9b78a32eaa",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/WeldSparkQuad.asset",
+      "asset": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+      "guid": "e3287d59771cb7449927e86316a048ca",
+      "sourceSha256": "c2ab4a8a466315d9e56bcde4a63e30c4ac89836117b8fd631dd4ef48051b3964",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/FX_Ally_Attack_Impact_PREFAB.prefab",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/FX_Ally_Attack_Impact_PREFAB.prefab",
+      "guid": "4c85d296284171947b87d541b977cea5",
+      "sourceSha256": "76dfb799714e0251a72ca0e68054dd744e3545c5008b5b701f86c84209c9a9ed",
+      "reused": true,
+      "treatment": "builtin hierarchy/rendering components only"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_WorldImpact_AnimEvents_ShakeMega.anim",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_WorldImpact_AnimEvents_ShakeMega.anim",
+      "guid": "f7b1f6371dab904429e11f24b9caaa34",
+      "sourceSha256": "9fccc895b51d937e97205e700cf69c1b4509c5359ee17ab862f89e56c8dc62fb",
+      "reused": true,
+      "treatment": "original animation data; unavailable object/script references nulled; events not executed"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_DustA.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_DustA.png",
+      "guid": "62ea71d46f120e544b79f3cb5b791ab3",
+      "sourceSha256": "88f28348e3b0a57e755f560288cf5ab0b4eb6336f71cd177f543552bd37f8250",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_DustA.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_DustA.mat",
+      "guid": "3bb44730c6ca8a0428b7bedb7b258df0",
+      "sourceSha256": "8d6a532d0e305a595eb0b45b7b02e684f6c08f0392a7697576c7386383175e0a",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_Shockwave.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_Shockwave.png",
+      "guid": "f90879069bb4f72458e612c55a2f7c51",
+      "sourceSha256": "66edec09f9f0fd92aea664f2c9427074e7b0a2987b462c879c375b91d3f383ad",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_ShockwaveFire2.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_ShockwaveFire2.mat",
+      "guid": "f8da129d1effc1a4999af0d23663283d",
+      "sourceSha256": "923edf1fdb4fe5c5fed14ee9e26372b469a6e36c0da664582f5013bb3c814278",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_ShockwaveMed.png",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_ShockwaveMed.png",
+      "guid": "ee4338008ef508e4eb8d7cbeab805fd3",
+      "sourceSha256": "49d5c3431514faedc26740c9822c569300f09bda1340ec6a3723aacf9a89bde5",
+      "reused": true,
+      "treatment": "original bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/FX_ShockwaveFire1b.mat",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/FX_ShockwaveFire1b.mat",
+      "guid": "fdc4725e1b02d05409d32e816a467353",
+      "sourceSha256": "4afd7784403cddb90c5f014827f6989516a3becbc628056ce862d9b74e74ce72",
+      "reused": true,
+      "treatment": "shader reference removed; original saved properties retained"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/FX_Ally_Attack_Impact_Mega_PREFAB.prefab",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/FX_Ally_Attack_Impact_Mega_PREFAB.prefab",
+      "guid": "44c8bfd5645d2394e94c4bbad3acadb3",
+      "sourceSha256": "670f1ca0da90f8ef60b5ae831621ff2459157a8c7d2e7829d81243be12fba8f0",
+      "reused": true,
+      "treatment": "builtin hierarchy/rendering components only"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AttackSpellController.prefab",
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/AttackSpellController.prefab",
+      "guid": "17d682f189d4ff448bb1b810b7c3d18b",
+      "sourceSha256": "259cb821b2f76c9f4a50ec77c477c5fc5e0060c1d71d71354dd5cb7c55ccac08",
+      "reused": true,
+      "treatment": "builtin hierarchy/rendering components only"
+    }
+  ],
+  "sounds": [
+    {
+      "sourceSoundDef": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Play_Ally_Friendly_Attack.prefab",
+      "sourceComponent": "114002669891404536",
+      "path": "ACTION_STATE",
+      "clips": [
+        {
+          "audioKey": "FX_Minion_AttackLaunch.wav:84aa8fcefb2bd49459fc5649299b8d17",
+          "asset": "Assets/_Project/Art/NativeAttacks/FX_Minion_AttackLaunch.wav",
+          "sha256": "93b27ad0744f75d7a8be7ea595e9194b58f3a6ae3cff17b7819e66ee9adc209d",
+          "weight": 1
+        }
+      ],
+      "scenarioClipsCopied": false
+    },
+    {
+      "sourceSoundDef": "AssetBundles/essential_base_global-prefab-0.unity3d/ReuseFX_Ally_Attack_Impact_Small_PREFAB.prefab",
+      "sourceComponent": "114313026266067498",
+      "path": "DEATH_STATE/Impact sound",
+      "clips": [
+        {
+          "audioKey": "FX_Minion_AttackImpact.wav:784c4afefc057624fa90cab6478eed93",
+          "asset": "Assets/_Project/Art/NativeAttacks/FX_Minion_AttackImpact.wav",
+          "sha256": "b471ccc0612fa785e13f43206c18423a0467ef9d50368ad091cdf1b82dd7d86a",
+          "weight": 1.0
+        }
+      ],
+      "scenarioClipsCopied": false
+    },
+    {
+      "sourceSoundDef": "AssetBundles/essential_base_global-prefab-0.unity3d/FX_Ally_Attack_Impact_PREFAB.prefab",
+      "sourceComponent": "114642988549198181",
+      "path": "DEATH_STATE/Crowd react sound",
+      "clips": [
+        {
+          "audioKey": "tavern_crowd_play_reaction_quite_positive_1.wav:ff05aacd8939ffa46bce81c6dd81e889",
+          "asset": "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_quite_positive_1.wav",
+          "sha256": "c555b592daf9a1c9b404fe45454686cbe66e8232e954f86685d991ea824098e9",
+          "weight": 1.0
+        },
+        {
+          "audioKey": "tavern_crowd_play_reaction_quite_positive_2.wav:ae995375c17fac14099a81743491ab3b",
+          "asset": "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_quite_positive_2.wav",
+          "sha256": "eba395ef06b09aeb30ccebcdb4eec21d5470cdf37835398246a485b8a396faf9",
+          "weight": 1.0
+        },
+        {
+          "audioKey": "tavern_crowd_play_reaction_quite_positive_3.wav:bcd4a60c90f88804cb72086e15941b3e",
+          "asset": "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_quite_positive_3.wav",
+          "sha256": "b8a9c3aaa800b5929656c1b2743590209f9b4d44564e41d358c2c24d600ffb79",
+          "weight": 1.0
+        },
+        {
+          "audioKey": "tavern_crowd_play_reaction_quite_positive_4.wav:6cb02b0cfe9a5134087ad69d690ec458",
+          "asset": "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_quite_positive_4.wav",
+          "sha256": "c749f092d9288ca298c8225b065565145cb14fe842c05754b6654645ad1b0940",
+          "weight": 1.0
+        },
+        {
+          "audioKey": "tavern_crowd_play_reaction_quite_positive_5.wav:8dfc2a899b411c6409ace59163805703",
+          "asset": "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_quite_positive_5.wav",
+          "sha256": "b9fa7f77e8b7adac7b0728dacb168482b79b3c3d3c9788ca89b7bfb8d5b3fe11",
+          "weight": 1.0
+        }
+      ],
+      "scenarioClipsCopied": false
+    },
+    {
+      "sourceSoundDef": "AssetBundles/essential_base_global-prefab-0.unity3d/FX_Ally_Attack_Impact_PREFAB.prefab",
+      "sourceComponent": "114918264173551851",
+      "path": "DEATH_STATE/Impact sound",
+      "clips": [
+        {
+          "audioKey": "FX_Minion_AttackImpact.wav:784c4afefc057624fa90cab6478eed93",
+          "asset": "Assets/_Project/Art/NativeAttacks/FX_Minion_AttackImpact.wav",
+          "sha256": "b471ccc0612fa785e13f43206c18423a0467ef9d50368ad091cdf1b82dd7d86a",
+          "weight": 1.0
+        }
+      ],
+      "scenarioClipsCopied": false
+    },
+    {
+      "sourceSoundDef": "AssetBundles/essential_base_global-prefab-0.unity3d/FX_Ally_Attack_Impact_Mega_PREFAB.prefab",
+      "sourceComponent": "114371939378208658",
+      "path": "DEATH_STATE/Crowd react sound",
+      "clips": [
+        {
+          "audioKey": "tavern_crowd_play_reaction_very_positive_1.wav:8a3fdea5dbd300a4396d799ca66eff69",
+          "asset": "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_very_positive_1.wav",
+          "sha256": "41ffeac6cfb32d9cc9b8c14b4528307e3f47f1f797aeb0c7f0f16df9b293af27",
+          "weight": 1.0
+        },
+        {
+          "audioKey": "tavern_crowd_play_reaction_very_positive_2.wav:07343a9a2cec38942b8fdbbafa9165d7",
+          "asset": "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_very_positive_2.wav",
+          "sha256": "08a94c8c55772284d8ed84386197bd9efed16659b97a9efd88e6d01bbf99018a",
+          "weight": 1.0
+        },
+        {
+          "audioKey": "tavern_crowd_play_reaction_very_positive_3.wav:ccbee0bc99b83784caea3834d7ae473e",
+          "asset": "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_very_positive_3.wav",
+          "sha256": "0903267a980ed58d37e152c49e68d8c4e3238b4d52b3d783f4b042feb359e84b",
+          "weight": 1.0
+        },
+        {
+          "audioKey": "tavern_crowd_play_reaction_very_positive_4.wav:a01424bd233ad2f4e98b1e84bee8f06c",
+          "asset": "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_very_positive_4.wav",
+          "sha256": "63613cf116cec6d9366a0d3b1025b816f8837234f367a708e2c4cdc1e28154e6",
+          "weight": 1.0
+        },
+        {
+          "audioKey": "tavern_crowd_play_reaction_very_positive_5.wav:3143197cb0e969b4f8f754f1c1a8f270",
+          "asset": "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_very_positive_5.wav",
+          "sha256": "d44d8e0358a4e094e625b6ab9930453327f4e2bb2f3e6c6970339c635a2cb456",
+          "weight": 1.0
+        }
+      ],
+      "scenarioClipsCopied": false
+    },
+    {
+      "sourceSoundDef": "AssetBundles/essential_base_global-prefab-0.unity3d/FX_Ally_Attack_Impact_Mega_PREFAB.prefab",
+      "sourceComponent": "114017697238300914",
+      "path": "DEATH_STATE/Impact sound",
+      "clips": [
+        {
+          "audioKey": "FX_Minion_AttackImpactLarge.wav:7de34d0f8af3ba741a5d0c05c250c419",
+          "asset": "Assets/_Project/Art/NativeAttacks/FX_Minion_AttackImpactLarge.wav",
+          "sha256": "c1c397f98a0153b080a60962fc4798b3c8a28cc7f3cd4b26b96f229991f2084f",
+          "weight": 1.0
+        }
+      ],
+      "scenarioClipsCopied": false
+    }
+  ],
+  "missingImpactTiers": [
+    {
+      "tier": "large",
+      "minimumAttack": 6,
+      "maximumAttack": 7,
+      "sourceHandle": "FX_Ally_Attack_Impact_Large_PREFAB.prefab:9de87064a0d9231479ec94c43c218741",
+      "reason": "Source prefab absent from this export; no substitute imported"
+    }
+  ],
+  "unresolvedReferences": [
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyAttack_Freindly_BIRTH_AnimEvents_sound.anim",
+      "guid": "1aae5f7f54a599f42aed85f9d0b6ebe9"
+    }
+  ],
+  "strippedOriginalScriptReferences": []
+}

@@ -63220,6 +63220,7 @@ GameObject:
   - component: {fileID: 8891225264576291119}
   - component: {fileID: 8891225264576291120}
   - component: {fileID: 8891225264576291121}
+  - component: {fileID: 8891225264576291122}
   m_Layer: 0
   m_Name: EffectTester
   m_TagString: Untagged
@@ -63495,6 +63496,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UI::HearthstoneClone.UI.BattleEffects
   overlay: {fileID: 478671318}
   originalSpells: {fileID: 8891225264576291121}
+  originalAttacks: {fileID: 8891225264576291122}
   fire: {fileID: 21300000, guid: 768c50f854691400299bfc0df3f1a0bf, type: 3}
   frost: {fileID: 21300000, guid: 0f3a81c172426425e9ce6820a0fc37c3, type: 3}
   arcane: {fileID: 21300000, guid: a801a6fa29382579791392933a930c9c, type: 3}
@@ -63523,6 +63525,19 @@ MonoBehaviour:
   overlay: {fileID: 478671318}
   boardCamera: {fileID: 690642880}
   composite: {fileID: 2100000, guid: 3bf0224536b18cf25bf55d2d13d5f33b, type: 2}
+--- !u!114 &8891225264576291122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059876971311781917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91295bd4b2e88c747b9cc51172d91438, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeAttackPresentation
+  library: {fileID: 11400000, guid: 5cbbb1cbb8b5ca2a0a9bbc9c870e109f, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

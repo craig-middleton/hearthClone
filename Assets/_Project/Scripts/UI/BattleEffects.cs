@@ -15,6 +15,7 @@ namespace HearthstoneClone.UI
     {
         public RectTransform overlay;
         public NativeSpellPresentation originalSpells;
+        public NativeAttackPresentation originalAttacks;
         public Sprite fire, frost, arcane, impact, slash;
         public Material lightMaterial;
         public TMP_FontAsset font;
@@ -39,6 +40,7 @@ namespace HearthstoneClone.UI
         {
             StopAllCoroutines();queue.Clear();IsBusy=false;
             if(originalSpells!=null)originalSpells.ResetEffects();
+            if(originalAttacks!=null)originalAttacks.ResetEffects();
             if(audioSource!=null)audioSource.Stop();
             attacking=null;RestoreHidden();
             foreach(var go in temporary)if(go!=null){go.SetActive(false);Destroy(go);}temporary.Clear();
@@ -104,14 +106,28 @@ namespace HearthstoneClone.UI
         {
             var source=View(new Target(attacker));var destination=View(target);if(destination==null)return;
             var ghost=Ghost(source);var victim=target.TargetMinion!=null&&target.TargetMinion.IsDead?Ghost(destination):null;
+            Vector3? targetPivot=null;
+            var targetNative=destination.GetComponent<NativeMinionPresentation>();
+            if(targetNative!=null&&targetNative.TryGetCardPivot(out var pivot))targetPivot=pivot;
             if(ghost!=null)ghost.SetActive(false);
             Vector3 from=source!=null?source.position:(board.GetOwnerOf(attacker)==board.PlayerOne?oneFace:twoFace).transform.position;
-            Enqueue(Attack(attacker,target,ghost,victim,from,destination.position));
+            Enqueue(Attack(attacker,target,ghost,victim,from,destination.position,targetPivot));
         }
-        IEnumerator Attack(Minion attacker,Target target,GameObject ghost,GameObject victim,Vector3 from,Vector3 to)
+        IEnumerator Attack(Minion attacker,Target target,GameObject ghost,GameObject victim,Vector3 from,Vector3 to,Vector3? targetPivot)
         {
             attacking=attacker;HideAttacker();
             if(ghost!=null)ghost.SetActive(true);
+            if(originalAttacks!=null&&originalAttacks.TryCreate(ghost,to,targetPivot,()=>
+            {
+                Sound(hitSound);React(target);
+                StartCoroutine(Burst(to,slash,new Color(1,.85f,.5f),attacker.CurrentAttack,.45f));
+                if(target.TargetMinion!=null&&target.TargetMinion.CurrentAttack>0)StartCoroutine(Burst(from,impact,Color.white,target.TargetMinion.CurrentAttack,.4f));
+                Remove(victim);
+            },out var original))
+            {
+                yield return original;
+                Remove(ghost);attacking=null;RestoreHidden();yield break;
+            }
             float t=0;Vector3 hit=Vector3.Lerp(from,to,.82f);
             while(t<.19f){t+=Time.deltaTime;if(ghost!=null)ghost.transform.position=Vector3.Lerp(from,hit,Mathf.SmoothStep(0,1,t/.19f));yield return null;}
             Sound(hitSound);React(target);StartCoroutine(Burst(to,slash,new Color(1,.85f,.5f),attacker.CurrentAttack,.45f));
