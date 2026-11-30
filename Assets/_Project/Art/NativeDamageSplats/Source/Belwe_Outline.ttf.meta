@@ -1,0 +1,28 @@
+fileFormatVersion: 2
+guid: d2ff47d496f734641a53674a55752dc4
+timeCreated: 1795352962
+licenseType: Free
+TrueTypeFontImporter:
+  serializedVersion: 4
+  externalObjects: {}
+  fontSize: 24
+  forceTextureCase: -2
+  characterSpacing: 1
+  characterPadding: 4
+  includeFontData: 1
+  fontNames:
+  - Belwe Bd BT
+  - BlizzardGlobal
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: e68afae9f7e4668478658bbc10daad38, type: 3}
+  - {fileID: 12800000, guid: 66f60dd0f9056c5438aae72ad50d76dc, type: 3}
+  customCharacters:
+  fontRenderingMode: 0
+  output:
+    hasEmptyFontData: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 1
+  shouldRoundAdvanceValue: 1
+  userData:
+  assetBundleName: essential_base_global-content-0.unity3d
+  assetBundleVariant:

@@ -1,0 +1,3225 @@
+{
+  "sourceRoot": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets",
+  "assets": [
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/WeldSparkQuad.asset",
+      "asset": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+      "guid": "e3287d59771cb7449927e86316a048ca",
+      "sourceSha256": "c2ab4a8a466315d9e56bcde4a63e30c4ac89836117b8fd631dd4ef48051b3964",
+      "reused": true,
+      "treatment": "original render asset bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-1.unity3d/BloodSplatA.png",
+      "asset": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatA.png",
+      "guid": "63fdba56ea3e50d40bc6b2ffe14ccb9d",
+      "sourceSha256": "92e405c3822c669b96d85f6785e3ed621112e235f1f8bc367b229b538084db74",
+      "reused": true,
+      "treatment": "original render asset bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-1.unity3d/BloodSplatP.png",
+      "asset": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatP.png",
+      "guid": "7ee6dbd75d87fbf4c87d4adbd0a2368f",
+      "sourceSha256": "1651c71d85e832e08c5d3e7d3b60cfa49d3df3d3c513be7af0c475c7b3c14f78",
+      "reused": true,
+      "treatment": "original render asset bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-1.unity3d/HealSplatA.png",
+      "asset": "Assets/_Project/Art/NativeDamageSplats/Source/HealSplatA.png",
+      "guid": "da1cc5bdb82d50f43bd4d80346162a4b",
+      "sourceSha256": "39bc826674f92eb74bcef1e8f9b1ebad335a0992fd09ac2adff30c2fd83c77bb",
+      "reused": true,
+      "treatment": "original render asset bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-1.unity3d/BloodSplatC.png",
+      "asset": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatC.png",
+      "guid": "972a57b5e45e1134e9e41b1d9cfa5070",
+      "sourceSha256": "5ce2f75de8a71a7862fa5cc13db30c915f7d899c74b1be629d152c42a96fd67a",
+      "reused": true,
+      "treatment": "original render asset bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-content-0.unity3d/Belwe_Outline.ttf",
+      "asset": "Assets/_Project/Art/NativeDamageSplats/Source/Belwe_Outline.ttf",
+      "guid": "d2ff47d496f734641a53674a55752dc4",
+      "sourceSha256": "b11672b2f3561919382ba46048cf666fe66554c17593c6ae30334dbca0925550",
+      "reused": true,
+      "treatment": "original render asset bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/BloodSplatB.png",
+      "asset": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatB.png",
+      "guid": "7c133072b08ffb549883af8215bf7fc3",
+      "sourceSha256": "33255a215a024335d73376d9dd0cbb3f0da1794a2c685fdd1ece612399940b00",
+      "reused": true,
+      "treatment": "original render asset bytes"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-3.unity3d/BloodSplatArmor.png",
+      "asset": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatArmor.png",
+      "guid": "70135a1afdfef374b8fdfc976864ac3c",
+      "sourceSha256": "2e32b0047ca847d7f326db7d9b28bea9e2fdc2bf2eb527d0c268f150eaa5a6f5",
+      "reused": true,
+      "treatment": "original render asset bytes"
+    }
+  ],
+  "definitions": [
+    {
+      "name": "Card_Play_Ally_DamageSplat",
+      "sourcePrefab": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Play_Ally_DamageSplat.prefab",
+      "sourceSha256": "cb030dbccfdb52cbefe41920a2baf2e340fedca27d45fb9e5b5c339c1a6453b7",
+      "sourceRootTransform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1709254077376921"
+        },
+        "m_LocalRotation": {
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "w": "1"
+        },
+        "m_LocalPosition": {
+          "x": "-0.076654285",
+          "y": "0.36",
+          "z": "0.26"
+        },
+        "m_LocalScale": {
+          "x": "1",
+          "y": "1",
+          "z": "1"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [
+          {
+            "fileID": "4044625135789424"
+          },
+          {
+            "fileID": "4985305603660343"
+          },
+          {
+            "fileID": "4256069497284392"
+          },
+          {
+            "fileID": "4313026266067498"
+          },
+          {
+            "fileID": "4302127217294661"
+          },
+          {
+            "fileID": "4371939378208658"
+          }
+        ],
+        "m_Father": {
+          "fileID": "0"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "0",
+          "y": "-0",
+          "z": "-0"
+        }
+      },
+      "spell": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1709254077376921"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "e23f74da0300f2f48dea4c349d7cacf2",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_Location": "2",
+        "m_LocationTransformName": "",
+        "m_SetParentToLocation": "0",
+        "m_Facing": "0",
+        "m_FacingOptions": {
+          "m_RotateX": "1",
+          "m_RotateY": "1"
+        },
+        "m_source": {
+          "fileID": "0"
+        },
+        "m_BlockServerEvents": "0",
+        "m_BlockPowerProcessing": {
+          "m_OnEnterDeathState": "0"
+        },
+        "m_ObjectContainer": {
+          "fileID": "0"
+        },
+        "m_TargetReticle": "0",
+        "m_ZonesToDisable": "",
+        "m_ZoneLayoutDelayForDeaths": "0",
+        "m_UseFastActorTriggers": "0",
+        "m_ExclusivelyUseMetadataForTargeting": "0",
+        "m_StandardSplat": {
+          "fileID": "1730242686860875"
+        },
+        "m_HealthSplat": {
+          "fileID": "0"
+        },
+        "m_ArmorSplat": {
+          "fileID": "0"
+        },
+        "m_CorpseSplat": {
+          "fileID": "0"
+        },
+        "m_PoisonSplat": {
+          "fileID": "1884547391421755"
+        },
+        "m_HealSplat": {
+          "fileID": "1618682377417806"
+        },
+        "m_BloodCritSplat": {
+          "fileID": "1703437598541787"
+        },
+        "m_DamageTextMesh": {
+          "fileID": "114694121525821480"
+        }
+      },
+      "textSettings": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1243736805655561"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "44bf9868ee9fa88f6602bb1fbc1f3af0",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_Text": "-1",
+        "m_GameStringLookup": "0",
+        "m_UseEditorText": "0",
+        "m_Width": "1",
+        "m_Height": "1",
+        "m_LineSpacing": "1",
+        "m_Font": {
+          "fileID": "12800000",
+          "guid": "d2ff47d496f734641a53674a55752dc4",
+          "type": "3"
+        },
+        "m_FontSize": "70",
+        "m_MinFontSize": "10",
+        "m_CharacterSize": "7.79",
+        "m_MinCharacterSize": "1",
+        "m_RichText": "1",
+        "m_TextColor": {
+          "r": "1",
+          "g": "1",
+          "b": "1",
+          "a": "1"
+        },
+        "m_BoldSize": "1",
+        "m_WordWrap": "0",
+        "m_ForceWrapLargeWords": "0",
+        "m_IndentBulletPoints": "0",
+        "m_ResizeToFit": "1",
+        "m_ResizeToFitAndGrow": "0",
+        "m_ResizeToGrowStep": "0.05",
+        "m_Underwear": "0",
+        "m_UnderwearFlip": "0",
+        "m_UnderwearWidth": "0.2",
+        "m_UnderwearHeight": "0.2",
+        "m_Alignment": "1",
+        "m_Anchor": "1",
+        "m_RenderToTexture": "0",
+        "m_RenderOnObject": {
+          "fileID": "0"
+        },
+        "m_Resolution": "256",
+        "m_Outline": "1",
+        "m_OutlineSize": "3.09",
+        "m_OutlineColor": {
+          "r": "0",
+          "g": "0",
+          "b": "0",
+          "a": "1"
+        },
+        "m_AntiAlias": "0",
+        "m_AntiAliasAmount": "1.019",
+        "m_AntiAliasEdge": "0.5",
+        "m_Shadow": "0",
+        "m_ShadowOffset": "1",
+        "m_ShadowDepthOffset": "0",
+        "m_ShadowColor": {
+          "r": "0.1",
+          "g": "0.1",
+          "b": "0.1",
+          "a": "0.333"
+        },
+        "m_ShadowBlur": "1.5",
+        "m_ShadowRenderQueueOffset": "-1",
+        "m_RenderQueue": "10",
+        "m_AmbientLightBlend": "0",
+        "m_AdditionalMaterials": [],
+        "m_GradientUpperColor": {
+          "r": "1",
+          "g": "1",
+          "b": "1",
+          "a": "1"
+        },
+        "m_GradientLowerColor": {
+          "r": "1",
+          "g": "1",
+          "b": "1",
+          "a": "1"
+        },
+        "m_Cache": "1",
+        "m_LocalizedSettings": {
+          "m_LocaleAdjustments": []
+        }
+      },
+      "textTransforms": [
+        {
+          "m_LocalPosition": {
+            "x": "0.06508564",
+            "y": "0.015753329",
+            "z": "-0.18139337"
+          },
+          "m_LocalRotation": {
+            "x": "0.70132345",
+            "y": "-0.09025206",
+            "z": "0.09025206",
+            "w": "0.70132345"
+          },
+          "m_LocalScale": {
+            "x": "1.027027",
+            "y": "1.027027",
+            "z": "1.0270268"
+          }
+        }
+      ],
+      "font": "Assets/_Project/Art/NativeDamageSplats/Source/Belwe_Outline.ttf",
+      "variants": [
+        {
+          "role": "m_StandardSplat",
+          "name": "BloodSplat_mesh",
+          "transforms": [
+            {
+              "m_LocalPosition": {
+                "x": "0.063",
+                "y": "-0",
+                "z": "-0.277"
+              },
+              "m_LocalRotation": {
+                "x": "0",
+                "y": "1",
+                "z": "0",
+                "w": "-4.371139E-08"
+              },
+              "m_LocalScale": {
+                "x": "14.487423",
+                "y": "14.487424",
+                "z": "14.487424"
+              }
+            }
+          ],
+          "mesh": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+          "texture": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatA.png",
+          "sourceMaterial": "AssetBundles/essential_base_global-material-0.unity3d/BloodSplatYellow.mat",
+          "sourceMaterialSha256": "7709d83cd1259c53f7ce086236cfe3bc2257d8e375fb55e5b9f81be95bdf3a1a",
+          "sourceShader": "Hero/Unlit/Unlit_TransparentColor",
+          "sourceShaderMissingBody": true,
+          "sourceMaterialProperties": {
+            "serializedVersion": "3",
+            "m_TexEnvs": {
+              "_MainTex": {
+                "m_Texture": {
+                  "fileID": "2800000",
+                  "guid": "63fdba56ea3e50d40bc6b2ffe14ccb9d",
+                  "type": "3"
+                },
+                "m_Scale": {
+                  "x": "1",
+                  "y": "1"
+                },
+                "m_Offset": {
+                  "x": "0",
+                  "y": "0"
+                }
+              }
+            },
+            "m_Ints": {},
+            "m_Floats": {
+              "_LightingBlend": "0"
+            },
+            "m_Colors": {
+              "_Color": {
+                "r": "1",
+                "g": "1",
+                "b": "1",
+                "a": "1"
+              }
+            }
+          }
+        },
+        {
+          "role": "m_PoisonSplat",
+          "name": "PoisonSplat_mesh",
+          "transforms": [
+            {
+              "m_LocalPosition": {
+                "x": "0.063",
+                "y": "0",
+                "z": "-0.277"
+              },
+              "m_LocalRotation": {
+                "x": "-0",
+                "y": "1",
+                "z": "-0",
+                "w": "-4.371139E-08"
+              },
+              "m_LocalScale": {
+                "x": "14.48742",
+                "y": "14.48742",
+                "z": "14.48742"
+              }
+            }
+          ],
+          "mesh": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+          "texture": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatP.png",
+          "sourceMaterial": "AssetBundles/essential_base_global-material-0.unity3d/BloodSplatPoison.mat",
+          "sourceMaterialSha256": "dbfaeaa63a223e36f4f6551313f4742ed7a2dce7bc098c9ac27235e00e76d147",
+          "sourceShader": "Hero/Unlit/Unlit_TransparentColor",
+          "sourceShaderMissingBody": true,
+          "sourceMaterialProperties": {
+            "serializedVersion": "3",
+            "m_TexEnvs": {
+              "_MainTex": {
+                "m_Texture": {
+                  "fileID": "2800000",
+                  "guid": "7ee6dbd75d87fbf4c87d4adbd0a2368f",
+                  "type": "3"
+                },
+                "m_Scale": {
+                  "x": "1",
+                  "y": "1"
+                },
+                "m_Offset": {
+                  "x": "0",
+                  "y": "0"
+                }
+              }
+            },
+            "m_Ints": {},
+            "m_Floats": {
+              "_LightingBlend": "0"
+            },
+            "m_Colors": {
+              "_Color": {
+                "r": "1",
+                "g": "1",
+                "b": "1",
+                "a": "1"
+              }
+            }
+          }
+        },
+        {
+          "role": "m_HealSplat",
+          "name": "HealSplat_mesh",
+          "transforms": [
+            {
+              "m_LocalPosition": {
+                "x": "0.113",
+                "y": "-0",
+                "z": "-0.189"
+              },
+              "m_LocalRotation": {
+                "x": "0",
+                "y": "1",
+                "z": "0",
+                "w": "-4.371139E-08"
+              },
+              "m_LocalScale": {
+                "x": "14.487423",
+                "y": "14.487424",
+                "z": "14.487424"
+              }
+            }
+          ],
+          "mesh": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+          "texture": "Assets/_Project/Art/NativeDamageSplats/Source/HealSplatA.png",
+          "sourceMaterial": "AssetBundles/essential_base_global-material-0.unity3d/HealSplat.mat",
+          "sourceMaterialSha256": "4052dbe71da0a67b6d84003a194d40782bee7490811af12080c273cc6aaeb348",
+          "sourceShader": "Hero/Unlit/Unlit_TransparentColor",
+          "sourceShaderMissingBody": true,
+          "sourceMaterialProperties": {
+            "serializedVersion": "3",
+            "m_TexEnvs": {
+              "_MainTex": {
+                "m_Texture": {
+                  "fileID": "2800000",
+                  "guid": "da1cc5bdb82d50f43bd4d80346162a4b",
+                  "type": "3"
+                },
+                "m_Scale": {
+                  "x": "1",
+                  "y": "1"
+                },
+                "m_Offset": {
+                  "x": "0",
+                  "y": "0"
+                }
+              }
+            },
+            "m_Ints": {},
+            "m_Floats": {
+              "_LightingBlend": "0"
+            },
+            "m_Colors": {
+              "_Color": {
+                "r": "1",
+                "g": "1",
+                "b": "1",
+                "a": "1"
+              }
+            }
+          }
+        },
+        {
+          "role": "m_BloodCritSplat",
+          "name": "BloodSplatCrit_mesh",
+          "transforms": [
+            {
+              "m_LocalPosition": {
+                "x": "0.063",
+                "y": "0",
+                "z": "-0.277"
+              },
+              "m_LocalRotation": {
+                "x": "0",
+                "y": "1",
+                "z": "0",
+                "w": "-4.371139E-08"
+              },
+              "m_LocalScale": {
+                "x": "14.487423",
+                "y": "14.487424",
+                "z": "14.487424"
+              }
+            }
+          ],
+          "mesh": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+          "texture": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatC.png",
+          "sourceMaterial": "AssetBundles/essential_base_global-material-0.unity3d/BloodSplatCrit.mat",
+          "sourceMaterialSha256": "87da12aa960fe738104e3be189b82d0e6a9ca1b7617efc5decb481c698edf083",
+          "sourceShader": "Hero/Unlit/Unlit_TransparentColor",
+          "sourceShaderMissingBody": true,
+          "sourceMaterialProperties": {
+            "serializedVersion": "3",
+            "m_TexEnvs": {
+              "_MainTex": {
+                "m_Texture": {
+                  "fileID": "2800000",
+                  "guid": "972a57b5e45e1134e9e41b1d9cfa5070",
+                  "type": "3"
+                },
+                "m_Scale": {
+                  "x": "1",
+                  "y": "1"
+                },
+                "m_Offset": {
+                  "x": "0",
+                  "y": "0"
+                }
+              }
+            },
+            "m_Ints": {},
+            "m_Floats": {
+              "_LightingBlend": "0"
+            },
+            "m_Colors": {
+              "_Color": {
+                "r": "1",
+                "g": "1",
+                "b": "1",
+                "a": "1"
+              }
+            }
+          }
+        }
+      ],
+      "sourceComponents": [
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/DamageSplatSpell.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1709254077376921"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "e23f74da0300f2f48dea4c349d7cacf2",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "m_Location": "2",
+            "m_LocationTransformName": "",
+            "m_SetParentToLocation": "0",
+            "m_Facing": "0",
+            "m_FacingOptions": {
+              "m_RotateX": "1",
+              "m_RotateY": "1"
+            },
+            "m_source": {
+              "fileID": "0"
+            },
+            "m_BlockServerEvents": "0",
+            "m_BlockPowerProcessing": {
+              "m_OnEnterDeathState": "0"
+            },
+            "m_ObjectContainer": {
+              "fileID": "0"
+            },
+            "m_TargetReticle": "0",
+            "m_ZonesToDisable": "",
+            "m_ZoneLayoutDelayForDeaths": "0",
+            "m_UseFastActorTriggers": "0",
+            "m_ExclusivelyUseMetadataForTargeting": "0",
+            "m_StandardSplat": {
+              "fileID": "1730242686860875"
+            },
+            "m_HealthSplat": {
+              "fileID": "0"
+            },
+            "m_ArmorSplat": {
+              "fileID": "0"
+            },
+            "m_CorpseSplat": {
+              "fileID": "0"
+            },
+            "m_PoisonSplat": {
+              "fileID": "1884547391421755"
+            },
+            "m_HealSplat": {
+              "fileID": "1618682377417806"
+            },
+            "m_BloodCritSplat": {
+              "fileID": "1703437598541787"
+            },
+            "m_DamageTextMesh": {
+              "fileID": "114694121525821480"
+            }
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/HighlightExclude.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1709254077376921"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "83365dad847e1817f6a8ffa23729ea9d",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "ExcludeChildren": "1"
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1730242686860875"
+            },
+            "m_Enabled": "0",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "10",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1724804207875695"
+            },
+            "m_Enabled": "0",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "10",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1618682377417806"
+            },
+            "m_Enabled": "0",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "10",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1703437598541787"
+            },
+            "m_Enabled": "0",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "10",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1884547391421755"
+            },
+            "m_Enabled": "0",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "10",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1099118695303065"
+            },
+            "m_Enabled": "0",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "10",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        },
+        {
+          "sourceScript": "Scripts/Blizzard.T5.UberText.Runtime/UberText.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1243736805655561"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "44bf9868ee9fa88f6602bb1fbc1f3af0",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "m_Text": "-1",
+            "m_GameStringLookup": "0",
+            "m_UseEditorText": "0",
+            "m_Width": "1",
+            "m_Height": "1",
+            "m_LineSpacing": "1",
+            "m_Font": {
+              "fileID": "12800000",
+              "guid": "d2ff47d496f734641a53674a55752dc4",
+              "type": "3"
+            },
+            "m_FontSize": "70",
+            "m_MinFontSize": "10",
+            "m_CharacterSize": "7.79",
+            "m_MinCharacterSize": "1",
+            "m_RichText": "1",
+            "m_TextColor": {
+              "r": "1",
+              "g": "1",
+              "b": "1",
+              "a": "1"
+            },
+            "m_BoldSize": "1",
+            "m_WordWrap": "0",
+            "m_ForceWrapLargeWords": "0",
+            "m_IndentBulletPoints": "0",
+            "m_ResizeToFit": "1",
+            "m_ResizeToFitAndGrow": "0",
+            "m_ResizeToGrowStep": "0.05",
+            "m_Underwear": "0",
+            "m_UnderwearFlip": "0",
+            "m_UnderwearWidth": "0.2",
+            "m_UnderwearHeight": "0.2",
+            "m_Alignment": "1",
+            "m_Anchor": "1",
+            "m_RenderToTexture": "0",
+            "m_RenderOnObject": {
+              "fileID": "0"
+            },
+            "m_Resolution": "256",
+            "m_Outline": "1",
+            "m_OutlineSize": "3.09",
+            "m_OutlineColor": {
+              "r": "0",
+              "g": "0",
+              "b": "0",
+              "a": "1"
+            },
+            "m_AntiAlias": "0",
+            "m_AntiAliasAmount": "1.019",
+            "m_AntiAliasEdge": "0.5",
+            "m_Shadow": "0",
+            "m_ShadowOffset": "1",
+            "m_ShadowDepthOffset": "0",
+            "m_ShadowColor": {
+              "r": "0.1",
+              "g": "0.1",
+              "b": "0.1",
+              "a": "0.333"
+            },
+            "m_ShadowBlur": "1.5",
+            "m_ShadowRenderQueueOffset": "-1",
+            "m_RenderQueue": "10",
+            "m_AmbientLightBlend": "0",
+            "m_AdditionalMaterials": [],
+            "m_GradientUpperColor": {
+              "r": "1",
+              "g": "1",
+              "b": "1",
+              "a": "1"
+            },
+            "m_GradientLowerColor": {
+              "r": "1",
+              "g": "1",
+              "b": "1",
+              "a": "1"
+            },
+            "m_Cache": "1",
+            "m_LocalizedSettings": {
+              "m_LocaleAdjustments": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Card_Play_Hero_DamageSplat",
+      "sourcePrefab": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Play_Hero_DamageSplat.prefab",
+      "sourceSha256": "012424ebbef61f6cd2d065e3a314bc43cda706367a160fcecc5ccf92f624d744",
+      "sourceRootTransform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1709254077376921"
+        },
+        "m_LocalRotation": {
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "w": "1"
+        },
+        "m_LocalPosition": {
+          "x": "-0.11199316",
+          "y": "0.27198243",
+          "z": "0.050059535"
+        },
+        "m_LocalScale": {
+          "x": "0.877193",
+          "y": "0.877193",
+          "z": "0.877193"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [
+          {
+            "fileID": "4336590748365959"
+          },
+          {
+            "fileID": "4969106005120503"
+          }
+        ],
+        "m_Father": {
+          "fileID": "0"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "0",
+          "y": "-0",
+          "z": "-0"
+        }
+      },
+      "spell": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1709254077376921"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "e23f74da0300f2f48dea4c349d7cacf2",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_Location": "2",
+        "m_LocationTransformName": "",
+        "m_SetParentToLocation": "0",
+        "m_Facing": "0",
+        "m_FacingOptions": {
+          "m_RotateX": "1",
+          "m_RotateY": "1"
+        },
+        "m_source": {
+          "fileID": "0"
+        },
+        "m_BlockServerEvents": "0",
+        "m_BlockPowerProcessing": {
+          "m_OnEnterDeathState": "0"
+        },
+        "m_ObjectContainer": {
+          "fileID": "0"
+        },
+        "m_TargetReticle": "0",
+        "m_ZonesToDisable": "",
+        "m_ZoneLayoutDelayForDeaths": "0",
+        "m_UseFastActorTriggers": "0",
+        "m_ExclusivelyUseMetadataForTargeting": "0",
+        "m_StandardSplat": {
+          "fileID": "1243736805655561"
+        },
+        "m_HealthSplat": {
+          "fileID": "1044625135789424"
+        },
+        "m_ArmorSplat": {
+          "fileID": "1589667821646929"
+        },
+        "m_CorpseSplat": {
+          "fileID": "1243736805655561"
+        },
+        "m_PoisonSplat": {
+          "fileID": "0"
+        },
+        "m_HealSplat": {
+          "fileID": "1061268324235159"
+        },
+        "m_BloodCritSplat": {
+          "fileID": "1587765826080250"
+        },
+        "m_DamageTextMesh": {
+          "fileID": "114946936116752871"
+        }
+      },
+      "textSettings": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1099118695303065"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "44bf9868ee9fa88f6602bb1fbc1f3af0",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_Text": "-1",
+        "m_GameStringLookup": "0",
+        "m_UseEditorText": "0",
+        "m_Width": "1",
+        "m_Height": "1",
+        "m_LineSpacing": "1",
+        "m_Font": {
+          "fileID": "12800000",
+          "guid": "d2ff47d496f734641a53674a55752dc4",
+          "type": "3"
+        },
+        "m_FontSize": "70",
+        "m_MinFontSize": "10",
+        "m_CharacterSize": "7.79",
+        "m_MinCharacterSize": "1",
+        "m_RichText": "1",
+        "m_TextColor": {
+          "r": "1",
+          "g": "1",
+          "b": "1",
+          "a": "1"
+        },
+        "m_BoldSize": "1",
+        "m_WordWrap": "0",
+        "m_ForceWrapLargeWords": "0",
+        "m_IndentBulletPoints": "0",
+        "m_ResizeToFit": "1",
+        "m_ResizeToFitAndGrow": "0",
+        "m_ResizeToGrowStep": "0.05",
+        "m_Underwear": "0",
+        "m_UnderwearFlip": "0",
+        "m_UnderwearWidth": "0.2",
+        "m_UnderwearHeight": "0.2",
+        "m_Alignment": "1",
+        "m_Anchor": "1",
+        "m_RenderToTexture": "0",
+        "m_RenderOnObject": {
+          "fileID": "0"
+        },
+        "m_Resolution": "256",
+        "m_Outline": "1",
+        "m_OutlineSize": "3.09",
+        "m_OutlineColor": {
+          "r": "0",
+          "g": "0",
+          "b": "0",
+          "a": "1"
+        },
+        "m_AntiAlias": "0",
+        "m_AntiAliasAmount": "1.019",
+        "m_AntiAliasEdge": "0.5",
+        "m_Shadow": "0",
+        "m_ShadowOffset": "1",
+        "m_ShadowDepthOffset": "0",
+        "m_ShadowColor": {
+          "r": "0.1",
+          "g": "0.1",
+          "b": "0.1",
+          "a": "0.333"
+        },
+        "m_ShadowBlur": "1.5",
+        "m_ShadowRenderQueueOffset": "-1",
+        "m_RenderQueue": "1",
+        "m_AmbientLightBlend": "0",
+        "m_AdditionalMaterials": [],
+        "m_GradientUpperColor": {
+          "r": "1",
+          "g": "1",
+          "b": "1",
+          "a": "1"
+        },
+        "m_GradientLowerColor": {
+          "r": "1",
+          "g": "1",
+          "b": "1",
+          "a": "1"
+        },
+        "m_Cache": "0",
+        "m_LocalizedSettings": {
+          "m_LocaleAdjustments": []
+        }
+      },
+      "textTransforms": [
+        {
+          "m_LocalPosition": {
+            "x": "0",
+            "y": "0",
+            "z": "0"
+          },
+          "m_LocalRotation": {
+            "x": "0",
+            "y": "0",
+            "z": "0",
+            "w": "1"
+          },
+          "m_LocalScale": {
+            "x": "1",
+            "y": "1",
+            "z": "1"
+          }
+        },
+        {
+          "m_LocalPosition": {
+            "x": "0.06278367",
+            "y": "0.029873874",
+            "z": "-0.034067463"
+          },
+          "m_LocalRotation": {
+            "x": "0.70132345",
+            "y": "-0.09025206",
+            "z": "0.09025206",
+            "w": "0.70132345"
+          },
+          "m_LocalScale": {
+            "x": "1.0270268",
+            "y": "1.0270267",
+            "z": "1.0270268"
+          }
+        }
+      ],
+      "font": "Assets/_Project/Art/NativeDamageSplats/Source/Belwe_Outline.ttf",
+      "variants": [
+        {
+          "role": "m_StandardSplat",
+          "name": "BloodSplat_mesh",
+          "transforms": [
+            {
+              "m_LocalPosition": {
+                "x": "0",
+                "y": "0",
+                "z": "0"
+              },
+              "m_LocalRotation": {
+                "x": "0",
+                "y": "0",
+                "z": "0",
+                "w": "1"
+              },
+              "m_LocalScale": {
+                "x": "1",
+                "y": "1",
+                "z": "1"
+              }
+            },
+            {
+              "m_LocalPosition": {
+                "x": "0.063",
+                "y": "-0.06",
+                "z": "-0.143"
+              },
+              "m_LocalRotation": {
+                "x": "-0",
+                "y": "1",
+                "z": "-0",
+                "w": "-4.371139E-08"
+              },
+              "m_LocalScale": {
+                "x": "14.487421",
+                "y": "14.487421",
+                "z": "14.487421"
+              }
+            }
+          ],
+          "mesh": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+          "texture": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatA.png",
+          "sourceMaterial": "AssetBundles/essential_base_global-material-0.unity3d/BloodSplatYellow.mat",
+          "sourceMaterialSha256": "7709d83cd1259c53f7ce086236cfe3bc2257d8e375fb55e5b9f81be95bdf3a1a",
+          "sourceShader": "Hero/Unlit/Unlit_TransparentColor",
+          "sourceShaderMissingBody": true,
+          "sourceMaterialProperties": {
+            "serializedVersion": "3",
+            "m_TexEnvs": {
+              "_MainTex": {
+                "m_Texture": {
+                  "fileID": "2800000",
+                  "guid": "63fdba56ea3e50d40bc6b2ffe14ccb9d",
+                  "type": "3"
+                },
+                "m_Scale": {
+                  "x": "1",
+                  "y": "1"
+                },
+                "m_Offset": {
+                  "x": "0",
+                  "y": "0"
+                }
+              }
+            },
+            "m_Ints": {},
+            "m_Floats": {
+              "_LightingBlend": "0"
+            },
+            "m_Colors": {
+              "_Color": {
+                "r": "1",
+                "g": "1",
+                "b": "1",
+                "a": "1"
+              }
+            }
+          }
+        },
+        {
+          "role": "m_HealthSplat",
+          "name": "BloodSplatHealth_mesh",
+          "transforms": [
+            {
+              "m_LocalPosition": {
+                "x": "0",
+                "y": "0",
+                "z": "0"
+              },
+              "m_LocalRotation": {
+                "x": "0",
+                "y": "0",
+                "z": "0",
+                "w": "1"
+              },
+              "m_LocalScale": {
+                "x": "1",
+                "y": "1",
+                "z": "1"
+              }
+            },
+            {
+              "m_LocalPosition": {
+                "x": "0.054",
+                "y": "-0.06",
+                "z": "0.015"
+              },
+              "m_LocalRotation": {
+                "x": "-0",
+                "y": "1",
+                "z": "-0",
+                "w": "-4.371139E-08"
+              },
+              "m_LocalScale": {
+                "x": "16.958912",
+                "y": "16.958912",
+                "z": "16.958912"
+              }
+            }
+          ],
+          "mesh": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+          "texture": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatB.png",
+          "sourceMaterial": "AssetBundles/essential_base_global-material-0.unity3d/BloodSplatB.mat",
+          "sourceMaterialSha256": "fbd3420b9c3b1448ca8235ce17f1888aa4abef1bda9747cffe4cc1583eb2e402",
+          "sourceShader": "Hero/Unlit/Unlit_TransparentColor",
+          "sourceShaderMissingBody": true,
+          "sourceMaterialProperties": {
+            "serializedVersion": "3",
+            "m_TexEnvs": {
+              "_MainTex": {
+                "m_Texture": {
+                  "fileID": "2800000",
+                  "guid": "7c133072b08ffb549883af8215bf7fc3",
+                  "type": "3"
+                },
+                "m_Scale": {
+                  "x": "1",
+                  "y": "1"
+                },
+                "m_Offset": {
+                  "x": "0",
+                  "y": "0"
+                }
+              }
+            },
+            "m_Ints": {},
+            "m_Floats": {
+              "_LightingBlend": "0"
+            },
+            "m_Colors": {
+              "_Color": {
+                "r": "1",
+                "g": "1",
+                "b": "1",
+                "a": "1"
+              }
+            }
+          }
+        },
+        {
+          "role": "m_ArmorSplat",
+          "name": "BloodSplatArmor_mesh",
+          "transforms": [
+            {
+              "m_LocalPosition": {
+                "x": "0",
+                "y": "0",
+                "z": "0"
+              },
+              "m_LocalRotation": {
+                "x": "0",
+                "y": "0",
+                "z": "0",
+                "w": "1"
+              },
+              "m_LocalScale": {
+                "x": "1",
+                "y": "1",
+                "z": "1"
+              }
+            },
+            {
+              "m_LocalPosition": {
+                "x": "0.079",
+                "y": "-0.06",
+                "z": "-0.082"
+              },
+              "m_LocalRotation": {
+                "x": "-0",
+                "y": "1",
+                "z": "-0",
+                "w": "-4.371139E-08"
+              },
+              "m_LocalScale": {
+                "x": "15.714213",
+                "y": "15.714213",
+                "z": "15.714213"
+              }
+            }
+          ],
+          "mesh": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+          "texture": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatArmor.png",
+          "sourceMaterial": "AssetBundles/essential_base_global-material-0.unity3d/BloodSplatArmor.mat",
+          "sourceMaterialSha256": "88be604185b3c21bf9137316c468db8b8f2ddd6ba36bad8d79a6bba1ad55bafe",
+          "sourceShader": "Hero/Unlit/Unlit_TransparentColor",
+          "sourceShaderMissingBody": true,
+          "sourceMaterialProperties": {
+            "serializedVersion": "3",
+            "m_TexEnvs": {
+              "_MainTex": {
+                "m_Texture": {
+                  "fileID": "2800000",
+                  "guid": "70135a1afdfef374b8fdfc976864ac3c",
+                  "type": "3"
+                },
+                "m_Scale": {
+                  "x": "1",
+                  "y": "1"
+                },
+                "m_Offset": {
+                  "x": "0",
+                  "y": "0"
+                }
+              }
+            },
+            "m_Ints": {},
+            "m_Floats": {
+              "_LightingBlend": "0"
+            },
+            "m_Colors": {
+              "_Color": {
+                "r": "1",
+                "g": "1",
+                "b": "1",
+                "a": "1"
+              }
+            }
+          }
+        },
+        {
+          "role": "m_CorpseSplat",
+          "name": "BloodSplat_mesh",
+          "transforms": [
+            {
+              "m_LocalPosition": {
+                "x": "0",
+                "y": "0",
+                "z": "0"
+              },
+              "m_LocalRotation": {
+                "x": "0",
+                "y": "0",
+                "z": "0",
+                "w": "1"
+              },
+              "m_LocalScale": {
+                "x": "1",
+                "y": "1",
+                "z": "1"
+              }
+            },
+            {
+              "m_LocalPosition": {
+                "x": "0.063",
+                "y": "-0.06",
+                "z": "-0.143"
+              },
+              "m_LocalRotation": {
+                "x": "-0",
+                "y": "1",
+                "z": "-0",
+                "w": "-4.371139E-08"
+              },
+              "m_LocalScale": {
+                "x": "14.487421",
+                "y": "14.487421",
+                "z": "14.487421"
+              }
+            }
+          ],
+          "mesh": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+          "texture": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatA.png",
+          "sourceMaterial": "AssetBundles/essential_base_global-material-0.unity3d/BloodSplatYellow.mat",
+          "sourceMaterialSha256": "7709d83cd1259c53f7ce086236cfe3bc2257d8e375fb55e5b9f81be95bdf3a1a",
+          "sourceShader": "Hero/Unlit/Unlit_TransparentColor",
+          "sourceShaderMissingBody": true,
+          "sourceMaterialProperties": {
+            "serializedVersion": "3",
+            "m_TexEnvs": {
+              "_MainTex": {
+                "m_Texture": {
+                  "fileID": "2800000",
+                  "guid": "63fdba56ea3e50d40bc6b2ffe14ccb9d",
+                  "type": "3"
+                },
+                "m_Scale": {
+                  "x": "1",
+                  "y": "1"
+                },
+                "m_Offset": {
+                  "x": "0",
+                  "y": "0"
+                }
+              }
+            },
+            "m_Ints": {},
+            "m_Floats": {
+              "_LightingBlend": "0"
+            },
+            "m_Colors": {
+              "_Color": {
+                "r": "1",
+                "g": "1",
+                "b": "1",
+                "a": "1"
+              }
+            }
+          }
+        },
+        {
+          "role": "m_HealSplat",
+          "name": "HealSplat_mesh",
+          "transforms": [
+            {
+              "m_LocalPosition": {
+                "x": "0",
+                "y": "0",
+                "z": "0"
+              },
+              "m_LocalRotation": {
+                "x": "0",
+                "y": "0",
+                "z": "0",
+                "w": "1"
+              },
+              "m_LocalScale": {
+                "x": "1",
+                "y": "1",
+                "z": "1"
+              }
+            },
+            {
+              "m_LocalPosition": {
+                "x": "0.071",
+                "y": "-0.06",
+                "z": "-0.05499999"
+              },
+              "m_LocalRotation": {
+                "x": "-0",
+                "y": "1",
+                "z": "-0",
+                "w": "-4.371139E-08"
+              },
+              "m_LocalScale": {
+                "x": "14.487421",
+                "y": "14.487421",
+                "z": "14.487421"
+              }
+            }
+          ],
+          "mesh": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+          "texture": "Assets/_Project/Art/NativeDamageSplats/Source/HealSplatA.png",
+          "sourceMaterial": "AssetBundles/essential_base_global-material-0.unity3d/HealSplat.mat",
+          "sourceMaterialSha256": "4052dbe71da0a67b6d84003a194d40782bee7490811af12080c273cc6aaeb348",
+          "sourceShader": "Hero/Unlit/Unlit_TransparentColor",
+          "sourceShaderMissingBody": true,
+          "sourceMaterialProperties": {
+            "serializedVersion": "3",
+            "m_TexEnvs": {
+              "_MainTex": {
+                "m_Texture": {
+                  "fileID": "2800000",
+                  "guid": "da1cc5bdb82d50f43bd4d80346162a4b",
+                  "type": "3"
+                },
+                "m_Scale": {
+                  "x": "1",
+                  "y": "1"
+                },
+                "m_Offset": {
+                  "x": "0",
+                  "y": "0"
+                }
+              }
+            },
+            "m_Ints": {},
+            "m_Floats": {
+              "_LightingBlend": "0"
+            },
+            "m_Colors": {
+              "_Color": {
+                "r": "1",
+                "g": "1",
+                "b": "1",
+                "a": "1"
+              }
+            }
+          }
+        },
+        {
+          "role": "m_BloodCritSplat",
+          "name": "BloodSplatBGPlayer_mesh",
+          "transforms": [
+            {
+              "m_LocalPosition": {
+                "x": "0",
+                "y": "0",
+                "z": "0"
+              },
+              "m_LocalRotation": {
+                "x": "0",
+                "y": "0",
+                "z": "0",
+                "w": "1"
+              },
+              "m_LocalScale": {
+                "x": "1",
+                "y": "1",
+                "z": "1"
+              }
+            },
+            {
+              "m_LocalPosition": {
+                "x": "0.063",
+                "y": "-0.06",
+                "z": "-0.143"
+              },
+              "m_LocalRotation": {
+                "x": "-0",
+                "y": "1",
+                "z": "-0",
+                "w": "-4.371139E-08"
+              },
+              "m_LocalScale": {
+                "x": "14.487421",
+                "y": "14.487421",
+                "z": "14.487421"
+              }
+            }
+          ],
+          "mesh": "Assets/_Project/Art/NativeMenu/Source/e3287d59_WeldSparkQuad.asset",
+          "texture": "Assets/_Project/Art/NativeDamageSplats/Source/BloodSplatC.png",
+          "sourceMaterial": "AssetBundles/essential_base_global-material-0.unity3d/BloodSplatCrit.mat",
+          "sourceMaterialSha256": "87da12aa960fe738104e3be189b82d0e6a9ca1b7617efc5decb481c698edf083",
+          "sourceShader": "Hero/Unlit/Unlit_TransparentColor",
+          "sourceShaderMissingBody": true,
+          "sourceMaterialProperties": {
+            "serializedVersion": "3",
+            "m_TexEnvs": {
+              "_MainTex": {
+                "m_Texture": {
+                  "fileID": "2800000",
+                  "guid": "972a57b5e45e1134e9e41b1d9cfa5070",
+                  "type": "3"
+                },
+                "m_Scale": {
+                  "x": "1",
+                  "y": "1"
+                },
+                "m_Offset": {
+                  "x": "0",
+                  "y": "0"
+                }
+              }
+            },
+            "m_Ints": {},
+            "m_Floats": {
+              "_LightingBlend": "0"
+            },
+            "m_Colors": {
+              "_Color": {
+                "r": "1",
+                "g": "1",
+                "b": "1",
+                "a": "1"
+              }
+            }
+          }
+        }
+      ],
+      "sourceComponents": [
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/DamageSplatSpell.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1709254077376921"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "e23f74da0300f2f48dea4c349d7cacf2",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "m_Location": "2",
+            "m_LocationTransformName": "",
+            "m_SetParentToLocation": "0",
+            "m_Facing": "0",
+            "m_FacingOptions": {
+              "m_RotateX": "1",
+              "m_RotateY": "1"
+            },
+            "m_source": {
+              "fileID": "0"
+            },
+            "m_BlockServerEvents": "0",
+            "m_BlockPowerProcessing": {
+              "m_OnEnterDeathState": "0"
+            },
+            "m_ObjectContainer": {
+              "fileID": "0"
+            },
+            "m_TargetReticle": "0",
+            "m_ZonesToDisable": "",
+            "m_ZoneLayoutDelayForDeaths": "0",
+            "m_UseFastActorTriggers": "0",
+            "m_ExclusivelyUseMetadataForTargeting": "0",
+            "m_StandardSplat": {
+              "fileID": "1243736805655561"
+            },
+            "m_HealthSplat": {
+              "fileID": "1044625135789424"
+            },
+            "m_ArmorSplat": {
+              "fileID": "1589667821646929"
+            },
+            "m_CorpseSplat": {
+              "fileID": "1243736805655561"
+            },
+            "m_PoisonSplat": {
+              "fileID": "0"
+            },
+            "m_HealSplat": {
+              "fileID": "1061268324235159"
+            },
+            "m_BloodCritSplat": {
+              "fileID": "1587765826080250"
+            },
+            "m_DamageTextMesh": {
+              "fileID": "114946936116752871"
+            }
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/HighlightExclude.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1709254077376921"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "83365dad847e1817f6a8ffa23729ea9d",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "ExcludeChildren": "1"
+          }
+        },
+        {
+          "sourceScript": "Scripts/PlayMaker/PlayMakerFSM.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1709254077376921"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "93b76d6ca32738635d1a0d8b86cbf7a3",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "fsm": {
+              "dataVersion": "2",
+              "usedInTemplate": {
+                "fileID": "0"
+              },
+              "name": "FSM",
+              "startState": "State 1",
+              "states": [
+                {
+                  "name": "State 1",
+                  "description": "",
+                  "colorIndex": "0",
+                  "position": {
+                    "serializedVersion": "2",
+                    "x": "53.609375",
+                    "y": "108.58594",
+                    "width": "100",
+                    "height": "16"
+                  },
+                  "isBreakpoint": "0",
+                  "isSequence": "0",
+                  "hideUnused": "0",
+                  "transitions": [],
+                  "actionData": {
+                    "actionNames": [],
+                    "customNames": [],
+                    "actionEnabled": "",
+                    "actionIsOpen": "",
+                    "actionStartIndex": "",
+                    "actionHashCodes": "",
+                    "unityObjectParams": [],
+                    "fsmGameObjectParams": [],
+                    "fsmOwnerDefaultParams": [],
+                    "animationCurveParams": [],
+                    "functionCallParams": [],
+                    "fsmTemplateControlParams": [],
+                    "fsmEventTargetParams": [],
+                    "fsmPropertyParams": [],
+                    "layoutOptionParams": [],
+                    "fsmStringParams": [],
+                    "fsmObjectParams": [],
+                    "fsmVarParams": [],
+                    "fsmArrayParams": [],
+                    "fsmEnumParams": [],
+                    "fsmFloatParams": [],
+                    "fsmIntParams": [],
+                    "fsmBoolParams": [],
+                    "fsmVector2Params": [],
+                    "fsmVector3Params": [],
+                    "fsmColorParams": [],
+                    "fsmRectParams": [],
+                    "fsmQuaternionParams": [],
+                    "stringParams": [],
+                    "byteData": "",
+                    "arrayParamSizes": "",
+                    "arrayParamTypes": [],
+                    "customTypeSizes": "",
+                    "customTypeNames": [],
+                    "paramDataType": "",
+                    "paramName": [],
+                    "paramDataPos": "",
+                    "paramByteDataSize": ""
+                  }
+                },
+                {
+                  "name": "Armor",
+                  "description": "",
+                  "colorIndex": "5",
+                  "position": {
+                    "serializedVersion": "2",
+                    "x": "410.77344",
+                    "y": "105.16406",
+                    "width": "100",
+                    "height": "32"
+                  },
+                  "isBreakpoint": "0",
+                  "isSequence": "0",
+                  "hideUnused": "0",
+                  "transitions": [
+                    {
+                      "fsmEvent": {
+                        "name": "FINISHED",
+                        "isSystemEvent": "1",
+                        "isGlobal": "1"
+                      },
+                      "toState": "Idle",
+                      "linkStyle": "0",
+                      "linkConstraint": "0",
+                      "linkTarget": "0",
+                      "colorIndex": "0"
+                    }
+                  ],
+                  "actionData": {
+                    "actionNames": [
+                      "HutongGames.PlayMaker.Actions.SpellStateAction",
+                      "HutongGames.PlayMaker.Actions.AudioPlayAction"
+                    ],
+                    "customNames": [
+                      "",
+                      ""
+                    ],
+                    "actionEnabled": "0101",
+                    "actionIsOpen": "0101",
+                    "actionStartIndex": "0000000001000000",
+                    "actionHashCodes": "8d4bb50386c08000",
+                    "unityObjectParams": [],
+                    "fsmGameObjectParams": [],
+                    "fsmOwnerDefaultParams": [
+                      {
+                        "ownerOption": "0",
+                        "gameObject": {
+                          "useVariable": "0",
+                          "name": "",
+                          "tooltip": "",
+                          "showInInspector": "0",
+                          "networkSync": "0",
+                          "value": {
+                            "fileID": "0"
+                          }
+                        }
+                      },
+                      {
+                        "ownerOption": "0",
+                        "gameObject": {
+                          "useVariable": "0",
+                          "name": "",
+                          "tooltip": "",
+                          "showInInspector": "0",
+                          "networkSync": "0",
+                          "value": {
+                            "fileID": "0"
+                          }
+                        }
+                      }
+                    ],
+                    "animationCurveParams": [],
+                    "functionCallParams": [],
+                    "fsmTemplateControlParams": [],
+                    "fsmEventTargetParams": [],
+                    "fsmPropertyParams": [],
+                    "layoutOptionParams": [],
+                    "fsmStringParams": [],
+                    "fsmObjectParams": [
+                      {
+                        "useVariable": "0",
+                        "name": "",
+                        "tooltip": "",
+                        "showInInspector": "0",
+                        "networkSync": "0",
+                        "typeName": "SoundDef",
+                        "value": {
+                          "fileID": "114002669891404536"
+                        }
+                      }
+                    ],
+                    "fsmVarParams": [],
+                    "fsmArrayParams": [],
+                    "fsmEnumParams": [],
+                    "fsmFloatParams": [
+                      {
+                        "useVariable": "0",
+                        "name": "",
+                        "tooltip": "",
+                        "showInInspector": "0",
+                        "networkSync": "0",
+                        "value": "1"
+                      }
+                    ],
+                    "fsmIntParams": [],
+                    "fsmBoolParams": [],
+                    "fsmVector2Params": [],
+                    "fsmVector3Params": [],
+                    "fsmColorParams": [],
+                    "fsmRectParams": [],
+                    "fsmQuaternionParams": [],
+                    "stringParams": [
+                      ""
+                    ],
+                    "byteData": "0ad7a33d",
+                    "arrayParamSizes": "",
+                    "arrayParamTypes": [],
+                    "customTypeSizes": "",
+                    "customTypeNames": [],
+                    "paramDataType": "14000000140000000f000000020000001800000017000000",
+                    "paramName": [
+                      "m_SpellObject",
+                      "m_GameObject",
+                      "m_VolumeScale",
+                      "m_Delay",
+                      "m_OneShotSound",
+                      "m_FinishedEvent"
+                    ],
+                    "paramDataPos": "000000000100000000000000000000000000000000000000",
+                    "paramByteDataSize": "000000000000000000000000040000000000000000000000"
+                  }
+                },
+                {
+                  "name": "Idle",
+                  "description": "",
+                  "colorIndex": "0",
+                  "position": {
+                    "serializedVersion": "2",
+                    "x": "595.3828",
+                    "y": "194.67969",
+                    "width": "100",
+                    "height": "16"
+                  },
+                  "isBreakpoint": "0",
+                  "isSequence": "0",
+                  "hideUnused": "0",
+                  "transitions": [],
+                  "actionData": {
+                    "actionNames": [
+                      "HutongGames.PlayMaker.Actions.SpellStateAction"
+                    ],
+                    "customNames": [
+                      ""
+                    ],
+                    "actionEnabled": "01",
+                    "actionIsOpen": "01",
+                    "actionStartIndex": "00000000",
+                    "actionHashCodes": "8d4bb503",
+                    "unityObjectParams": [],
+                    "fsmGameObjectParams": [],
+                    "fsmOwnerDefaultParams": [
+                      {
+                        "ownerOption": "0",
+                        "gameObject": {
+                          "useVariable": "0",
+                          "name": "",
+                          "tooltip": "",
+                          "showInInspector": "0",
+                          "networkSync": "0",
+                          "value": {
+                            "fileID": "0"
+                          }
+                        }
+                      }
+                    ],
+                    "animationCurveParams": [],
+                    "functionCallParams": [],
+                    "fsmTemplateControlParams": [],
+                    "fsmEventTargetParams": [],
+                    "fsmPropertyParams": [],
+                    "layoutOptionParams": [],
+                    "fsmStringParams": [],
+                    "fsmObjectParams": [],
+                    "fsmVarParams": [],
+                    "fsmArrayParams": [],
+                    "fsmEnumParams": [],
+                    "fsmFloatParams": [],
+                    "fsmIntParams": [],
+                    "fsmBoolParams": [],
+                    "fsmVector2Params": [],
+                    "fsmVector3Params": [],
+                    "fsmColorParams": [],
+                    "fsmRectParams": [],
+                    "fsmQuaternionParams": [],
+                    "stringParams": [],
+                    "byteData": "",
+                    "arrayParamSizes": "",
+                    "arrayParamTypes": [],
+                    "customTypeSizes": "",
+                    "customTypeNames": [],
+                    "paramDataType": "14000000",
+                    "paramName": [
+                      "m_SpellObject"
+                    ],
+                    "paramDataPos": "00000000",
+                    "paramByteDataSize": "00000000"
+                  }
+                },
+                {
+                  "name": "Corpses",
+                  "description": "",
+                  "colorIndex": "5",
+                  "position": {
+                    "serializedVersion": "2",
+                    "x": "409.34375",
+                    "y": "159.1875",
+                    "width": "100",
+                    "height": "32"
+                  },
+                  "isBreakpoint": "0",
+                  "isSequence": "0",
+                  "hideUnused": "0",
+                  "transitions": [
+                    {
+                      "fsmEvent": {
+                        "name": "FINISHED",
+                        "isSystemEvent": "1",
+                        "isGlobal": "1"
+                      },
+                      "toState": "Idle",
+                      "linkStyle": "0",
+                      "linkConstraint": "0",
+                      "linkTarget": "0",
+                      "colorIndex": "0"
+                    }
+                  ],
+                  "actionData": {
+                    "actionNames": [
+                      "HutongGames.PlayMaker.Actions.SpellStateAction",
+                      "HutongGames.PlayMaker.Actions.AudioPlayAction"
+                    ],
+                    "customNames": [
+                      "",
+                      ""
+                    ],
+                    "actionEnabled": "0101",
+                    "actionIsOpen": "0101",
+                    "actionStartIndex": "0000000001000000",
+                    "actionHashCodes": "8d4bb50386c08000",
+                    "unityObjectParams": [],
+                    "fsmGameObjectParams": [],
+                    "fsmOwnerDefaultParams": [
+                      {
+                        "ownerOption": "0",
+                        "gameObject": {
+                          "useVariable": "0",
+                          "name": "",
+                          "tooltip": "",
+                          "showInInspector": "0",
+                          "networkSync": "0",
+                          "value": {
+                            "fileID": "0"
+                          }
+                        }
+                      },
+                      {
+                        "ownerOption": "0",
+                        "gameObject": {
+                          "useVariable": "0",
+                          "name": "",
+                          "tooltip": "",
+                          "showInInspector": "0",
+                          "networkSync": "0",
+                          "value": {
+                            "fileID": "0"
+                          }
+                        }
+                      }
+                    ],
+                    "animationCurveParams": [],
+                    "functionCallParams": [],
+                    "fsmTemplateControlParams": [],
+                    "fsmEventTargetParams": [],
+                    "fsmPropertyParams": [],
+                    "layoutOptionParams": [],
+                    "fsmStringParams": [],
+                    "fsmObjectParams": [
+                      {
+                        "useVariable": "0",
+                        "name": "",
+                        "tooltip": "",
+                        "showInInspector": "0",
+                        "networkSync": "0",
+                        "typeName": "SoundDef",
+                        "value": {
+                          "fileID": "114621510681728303"
+                        }
+                      }
+                    ],
+                    "fsmVarParams": [],
+                    "fsmArrayParams": [],
+                    "fsmEnumParams": [],
+                    "fsmFloatParams": [
+                      {
+                        "useVariable": "0",
+                        "name": "",
+                        "tooltip": "",
+                        "showInInspector": "0",
+                        "networkSync": "0",
+                        "value": "1"
+                      }
+                    ],
+                    "fsmIntParams": [],
+                    "fsmBoolParams": [],
+                    "fsmVector2Params": [],
+                    "fsmVector3Params": [],
+                    "fsmColorParams": [],
+                    "fsmRectParams": [],
+                    "fsmQuaternionParams": [],
+                    "stringParams": [
+                      ""
+                    ],
+                    "byteData": "00000000",
+                    "arrayParamSizes": "",
+                    "arrayParamTypes": [],
+                    "customTypeSizes": "",
+                    "customTypeNames": [],
+                    "paramDataType": "14000000140000000f000000020000001800000017000000",
+                    "paramName": [
+                      "m_SpellObject",
+                      "m_GameObject",
+                      "m_VolumeScale",
+                      "m_Delay",
+                      "m_OneShotSound",
+                      "m_FinishedEvent"
+                    ],
+                    "paramDataPos": "000000000100000000000000000000000000000000000000",
+                    "paramByteDataSize": "000000000000000000000000040000000000000000000000"
+                  }
+                },
+                {
+                  "name": "Health",
+                  "description": "",
+                  "colorIndex": "5",
+                  "position": {
+                    "serializedVersion": "2",
+                    "x": "409.98438",
+                    "y": "215.16406",
+                    "width": "100",
+                    "height": "32"
+                  },
+                  "isBreakpoint": "0",
+                  "isSequence": "0",
+                  "hideUnused": "0",
+                  "transitions": [
+                    {
+                      "fsmEvent": {
+                        "name": "FINISHED",
+                        "isSystemEvent": "1",
+                        "isGlobal": "1"
+                      },
+                      "toState": "Idle",
+                      "linkStyle": "0",
+                      "linkConstraint": "0",
+                      "linkTarget": "0",
+                      "colorIndex": "0"
+                    }
+                  ],
+                  "actionData": {
+                    "actionNames": [
+                      "HutongGames.PlayMaker.Actions.SpellStateAction",
+                      "HutongGames.PlayMaker.Actions.AudioPlayAction"
+                    ],
+                    "customNames": [
+                      "",
+                      ""
+                    ],
+                    "actionEnabled": "0101",
+                    "actionIsOpen": "0101",
+                    "actionStartIndex": "0000000001000000",
+                    "actionHashCodes": "8d4bb50386c08000",
+                    "unityObjectParams": [],
+                    "fsmGameObjectParams": [],
+                    "fsmOwnerDefaultParams": [
+                      {
+                        "ownerOption": "0",
+                        "gameObject": {
+                          "useVariable": "0",
+                          "name": "",
+                          "tooltip": "",
+                          "showInInspector": "0",
+                          "networkSync": "0",
+                          "value": {
+                            "fileID": "0"
+                          }
+                        }
+                      },
+                      {
+                        "ownerOption": "0",
+                        "gameObject": {
+                          "useVariable": "0",
+                          "name": "",
+                          "tooltip": "",
+                          "showInInspector": "0",
+                          "networkSync": "0",
+                          "value": {
+                            "fileID": "0"
+                          }
+                        }
+                      }
+                    ],
+                    "animationCurveParams": [],
+                    "functionCallParams": [],
+                    "fsmTemplateControlParams": [],
+                    "fsmEventTargetParams": [],
+                    "fsmPropertyParams": [],
+                    "layoutOptionParams": [],
+                    "fsmStringParams": [],
+                    "fsmObjectParams": [
+                      {
+                        "useVariable": "0",
+                        "name": "",
+                        "tooltip": "",
+                        "showInInspector": "0",
+                        "networkSync": "0",
+                        "typeName": "SoundDef",
+                        "value": {
+                          "fileID": "114302127217294661"
+                        }
+                      }
+                    ],
+                    "fsmVarParams": [],
+                    "fsmArrayParams": [],
+                    "fsmEnumParams": [],
+                    "fsmFloatParams": [
+                      {
+                        "useVariable": "0",
+                        "name": "",
+                        "tooltip": "",
+                        "showInInspector": "0",
+                        "networkSync": "0",
+                        "value": "1"
+                      }
+                    ],
+                    "fsmIntParams": [],
+                    "fsmBoolParams": [],
+                    "fsmVector2Params": [],
+                    "fsmVector3Params": [],
+                    "fsmColorParams": [],
+                    "fsmRectParams": [],
+                    "fsmQuaternionParams": [],
+                    "stringParams": [
+                      ""
+                    ],
+                    "byteData": "00000000",
+                    "arrayParamSizes": "",
+                    "arrayParamTypes": [],
+                    "customTypeSizes": "",
+                    "customTypeNames": [],
+                    "paramDataType": "14000000140000000f000000020000001800000017000000",
+                    "paramName": [
+                      "m_SpellObject",
+                      "m_GameObject",
+                      "m_VolumeScale",
+                      "m_Delay",
+                      "m_OneShotSound",
+                      "m_FinishedEvent"
+                    ],
+                    "paramDataPos": "000000000100000000000000000000000000000000000000",
+                    "paramByteDataSize": "000000000000000000000000040000000000000000000000"
+                  }
+                },
+                {
+                  "name": "Mana",
+                  "description": "",
+                  "colorIndex": "5",
+                  "position": {
+                    "serializedVersion": "2",
+                    "x": "411.2422",
+                    "y": "275.1328",
+                    "width": "100",
+                    "height": "32"
+                  },
+                  "isBreakpoint": "0",
+                  "isSequence": "0",
+                  "hideUnused": "0",
+                  "transitions": [
+                    {
+                      "fsmEvent": {
+                        "name": "FINISHED",
+                        "isSystemEvent": "1",
+                        "isGlobal": "1"
+                      },
+                      "toState": "Idle",
+                      "linkStyle": "0",
+                      "linkConstraint": "0",
+                      "linkTarget": "0",
+                      "colorIndex": "0"
+                    }
+                  ],
+                  "actionData": {
+                    "actionNames": [
+                      "HutongGames.PlayMaker.Actions.SpellStateAction"
+                    ],
+                    "customNames": [
+                      ""
+                    ],
+                    "actionEnabled": "01",
+                    "actionIsOpen": "01",
+                    "actionStartIndex": "00000000",
+                    "actionHashCodes": "8d4bb503",
+                    "unityObjectParams": [],
+                    "fsmGameObjectParams": [],
+                    "fsmOwnerDefaultParams": [
+                      {
+                        "ownerOption": "0",
+                        "gameObject": {
+                          "useVariable": "0",
+                          "name": "",
+                          "tooltip": "",
+                          "showInInspector": "0",
+                          "networkSync": "0",
+                          "value": {
+                            "fileID": "0"
+                          }
+                        }
+                      }
+                    ],
+                    "animationCurveParams": [],
+                    "functionCallParams": [],
+                    "fsmTemplateControlParams": [],
+                    "fsmEventTargetParams": [],
+                    "fsmPropertyParams": [],
+                    "layoutOptionParams": [],
+                    "fsmStringParams": [],
+                    "fsmObjectParams": [],
+                    "fsmVarParams": [],
+                    "fsmArrayParams": [],
+                    "fsmEnumParams": [],
+                    "fsmFloatParams": [],
+                    "fsmIntParams": [],
+                    "fsmBoolParams": [],
+                    "fsmVector2Params": [],
+                    "fsmVector3Params": [],
+                    "fsmColorParams": [],
+                    "fsmRectParams": [],
+                    "fsmQuaternionParams": [],
+                    "stringParams": [],
+                    "byteData": "",
+                    "arrayParamSizes": "",
+                    "arrayParamTypes": [],
+                    "customTypeSizes": "",
+                    "customTypeNames": [],
+                    "paramDataType": "14000000",
+                    "paramName": [
+                      "m_SpellObject"
+                    ],
+                    "paramDataPos": "00000000",
+                    "paramByteDataSize": "00000000"
+                  }
+                },
+                {
+                  "name": "Splat Type",
+                  "description": "",
+                  "colorIndex": "1",
+                  "position": {
+                    "serializedVersion": "2",
+                    "x": "233",
+                    "y": "98",
+                    "width": "106",
+                    "height": "80"
+                  },
+                  "isBreakpoint": "0",
+                  "isSequence": "1",
+                  "hideUnused": "0",
+                  "transitions": [
+                    {
+                      "fsmEvent": {
+                        "name": "costArmor",
+                        "isSystemEvent": "0",
+                        "isGlobal": "0"
+                      },
+                      "toState": "Armor",
+                      "linkStyle": "0",
+                      "linkConstraint": "0",
+                      "linkTarget": "0",
+                      "colorIndex": "0"
+                    },
+                    {
+                      "fsmEvent": {
+                        "name": "costCorpses",
+                        "isSystemEvent": "0",
+                        "isGlobal": "0"
+                      },
+                      "toState": "Corpses",
+                      "linkStyle": "0",
+                      "linkConstraint": "0",
+                      "linkTarget": "0",
+                      "colorIndex": "0"
+                    },
+                    {
+                      "fsmEvent": {
+                        "name": "costHealth",
+                        "isSystemEvent": "0",
+                        "isGlobal": "0"
+                      },
+                      "toState": "Health",
+                      "linkStyle": "0",
+                      "linkConstraint": "0",
+                      "linkTarget": "0",
+                      "colorIndex": "0"
+                    },
+                    {
+                      "fsmEvent": {
+                        "name": "costMana",
+                        "isSystemEvent": "0",
+                        "isGlobal": "0"
+                      },
+                      "toState": "Mana",
+                      "linkStyle": "0",
+                      "linkConstraint": "0",
+                      "linkTarget": "0",
+                      "colorIndex": "0"
+                    }
+                  ],
+                  "actionData": {
+                    "actionNames": [
+                      "HutongGames.PlayMaker.Actions.SpellStateAction",
+                      "HutongGames.PlayMaker.Actions.SendEventBasedOnIntAction"
+                    ],
+                    "customNames": [
+                      "",
+                      ""
+                    ],
+                    "actionEnabled": "0101",
+                    "actionIsOpen": "0101",
+                    "actionStartIndex": "0000000001000000",
+                    "actionHashCodes": "8d4bb50355867200",
+                    "unityObjectParams": [],
+                    "fsmGameObjectParams": [],
+                    "fsmOwnerDefaultParams": [
+                      {
+                        "ownerOption": "0",
+                        "gameObject": {
+                          "useVariable": "0",
+                          "name": "",
+                          "tooltip": "",
+                          "showInInspector": "0",
+                          "networkSync": "0",
+                          "value": {
+                            "fileID": "0"
+                          }
+                        }
+                      }
+                    ],
+                    "animationCurveParams": [],
+                    "functionCallParams": [],
+                    "fsmTemplateControlParams": [],
+                    "fsmEventTargetParams": [],
+                    "fsmPropertyParams": [],
+                    "layoutOptionParams": [],
+                    "fsmStringParams": [],
+                    "fsmObjectParams": [],
+                    "fsmVarParams": [],
+                    "fsmArrayParams": [],
+                    "fsmEnumParams": [],
+                    "fsmFloatParams": [],
+                    "fsmIntParams": [
+                      {
+                        "useVariable": "1",
+                        "name": "splat",
+                        "tooltip": "",
+                        "showInInspector": "0",
+                        "networkSync": "0",
+                        "value": "0"
+                      }
+                    ],
+                    "fsmBoolParams": [],
+                    "fsmVector2Params": [],
+                    "fsmVector3Params": [],
+                    "fsmColorParams": [],
+                    "fsmRectParams": [],
+                    "fsmQuaternionParams": [],
+                    "stringParams": [
+                      "costMana",
+                      "costHealth",
+                      "costArmor",
+                      "costCorpses"
+                    ],
+                    "byteData": "0000000000000000010000000100000002000000020000000300000003000000",
+                    "arrayParamSizes": "04000000",
+                    "arrayParamTypes": [
+                      "HutongGames.PlayMaker.Actions.SendEventBasedOnIntAction+ValueRangeEvent"
+                    ],
+                    "customTypeSizes": "0200000002000000020000000200000002000000020000000200000002000000",
+                    "customTypeNames": [
+                      "HutongGames.PlayMaker.Actions.SendEventBasedOnIntAction+ValueRangeEvent",
+                      "ValueRange",
+                      "HutongGames.PlayMaker.Actions.SendEventBasedOnIntAction+ValueRangeEvent",
+                      "ValueRange",
+                      "HutongGames.PlayMaker.Actions.SendEventBasedOnIntAction+ValueRangeEvent",
+                      "ValueRange",
+                      "HutongGames.PlayMaker.Actions.SendEventBasedOnIntAction+ValueRangeEvent",
+                      "ValueRange"
+                    ],
+                    "paramDataType": "140000000c000000280000002800000000000000000000001700000028000000280000000000000000000000170000002800000028000000000000000000000017000000280000002800000000000000000000001700000010000000",
+                    "paramName": [
+                      "m_SpellObject",
+                      "m_rangeEventArray",
+                      "",
+                      "m_range",
+                      "m_minValue",
+                      "m_maxValue",
+                      "m_event",
+                      "",
+                      "m_range",
+                      "m_minValue",
+                      "m_maxValue",
+                      "m_event",
+                      "",
+                      "m_range",
+                      "m_minValue",
+                      "m_maxValue",
+                      "m_event",
+                      "",
+                      "m_range",
+                      "m_minValue",
+                      "m_maxValue",
+                      "m_event",
+                      "m_Int"
+                    ],
+                    "paramDataPos": "000000000000000000000000010000000000000004000000000000000200000003000000080000000c0000000100000004000000050000001000000014000000020000000600000007000000180000001c0000000300000000000000",
+                    "paramByteDataSize": "0000000000000000000000000000000004000000040000000000000000000000000000000400000004000000000000000000000000000000040000000400000000000000000000000000000004000000040000000000000000000000"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "name": "FINISHED",
+                  "isSystemEvent": "1",
+                  "isGlobal": "1"
+                },
+                {
+                  "name": "Action",
+                  "isSystemEvent": "0",
+                  "isGlobal": "1"
+                },
+                {
+                  "name": "Birth",
+                  "isSystemEvent": "0",
+                  "isGlobal": "1"
+                },
+                {
+                  "name": "costArmor",
+                  "isSystemEvent": "0",
+                  "isGlobal": "0"
+                },
+                {
+                  "name": "costCorpses",
+                  "isSystemEvent": "0",
+                  "isGlobal": "0"
+                },
+                {
+                  "name": "costHealth",
+                  "isSystemEvent": "0",
+                  "isGlobal": "0"
+                },
+                {
+                  "name": "Idle",
+                  "isSystemEvent": "0",
+                  "isGlobal": "1"
+                },
+                {
+                  "name": "costMana",
+                  "isSystemEvent": "0",
+                  "isGlobal": "0"
+                },
+                {
+                  "name": "None",
+                  "isSystemEvent": "0",
+                  "isGlobal": "1"
+                }
+              ],
+              "globalTransitions": [
+                {
+                  "fsmEvent": {
+                    "name": "Idle",
+                    "isSystemEvent": "0",
+                    "isGlobal": "1"
+                  },
+                  "toState": "Idle",
+                  "linkStyle": "0",
+                  "linkConstraint": "0",
+                  "linkTarget": "0",
+                  "colorIndex": "0"
+                },
+                {
+                  "fsmEvent": {
+                    "name": "Action",
+                    "isSystemEvent": "0",
+                    "isGlobal": "1"
+                  },
+                  "toState": "Splat Type",
+                  "linkStyle": "0",
+                  "linkConstraint": "0",
+                  "linkTarget": "0",
+                  "colorIndex": "0"
+                }
+              ],
+              "variables": {
+                "floatVariables": [],
+                "intVariables": [
+                  {
+                    "useVariable": "1",
+                    "name": "splat",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "value": "0"
+                  }
+                ],
+                "boolVariables": [],
+                "stringVariables": [],
+                "vector2Variables": [],
+                "vector3Variables": [],
+                "colorVariables": [],
+                "rectVariables": [],
+                "quaternionVariables": [],
+                "gameObjectVariables": [],
+                "objectVariables": [],
+                "materialVariables": [],
+                "textureVariables": [],
+                "arrayVariables": [],
+                "enumVariables": [],
+                "categories": [
+                  ""
+                ],
+                "variableCategoryIDs": "00000000"
+              },
+              "description": "",
+              "docUrl": "",
+              "showStateLabel": "0",
+              "maxLoopCount": "0",
+              "watermark": "",
+              "password": "",
+              "locked": "0",
+              "manualUpdate": "0",
+              "outVariableIndices": "",
+              "keepDelayedEventsOnStateExit": "0",
+              "preprocessed": "0",
+              "ExposedEvents": [],
+              "OutputEvents": [],
+              "RestartOnEnable": "1",
+              "ResetVariablesOnEnable": "0",
+              "EnableDebugFlow": "0",
+              "EnableBreakpoints": "1",
+              "editorFlags": "225",
+              "activeStateName": "",
+              "mouseEvents": "0",
+              "handleLevelLoaded": "0",
+              "handleTriggerEnter2D": "0",
+              "handleTriggerExit2D": "0",
+              "handleTriggerStay2D": "0",
+              "handleCollisionEnter2D": "0",
+              "handleCollisionExit2D": "0",
+              "handleCollisionStay2D": "0",
+              "handleTriggerEnter": "0",
+              "handleTriggerExit": "0",
+              "handleTriggerStay": "0",
+              "handleCollisionEnter": "0",
+              "handleCollisionExit": "0",
+              "handleCollisionStay": "0",
+              "handleParticleCollision": "0",
+              "handleControllerColliderHit": "0",
+              "handleJointBreak": "0",
+              "handleJointBreak2D": "0",
+              "handleOnGUI": "0",
+              "handleFixedUpdate": "0",
+              "handleLateUpdate": "0",
+              "handleApplicationEvents": "0",
+              "handleUiEvents": "0",
+              "handleLegacyNetworking": "0",
+              "handleAnimatorMove": "0",
+              "handleAnimatorIK": "0"
+            },
+            "fsmTemplate": {
+              "fileID": "0"
+            },
+            "eventHandlerComponentsAdded": "0"
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SoundDef.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1724804207875695"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "550cdba90b33df16c70ae79e174db442",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "m_AudioClip": "Armor_Splat_Damage.wav:4f353f9c70f72fb42b36580afcf66b94",
+            "m_Category": "1",
+            "m_RandomClips": [],
+            "m_RandomPitchMin": "1",
+            "m_RandomPitchMax": "1",
+            "m_RandomVolumeMin": "0.75",
+            "m_RandomVolumeMax": "0.75",
+            "m_IgnoreDucking": "0",
+            "m_persistPastGameEnd": "0",
+            "m_InstanceLimited": "0",
+            "m_InstanceLimitedDuration": "0",
+            "m_InstanceLimitMaximum": "1",
+            "m_LimitMaxOutOption": "0"
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SoundDef.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1618682377417806"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "550cdba90b33df16c70ae79e174db442",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "m_AudioClip": "NullSilence.wav:649419aaac7365742941ded94a0ef538",
+            "m_Category": "1",
+            "m_RandomClips": [],
+            "m_RandomPitchMin": "1",
+            "m_RandomPitchMax": "1",
+            "m_RandomVolumeMin": "1",
+            "m_RandomVolumeMax": "1",
+            "m_IgnoreDucking": "0",
+            "m_persistPastGameEnd": "0",
+            "m_InstanceLimited": "0",
+            "m_InstanceLimitedDuration": "0",
+            "m_InstanceLimitMaximum": "1",
+            "m_LimitMaxOutOption": "0"
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SoundDef.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1703437598541787"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "550cdba90b33df16c70ae79e174db442",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "m_AudioClip": "Blood_Splat_Damage.wav:4dbf1353322e92443997499cf169c06e",
+            "m_Category": "1",
+            "m_RandomClips": [],
+            "m_RandomPitchMin": "1",
+            "m_RandomPitchMax": "1",
+            "m_RandomVolumeMin": "0.75",
+            "m_RandomVolumeMax": "0.75",
+            "m_IgnoreDucking": "0",
+            "m_persistPastGameEnd": "0",
+            "m_InstanceLimited": "0",
+            "m_InstanceLimitedDuration": "0",
+            "m_InstanceLimitMaximum": "1",
+            "m_LimitMaxOutOption": "0"
+          }
+        },
+        {
+          "sourceScript": "Scripts/Blizzard.T5.UberText.Runtime/UberText.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1099118695303065"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "44bf9868ee9fa88f6602bb1fbc1f3af0",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "m_Text": "-1",
+            "m_GameStringLookup": "0",
+            "m_UseEditorText": "0",
+            "m_Width": "1",
+            "m_Height": "1",
+            "m_LineSpacing": "1",
+            "m_Font": {
+              "fileID": "12800000",
+              "guid": "d2ff47d496f734641a53674a55752dc4",
+              "type": "3"
+            },
+            "m_FontSize": "70",
+            "m_MinFontSize": "10",
+            "m_CharacterSize": "7.79",
+            "m_MinCharacterSize": "1",
+            "m_RichText": "1",
+            "m_TextColor": {
+              "r": "1",
+              "g": "1",
+              "b": "1",
+              "a": "1"
+            },
+            "m_BoldSize": "1",
+            "m_WordWrap": "0",
+            "m_ForceWrapLargeWords": "0",
+            "m_IndentBulletPoints": "0",
+            "m_ResizeToFit": "1",
+            "m_ResizeToFitAndGrow": "0",
+            "m_ResizeToGrowStep": "0.05",
+            "m_Underwear": "0",
+            "m_UnderwearFlip": "0",
+            "m_UnderwearWidth": "0.2",
+            "m_UnderwearHeight": "0.2",
+            "m_Alignment": "1",
+            "m_Anchor": "1",
+            "m_RenderToTexture": "0",
+            "m_RenderOnObject": {
+              "fileID": "0"
+            },
+            "m_Resolution": "256",
+            "m_Outline": "1",
+            "m_OutlineSize": "3.09",
+            "m_OutlineColor": {
+              "r": "0",
+              "g": "0",
+              "b": "0",
+              "a": "1"
+            },
+            "m_AntiAlias": "0",
+            "m_AntiAliasAmount": "1.019",
+            "m_AntiAliasEdge": "0.5",
+            "m_Shadow": "0",
+            "m_ShadowOffset": "1",
+            "m_ShadowDepthOffset": "0",
+            "m_ShadowColor": {
+              "r": "0.1",
+              "g": "0.1",
+              "b": "0.1",
+              "a": "0.333"
+            },
+            "m_ShadowBlur": "1.5",
+            "m_ShadowRenderQueueOffset": "-1",
+            "m_RenderQueue": "1",
+            "m_AmbientLightBlend": "0",
+            "m_AdditionalMaterials": [],
+            "m_GradientUpperColor": {
+              "r": "1",
+              "g": "1",
+              "b": "1",
+              "a": "1"
+            },
+            "m_GradientLowerColor": {
+              "r": "1",
+              "g": "1",
+              "b": "1",
+              "a": "1"
+            },
+            "m_Cache": "0",
+            "m_LocalizedSettings": {
+              "m_LocaleAdjustments": []
+            }
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1243736805655561"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "0",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1061268324235159"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "0",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1587765826080250"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "0",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1709867586078768"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "0",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1044625135789424"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "0",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        },
+        {
+          "sourceScript": "Scripts/Assembly-CSharp/SetRenderQue.cs",
+          "sourceSettings": {
+            "m_ObjectHideFlags": "0",
+            "m_CorrespondingSourceObject": {
+              "fileID": "0"
+            },
+            "m_PrefabInstance": {
+              "fileID": "0"
+            },
+            "m_PrefabAsset": {
+              "fileID": "0"
+            },
+            "m_GameObject": {
+              "fileID": "1589667821646929"
+            },
+            "m_Enabled": "1",
+            "m_EditorHideFlags": "0",
+            "m_Script": {
+              "fileID": "11500000",
+              "guid": "017e1076c3e0d8a0cdc41f073febcd74",
+              "type": "3"
+            },
+            "m_Name": "",
+            "m_EditorClassIdentifier": "",
+            "queue": "0",
+            "includeChildren": "0",
+            "queues": ""
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Original gameplay scripts/prefabs/animation events are not imported.",
+    "Original Hero/Unlit/Unlit_TransparentColor shader body is absent.",
+    "Armor/health/corpse splats describe alternate card costs, not ordinary armor absorption.",
+    "No ordinary-hit splat audio is evidenced; alternate-cost audio remains source evidence only."
+  ]
+}

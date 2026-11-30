@@ -28212,7 +28212,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ead0e931f3f38a6ab83476cf000a9471, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeTurnTimerPresentation
   match: {fileID: 5493842290916087515}
   library: {fileID: 11400000, guid: aeef4f710db45ddeaa33a9ea68869927, type: 2}
@@ -63221,6 +63221,8 @@ GameObject:
   - component: {fileID: 8891225264576291120}
   - component: {fileID: 8891225264576291121}
   - component: {fileID: 8891225264576291122}
+  - component: {fileID: 8891225264576291124}
+  - component: {fileID: 8891225264576291123}
   m_Layer: 0
   m_Name: EffectTester
   m_TagString: Untagged
@@ -63270,6 +63272,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0eab61cbc1dc32c4bb7b1d2f27f08c00, type: 2}
   copiesPerCard: 2
   coinCard: {fileID: 11400000, guid: 792b9831fe9f90665a9914ab6ceba2a2, type: 2}
+  startingPlayer: 0
   manualControlMode: 0
   handDisplay: {fileID: 1075946670}
   opponentHandDisplay: {fileID: 643822025}
@@ -63476,6 +63479,7 @@ MonoBehaviour:
   font: {fileID: 11400000, guid: c42147160577ef84f8f4e095ea8ba2a2, type: 2}
   numberMaterial: {fileID: 2100000, guid: 340f543f23dc7a0829fabf8232548fba, type: 2}
   compositeMaterial: {fileID: 2100000, guid: 3bf0224536b18cf25bf55d2d13d5f33b, type: 2}
+  originalDamageSplats: {fileID: 8891225264576291123}
   fireSound: {fileID: 8300000, guid: e10462c57129a476ebb030044b18fe3a, type: 3}
   arcaneSound: {fileID: 8300000, guid: b7bdb0a191bdf858c987be2e3e90fd8b, type: 3}
   frostSound: {fileID: 8300000, guid: 08dcb4cf30697e70bb3237eb785b3aef, type: 3}
@@ -63497,6 +63501,8 @@ MonoBehaviour:
   overlay: {fileID: 478671318}
   originalSpells: {fileID: 8891225264576291121}
   originalAttacks: {fileID: 8891225264576291122}
+  originalAttackImpacts: {fileID: 8891225264576291124}
+  originalDamageSplats: {fileID: 8891225264576291123}
   fire: {fileID: 21300000, guid: 768c50f854691400299bfc0df3f1a0bf, type: 3}
   frost: {fileID: 21300000, guid: 0f3a81c172426425e9ce6820a0fc37c3, type: 3}
   arcane: {fileID: 21300000, guid: a801a6fa29382579791392933a930c9c, type: 3}
@@ -63535,9 +63541,38 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 91295bd4b2e88c747b9cc51172d91438, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeAttackPresentation
   library: {fileID: 11400000, guid: 5cbbb1cbb8b5ca2a0a9bbc9c870e109f, type: 2}
+--- !u!114 &8891225264576291123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059876971311781917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f71216649a81999f6972ce315032f098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeDamageSplatPresentation
+  library: {fileID: 11400000, guid: a27897e82161d062ba2978503a3140e8, type: 2}
+  overlay: {fileID: 478671318}
+  boardCamera: {fileID: 690642880}
+--- !u!114 &8891225264576291124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059876971311781917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d6da4781d1a1f82299192fe58be46ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeAttackImpacts
+  library: {fileID: 11400000, guid: 6b53d71eefd421fe0a07b71ce094ef64, type: 2}
+  boardRoot: {fileID: 191192530}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

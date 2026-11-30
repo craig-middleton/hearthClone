@@ -1,0 +1,643 @@
+{
+  "entries": [
+    {
+      "tier": "small",
+      "minimumAttack": 0,
+      "maximumAttack": 2,
+      "sourcePrefab": "Assets/_Project/Art/NativeAttacks/Source/ReuseFX_Ally_Attack_Impact_Small_PREFAB.prefab",
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/ReuseFX_Ally_Attack_Impact_Small_PREFAB.prefab",
+      "sourceSha256": "46010eedfd0885f7bb9026c5223fb0bdb04099d0f3616d2d457b18e1ff051ac0",
+      "particles": [
+        {
+          "path": "FX_Debris2_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris2_new/FX_Sparks1_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris2_new/FX_Flare1_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris2_new/FX_HitSpike1_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris2_new/FX_Sparks2_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris2_new/FX_wavedirectoinal1_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        }
+      ],
+      "curves": [],
+      "events": [
+        {
+          "path": "FX_Debris2_new",
+          "time": 0.0,
+          "children": true,
+          "sourceEvent": "PlayNewParticles3andChilds"
+        }
+      ],
+      "sounds": [
+        {
+          "path": "DEATH_STATE/Impact sound",
+          "delay": 0.0,
+          "clipPaths": [
+            "Assets/_Project/Art/NativeAttacks/FX_Minion_AttackImpact.wav"
+          ],
+          "weights": [
+            1.0
+          ],
+          "pitchMin": 0.9,
+          "pitchMax": 1.1,
+          "volumeMin": 1.0,
+          "volumeMax": 1.0,
+          "baseVolume": 1.0,
+          "priority": 128,
+          "spatialBlend": 0.0,
+          "pan": 0.0,
+          "doppler": 1.0,
+          "minDistance": 100.0,
+          "maxDistance": 500.0,
+          "rolloff": 1,
+          "scenarioAlternativesOmitted": false
+        }
+      ],
+      "omissions": [
+        {
+          "event": "StartShake",
+          "time": 0.016666668,
+          "reason": "original camera/minion shake implementation not reconstructed; no replacement motion"
+        }
+      ],
+      "lifetime": 7.016667
+    },
+    {
+      "tier": "medium",
+      "minimumAttack": 3,
+      "maximumAttack": 5,
+      "sourcePrefab": "Assets/_Project/Art/NativeAttacks/Source/FX_Ally_Attack_Impact_PREFAB.prefab",
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/FX_Ally_Attack_Impact_PREFAB.prefab",
+      "sourceSha256": "76dfb799714e0251a72ca0e68054dd744e3545c5008b5b701f86c84209c9a9ed",
+      "particles": [
+        {
+          "path": "FX_Debris1_new",
+          "playOnAwake": true,
+          "simulationSpeed": 1.0
+        },
+        {
+          "path": "FX_Debris1_new/FX_Sparks1_new",
+          "playOnAwake": true,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_Debris2_new",
+          "playOnAwake": true,
+          "simulationSpeed": 1.0
+        },
+        {
+          "path": "FX_Debris1_new/FX_Flare1_new",
+          "playOnAwake": true,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_HitSpike1_new",
+          "playOnAwake": true,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_Sparks2_new",
+          "playOnAwake": true,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_wavedirectoinal1_new",
+          "playOnAwake": true,
+          "simulationSpeed": 1.5
+        }
+      ],
+      "curves": [
+        {
+          "path": "Decal_Splat1_Quad",
+          "property": "_Color.a",
+          "clip": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_WorldImpact_Decal.anim",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 1.0,
+              "inSlope": 0.0,
+              "outSlope": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334,
+              "weightedMode": 0
+            },
+            {
+              "time": 5.0,
+              "value": 1.0,
+              "inSlope": 0.0,
+              "outSlope": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334,
+              "weightedMode": 0
+            },
+            {
+              "time": 6.0,
+              "value": 0.0,
+              "inSlope": -1.0,
+              "outSlope": -1.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334,
+              "weightedMode": 0
+            }
+          ]
+        }
+      ],
+      "events": [],
+      "sounds": [
+        {
+          "path": "DEATH_STATE/Crowd react sound",
+          "delay": 0.1,
+          "clipPaths": [
+            "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_quite_positive_1.wav",
+            "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_quite_positive_2.wav",
+            "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_quite_positive_3.wav",
+            "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_quite_positive_4.wav",
+            "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_quite_positive_5.wav"
+          ],
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pitchMin": 0.9,
+          "pitchMax": 1.1,
+          "volumeMin": 0.8,
+          "volumeMax": 0.8,
+          "baseVolume": 1.0,
+          "priority": 128,
+          "spatialBlend": 0.0,
+          "pan": 0.0,
+          "doppler": 1.0,
+          "minDistance": 1.0,
+          "maxDistance": 500.0,
+          "rolloff": 0,
+          "scenarioAlternativesOmitted": true
+        },
+        {
+          "path": "DEATH_STATE/Impact sound",
+          "delay": 0.0,
+          "clipPaths": [
+            "Assets/_Project/Art/NativeAttacks/FX_Minion_AttackImpact.wav"
+          ],
+          "weights": [
+            1.0
+          ],
+          "pitchMin": 0.9,
+          "pitchMax": 1.1,
+          "volumeMin": 1.0,
+          "volumeMax": 1.0,
+          "baseVolume": 1.0,
+          "priority": 128,
+          "spatialBlend": 0.0,
+          "pan": 0.0,
+          "doppler": 1.0,
+          "minDistance": 100.0,
+          "maxDistance": 500.0,
+          "rolloff": 1,
+          "scenarioAlternativesOmitted": false
+        }
+      ],
+      "omissions": [
+        {
+          "event": "StartShake",
+          "time": 0.016666668,
+          "reason": "original camera/minion shake implementation not reconstructed; no replacement motion"
+        },
+        {
+          "clip": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_DEATH_Flare1.anim",
+          "reason": "source null GameObject, target enum 0; source Play returns without playback"
+        },
+        {
+          "clip": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_DEATH_HitSpike1.anim",
+          "reason": "source null GameObject, target enum 0; source Play returns without playback"
+        },
+        {
+          "clip": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_DEATH_Flare1.anim",
+          "reason": "source null GameObject, target enum 0; source Play returns without playback"
+        },
+        {
+          "clip": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_DEATH_Flare1.anim",
+          "reason": "source null GameObject, target enum 0; source Play returns without playback"
+        },
+        {
+          "clip": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_DEATH_Flare1.anim",
+          "reason": "source null GameObject, target enum 0; source Play returns without playback"
+        },
+        {
+          "clip": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_DEATH_Flare1.anim",
+          "reason": "source null GameObject, target enum 0; source Play returns without playback"
+        },
+        {
+          "clip": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_DEATH_Flare1.anim",
+          "reason": "source null GameObject, target enum 0; source Play returns without playback"
+        }
+      ],
+      "lifetime": 7.016667
+    },
+    {
+      "tier": "mega",
+      "minimumAttack": 8,
+      "maximumAttack": 9999,
+      "sourcePrefab": "Assets/_Project/Art/NativeAttacks/Source/FX_Ally_Attack_Impact_Mega_PREFAB.prefab",
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/FX_Ally_Attack_Impact_Mega_PREFAB.prefab",
+      "sourceSha256": "670f1ca0da90f8ef60b5ae831621ff2459157a8c7d2e7829d81243be12fba8f0",
+      "particles": [
+        {
+          "path": "FX_Debris1_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_DustWave1_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_wavedirectoinal1_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_Sparks2_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_ShockwaveRing_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_HitSpike1_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_Flare1_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_Debris2_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_ShockwaveRing2_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        },
+        {
+          "path": "FX_Debris1_new/FX_Sparks1_new",
+          "playOnAwake": false,
+          "simulationSpeed": 1.5
+        }
+      ],
+      "curves": [
+        {
+          "path": "Decal_Splat1_Quad",
+          "property": "_Color.a",
+          "clip": "Assets/_Project/Art/NativeAttacks/Source/AllyAttack_WorldImpact_Decal.anim",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 1.0,
+              "inSlope": 0.0,
+              "outSlope": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334,
+              "weightedMode": 0
+            },
+            {
+              "time": 5.0,
+              "value": 1.0,
+              "inSlope": 0.0,
+              "outSlope": 0.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334,
+              "weightedMode": 0
+            },
+            {
+              "time": 6.0,
+              "value": 0.0,
+              "inSlope": -1.0,
+              "outSlope": -1.0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334,
+              "weightedMode": 0
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "path": "FX_Debris1_new",
+          "time": 0.0,
+          "children": true,
+          "sourceEvent": "PlayNewParticles3andChilds"
+        }
+      ],
+      "sounds": [
+        {
+          "path": "DEATH_STATE/Crowd react sound",
+          "delay": 0.1,
+          "clipPaths": [
+            "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_very_positive_1.wav",
+            "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_very_positive_2.wav",
+            "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_very_positive_3.wav",
+            "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_very_positive_4.wav",
+            "Assets/_Project/Art/NativeAttacks/tavern_crowd_play_reaction_very_positive_5.wav"
+          ],
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pitchMin": 0.8,
+          "pitchMax": 1.1,
+          "volumeMin": 0.8,
+          "volumeMax": 0.8,
+          "baseVolume": 1.0,
+          "priority": 128,
+          "spatialBlend": 0.0,
+          "pan": 0.0,
+          "doppler": 1.0,
+          "minDistance": 1.0,
+          "maxDistance": 500.0,
+          "rolloff": 0,
+          "scenarioAlternativesOmitted": true
+        },
+        {
+          "path": "DEATH_STATE/Impact sound",
+          "delay": 0.0,
+          "clipPaths": [
+            "Assets/_Project/Art/NativeAttacks/FX_Minion_AttackImpactLarge.wav"
+          ],
+          "weights": [
+            1.0
+          ],
+          "pitchMin": 0.9,
+          "pitchMax": 1.1,
+          "volumeMin": 1.0,
+          "volumeMax": 1.0,
+          "baseVolume": 1.0,
+          "priority": 128,
+          "spatialBlend": 0.0,
+          "pan": 0.0,
+          "doppler": 1.0,
+          "minDistance": 100.0,
+          "maxDistance": 500.0,
+          "rolloff": 1,
+          "scenarioAlternativesOmitted": false
+        }
+      ],
+      "omissions": [
+        {
+          "event": "StartShake",
+          "time": 0.016666668,
+          "reason": "original camera/minion shake implementation not reconstructed; no replacement motion"
+        },
+        {
+          "event": "ShakeAllMinionsRandomLarge",
+          "time": 0.016666668,
+          "reason": "original camera/minion shake implementation not reconstructed; no replacement motion"
+        }
+      ],
+      "lifetime": 7.016667
+    }
+  ],
+  "materials": [
+    {
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_ManaMotes1.mat",
+      "shaderName": "Hero/Particle/Particle Additive + 1",
+      "activeProperties": [
+        "_Color",
+        "_ColorMul",
+        "_GlowAddMul",
+        "_GlowColor",
+        "_GlowIntensity",
+        "_LightingBlend",
+        "_MainTex"
+      ]
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_Debris2.mat",
+      "shaderName": "Hero/Particle/Particles_Transparent",
+      "activeProperties": [
+        "_Alpha",
+        "_AlphaDstBlend",
+        "_AlphaSrcBlend",
+        "_Color",
+        "_GlowAddMul",
+        "_GlowColor",
+        "_GlowIntensity",
+        "_Intensity",
+        "_LightingBlend",
+        "_MainTex",
+        "_RgbDstBlend",
+        "_RgbSrcBlend",
+        "_TintColor"
+      ]
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_RedSplat1.mat",
+      "shaderName": "Universal Render Pipeline/Particles/Simple Lit",
+      "activeProperties": [
+        "_AlphaClip",
+        "_AlphaToMask",
+        "_BaseColor",
+        "_BaseColorAddSubDiff",
+        "_BaseMap",
+        "_Blend",
+        "_BlendOp",
+        "_BumpMap",
+        "_BumpScale",
+        "_CameraFadeParams",
+        "_CameraFadingEnabled",
+        "_CameraFarFadeDistance",
+        "_CameraNearFadeDistance",
+        "_Color",
+        "_ColorMode",
+        "_Cull",
+        "_Cutoff",
+        "_DistortionBlend",
+        "_DistortionEnabled",
+        "_DistortionStrength",
+        "_DistortionStrengthScaled",
+        "_DstBlend",
+        "_DstBlendAlpha",
+        "_EmissionColor",
+        "_EmissionMap",
+        "_FlipbookBlending",
+        "_FlipbookMode",
+        "_Glossiness",
+        "_Mode",
+        "_QueueOffset",
+        "_ReceiveShadows",
+        "_Smoothness",
+        "_SmoothnessSource",
+        "_SoftParticleFadeParams",
+        "_SoftParticlesEnabled",
+        "_SoftParticlesFarFadeDistance",
+        "_SoftParticlesNearFadeDistance",
+        "_SpecColor",
+        "_SpecGlossMap",
+        "_SpecularHighlights",
+        "_SrcBlend",
+        "_SrcBlendAlpha",
+        "_Surface",
+        "_ZWrite"
+      ]
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_SpikeHit2.mat",
+      "shaderName": "Hero/Particle/Particles_Transparent",
+      "activeProperties": [
+        "_Alpha",
+        "_AlphaDstBlend",
+        "_AlphaSrcBlend",
+        "_Color",
+        "_GlowAddMul",
+        "_GlowColor",
+        "_GlowIntensity",
+        "_Intensity",
+        "_LightingBlend",
+        "_MainTex",
+        "_RgbDstBlend",
+        "_RgbSrcBlend",
+        "_TintColor"
+      ]
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_FlareTP_A.mat",
+      "shaderName": "Hero/Particle/Particle Additive + 1",
+      "activeProperties": [
+        "_Color",
+        "_ColorMul",
+        "_GlowAddMul",
+        "_GlowColor",
+        "_GlowIntensity",
+        "_LightingBlend",
+        "_MainTex"
+      ]
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_Debris02.mat",
+      "shaderName": "Hero/Particle/Particles_Transparent",
+      "activeProperties": [
+        "_Alpha",
+        "_AlphaDstBlend",
+        "_AlphaSrcBlend",
+        "_Color",
+        "_GlowAddMul",
+        "_GlowColor",
+        "_GlowIntensity",
+        "_Intensity",
+        "_LightingBlend",
+        "_MainTex",
+        "_RgbDstBlend",
+        "_RgbSrcBlend",
+        "_TintColor"
+      ]
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/Decal_Splat1.mat",
+      "shaderName": "Hero/Unlit/Unlit_Cutout",
+      "activeProperties": [
+        "_Color",
+        "_Cutoff",
+        "_LightingBlend",
+        "_MainTex",
+        "_offsetU",
+        "_offsetV"
+      ]
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_DustA.mat",
+      "shaderName": "Hero/Particle/Particles_Transparent",
+      "activeProperties": [
+        "_Alpha",
+        "_AlphaDstBlend",
+        "_AlphaSrcBlend",
+        "_Color",
+        "_GlowAddMul",
+        "_GlowColor",
+        "_GlowIntensity",
+        "_Intensity",
+        "_LightingBlend",
+        "_MainTex",
+        "_RgbDstBlend",
+        "_RgbSrcBlend",
+        "_TintColor"
+      ]
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/GenFX_ShockwaveFire2.mat",
+      "shaderName": "Hero/Additive/Additive",
+      "activeProperties": [
+        "_Color",
+        "_GlowAddMul",
+        "_GlowColor",
+        "_GlowIntensity",
+        "_LightingBlend",
+        "_MainTex",
+        "_TintColor"
+      ]
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeAttacks/Source/FX_ShockwaveFire1b.mat",
+      "shaderName": "Hero/Additive/Additive",
+      "activeProperties": [
+        "_Color",
+        "_GlowAddMul",
+        "_GlowColor",
+        "_GlowIntensity",
+        "_LightingBlend",
+        "_MainTex",
+        "_TintColor"
+      ]
+    }
+  ],
+  "missingTiers": [
+    {
+      "tier": "large",
+      "minimumAttack": 6,
+      "maximumAttack": 7,
+      "sourceHandle": "FX_Ally_Attack_Impact_Large_PREFAB.prefab:9de87064a0d9231479ec94c43c218741",
+      "reason": "Source prefab absent from this export; no substitute imported"
+    }
+  ],
+  "tierInput": "AttackSpellController.DetermineImpactSpellPrefab: source.GetEntity().GetATK(), not damage after armor/shield or retaliation",
+  "placement": "ActivateImpactEffects: target Card world position; Quaternion.LookRotation(sourceToTarget)",
+  "compatibility": [
+    "Only source data channels are evaluated; original scripts/events are never executed.",
+    "Source event/key times are retained despite exporter m_StopTime=1 on clips containing later keys/events.",
+    "Existing Fireball Source Surface / URP shader bindings; original glow, lighting, soft particles, camera/minion shake and sound mixer ducking are incomplete.",
+    "Scenario-specific crowd alternatives are not imported or selected; base SoundDef list is used.",
+    "Missing large 6-7 tier is deliberately not replaced by another tier."
+  ]
+}

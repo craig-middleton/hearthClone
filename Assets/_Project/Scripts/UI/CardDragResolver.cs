@@ -43,6 +43,14 @@ namespace HearthstoneClone.UI
         // guards against a future change accidentally introducing one.
         private bool dragInProgress = false;
         private CardView activeDragView;
+        private TargetingRibbon targeting;
+        public void BindTargeting(TargetingRibbon ribbon){targeting=ribbon;}
+        void StopTargeting()
+        {
+            if(activeDragView!=null)activeDragView.DragMoved-=UpdateTargetingPointer;
+            targeting?.HideOwned(this);
+        }
+        void UpdateTargetingPointer(PointerEventData pointer)=>targeting?.SetPointer(this,pointer.position);
 
         public bool DragInProgress => dragInProgress;
 
@@ -79,10 +87,22 @@ namespace HearthstoneClone.UI
         {
             activeDragView = cardView;
             dragInProgress = true;
+            if(targeting!=null&&card?.Data!=null&&card.Data.cardType==CardType.Spell&&CardTargeting.RequiresChosenTarget(card.Data))
+            {
+                cardView.DragMoved+=UpdateTargetingPointer;
+                var actor=turnManager.CurrentPlayer;
+                targeting.ShowOwned(this,()=>activeDragView!=null?
+                    (activeDragView.GetComponentInParent<HandFanLayout>()?.transform??activeDragView.transform):null,
+                    target=>actor.CurrentMana>=card.Data.manaCost&&actor.Health>0&&board.GetOpponent(actor).Health>0&&
+                        (actor==playerOne?playerOneHand:playerTwoHand).Hand.Contains(card)&&
+                        CardTargeting.TryResolveTarget(card.Data,actor,board,target,out _),
+                    ()=>dragInProgress&&activeDragView!=null&&!isGameOver()&&isMulliganComplete()&&turnManager.CurrentPlayer==actor);
+            }
         }
 
         public void CancelDrag()
         {
+            StopTargeting();
             activeDragView?.CancelDrag();
             activeDragView = null;
             dragInProgress = false;
@@ -103,6 +123,7 @@ namespace HearthstoneClone.UI
 
         public void OnCardDragEnd(CardInstance card, CardView cardView, PointerEventData eventData)
         {
+            StopTargeting();
             dragInProgress = false;
             activeDragView = null;
 
@@ -113,6 +134,7 @@ namespace HearthstoneClone.UI
 
         public void OnOpponentCardDragEnd(CardInstance card, CardView cardView, PointerEventData eventData)
         {
+            StopTargeting();
             dragInProgress = false;
             activeDragView = null;
 

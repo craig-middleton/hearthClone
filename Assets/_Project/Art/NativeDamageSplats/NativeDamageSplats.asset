@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16fb8869c6614ff13b726abd117f1c59, type: 3}
+  m_Name: NativeDamageSplats
+  m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeDamageSplatLibrary
+  minion:
+    source: AssetBundles/essential_base_global-prefab-0.unity3d/Card_Play_Ally_DamageSplat.prefab
+    standard:
+      source: BloodSplat_mesh
+      points:
+      - {x: -0.929243, y: -2.203222e-16, z: -1.2692429}
+      - {x: -0.92924285, y: 2.203222e-16, z: 0.71524304}
+      - {x: 1.055243, y: 2.203222e-16, z: 0.7152429}
+      - {x: 1.0552429, y: -2.203222e-16, z: -1.2692431}
+      uv:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      - {x: 1, y: 1}
+      - {x: 1, y: 0}
+      triangles: 000000000100000002000000000000000200000003000000i
+      texture: {fileID: 2800000, guid: 63fdba56ea3e50d40bc6b2ffe14ccb9d, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    heal:
+      source: HealSplat_mesh
+      points:
+      - {x: -0.879243, y: -2.203222e-16, z: -1.181243}
+      - {x: -0.87924284, y: 2.203222e-16, z: 0.8032431}
+      - {x: 1.105243, y: 2.203222e-16, z: 0.8032429}
+      - {x: 1.1052428, y: -2.203222e-16, z: -1.1812431}
+      uv:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      - {x: 1, y: 1}
+      - {x: 1, y: 0}
+      triangles: 000000000100000002000000000000000200000003000000i
+      texture: {fileID: 2800000, guid: da1cc5bdb82d50f43bd4d80346162a4b, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    rootTransform:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: -0.076654285
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0.36
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0.26
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    textTransform:
+      e00: 0.99356467
+      e01: -0.26002634
+      e02: 0
+      e03: 0.06508564
+      e10: 0
+      e11: 0
+      e12: -1.0270268
+      e13: 0.015753329
+      e20: 0.26002634
+      e21: 0.9935647
+      e22: 0
+      e23: -0.18139337
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    fontSize: 70
+    characterSize: 7.79
+    minimumCharacterSize: 1
+    width: 1
+    height: 1
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+  hero:
+    source: AssetBundles/essential_base_global-prefab-0.unity3d/Card_Play_Hero_DamageSplat.prefab
+    standard:
+      source: BloodSplat_mesh
+      points:
+      - {x: -0.9292429, y: -0.06, z: -1.1352427}
+      - {x: -0.92924273, y: -0.06, z: 0.84924287}
+      - {x: 1.0552429, y: -0.06, z: 0.8492427}
+      - {x: 1.0552427, y: -0.06, z: -1.1352429}
+      uv:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      - {x: 1, y: 1}
+      - {x: 1, y: 0}
+      triangles: 000000000100000002000000000000000200000003000000i
+      texture: {fileID: 2800000, guid: 63fdba56ea3e50d40bc6b2ffe14ccb9d, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    heal:
+      source: HealSplat_mesh
+      points:
+      - {x: -0.9212429, y: -0.06, z: -1.0472426}
+      - {x: -0.9212427, y: -0.06, z: 0.9372429}
+      - {x: 1.0632429, y: -0.06, z: 0.93724275}
+      - {x: 1.0632427, y: -0.06, z: -1.0472429}
+      uv:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      - {x: 1, y: 1}
+      - {x: 1, y: 0}
+      triangles: 000000000100000002000000000000000200000003000000i
+      texture: {fileID: 2800000, guid: da1cc5bdb82d50f43bd4d80346162a4b, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    rootTransform:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: -0.11199316
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0.27198243
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0.050059535
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    textTransform:
+      e00: 0.9935644
+      e01: -0.26002625
+      e02: 0
+      e03: 0.06278367
+      e10: 0
+      e11: 0
+      e12: -1.0270268
+      e13: 0.029873874
+      e20: 0.26002628
+      e21: 0.99356437
+      e22: 0
+      e23: -0.034067463
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    fontSize: 70
+    characterSize: 7.79
+    minimumCharacterSize: 1
+    width: 1
+    height: 1
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+  font: {fileID: 11400000, guid: 7fbc785bb318c84b0baa82c3df8cc9f2, type: 2}
+  textMaterial: {fileID: 2100000, guid: 969b8467a0bfa2dd4b264d5724fc7ad6, type: 2}
+  scaleDuration: 1
+  fadeDelay: 2
+  fadeDuration: 1
+  cleanupDelay: 1.1

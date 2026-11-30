@@ -229,7 +229,11 @@ namespace HearthstoneClone.UI
             if(opponent){gameManager.TryUseHeroPower(owner,new Target(owner));return;}
             if(targetingRibbon==null){gameManager.OnHeroPowerClicked();return;}
             if(powerPending){CancelPendingInput();return;}
-            combatInputController.ClearSelection();powerPending=true;targetingRibbon.Show(heroPowerButton.transform);RefreshBoardDisplay();
+            combatInputController.ClearSelection();powerPending=true;
+            targetingRibbon.ShowOwned(this,()=>heroPowerButton!=null?heroPowerButton.transform:null,
+                target=>gameManager.CanUseHeroPower(playerOne)&&HeroPower.IsValidTarget(HeroPowerKind.Fireblast,target,board),
+                ()=>powerPending&&gameManager.CanUseHeroPower(playerOne));
+            RefreshBoardDisplay();
         }
         private void OnFaceTarget(Player owner)
         {if(powerPending){if(gameManager.TryUseHeroPower(playerOne,new Target(owner)))CancelPendingInput();return;}combatInputController.OnFaceClicked(owner);}
@@ -360,6 +364,10 @@ namespace HearthstoneClone.UI
                 faceView, opponentFaceView, spellAnimationSequencer,
                 () => gameManager.GameOver||InputBlocked, () => mulliganController.MulliganComplete, () => manualControlMode,
                 () => gameManager.AfterGameAction());
+
+            combatInputController.BindTargeting(targetingRibbon,
+                minion=>boardDisplay.GetViewTransform(minion)??opponentBoardDisplay.GetViewTransform(minion));
+            cardDragResolver.BindTargeting(targetingRibbon);
 
             gameManager = new GameManager(
                 board, turnManager, playerOne, playerTwo,

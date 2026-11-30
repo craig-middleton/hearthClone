@@ -16,6 +16,8 @@ namespace HearthstoneClone.UI
         public RectTransform overlay;
         public NativeSpellPresentation originalSpells;
         public NativeAttackPresentation originalAttacks;
+        public NativeAttackImpacts originalAttackImpacts;
+        public NativeDamageSplatPresentation originalDamageSplats;
         public Sprite fire, frost, arcane, impact, slash;
         public Material lightMaterial;
         public TMP_FontAsset font;
@@ -41,6 +43,8 @@ namespace HearthstoneClone.UI
             StopAllCoroutines();queue.Clear();IsBusy=false;
             if(originalSpells!=null)originalSpells.ResetEffects();
             if(originalAttacks!=null)originalAttacks.ResetEffects();
+            if(originalAttackImpacts!=null)originalAttackImpacts.ResetEffects();
+            if(originalDamageSplats!=null)originalDamageSplats.ResetEffects();
             if(audioSource!=null)audioSource.Stop();
             attacking=null;RestoreHidden();
             foreach(var go in temporary)if(go!=null){go.SetActive(false);Destroy(go);}temporary.Clear();
@@ -102,37 +106,78 @@ namespace HearthstoneClone.UI
         Color Tint(SpellSchool school)=>school==SpellSchool.Nature?new Color(.35f,1,.4f):school==SpellSchool.None?new Color(1,.85f,.35f):Color.white;
         void React(Target target)
         {var live=View(target);if(live==null)return;var face=live.GetComponent<FaceView>();if(face!=null)face.PlayDamageReaction();else live.GetComponent<MinionView>()?.PlayDamageReaction();}
+        Func<Matrix4x4?> CaptureActorPose(Target target,GameObject snapshot=null)
+        {
+            Matrix4x4? last=null;
+            Matrix4x4? Pose()
+            {
+                var source=snapshot!=null?snapshot.transform:View(target);
+                var native=source!=null?source.GetComponent<NativeMinionPresentation>():null;
+                if(native!=null&&native.TryGetCardPivot(out _)&&native.actor!=null)
+                    last=native.actor.localToWorldMatrix;
+                return last;
+            }
+            Pose();return Pose;
+        }
+        bool ShowDamage(int amount,bool hero,Vector3 position,Func<Vector2> follow=null,Func<Matrix4x4?> actorPose=null)
+            => amount>0&&originalDamageSplats!=null&&originalDamageSplats.TryShow(amount,hero,position,follow,actorPose);
         public void PlayAttack(Minion attacker,Target target)
         {
             var source=View(new Target(attacker));var destination=View(target);if(destination==null)return;
             var ghost=Ghost(source);var victim=target.TargetMinion!=null&&target.TargetMinion.IsDead?Ghost(destination):null;
+            // AI decisions can mutate these models again before their queued animation
+            // reaches contact. Presentation belongs to this accepted action's values.
+            int damage=attacker.CurrentAttack;
+            int retaliation=target.TargetMinion!=null?target.TargetMinion.CurrentAttack:0;
             Vector3? targetPivot=null;
             var targetNative=destination.GetComponent<NativeMinionPresentation>();
             if(targetNative!=null&&targetNative.TryGetCardPivot(out var pivot))targetPivot=pivot;
+            Vector3? sourcePivot=null;
+            var sourceNative=source!=null?source.GetComponent<NativeMinionPresentation>():null;
+            if(sourceNative!=null&&sourceNative.TryGetCardPivot(out var sourcePoint))sourcePivot=sourcePoint;
+            Vector3? impactTarget=targetPivot;
+            if(!impactTarget.HasValue&&sourceNative!=null)impactTarget=sourceNative.AttackTargetPivot(destination.position);
+            var targetPose=CaptureActorPose(target,victim);
+            var attackerPose=CaptureActorPose(new Target(attacker),ghost);
             if(ghost!=null)ghost.SetActive(false);
             Vector3 from=source!=null?source.position:(board.GetOwnerOf(attacker)==board.PlayerOne?oneFace:twoFace).transform.position;
-            Enqueue(Attack(attacker,target,ghost,victim,from,destination.position,targetPivot));
+            Enqueue(Attack(attacker,target,ghost,victim,from,destination.position,targetPivot,damage,retaliation,
+                sourcePivot,impactTarget,targetPose,attackerPose));
         }
-        IEnumerator Attack(Minion attacker,Target target,GameObject ghost,GameObject victim,Vector3 from,Vector3 to,Vector3? targetPivot)
+        IEnumerator Attack(Minion attacker,Target target,GameObject ghost,GameObject victim,Vector3 from,Vector3 to,Vector3? targetPivot,int damage,int retaliation,
+            Vector3? sourcePivot,Vector3? impactTarget,Func<Matrix4x4?> targetPose,Func<Matrix4x4?> attackerPose)
         {
             attacking=attacker;HideAttacker();
             if(ghost!=null)ghost.SetActive(true);
-            if(originalAttacks!=null&&originalAttacks.TryCreate(ghost,to,targetPivot,()=>
+            void Contact()
             {
-                Sound(hitSound);React(target);
-                StartCoroutine(Burst(to,slash,new Color(1,.85f,.5f),attacker.CurrentAttack,.45f));
-                if(target.TargetMinion!=null&&target.TargetMinion.CurrentAttack>0)StartCoroutine(Burst(from,impact,Color.white,target.TargetMinion.CurrentAttack,.4f));
+                bool nativeDamage=ShowDamage(damage,target.TargetPlayer!=null,to,actorPose:targetPose);
+                bool nativeRetaliation=ShowDamage(retaliation,false,ghost!=null?ghost.transform.position:from,
+                    ()=>ghost!=null?(Vector2)ghost.transform.position:(Vector2)from,attackerPose);
+                // A configured source presenter deliberately omits the missing6–7
+                // visual tier. Do not disguise that gap with the old generic burst.
+                if(originalAttackImpacts!=null)
+                {
+                    if(sourcePivot.HasValue&&impactTarget.HasValue)
+                        originalAttackImpacts.TryPlay(damage,sourcePivot.Value,impactTarget.Value);
+                }
+                else
+                {
+                    Sound(hitSound);
+                    StartCoroutine(Burst(to,slash,new Color(1,.85f,.5f),nativeDamage?0:damage,.45f));
+                    if(retaliation>0)StartCoroutine(Burst(from,impact,Color.white,nativeRetaliation?0:retaliation,.4f));
+                }
+                if(!nativeDamage)React(target);
                 Remove(victim);
-            },out var original))
+            }
+            if(originalAttacks!=null&&originalAttacks.TryCreate(ghost,to,targetPivot,Contact,out var original))
             {
                 yield return original;
                 Remove(ghost);attacking=null;RestoreHidden();yield break;
             }
             float t=0;Vector3 hit=Vector3.Lerp(from,to,.82f);
             while(t<.19f){t+=Time.deltaTime;if(ghost!=null)ghost.transform.position=Vector3.Lerp(from,hit,Mathf.SmoothStep(0,1,t/.19f));yield return null;}
-            Sound(hitSound);React(target);StartCoroutine(Burst(to,slash,new Color(1,.85f,.5f),attacker.CurrentAttack,.45f));
-            if(target.TargetMinion!=null&&target.TargetMinion.CurrentAttack>0)StartCoroutine(Burst(from,impact,Color.white,target.TargetMinion.CurrentAttack,.4f));
-            Remove(victim);t=0;
+            Contact();t=0;
             while(t<.22f){t+=Time.deltaTime;if(ghost!=null)ghost.transform.position=Vector3.Lerp(hit,from,Mathf.SmoothStep(0,1,t/.22f));yield return null;}
             Remove(ghost);attacking=null;RestoreHidden();yield return new WaitForSeconds(.22f);
         }
@@ -140,14 +185,17 @@ namespace HearthstoneClone.UI
         {
             if(card.cardType!=CardType.Spell||card.onPlayEffect is IAreaDamageEffect)return;
             var destination=View(target);
+            int damage=CardDamage.GetAmount(card.onPlayEffect,caster);
             if(originalSpells!=null&&destination!=null)
             {
                 Vector3 last=destination.position;GameObject victim=null;
+                Func<Matrix4x4?> pose=null;
                 if(originalSpells.TryCreate(card,(caster==board.PlayerOne?oneFace:twoFace).transform.position,
                     ()=>{var live=View(target);if(live!=null)last=live.position;return last;},
-                    ()=>{Remove(victim);React(target);},out var original))
+                    ()=>{if(!ShowDamage(damage,target.TargetPlayer!=null,last,actorPose:pose))React(target);Remove(victim);},out var original))
                 {
                     if(target.TargetMinion!=null&&target.TargetMinion.IsDead)victim=Ghost(destination);
+                    pose=CaptureActorPose(target,victim);
                     Enqueue(original);return;
                 }
             }
@@ -156,7 +204,6 @@ namespace HearthstoneClone.UI
                 var enemy=board.GetOpponent(caster);var targets=new List<Target>();foreach(var minion in enemy.BoardMinions)if(!minion.IsDead)targets.Add(new Target(minion));
                 Enqueue(Sweep(targets,card.spellSchool));return;
             }
-            int damage=CardDamage.GetAmount(card.onPlayEffect,caster);
             PlayProjectile((caster==board.PlayerOne?oneFace:twoFace).transform.position,target,card.spellSchool,damage);
         }
         public void PlayPower(Player caster,HeroPowerKind kind,Target target,Transform button)
@@ -168,9 +215,9 @@ namespace HearthstoneClone.UI
         {
             var view=View(target);if(view==null)return;
             var victim=target.TargetMinion!=null&&target.TargetMinion.IsDead?Ghost(view):null;
-            Enqueue(Projectile(source,target,view.position,school,damage,victim));
+            Enqueue(Projectile(source,target,view.position,school,damage,victim,CaptureActorPose(target,victim)));
         }
-        IEnumerator Projectile(Vector3 source,Target target,Vector3 destination,SpellSchool school,int damage,GameObject victim)
+        IEnumerator Projectile(Vector3 source,Target target,Vector3 destination,SpellSchool school,int damage,GameObject victim,Func<Matrix4x4?> actorPose)
         {
             var projectile=Image("NativeSpellProjectile",SpriteFor(school),source,95,Tint(school));
             float t=0;while(t<.38f)
@@ -180,9 +227,11 @@ namespace HearthstoneClone.UI
                 projectile.rectTransform.position=Vector3.Lerp(source,destination,p)+Vector3.up*(Mathf.Sin(p*Mathf.PI)*45);
                 projectile.rectTransform.localRotation=Quaternion.Euler(0,0,p*140);yield return null;
             }
-            Remove(projectile.gameObject);Remove(victim);if(damage>0)React(target);
+            Remove(projectile.gameObject);
+            bool nativeDamage=ShowDamage(damage,target.TargetPlayer!=null,destination,actorPose:actorPose);
+            Remove(victim);if(damage>0&&!nativeDamage)React(target);
             Sound(school==SpellSchool.Fire?fireSound:school==SpellSchool.Frost?frostSound:arcaneSound);
-            yield return Burst(destination,SpriteFor(school),Tint(school),damage,.65f);
+            yield return Burst(destination,SpriteFor(school),Tint(school),nativeDamage?0:damage,.65f);
         }
         IEnumerator Sweep(List<Target> targets,SpellSchool school)
         {foreach(var target in targets){var view=View(target);if(view!=null)StartCoroutine(Burst(view.position,SpriteFor(school),Tint(school),0,.8f));yield return new WaitForSeconds(.08f);}yield return new WaitForSeconds(.8f);}

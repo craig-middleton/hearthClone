@@ -28,8 +28,32 @@ namespace HearthstoneClone.UI
         private readonly Action onAfterAction;
 
         private Minion selectedAttacker;
+        private TargetingRibbon targeting;
+        private Func<Minion,Transform> resolveAttackView;
 
         public Minion SelectedAttacker => selectedAttacker;
+        public void BindTargeting(TargetingRibbon ribbon,Func<Minion,Transform> resolveCurrentView)
+        {targeting=ribbon;resolveAttackView=resolveCurrentView;UpdateTargeting();}
+        void UpdateTargeting()
+        {
+            if(targeting==null)return;
+            if(selectedAttacker==null){targeting.HideOwned(this);return;}
+            targeting.ShowOwned(this,()=>selectedAttacker!=null?resolveAttackView?.Invoke(selectedAttacker):null,
+                CanTargetForPresentation,()=>selectedAttacker!=null&&!isGameOver()&&isMulliganComplete()&&selectedAttacker.CanAttack);
+        }
+        // Read-only feedback. Combat.TryAttack remains the accepting/mutating boundary.
+        public bool CanTargetForPresentation(Target target)
+        {
+            if(selectedAttacker==null||!selectedAttacker.CanAttack||isGameOver()||!isMulliganComplete()||target==null)return false;
+            if((target.TargetMinion==null)==(target.TargetPlayer==null))return false;
+            var owner=board.GetOwnerOf(selectedAttacker);
+            if(owner==null||owner!=turnManager.CurrentPlayer||(!isManualControlMode()&&owner==playerTwo))return false;
+            var defender=target.TargetPlayer??board.GetOwnerOf(target.TargetMinion);
+            if(defender==null||(defender!=playerOne&&defender!=playerTwo)||defender==owner||owner.Health<=0||defender.Health<=0)return false;
+            if(target.TargetMinion!=null&&target.TargetMinion.IsDead)return false;
+            var taunts=board.GetTauntMinions(defender);
+            return taunts.Count==0||(target.TargetMinion!=null&&taunts.Contains(target.TargetMinion));
+        }
 
         public CombatInputController(Board board, TurnManager turnManager, Player playerOne, Player playerTwo, Func<bool> isGameOver, Func<bool> isMulliganComplete, Func<bool> isManualControlMode, Action onSelectionChanged, Action onAfterAction)
         {
@@ -64,6 +88,7 @@ namespace HearthstoneClone.UI
                     selectedAttacker = minion;
                 }
                 onSelectionChanged?.Invoke();
+                UpdateTargeting();
                 return;
             }
 
@@ -92,6 +117,7 @@ namespace HearthstoneClone.UI
                 AttackResolved?.Invoke(attacker,target);
                 Debug.Log($"{attacker.MinionName} attacked.");
                 selectedAttacker = null;
+                targeting?.HideOwned(this);
             }
             else
             {
@@ -99,6 +125,7 @@ namespace HearthstoneClone.UI
             }
 
             onAfterAction?.Invoke();
+            if(selectedAttacker!=null)UpdateTargeting();
         }
 
         // Called from GameManager.AfterGameAction, after RemoveDeadMinions() and before
@@ -111,6 +138,7 @@ namespace HearthstoneClone.UI
             if (selectedAttacker != null && selectedAttacker.IsDead)
             {
                 selectedAttacker = null;
+                targeting?.HideOwned(this);
             }
         }
 
@@ -119,6 +147,7 @@ namespace HearthstoneClone.UI
         public void ClearSelection()
         {
             selectedAttacker = null;
+            targeting?.HideOwned(this);
         }
     }
 }

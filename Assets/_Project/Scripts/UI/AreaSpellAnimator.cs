@@ -19,6 +19,7 @@ namespace HearthstoneClone.UI
         public TMP_FontAsset font;
         public Material numberMaterial;
         public Material compositeMaterial;
+        public NativeDamageSplatPresentation originalDamageSplats;
         public AudioClip fireSound;
         public AudioClip arcaneSound;
         public AudioClip frostSound;
@@ -43,6 +44,7 @@ namespace HearthstoneClone.UI
             public BoardDisplay display;
             public MinionView heldView;
             public Vector3 position;
+            public System.Func<Matrix4x4?> actorPose;
         }
         private sealed class CastStage
         {
@@ -84,12 +86,21 @@ namespace HearthstoneClone.UI
                 var viewTransform = targetBoard.GetViewTransform(minion);
                 if (viewTransform == null) continue;
                 var hit = new Hit { minion = minion, display = targetBoard, position = viewTransform.position };
+                Matrix4x4? lastPose=null;
+                hit.actorPose=()=>
+                {
+                    var current=hit.heldView!=null?hit.heldView.transform:hit.display.GetViewTransform(hit.minion);
+                    var native=current!=null?current.GetComponent<NativeMinionPresentation>():null;
+                    if(native!=null&&native.TryGetCardPivot(out _)&&native.actor!=null)lastPose=native.actor.localToWorldMatrix;
+                    return lastPose;
+                };
                 var view = viewTransform.GetComponent<MinionView>();
                 if (minion.IsDead && view != null)
                 {
                     view.BeginHold(3f);
                     hit.heldView = view;
                 }
+                hit.actorPose();
                 stage.hits.Add(hit);
             }
             stages.Add(stage);
@@ -161,8 +172,13 @@ namespace HearthstoneClone.UI
             {
                 Transform current = hit.heldView != null ? hit.heldView.transform : hit.display.GetViewTransform(hit.minion);
                 var view = current != null ? current.GetComponent<MinionView>() : null;
-                if (view != null) view.PlayDamageReaction();
-                labels.Add(Label(stage, "-" + damage, current != null ? current.position : hit.position, 46, Color.white));
+                Vector3 position=current!=null?current.position:hit.position;
+                bool sourceSplat=originalDamageSplats!=null&&originalDamageSplats.TryShow(damage,false,position,actorPose:hit.actorPose);
+                if(!sourceSplat)
+                {
+                    if(view!=null)view.PlayDamageReaction();
+                    labels.Add(Label(stage,"-"+damage,position,46,Color.white));
+                }
             }
             float elapsed = 0;
             while (elapsed < .95f)

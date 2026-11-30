@@ -324,7 +324,12 @@ namespace HearthstoneClone.UI
             ghostGroup.alpha = dragGhostAlpha;
 
             MoveGhostTo(eventData, rootCanvas);
+            DragMoved?.Invoke(eventData);
         }
+
+        // Only accepted pointer events reach presentation observers; the resolver
+        // owns the targeting session, just as it owns actual drop resolution.
+        public event Action<PointerEventData> DragMoved;
 
         public void OnDrag(PointerEventData eventData)
         {
@@ -335,6 +340,7 @@ namespace HearthstoneClone.UI
             if (rootCanvas == null) return;
 
             MoveGhostTo(eventData, rootCanvas);
+            DragMoved?.Invoke(eventData);
         }
 
         // Cancelling a timed-out turn must remove the ghost without resolving a drop.

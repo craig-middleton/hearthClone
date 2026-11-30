@@ -1189,3 +1189,18 @@ is overwritten in this same checkpoint commit; three unrelated local files prese
 and excluded. High suits this routine correction pass; next recommendUltra and pause
 before major original graphics/sequence/shader reconstruction. No per-part approval
 is needed for already authorised implementation after Craig confirms that switch.
+
+
+## 30 November 2026 — original targeting and combat feedback checkpoint
+
+Craig continued after the Ultra switch recommendation, then requested commit/stop
+when credits reached3percent. Shared source aiming, original small/medium/mega world
+impacts and source damage splats were integrated using only original laptop assets.
+Source offsets require Actor-owned SourceNULL, not unconditional Card compensation.
+Original shader/mixer/shake/font-raster limits remain explicit; missing6–7 impact
+was omitted. First visual showed blank numbers; modern TMP UV0.w truncation was fixed
+and corrected -3/-2 capture inspected. Runtime MPB lifecycle/transaction cleanup fixed.
+58asset checks, shared targeting3groups, CardDragInput, Core11, Lifecycle and final
+all11 feedback scenarios passed. Fresh normal2match attempt did not complete before
+stop; do not claim it passed. Editor stopped/autotickoff. See rolling handoff/source
+audits for exact evidence and resume steps. Three unrelated files remain excluded.

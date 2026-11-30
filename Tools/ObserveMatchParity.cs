@@ -339,6 +339,8 @@ public static class ObserveMatchParity
         }
         await Frame();
         bool clean = !e.ActionEffectsBusy && Areas(e) == 0 &&
+            (e.battleEffects.originalAttackImpacts == null || e.battleEffects.originalAttackImpacts.ActiveCount == 0) &&
+            (e.battleEffects.originalDamageSplats == null || e.battleEffects.originalDamageSplats.ActiveCount == 0) &&
             !e.battleEffects.overlay.GetComponentsInChildren<Transform>(true).Any(t => t.name == "CombatSnapshot" || t.name.EndsWith("(DragGhost)"));
         if (!clean) outcome = "FAILED: menu cleanup retained transient presentation";
         return $"UI-driven automated smoke (not a physical manual match): {outcome}; completed={completed}/{games}; humanActions={humanActions}; menuCleanup={clean}; manual mode/random state restored; no preferences or game data changed.\n" + string.Join("\n", trace);
