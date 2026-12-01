@@ -15,7 +15,7 @@ MonoBehaviour:
   cardName: Blizzard
   sourceCardId: CS2_028
   description: Deal 2 damage to all enemy minions and <b>Freeze</b> them.
-  artwork: {fileID: 21300000, guid: 05e4dd13d0ec16ae383c2f88061894e4, type: 2}
+  artwork: {fileID: 21300000, guid: ddeb98c2472de0984b3f4685f3dcbe0d, type: 3}
   manaCost: 6
   cardType: 1
   attack: 0

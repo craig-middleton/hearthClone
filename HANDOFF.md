@@ -1,70 +1,101 @@
 # HearthClone — rolling handoff
 
-30 November 2026. Craig explicitly requested COMMIT AND STOP with credits nearly
-exhausted. Work is stopped. Use git log -1 for this containing checkpoint; previous
-verified baseline c6b529f. Include this single handoff in SAME main commit. No future
-push is claimed here; verify remote after commit. Preserve the three unrelated files.
+1 December2026. Craig asked to wrap up at a sensible point for tonight. STOP after
+this checkpoint/push verification. Use git log -1 to identify containing commit;
+previous verified/pushed baseline ba0f8cf. This SINGLE HANDOFF is overwritten in SAME
+main commit; no future push success claimed here. Preserve unrelated3files below.
 
-## Current verified presentation checkpoint
+## User target / next effort boundary
 
-- Shared original targeting geometry now covers selected attacks, targeted spell
-  drags and Fireblast, with legal-target bullseye, scoped owners, live origins,
-  pointer ownership, cancel/expiry/menu/new-match cleanup. Original dynamic ribbon
-  spacing/projection/full input state machine remain compatibility/incomplete.
-- Original small/medium/mega attack world impacts installed: source ATK selection,
-  exact world pivots/orientation, particles, decal curve and embedded sound choices.
-  Missing6–7 visual deliberately omitted; no substitute. Independent7.016667s tails.
-- Original damage-splat meshes/paint/Belwe font/root offsets/timing shared across
-  attacks, source Fireball/Frostbolt, Fireblast and area hits. Immutable accepted
-  damage/retaliation values survive later model changes; actor-follow survives
-  snapshots/return. Source actor-owned Source=NULL means saved offsets retained.
-- Modern TMP full Vector4 UV0 (signed SDF scale W) preserved; first blank-number
-  capture led to real fix. Corrected source=screen1280x720 contact capture inspected:
-  readable original -3/-2 goldstars and medium world particles. It is a disposable
-  frozen fixture, not current-client visual approval. No scene fixture saved.
-- Impact MPB now initializes at runtime; failed setup/update cleans owned roots/audio.
-  Splat text materials/objects clean independently; decorative Canvas11 above held
-  minion1/area10 is disclosed UI compatibility. No new art/sounds/motion invented.
+User supplied EXACT visual reference:
+/home/craig-middleton/Pictures/Screenshots/Screenshot From 2026-11-13 13-25-59.png
+It targets card appearance/placement and green ready glow, using ONLY original game
+install/Desktop assets. Scope narrowed to opening through FIRST TWO PLAYER TURNS,
+including intervening opponent turns. Work step by step, show visual checkpoints.
+Plan: measure reference -> exact card appearances -> static placement -> source green
+halo -> opening/mulligan/draw/play/turn sequences -> continuous opening comparison.
+Do not restart the whole-project audit or focus only on mechanics passing tests.
 
-## Actual verification and remaining tests
+Craig CONFIRMED HIGH for this session. These static/data/layout fixes are complete.
+NEXT recommend ULTRA for original green highlight shader/flare/mote/compositor and
+opening sequence reconstruction; explain why and PAUSE for his switch/continue.
+He asked to keep recommending High/Ultra as appropriate; actual UI effort cannot be
+inspected/changed by agent. Tonight he requested stop, so do not ask a switch now.
+If credits interrupt/refill, resume this exact checkpoint without restarting audit.
 
-Production compilation completed cleanly. Targeted preparation/bakers/scene binder
-passed,14scene roots preserved. VerifyNativeAttackImpacts58source/selector checks
-PASSED. SharedTargetingall3groups, CardDragInput, CoreRules11groups and Lifecycle
-PASSED. FINAL VerifyNativeCombatFeedback(all) PASSED ALL ELEVEN scenarios: immutable
-3/2 contact, missing6/missing7, mega, reverse, Fireball, lethalFrostbolt, power, area,
-reset, direct/source math; actual rendered glyph UV0W, tails/natural/menu cleanup.
-Final suite execute70.8s; result persisted in chatwork/feedback-runtime-results.jsonl.
+## Installed static reference checkpoint
 
-Fresh ObserveMatchParity(2) was attempted afterward but DID NOT complete; user then
-requested commit/stop. Do NOT claim a new full-match pass. Existing prior two normal
-matches belong to c6b529f. Next resume: inspect work/feedback-normal-match.json error,
-run fresh ordinary match/restart before any broad new source work. No standalone
-build, physical audio listening, performance profile or full graphics parity claimed.
+-7wrong original portraits corrected using exact CardDef-to-owningGameObject-to-
+  portrait bindings, not guessed name/image associations: Wisp, Shieldbearer,
+  IronfurGrizzly, Wolfrider, Blizzard, Cone, ArcaneBolt. Original PNGs copied byte-
+  identical from Desktop. Four other verified portraits and15unmapped cards unchanged.
+  No geometry/name/font changes. Source manifest/hash/bundle/pid/logicalGUID evidence:
+  Docs/Recovery/Card-portrait-bindings.md/.json. Targeted prepare/install tools under
+  Tools; seven new sprites in Art/VerifiedCardPortraits. Source data still26card pool.
+- Canvas height matching plus NativeBoardPresentation.matchReferenceHeight preserves
+  original34.870445verticalFOV at narrow reference aspect, instead of shrinking all
+  board/card composition with width-fit Expand. Existing other scenes defaultlegacy.
+  Friendly/enemy board rowY−50/+140 measured from reference. Original meshes, mana
+  recess, decks, fonts and hand fan/motion preserved. Authoring tool:
+  Tools/InstallReferenceCardLayout.cs. No handx/hover/shader guesses made.
+- Actual1136x768game render (2x568x384reference) used, NOT stretching16:9capture.
+  Full-row frame inspected with corrected canonical portraits and closer layout.
+  Disposable10mana/7friendly/4enemy/8hand fixture is NOT normal first-turn balance.
+  TemporaryGameView customsize removed and original selection restored; no fixture
+  saved. Work/ReferenceCardFixture.cs and captures live only in this chat workspace.
+- Existing dirty BelweOutline.asset/.mat were exact TMP-derived shader ratioA12/13,
+  C.75 recalculation. Included as related generated compatibility maintenance. Source
+  font/glyph/atlas unchanged. Original3unrelated files preserved/excluded.
 
-Unity STOPPED Edit, auto-tickOFF, compilingfalse. Final scene/Console query performed
-before commit; no further gameplay or investigation authorised after Craig's stop.
-Original source shaders/lighting/shake/mixer, font raster/outline and hero plane remain
-partial. Generic power/area sequences, original summon/death/inspect/hand-play/opening,
-prototype identities/class legality/broader rules/client still open in detailed audit.
+## Actual verification
 
-## Resume / effort / recovery
+- Production compilation completed cleanly before runtime tests. Both targeted
+  installers passed:7artchanges/19untouched, static layout bound with14roots retained.
+- At reference1136x768aspect: VerifyMatchFlowParity(openings) BOTH forced starters,
+  actual3/4mulligan/four-card center raycasts, extraCoin/draw/mana/replacement PASSED.
+  VerifyMinionPlacement(-1) all isolated/cap/adjacency and both-side real left/middle/
+  right drops PASSED. VerifyNativeCards nativevalues/art/curvednames/concealment,
+  real mulligan/hover/ghost/collection/manualreveal PASSED.
+- On resume BEFORE these static layout/art changes: fresh ObserveMatchParity(2)
+  PASSED2/2,44humanactions, realPlayAgain andmenuCleanupTrue. Last interrupted smoke
+  had merely said Playmode required after prior stop; no gameplay fault inferred.
+  No fresh fullmatch after static layout; targeted affectedUI tests above passed.
+- Original feedback baseline ba0f8cf had all11feedback scenarios,58assetchecks,
+  SharedTargeting3, CardDragInput, Core11 andLifecycle passes; not all repeated now.
+- Final activeHearthstoneTable clean/notdirty,14roots, PlaySTOPPED, auto-tickOFF,
+  compilingfalse, Console0errors/0warnings after tests. Final comment-only code change
+  does not alter logic. No build/physicalspeaker/profile/fullvisualparity approval.
 
-Craig continued after Ultra recommendation for this pass; actual setting uninspectable.
-On resume recommend High for routine review/full-match test and PAUSE for switch,
-then Ultra again before more complex source reconstruction. Do not restart previous
-comparison; resume this checkpoint when credits refill and Craig says continue.
-Use ONLY original laptop assets. Stage intended files only, main commits/pushes with
-same-commit HANDOFF overwrite. Baseline current-live audit dated29November remains;
-this checkpoint does not pretend to complete every listed difference.
+## Still visibly incomplete — do NOT claim screenshot matched
 
-Source/integration evidence: Docs/Recovery/Attack-impact-source-audit.md,
-Damage-splat-source-audit.md, Shared-targeting-source-audit.md. Tools:
-PrepareNativeAttackImpacts.py, InstallNativeAttackImpacts.cs,
-VerifyNativeAttackImpacts.cs; PrepareNativeDamageSplats.py, BakeNativeDamageSplats.cs;
-InstallNativeCombatFeedback.cs; VerifySharedTargeting.cs / VerifyNativeCombatFeedback.cs.
-Never sample mixed original clips or execute original client code. Runtime tests and
-captured source evidence are distinct; localhost credentials stay ignored/private.
+The source green shader colors/intensity/eligibility were already correctly copied;
+zeroATK minion unlit in reference matches rule. Existing simple silhouette/one-mask
+additive shaders lack source flare/mote/time/kernel/compositor behavior. Material
+name difference handGreen vsInPlay is NOT grounds for random recoloring (the four
+currently used constants are identical). Source hand flareUscale.35 vsinplay.15 and
+missing dependencies need Ultra study. Reference green is much richer than current.
+
+Rarity/race/class/card detail metadata,15prototype identities, native fullhand/hover,
+source summon/death, actual born/held attack timing, original freeze shells, power/
+area sequences, hero intro/opening deal and full shaders/lighting remain incomplete.
+Both heroes already serialize sway/breath0: do NOT falsely fix inactive defaults.
+Screenshot's Warlock hero/history/late10mana board are reference appearance, not a
+request to fabricate late-game state during first turns or silently change class.
+Preserve approved source board/mana geometry while refining matching composition.
+
+## Next concrete steps after resume/Ultra switch
+
+1. Read AGENTS/HANDOFF/STATUS/source docs; inspect gitstatus and preserve unrelated
+   files. Review outputs/Reference-card-layout.md and reference/after PNGs in chat.
+2. Reproduce screenshot readiness states using real source assets. Recover source
+   highlight material/flare/mote properties, geometry/blur/compositor behavior; only
+   disclosed Ubuntu compatibility code allowed. No invented replacement art/motion.
+3. Show controlled idle comparisons and normal first-two-player-turn captures, then
+   source opening/mulligan/draw/play sequences one action at a time. Source Grizzly
+   special study can show a birth pose until allowed to settle; never call its staged
+   pose a normal gameplay flaw. Input/clock uses unscaled time even iftimeScale0;
+   fixtures used3600s locally only, production remains75s. Stop/discard fixtures.
+4. Main commits/pushes with same-commit HANDOFF overwrite, verify remote hash andLFS.
 
 ## Workspace / Editor / safe continuation
 

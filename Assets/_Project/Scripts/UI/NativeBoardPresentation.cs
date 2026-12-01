@@ -10,6 +10,8 @@ namespace HearthstoneClone.UI
         public Camera boardCamera;
         public const float NativeVerticalFieldOfView = 34.870445f;
         public const float ReferenceAspect = 16f / 9f;
+        [Tooltip("Preserve the reference board's vertical framing with a height-matched UI canvas.")]
+        public bool matchReferenceHeight;
 
         void OnEnable()
         {
@@ -28,8 +30,8 @@ namespace HearthstoneClone.UI
         {
             if (boardCamera == null) return;
             boardCamera.ResetAspect();
-            // Match the overlay CanvasScaler's Expand policy at narrow window sizes.
-            float widthFit = Mathf.Max(1f, ReferenceAspect / boardCamera.aspect);
+            // Older scenes retain Expand; the reference scene preserves vertical framing.
+            float widthFit = matchReferenceHeight?1f:Mathf.Max(1f, ReferenceAspect / boardCamera.aspect);
             boardCamera.fieldOfView = 2f * Mathf.Atan(Mathf.Tan(
                 NativeVerticalFieldOfView * Mathf.Deg2Rad * .5f) * widthFit) * Mathf.Rad2Deg;
         }

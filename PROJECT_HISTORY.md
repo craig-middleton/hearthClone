@@ -1204,3 +1204,40 @@ and corrected -3/-2 capture inspected. Runtime MPB lifecycle/transaction cleanup
 all11 feedback scenarios passed. Fresh normal2match attempt did not complete before
 stop; do not claim it passed. Editor stopped/autotickoff. See rolling handoff/source
 audits for exact evidence and resume steps. Three unrelated files remain excluded.
+
+
+## 1 December 2026 — supplied screenshot, static layout and exact portraits
+
+Craig restored credits, confirmed High, and emphasized visual fidelity rather than
+functional resemblance. He narrowed work to the first two player turns, requested
+step-by-step work/plan, supplied Pictures/Screenshots/Screenshot From2026-11-13
+13-25-59.png as exact card/placement/green-glow reference, and retained High/Ultra
+boundary reminders. Later he requested wrapping up at a sensible point for tonight.
+
+The interrupted normal-match result only said Play mode required after the prior
+stop. Fresh ObserveMatchParity(2) passed this resume:2/2,44humanactions, restart/menu
+cleanup. Existing related BelweOutline shader-ratio diffs were exactly TMP's derived
+A12/13 andC.75; retained/committed as generated compatibility values, not user art.
+
+Reference comparison used real Game view1136x768 (twice568x384), not stretching the
+1280x720capture. Width-based Expand had shrunk the board/cards and raised the hand.
+Height-matched Canvas+native-camera policy now preserves vertical framing; row
+anchors−50/+140bring card scale/positions closer to screenshot. Original board/card
+geometry, mana socket, fonts and custom existing fan/motion were preserved. Exact
+layout/glow/sequence parity is not claimed. Temporary comparison size restored.
+
+Installed CardDef/type-tree evidence independently demonstrated7wrong prototype
+portrait bindings. Targeted tools copy exact original Desktop PNG bytes, save only
+those7live CardData artwork refs, and preserve all19other cards/names/fonts/materials.
+All7paintings now match exact source identities; provenance/hash/pid/bundle evidence
+in Card-portrait-bindings.md/.json. No downloaded/generated replacement game art.
+
+Final clean production compile before tests; targeted authoring succeeded; both forced
+3/4openings/four-card raycasts/Coin, both-side placement and NativeCards passed at
+reference aspect. Actual full-row before/after captures inspected; final frame uses
+ready canonical minions, not normal opening stats. Scene clean14roots, Play stopped,
+auto-tickoff, Console0errors/warnings after tests. No fullmatch rerun after this static
+layout; focused UI checks cover affected behavior. Next Ultra source halo/shader/
+compositor work, followed by original opening sequences. No invented green brightening:
+source eligibility/color constants were already correct, missing source rendering is
+what differs. No new gameplay/code beyond framing. Rolling HANDOFF in same commit.

@@ -15,7 +15,7 @@ MonoBehaviour:
   cardName: Wisp
   sourceCardId: CS2_231
   description: 
-  artwork: {fileID: 21300000, guid: 65dd97da35f45c877b1610e43ed59bd5, type: 2}
+  artwork: {fileID: 21300000, guid: 0c048202bf8e7f3a29cca88f25c0993e, type: 3}
   manaCost: 0
   cardType: 0
   attack: 1

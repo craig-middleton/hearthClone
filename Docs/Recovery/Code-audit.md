@@ -82,9 +82,9 @@ or performance profile claimed. One small owner component was added to the previ
 ## Remaining exact-game gaps
 
 Normal minion attack motion has since been replaced by the source adapter documented
-in Native-attack-integration.md (29November; focused attack scenarios pass). Generic
-attack impact markers/audio and power/projectile/burst/area-spell paths,
-hero idle/flash and damage-number timing still need original-source replacement.
+in Native-attack-integration.md (29November; focused attack scenarios pass). Original small/medium/mega attack impacts and source damage splats were subsequently
+installed/tested at the30November checkpoint; missing6–7 impact remains explicit.
+Power/projectile/burst/area sequences and full original reactions remain incomplete.
 Only Fireball/Frostbolt original spell VFX are installed; compiled shader/noise/glow,
 bloom/distortion/compositor/shake and full lighting remain partial. Grizzly-only
 summon/Taunt study does not cover all cards or remaining shield/death/VO sequences.
@@ -108,3 +108,11 @@ reconstruction. Pause at a switch and wait for Craig. The current-live rules/flo
 is High work; next major original graphics/sequence/shader recovery requires an Ultra
 recommendation and pause. Actual UI effort cannot be inspected by the agent. Rolling
 HANDOFF is updated in the same commit as each checkpoint.
+
+1December reference follow-up: supplied screenshot now anchors card scale/placement/
+green glow and first-two-player-turn scope.7original portrait bindings corrected;
+height-matched UI/native-camera framing plus measured row anchors installed. Focused
+opening/placement/native-card tests at screenshot aspect passed. Source green-color
+constants/eligibility are already matched; flare/mote/kernel/compositing still partial.
+Both live hero sway/breath overrides are0: inactive FaceView defaults are not a current
+live visual defect. See Card-portrait-bindings.md and rolling HANDOFF.

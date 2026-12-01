@@ -15,7 +15,7 @@ MonoBehaviour:
   cardName: Shieldbearer
   sourceCardId: EX1_405
   description: <b>Taunt</b>
-  artwork: {fileID: 21300000, guid: d3549d0d87d873ffa9d6ed452f30c2bd, type: 2}
+  artwork: {fileID: 21300000, guid: 1ae75d1805ee97d91bb4d33381a2de81, type: 3}
   manaCost: 1
   cardType: 0
   attack: 0

@@ -15,7 +15,7 @@ MonoBehaviour:
   cardName: Cone of Cold
   sourceCardId: EX1_275
   description: <b>Freeze</b> a minion and the minions next to it, and deal 1 damage to them.
-  artwork: {fileID: 21300000, guid: 3272684a39b5b914586d94ee49f9dc26, type: 2}
+  artwork: {fileID: 21300000, guid: 0f0b701aec08a57518e12dbc687e43cb, type: 3}
   manaCost: 3
   cardType: 1
   attack: 0
