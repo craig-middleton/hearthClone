@@ -1,0 +1,378 @@
+{
+  "method": "Read serialized original shader program blobs; LZ4 decode and DXBC token inspection only; no original shader/client execution.",
+  "sourceBundleRoot": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win",
+  "shaders": [
+    {
+      "name": "Custom/UnlitColor",
+      "bundle": "essential_base_global-material-0.unity3d",
+      "bundleSha256": "1c6d1785bdcb892b79c19526a5a45353ac961b4f9c00aa0d2f224478edb36010",
+      "cab": "CAB-3563ba8b89db13ca6eb196aa111591f1",
+      "pathId": "-1615873176600668231",
+      "sourceObjectSha256": "4fed97f846cc1fa93d2191fd7213c4e418359afc5f4e64f78f1f4ada21d26241",
+      "compressedBlobSha256": "5a0ac238651ea8435c7746e2ad1ff2134027a671c36917141faee42aa2b2ea48",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 202,
+          "bytes": 532,
+          "sha256": "c95709c5103624ee32aaaed87948eff1cb0fe9ff6a980355fda2138f7a73529c",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_UnlitColor/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_UnlitColor/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 882,
+          "bytes": 220,
+          "sha256": "f77a50785ed42d7ffa1962db07646b75914adf2b3debf1766b3277c595bddebc",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_UnlitColor/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_UnlitColor/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/Selection/Highlight",
+      "bundle": "essential_base_global-material-0.unity3d",
+      "bundleSha256": "1c6d1785bdcb892b79c19526a5a45353ac961b4f9c00aa0d2f224478edb36010",
+      "cab": "CAB-3563ba8b89db13ca6eb196aa111591f1",
+      "pathId": "-1327719733717699995",
+      "sourceObjectSha256": "f6323c4116c59f5bfdcdc0e9d9de606d5f0837779689c3aef2e9a8bc20a830a7",
+      "compressedBlobSha256": "1e2511470470e979db8a52b69e6ccb550def8b5f1f1b2cb40f59f30286e831ff",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 266,
+          "bytes": 1036,
+          "sha256": "87325c99f5d6bfb512c39de31b85199cadf65d8a7ee84f4e6fb572f86834865a",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_Highlight/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_Highlight/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1498,
+          "bytes": 1000,
+          "sha256": "7b9f3c4a7fe697948f9f1cd7e275e45b375af96c9ca2a3d2a2ffb7880d85542c",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_Highlight/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_Highlight/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/Unlit/Color/DarkGrey",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "-873685996972769026",
+      "sourceObjectSha256": "65aebc810172305a0c68175811df74c41b1d1f8e18d9d5e622ad294dbfd44d11",
+      "compressedBlobSha256": "7705a42b17f8d2711f68551e6ff2ab7060a6cce507f881986db36825a9c8e659",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 210,
+          "bytes": 564,
+          "sha256": "7684d1d908973b680c50dfacd435fd9f36227dbffae6fe7dae7aecf0d23aef17",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Unlit_Color_DarkGrey/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Unlit_Color_DarkGrey/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 890,
+          "bytes": 212,
+          "sha256": "89237b6e83b3859f330a14c30f0a2848228df815446449d8b7e47bcfc0e063f1",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Unlit_Color_DarkGrey/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Unlit_Color_DarkGrey/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/Selection/HighlightMultiSample",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "632205946841644324",
+      "sourceObjectSha256": "f4b0cc459404cd266006cbcf78c71ed0651562692294d2e7808f0ab7d2f7b18d",
+      "compressedBlobSha256": "fa02acd940f3d905dd420fa95e4ab94d2181b67136fccdc2ae9f9d816d602436",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 234,
+          "bytes": 1032,
+          "sha256": "220ae6c1c4ea8b3acb01e7fc13a6b5eabc223443c3462d7d915fe68d02fd8038",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSample/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSample/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1414,
+          "bytes": 728,
+          "sha256": "07c896a3a21400334fb1b603a00019214cf700e9f80e95626e5004b2eee07bcc",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSample/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSample/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/FullScreen/Blur",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "1499538770595066459",
+      "sourceObjectSha256": "32c0be43548f14fe841dc81650c0a8a3d98a0a34b9a93efa5464ce050490fc67",
+      "compressedBlobSha256": "1839c8e0a8504fde631892bdccaa3067d00fb60faf2324b837fcd1e546a9cb2e",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 162,
+          "bytes": 1060,
+          "sha256": "3c1a3a92890ce76d03f73edee1ac5c9598ed2edf867a86d7934eda4a6d8f6283",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_FullScreen_Blur/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_FullScreen_Blur/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1302,
+          "bytes": 760,
+          "sha256": "8bc20a600747896cb0da7f3665f5eb423b9feca954710f7bf6ecc29a7f0f6148",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_FullScreen_Blur/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_FullScreen_Blur/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/Unlit/Color/LightGrey",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "7068676679986554646",
+      "sourceObjectSha256": "89c403dabf2216c8ee517936d953fda0d62553b154d03492b5eb76a448669177",
+      "compressedBlobSha256": "19bdf804b573e4e41e5b8b0e47d75b11853149de23bc9c703ed745f554ce0bed",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 210,
+          "bytes": 564,
+          "sha256": "7684d1d908973b680c50dfacd435fd9f36227dbffae6fe7dae7aecf0d23aef17",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Unlit_Color_LightGrey/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Unlit_Color_LightGrey/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 890,
+          "bytes": 212,
+          "sha256": "5d6ebc1e496532e5a2dd794461f44cac71fe093f79f5c4906e4c5eedfc031dfa",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Unlit_Color_LightGrey/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Unlit_Color_LightGrey/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/Selection/HighlightMaskBlend",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "7247033804908365759",
+      "sourceObjectSha256": "eaf2d8ee7f392288faa413d070c37ace1171c856f9d97590d50c946f58e0f61d",
+      "compressedBlobSha256": "5ca6cd983589d2f69c92bb3773f4055694d27b3571903eb670a7361a7f5268b4",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 234,
+          "bytes": 1032,
+          "sha256": "220ae6c1c4ea8b3acb01e7fc13a6b5eabc223443c3462d7d915fe68d02fd8038",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMaskBlend/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMaskBlend/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1414,
+          "bytes": 1080,
+          "sha256": "ca15fb88524ddccf919af9a45adbeb353049e89aac6cd554b8e0811470b60107",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMaskBlend/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMaskBlend/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/FullScreen/Blend",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "7359045310936585883",
+      "sourceObjectSha256": "2291d1ec5f9e22bdcff9e9fdea22264a3babdda6daaf4184317740af41ccb274",
+      "compressedBlobSha256": "e69c9a5c82587dbde793877eb749ed78b29dfc0a4e5bb219463bbebd1c537196",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 150,
+          "bytes": 516,
+          "sha256": "9c62079e3a284549ff9522c8c6f4def28985c5156a6fe497ae2c910245742c5a",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_FullScreen_Blend/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_FullScreen_Blend/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 798,
+          "bytes": 372,
+          "sha256": "3e75d55cb12eab13a89789c625f43ab6092bc2d602984e6d52b20541ad0c16ff",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_FullScreen_Blend/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_FullScreen_Blend/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/Selection/HighlightMultiSampleBlend",
+      "bundle": "essential_base_global-prefab-0.unity3d",
+      "bundleSha256": "564d2f936d5298d302123050a253a75c998b96f1a34fa90731f7245e779d0324",
+      "cab": "CAB-69c88b234dfa427e02d1fcee9337ae34",
+      "pathId": "-5144723844496913212",
+      "sourceObjectSha256": "5c67d681d87a2fa6fa4edf3beed8062934ff1a7fd51ac4509c00dc31001d7b1d",
+      "compressedBlobSha256": "985b89ca04f783015086b84a687b6bbdb1b9d8583d13d0e1507a97c541c7d03a",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 234,
+          "bytes": 1032,
+          "sha256": "220ae6c1c4ea8b3acb01e7fc13a6b5eabc223443c3462d7d915fe68d02fd8038",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSampleBlend/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSampleBlend/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1414,
+          "bytes": 832,
+          "sha256": "f8c96abac27768aac45b644fd6a5627197c23d4e151562c09c9529ea69b35984",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSampleBlend/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSampleBlend/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/Selection/Highlight",
+      "bundle": "essential_base_global-prefab-0.unity3d",
+      "bundleSha256": "564d2f936d5298d302123050a253a75c998b96f1a34fa90731f7245e779d0324",
+      "cab": "CAB-69c88b234dfa427e02d1fcee9337ae34",
+      "pathId": "-1327719733717699995",
+      "sourceObjectSha256": "f6323c4116c59f5bfdcdc0e9d9de606d5f0837779689c3aef2e9a8bc20a830a7",
+      "compressedBlobSha256": "1e2511470470e979db8a52b69e6ccb550def8b5f1f1b2cb40f59f30286e831ff",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 266,
+          "bytes": 1036,
+          "sha256": "87325c99f5d6bfb512c39de31b85199cadf65d8a7ee84f4e6fb572f86834865a",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_Highlight/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_Highlight/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1498,
+          "bytes": 1000,
+          "sha256": "7b9f3c4a7fe697948f9f1cd7e275e45b375af96c9ca2a3d2a2ffb7880d85542c",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_Highlight/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_Highlight/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/Selection/HighlightMultiSample",
+      "bundle": "essential_base_global-prefab-0.unity3d",
+      "bundleSha256": "564d2f936d5298d302123050a253a75c998b96f1a34fa90731f7245e779d0324",
+      "cab": "CAB-69c88b234dfa427e02d1fcee9337ae34",
+      "pathId": "632205946841644324",
+      "sourceObjectSha256": "f4b0cc459404cd266006cbcf78c71ed0651562692294d2e7808f0ab7d2f7b18d",
+      "compressedBlobSha256": "fa02acd940f3d905dd420fa95e4ab94d2181b67136fccdc2ae9f9d816d602436",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 234,
+          "bytes": 1032,
+          "sha256": "220ae6c1c4ea8b3acb01e7fc13a6b5eabc223443c3462d7d915fe68d02fd8038",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSample/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSample/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1414,
+          "bytes": 728,
+          "sha256": "07c896a3a21400334fb1b603a00019214cf700e9f80e95626e5004b2eee07bcc",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSample/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMultiSample/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/Selection/HighlightMaskBlend",
+      "bundle": "essential_base_global-prefab-0.unity3d",
+      "bundleSha256": "564d2f936d5298d302123050a253a75c998b96f1a34fa90731f7245e779d0324",
+      "cab": "CAB-69c88b234dfa427e02d1fcee9337ae34",
+      "pathId": "7247033804908365759",
+      "sourceObjectSha256": "eaf2d8ee7f392288faa413d070c37ace1171c856f9d97590d50c946f58e0f61d",
+      "compressedBlobSha256": "5ca6cd983589d2f69c92bb3773f4055694d27b3571903eb670a7361a7f5268b4",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 234,
+          "bytes": 1032,
+          "sha256": "220ae6c1c4ea8b3acb01e7fc13a6b5eabc223443c3462d7d915fe68d02fd8038",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMaskBlend/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMaskBlend/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1414,
+          "bytes": 1080,
+          "sha256": "ca15fb88524ddccf919af9a45adbeb353049e89aac6cd554b8e0811470b60107",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMaskBlend/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Green-highlight-source/Custom_Selection_HighlightMaskBlend/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    }
+  ]
+}

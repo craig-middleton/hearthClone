@@ -1241,3 +1241,17 @@ layout; focused UI checks cover affected behavior. Next Ultra source halo/shader
 compositor work, followed by original opening sequences. No invented green brightening:
 source eligibility/color constants were already correct, missing source rendering is
 what differs. No new gameplay/code beyond framing. Rolling HANDOFF in same commit.
+
+
+## 3 December 2026 — recovered original green ready shader checkpoint
+
+Installed bundle shader blobs contained original DXBC despite dummy exported shader
+bodies. Source evidence exposed the wrong maskUV channel, invalid affine UV1 fit,
+incorrect assumed blur/composite kernels, omitted original mesh vertex weights and
+wrong additive blend. The focused source port and correct body/settled-taunt capture
+produce complete halos; source static power mask and original hand mesh are bound.
+No original client code was executed.18 actual-shader GPU oracle cases and the
+updated hand-state/geometry/input suite pass; same-aspect full-row preview inspected.
+Normal first-two-turn visuals/sequences remain next work. Craig requested a commit;
+HANDOFF is overwritten in the same main commit. Full details/limits are in
+Docs/Recovery/Original-green-highlight-integration.md.

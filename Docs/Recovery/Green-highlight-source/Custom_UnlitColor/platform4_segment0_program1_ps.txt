@@ -1,0 +1,5 @@
+ps_4_0
+0002: dcl_constant_buffer cb0[1].xyzw
+0006: dcl_output o0.xyzw
+0009: mov o0.xyzw, cb0[0].xyzw
+0015: ret

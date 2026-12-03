@@ -40,6 +40,8 @@ namespace HearthstoneClone.UI
             var mesh=actor.Find("RootObject/Card_InPlay_Ally/Mesh").GetComponent<MeshRenderer>();
             var materials=mesh.sharedMaterials;portrait=new Material(materials[0]);portraitFallback=portrait.GetTexture("_BaseMap");materials[0]=portrait;mesh.sharedMaterials=materials;
             highlight=actor.GetComponentsInChildren<MeshRenderer>(true).Single(r=>r.name=="Highlight_Card_Plane");highlightPaint=new MaterialPropertyBlock();
+            // Original HighlightState.Setup assigns one Random.value per actor.
+            highlightPaint.SetFloat("_Seed",Random.value);highlight.SetPropertyBlock(highlightPaint);
             stage.gameObject.SetActive(presentationVisible);
         }
         public void CaptureSnapshotFrom(NativeMinionPresentation source)

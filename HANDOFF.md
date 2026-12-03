@@ -1,141 +1,115 @@
 # HearthClone — rolling handoff
 
-1 December2026. Craig asked to wrap up at a sensible point for tonight. STOP after
-this checkpoint/push verification. Use git log -1 to identify containing commit;
-previous verified/pushed baseline ba0f8cf. This SINGLE HANDOFF is overwritten in SAME
-main commit; no future push success claimed here. Preserve unrelated3files below.
+3 December2026. Craig explicitly requested a commit from this session. This is the
+original green-ready-glow checkpoint; use git log -1 for its containing commit.
+Previous verified/pushed baseline c43405b. This SINGLE handoff is overwritten in the
+SAME main commit; verify remote hash before reporting push success.
 
-## User target / next effort boundary
+## User target and effort boundary
 
-User supplied EXACT visual reference:
+Exact user reference:
 /home/craig-middleton/Pictures/Screenshots/Screenshot From 2026-11-13 13-25-59.png
-It targets card appearance/placement and green ready glow, using ONLY original game
-install/Desktop assets. Scope narrowed to opening through FIRST TWO PLAYER TURNS,
-including intervening opponent turns. Work step by step, show visual checkpoints.
-Plan: measure reference -> exact card appearances -> static placement -> source green
-halo -> opening/mulligan/draw/play/turn sequences -> continuous opening comparison.
-Do not restart the whole-project audit or focus only on mechanics passing tests.
+568x384; card appearance/placement and green glow. Opening through FIRST TWO PLAYER
+TURNS (intervening opponent turns included) is current scope. Only original laptop
+install/Desktop/recovery assets, source transforms/motion/audio; Ubuntu compatibility
+integration permitted. No generated replacement art, invented tweens or board plates.
+Screenshot's10mana/Warlock/fullboard composition is an appearance reference, not a
+legal opening or mandate to change the Mage class. Do not restart broad audits.
 
-Craig CONFIRMED HIGH for this session. These static/data/layout fixes are complete.
-NEXT recommend ULTRA for original green highlight shader/flare/mote/compositor and
-opening sequence reconstruction; explain why and PAUSE for his switch/continue.
-He asked to keep recommending High/Ultra as appropriate; actual UI effort cannot be
-inspected/changed by agent. Tonight he requested stop, so do not ask a switch now.
-If credits interrupt/refill, resume this exact checkpoint without restarting audit.
+Craig resumed after the ULTRA recommendation. This source-shader step is complete
+as a focused checkpoint. Recommend HIGH for next visual review and routine normal
+opening comparisons, and PAUSE for his switch/continue. Actual UI effort cannot be
+inspected/changed by agent. Later major intro/deal/summon source reconstruction needs
+an Ultra recommendation and pause. Credits/refill resumes this checkpoint exactly.
 
-## Installed static reference checkpoint
+## Completed here
 
--7wrong original portraits corrected using exact CardDef-to-owningGameObject-to-
-  portrait bindings, not guessed name/image associations: Wisp, Shieldbearer,
-  IronfurGrizzly, Wolfrider, Blizzard, Cone, ArcaneBolt. Original PNGs copied byte-
-  identical from Desktop. Four other verified portraits and15unmapped cards unchanged.
-  No geometry/name/font changes. Source manifest/hash/bundle/pid/logicalGUID evidence:
-  Docs/Recovery/Card-portrait-bindings.md/.json. Targeted prepare/install tools under
-  Tools; seven new sprites in Art/VerifiedCardPortraits. Source data still26card pool.
-- Canvas height matching plus NativeBoardPresentation.matchReferenceHeight preserves
-  original34.870445verticalFOV at narrow reference aspect, instead of shrinking all
-  board/card composition with width-fit Expand. Existing other scenes defaultlegacy.
-  Friendly/enemy board rowY−50/+140 measured from reference. Original meshes, mana
-  recess, decks, fonts and hand fan/motion preserved. Authoring tool:
-  Tools/InstallReferenceCardLayout.cs. No handx/hover/shader guesses made.
-- Actual1136x768game render (2x568x384reference) used, NOT stretching16:9capture.
-  Full-row frame inspected with corrected canonical portraits and closer layout.
-  Disposable10mana/7friendly/4enemy/8hand fixture is NOT normal first-turn balance.
-  TemporaryGameView customsize removed and original selection restored; no fixture
-  saved. Work/ReferenceCardFixture.cs and captures live only in this chat workspace.
-- Existing dirty BelweOutline.asset/.mat were exact TMP-derived shader ratioA12/13,
-  C.75 recalculation. Included as related generated compatibility maintenance. Source
-  font/glyph/atlas unchanged. Original3unrelated files preserved/excluded.
+- Recovered original Custom/Selection/Highlight DXBC from installed bundle bytes,
+  despite dummy exported shader files. Source arithmetic now ported: planar maskUV0,
+  original radialUV1 flare, authored vertex-red weights, rawVector colours, quadratic
+  colour/alpha, straight-alpha blend, original GenFX_Lines, scaled clock/20 and one
+  fixed original-style Random.value seed per actor. No invented mote/noise effect.
+- Replaced hand RawImage quad with NativeHandHighlightGraphic: original32vertices/
+  111indices, bothUV channels and vertex colours; source seed rides unusedUV1.z;
+  existing input/fan/drag/eligibility ownership retained; no per-card material clones.
+- Corrected minion/taunt masks using original camera and recovered R8 pass/kernel
+  sequence. Body2submeshes only, plus enabled settledtauntshield; sourcegemshaders
+  lack Highlight tag and are excluded. Complete oval/shield contours now visible.
+- Hand uses its GenFX_HighlightGreen profile; minion/power InPlay profile. Exact
+  source static power silhouette replaces corrupt generated power mask. Only new
+  copies of authenticated original textures; five SHA256 checks/provenance recorded.
+- Narrow canonical authoring Tools/InstallOriginalHighlights.cs avoids broad
+  SaveAssets and changes no scene/layout. Older broad minion/power/hand installers
+  are historical and can regress these bindings: reapply narrow pass if rerun.
+- Source evidence/docs: Docs/Recovery/Native-highlight-shader-audit.md,
+  Native-highlight-assets-source.md, Original-green-highlight-integration.md,
+  Green-highlight-source/{Manifest,Capture-material-tags}.json and DXBC/disassembly.
+  Art/NativeHighlights/SourceConfiguration.json includes exact material/plane data.
 
-## Actual verification
+## Actual verification and limits
 
-- Production compilation completed cleanly before runtime tests. Both targeted
-  installers passed:7artchanges/19untouched, static layout bound with14roots retained.
-- At reference1136x768aspect: VerifyMatchFlowParity(openings) BOTH forced starters,
-  actual3/4mulligan/four-card center raycasts, extraCoin/draw/mana/replacement PASSED.
-  VerifyMinionPlacement(-1) all isolated/cap/adjacency and both-side real left/middle/
-  right drops PASSED. VerifyNativeCards nativevalues/art/curvednames/concealment,
-  real mulligan/hover/ghost/collection/manualreveal PASSED.
-- On resume BEFORE these static layout/art changes: fresh ObserveMatchParity(2)
-  PASSED2/2,44humanactions, realPlayAgain andmenuCleanupTrue. Last interrupted smoke
-  had merely said Playmode required after prior stop; no gameplay fault inferred.
-  No fresh fullmatch after static layout; targeted affectedUI tests above passed.
-- Original feedback baseline ba0f8cf had all11feedback scenarios,58assetchecks,
-  SharedTargeting3, CardDragInput, Core11 andLifecycle passes; not all repeated now.
-- Final activeHearthstoneTable clean/notdirty,14roots, PlaySTOPPED, auto-tickOFF,
-  compilingfalse, Console0errors/0warnings after tests. Final comment-only code change
-  does not alter logic. No build/physicalspeaker/profile/fullvisualparity approval.
+- Fresh production compilation clean. Narrow installer completed on2December and3December; final source repeat/filter/noMip
+  importer settings verified against source metadata without extra lossycompression.
+-3December VerifyOriginalHighlightRendering passed18 actual world/UI GPU cases
+  against independent DXBC register oracle, after final test cleanup correction.
+-3December VerifyNativeHandOutlines passed actual32vertexCanvas geometry/UV0/UV1/
+  RGBA, stable seed/shared material, source profiles, affordability/boardcap,
+  raycasts/clipping, inactive turn/concealment, drag ghost, mulligan/collection.
+  Unity6.6 GetMesh is no-arg/engine-owned. RawMesh channel getters returned empty
+  during live fixture; expected values now come from authenticated original source
+  JSON. Root cause of raw getter behaviour is NOT certified.
+-2December actual1136x768 frozen full-row capture inspected (same2x referenceaspect),
+  6ready+one0ATK unlit. Complete original oval/taunt halo visible. Matching OFF frame
+  isolated effect. Preview precedes the final3December source sampler correction;
+  no fresh full-row capture after that correction. This disposable10mana/7friendly/4enemy/8hand fixture is NOT normal
+  first-turn balance. Tracked preview Docs/Previews/Original-green-highlights.png.
+- Previous c43405b normal opening3/4, native-card and both-side placement checks
+  remain prior evidence. NO fresh normal first-two-turn visual capture/fullmatch
+  in this glow commit. No standalone build/audio listening/profile/exact-parity claim.
+- Final HearthstoneTable loaded, clean/notdirty,14roots; PlaySTOPPED, auto-tickOFF,
+  compilingfalse. Console cleared AFTER diagnostics; then0errors/0warnings. Live
+  Editor GameView-size reduction warnings flooded while testing, stopped withPlay;
+  not source-shader warnings. Reference fixture restore ran; no fixture was saved.
 
-## Still visibly incomplete — do NOT claim screenshot matched
+## Remaining and next concrete step
 
-The source green shader colors/intensity/eligibility were already correctly copied;
-zeroATK minion unlit in reference matches rule. Existing simple silhouette/one-mask
-additive shaders lack source flare/mote/time/kernel/compositor behavior. Material
-name difference handGreen vsInPlay is NOT grounds for random recoloring (the four
-currently used constants are identical). Source hand flareUscale.35 vsinplay.15 and
-missing dependencies need Ultra study. Reference green is much richer than current.
+First HIGH: reproduce unmodified normal first-two-player-turn flow at actual
+reference aspect, capture mulligan/firstdraw/firstplay/interveningAI/seconddraw; compare
+cards/hand/hero/power proportions, glow readiness and hover to reference. Show visual
+checkpoints. Do not call source math/flag tests complete visual parity.
 
-Rarity/race/class/card detail metadata,15prototype identities, native fullhand/hover,
-source summon/death, actual born/held attack timing, original freeze shells, power/
-area sequences, hero intro/opening deal and full shaders/lighting remain incomplete.
-Both heroes already serialize sway/breath0: do NOT falsely fix inactive defaults.
-Screenshot's Warlock hero/history/late10mana board are reference appearance, not a
-request to fabricate late-game state during first turns or silently change class.
-Preserve approved source board/mana geometry while refining matching composition.
+Then ULTRA for original opening/intro/deal/draw/play sequences one action at a time.
+CPU raster edge coverage/depthclip/UNORMlastbits and local shader phase origin remain
+compatibility limits; full lighting/compositor/hover profiles unfinished. Native full
+hand/hover, rarity/tribe/class metadata,15prototype card identities, general summon/
+death/freeze/power/AoE presentation and broader modern mechanics remain incomplete.
+Both hero sway/breath already0; do not falsely fix inactive defaults. Preserve prior
+original portraits, approved board/mana mesh, heightmatch/FOV34.870445 and rowanchors.
 
-## Next concrete steps after resume/Ultra switch
-
-1. Read AGENTS/HANDOFF/STATUS/source docs; inspect gitstatus and preserve unrelated
-   files. Review outputs/Reference-card-layout.md and reference/after PNGs in chat.
-2. Reproduce screenshot readiness states using real source assets. Recover source
-   highlight material/flare/mote properties, geometry/blur/compositor behavior; only
-   disclosed Ubuntu compatibility code allowed. No invented replacement art/motion.
-3. Show controlled idle comparisons and normal first-two-player-turn captures, then
-   source opening/mulligan/draw/play sequences one action at a time. Source Grizzly
-   special study can show a birth pose until allowed to settle; never call its staged
-   pose a normal gameplay flaw. Input/clock uses unscaled time even iftimeScale0;
-   fixtures used3600s locally only, production remains75s. Stop/discard fixtures.
-4. Main commits/pushes with same-commit HANDOFF overwrite, verify remote hash andLFS.
-
-## Workspace / Editor / safe continuation
+## Workspace / safe continuation
 
 Project: /home/craig-middleton/Documents/Codex/2026-11-12/if-x20/outputs/HearthClone
-Current chat workspace: /home/craig-middleton/Documents/Codex/2026-11-28/continue-hearthclone-in-home-craig-middleton
-GitHub: https://github.com/craig-middleton/hearthClone.git — main, Git LFS.
-Scene: Assets/Scenes/HearthstoneTable.unity. Unity6000.6.9f1 already open.
-Open via Unity Hub, never launch Editor binary from restricted tool shell.
-Never AnimationClip.SampleAnimation mixed original exports (native crash); safely
-bake/evaluate selected transform channels. Inspect source managed metadata only;
-never execute/import original client gameplay logic into our game.
+Chat work/captures: /home/craig-middleton/Documents/Codex/2026-11-28/continue-hearthclone-in-home-craig-middleton
+GitHub https://github.com/craig-middleton/hearthClone.git — main withGitLFS.
+Unity6000.6.9f1 open; use Hub if needed, never launch Editor binary in restrictedshell.
+Never AnimationClip.SampleAnimation mixed original exports (nativecrash); evaluate
+selected channels only. Never execute/import original managed client logic.
+Tools/editor_api.py privately validates project/reads ignored localhostcredentials;
+never print tokens/descriptors. Session network permission granted3December; fresh
+session may require narrow network grant for localhost/GitHub. Commands serialize;
+finish longscript beforecapture/anotherexec. Restore fixture GameView selection before
+stop; auto-tickOFF afterward; never save fixtures. Scripts with longtimeout also need
+longHTTPtimeout via editor_api.request. Source originals outsideGit under if-x20/recovery,
+Desktop exports, Steam Hearthstone install; bytecode/texture/mesh copies here are tracked.
 
-External ORIGINAL sources, NOT supplied by a GitHub-only checkout:
-/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets
-/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Interface-native-source/ExportedProject/Assets
-/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/ORG-native-source
-/home/craig-middleton/Desktop/Hearthstone Export
-/home/craig-middleton/Desktop/Hearthstone Extraction
-/home/craig-middleton/Desktop/Hearthstone Card Database
-Installed original client managed metadata:
-/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed
+## Preserved local edits — EXCLUDE
 
-Tools/editor_api.py validates project and PRIVATELY reads ignored Library/Pipeline
-localhost credentials. NEVER print/copy/commit tokens/descriptors. Network session
-permission was granted for localhost/GitHub; a fresh session may need the narrow
-request_permissions grant. Use helper get /api/editor_status first. For tests:
-script recompile -> wait completed/up_to_date and compilationFailed=false; Play start;
-editor set_auto_tick enabled=true interval-ms=0 persist=false; script run with documented
-file/args/timeout. Stop Play then auto_tickfalse afterward; never save test fixtures.
-Commands serialize: finish long script before capture/other exec commands. Default
-HTTP65s; long scripts need editor_api.request(...,timeout=...) as well as script timeout.
-ObserveMatchParity(2) used850script/880HTTP and completed in132seconds this run.
+Unrelated/unowned; leave untouched/uncommitted:
+- Assets/_Project/RecoveredDecks/Deck_75_mesh.mat (preexisting)
+- Assets/_Project/RecoveredDecks/Deck_50_mesh.mat (appeared between2/3December resumes)
+- Assets/_Recovery.meta (preexisting)
+- Docs/Previews/Native-hero-powers-first.png (preexisting)
 
-## Preserved unrelated local edits — EXCLUDE
-
-These were present before this task and remain untouched/uncommitted:
-- Assets/_Project/RecoveredDecks/Deck_75_mesh.mat
-- Assets/_Recovery.meta
-- Docs/Previews/Native-hero-powers-first.png
-
-No other unfinished production work is intended to remain outside this checkpoint.
-If credits interrupt before commit, git status distinguishes local work. No push
-success may be claimed until origin/main remote hash equals the new local main hash.
+All intended glow source/code/assets/evidence and docs belong in this checkpoint.
+Do not claim push succeeded until origin/main equals local main; no follow-up commit
+solely to insert this commit hash into the handoff.

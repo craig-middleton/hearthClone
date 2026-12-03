@@ -1,0 +1,3323 @@
+{
+  "sourceRoot": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets",
+  "textures": [
+    {
+      "name": "GenFX_Lines.png",
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_Lines.png",
+      "sourceGuid": "cb589f180b6800f41a1ba964eb117a67",
+      "sourceSha256": "c2161da516d7297e940f1288d866d1ac820055fe2a9acbb86447d00da52f2460",
+      "asset": "Assets/_Project/Art/NativeHighlights/Source/GenFX_Lines.png",
+      "bytes": 26124,
+      "sourceImporter": {
+        "textureType": "0",
+        "textureShape": "1",
+        "alphaIsTransparency": "1",
+        "alphaSource": null,
+        "textureSettings": {
+          "serializedVersion": "2",
+          "filterMode": "2",
+          "aniso": "1",
+          "mipBias": "-0.5",
+          "wrapU": "0",
+          "wrapV": "0",
+          "wrapW": "0"
+        },
+        "maxTextureSize": "2048",
+        "textureCompression": null,
+        "mipmapEnabled": null
+      },
+      "sourceMipmaps": {
+        "mipMapMode": "0",
+        "enableMipMap": "0",
+        "sRGBTexture": "1",
+        "linearTexture": "0",
+        "fadeOut": "0",
+        "borderMipMap": "0",
+        "mipMapsPreserveCoverage": "0",
+        "alphaTestReferenceValue": "0.5",
+        "mipMapFadeDistanceStart": "1",
+        "mipMapFadeDistanceEnd": "3"
+      },
+      "treatment": "byte-identical original PNG; new project GUID, existing assets untouched"
+    },
+    {
+      "name": "GenFX_Black32x32.png",
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_Black32x32.png",
+      "sourceGuid": "a0de1001b8aa85149ad96c1c6147122a",
+      "sourceSha256": "fd803990a0bfe40f3946a5046f408ddbfe9670c1cccd260df3a8a90648133bb8",
+      "asset": "Assets/_Project/Art/NativeHighlights/Source/GenFX_Black32x32.png",
+      "bytes": 249,
+      "sourceImporter": {
+        "textureType": "0",
+        "textureShape": "1",
+        "alphaIsTransparency": "1",
+        "alphaSource": null,
+        "textureSettings": {
+          "serializedVersion": "2",
+          "filterMode": "2",
+          "aniso": "1",
+          "mipBias": "-0.5",
+          "wrapU": "0",
+          "wrapV": "0",
+          "wrapW": "0"
+        },
+        "maxTextureSize": "2048",
+        "textureCompression": null,
+        "mipmapEnabled": null
+      },
+      "sourceMipmaps": {
+        "mipMapMode": "0",
+        "enableMipMap": "0",
+        "sRGBTexture": "1",
+        "linearTexture": "0",
+        "fadeOut": "0",
+        "borderMipMap": "0",
+        "mipMapsPreserveCoverage": "0",
+        "alphaTestReferenceValue": "0.5",
+        "mipMapFadeDistanceStart": "1",
+        "mipMapFadeDistanceEnd": "3"
+      },
+      "treatment": "byte-identical original PNG; new project GUID, existing assets untouched"
+    },
+    {
+      "name": "Card_InHand_Ally_Silhouette.png",
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/Card_InHand_Ally_Silhouette.png",
+      "sourceGuid": "0ce406ca9f2f80d4c9bf506e232d5ec2",
+      "sourceSha256": "e320ebebdd4c90922c16190109ee5fdccb5fdaef3a0cc0deeec12e2675cb35aa",
+      "asset": "Assets/_Project/Art/NativeHighlights/Source/Card_InHand_Ally_Silhouette.png",
+      "bytes": 5364,
+      "sourceImporter": {
+        "textureType": "0",
+        "textureShape": "1",
+        "alphaIsTransparency": "1",
+        "alphaSource": null,
+        "textureSettings": {
+          "serializedVersion": "2",
+          "filterMode": "1",
+          "aniso": "1",
+          "mipBias": "0",
+          "wrapU": "0",
+          "wrapV": "0",
+          "wrapW": "0"
+        },
+        "maxTextureSize": "2048",
+        "textureCompression": null,
+        "mipmapEnabled": null
+      },
+      "sourceMipmaps": {
+        "mipMapMode": "0",
+        "enableMipMap": "0",
+        "sRGBTexture": "1",
+        "linearTexture": "0",
+        "fadeOut": "0",
+        "borderMipMap": "0",
+        "mipMapsPreserveCoverage": "0",
+        "alphaTestReferenceValue": "0.5",
+        "mipMapFadeDistanceStart": "1",
+        "mipMapFadeDistanceEnd": "3"
+      },
+      "treatment": "byte-identical original PNG; new project GUID, existing assets untouched"
+    },
+    {
+      "name": "Card_Inhand_Ability_Silhouette.png",
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/Card_Inhand_Ability_Silhouette.png",
+      "sourceGuid": "92e6669e1b8ed5d458ba85e1f32a37d0",
+      "sourceSha256": "6c48d8692468ff856cdd0a24a567b604a4410d8baeab23692ef09366d65d0bd4",
+      "asset": "Assets/_Project/Art/NativeHighlights/Source/Card_Inhand_Ability_Silhouette.png",
+      "bytes": 3821,
+      "sourceImporter": {
+        "textureType": "0",
+        "textureShape": "1",
+        "alphaIsTransparency": "1",
+        "alphaSource": null,
+        "textureSettings": {
+          "serializedVersion": "2",
+          "filterMode": "1",
+          "aniso": "1",
+          "mipBias": "0",
+          "wrapU": "0",
+          "wrapV": "0",
+          "wrapW": "0"
+        },
+        "maxTextureSize": "2048",
+        "textureCompression": null,
+        "mipmapEnabled": null
+      },
+      "sourceMipmaps": {
+        "mipMapMode": "0",
+        "enableMipMap": "0",
+        "sRGBTexture": "1",
+        "linearTexture": "0",
+        "fadeOut": "0",
+        "borderMipMap": "0",
+        "mipMapsPreserveCoverage": "0",
+        "alphaTestReferenceValue": "0.5",
+        "mipMapFadeDistanceStart": "1",
+        "mipMapFadeDistanceEnd": "3"
+      },
+      "treatment": "byte-identical original PNG; new project GUID, existing assets untouched"
+    },
+    {
+      "name": "Hero_Power_Silhouette.png",
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/Hero_Power_Silhouette.png",
+      "sourceGuid": "feb8f726b8a303d4e92eefe59e81e58d",
+      "sourceSha256": "e581baf51c99ea54d5052a46b39af2b567c0e959b2c261d5e2d0219e4ae61c01",
+      "asset": "Assets/_Project/Art/NativeHighlights/Source/Hero_Power_Silhouette.png",
+      "bytes": 13034,
+      "sourceImporter": {
+        "textureType": "0",
+        "textureShape": "1",
+        "alphaIsTransparency": "1",
+        "alphaSource": null,
+        "textureSettings": {
+          "serializedVersion": "2",
+          "filterMode": "1",
+          "aniso": "1",
+          "mipBias": "0",
+          "wrapU": "0",
+          "wrapV": "0",
+          "wrapW": "0"
+        },
+        "maxTextureSize": "2048",
+        "textureCompression": null,
+        "mipmapEnabled": null
+      },
+      "sourceMipmaps": {
+        "mipMapMode": "0",
+        "enableMipMap": "0",
+        "sRGBTexture": "1",
+        "linearTexture": "0",
+        "fadeOut": "0",
+        "borderMipMap": "0",
+        "mipMapsPreserveCoverage": "0",
+        "alphaTestReferenceValue": "0.5",
+        "mipMapFadeDistanceStart": "1",
+        "mipMapFadeDistanceEnd": "3"
+      },
+      "treatment": "byte-identical original PNG; new project GUID, existing assets untouched"
+    }
+  ],
+  "materials": [
+    {
+      "name": "GenFX_HighlightGreen",
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_HighlightGreen.mat",
+      "sourceGuid": "ac11f79907137e54791b0ac817a7b3d6",
+      "sourceSha256": "da523c0cb66b68caf37fa0b5bb05a97d0463c47fd95c9a9d79ad7a3020f64c8b",
+      "sourceShader": "AssetBundles/essential_base_global-material-0.unity3d/Shader/Custom_Selection_Highlight.shader",
+      "sourceShaderGuid": "b00f7a4065890c04cb60d7a3def14380",
+      "sourceShaderName": "Custom/Selection/Highlight",
+      "exportedDeclaredProperties": [
+        "_Color",
+        "_ColorAlphaWeight",
+        "_ColorIntensity",
+        "_Colorize",
+        "_FlareIntensity",
+        "_FlareTex",
+        "_HiColor",
+        "_Intensity",
+        "_MainTex",
+        "_Seed",
+        "_TexCoordTwoWeight",
+        "_UflareScale",
+        "_VflareScale",
+        "_VflareSpeed"
+      ],
+      "sourceSavedProperties": {
+        "serializedVersion": "3",
+        "m_TexEnvs": {
+          "_FlareTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "cb589f180b6800f41a1ba964eb117a67",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          },
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "a0de1001b8aa85149ad96c1c6147122a",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_ColorAlphaWeight": "1",
+          "_ColorIntensity": "1.5",
+          "_FlareIntensity": "0.6",
+          "_Intensity": "1.3",
+          "_MoteIntensity": "1.6",
+          "_Seed": "0",
+          "_TexCoordTwoWeight": "1",
+          "_UflareScale": "0.35",
+          "_Umote2Scale": "3",
+          "_UmoteScale": "4",
+          "_Uscale": "1.87",
+          "_VflareScale": "0.2",
+          "_VflareSpeed": "2.7",
+          "_Vmote2Scale": "0.4",
+          "_Vmote2Speed": "1.5",
+          "_VmoteScale": "0.7",
+          "_VmoteSpeed": "2",
+          "_Vscale": "0.6",
+          "_Vshift": "0",
+          "_Vspeed": "4"
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": "0.043137256",
+            "g": "0.8117647",
+            "b": "0",
+            "a": "1"
+          },
+          "_Colorize": {
+            "r": "0.25882354",
+            "g": "0.7294118",
+            "b": "0.1882353",
+            "a": "1"
+          },
+          "_HiColor": {
+            "r": "0.3764706",
+            "g": "0.7294118",
+            "b": "0.32941177",
+            "a": "1"
+          }
+        }
+      },
+      "textures": [
+        {
+          "property": "_FlareTex",
+          "sourceGuid": "cb589f180b6800f41a1ba964eb117a67",
+          "asset": "Assets/_Project/Art/NativeHighlights/Source/GenFX_Lines.png",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "property": "_MainTex",
+          "sourceGuid": "a0de1001b8aa85149ad96c1c6147122a",
+          "asset": "Assets/_Project/Art/NativeHighlights/Source/GenFX_Black32x32.png",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "savedButNotExportedDeclared": [
+        "_MoteIntensity",
+        "_Umote2Scale",
+        "_UmoteScale",
+        "_Uscale",
+        "_Vmote2Scale",
+        "_Vmote2Speed",
+        "_VmoteScale",
+        "_VmoteSpeed",
+        "_Vscale",
+        "_Vshift",
+        "_Vspeed"
+      ]
+    },
+    {
+      "name": "GenFX_HighlightGreenMouseOver",
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_HighlightGreenMouseOver.mat",
+      "sourceGuid": "03f92cf9f28837b4ea99174ac2656cd2",
+      "sourceSha256": "ca17a2af4c0f9f0acf751efea8a0cb7e3231141f8fd852d4611ff606c57ca805",
+      "sourceShader": "AssetBundles/essential_base_global-material-0.unity3d/Shader/Custom_Selection_Highlight.shader",
+      "sourceShaderGuid": "b00f7a4065890c04cb60d7a3def14380",
+      "sourceShaderName": "Custom/Selection/Highlight",
+      "exportedDeclaredProperties": [
+        "_Color",
+        "_ColorAlphaWeight",
+        "_ColorIntensity",
+        "_Colorize",
+        "_FlareIntensity",
+        "_FlareTex",
+        "_HiColor",
+        "_Intensity",
+        "_MainTex",
+        "_Seed",
+        "_TexCoordTwoWeight",
+        "_UflareScale",
+        "_VflareScale",
+        "_VflareSpeed"
+      ],
+      "sourceSavedProperties": {
+        "serializedVersion": "3",
+        "m_TexEnvs": {
+          "_FlareTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "cb589f180b6800f41a1ba964eb117a67",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          },
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "a0de1001b8aa85149ad96c1c6147122a",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_ColorAlphaWeight": "1",
+          "_ColorIntensity": "1.6",
+          "_FlareIntensity": "0.6",
+          "_Intensity": "1.4",
+          "_MoteIntensity": "1.6",
+          "_Seed": "0",
+          "_TexCoordTwoWeight": "1",
+          "_UflareScale": "0.35",
+          "_Umote2Scale": "3",
+          "_UmoteScale": "3",
+          "_Uscale": "1.87",
+          "_VflareScale": "0.2",
+          "_VflareSpeed": "4",
+          "_Vmote2Scale": "0.4",
+          "_Vmote2Speed": "1.5",
+          "_VmoteScale": "0.7",
+          "_VmoteSpeed": "2",
+          "_Vscale": "0.6",
+          "_Vshift": "0",
+          "_Vspeed": "4"
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": "0.043137256",
+            "g": "0.8117647",
+            "b": "0",
+            "a": "1"
+          },
+          "_Colorize": {
+            "r": "0.52156866",
+            "g": "0.9098039",
+            "b": "0.48235294",
+            "a": "1"
+          },
+          "_HiColor": {
+            "r": "0.3764706",
+            "g": "0.7294118",
+            "b": "0.32941177",
+            "a": "1"
+          }
+        }
+      },
+      "textures": [
+        {
+          "property": "_FlareTex",
+          "sourceGuid": "cb589f180b6800f41a1ba964eb117a67",
+          "asset": "Assets/_Project/Art/NativeHighlights/Source/GenFX_Lines.png",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "property": "_MainTex",
+          "sourceGuid": "a0de1001b8aa85149ad96c1c6147122a",
+          "asset": "Assets/_Project/Art/NativeHighlights/Source/GenFX_Black32x32.png",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "savedButNotExportedDeclared": [
+        "_MoteIntensity",
+        "_Umote2Scale",
+        "_UmoteScale",
+        "_Uscale",
+        "_Vmote2Scale",
+        "_Vmote2Speed",
+        "_VmoteScale",
+        "_VmoteSpeed",
+        "_Vscale",
+        "_Vshift",
+        "_Vspeed"
+      ]
+    },
+    {
+      "name": "HighlightGreenInPlay",
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/HighlightGreenInPlay.mat",
+      "sourceGuid": "8675311982939f345bcbf53c2835d5ca",
+      "sourceSha256": "b1d8b9b0de1bc595c2e7c27b4337abbd349e139887f6c3589b014e535e00e50f",
+      "sourceShader": "AssetBundles/essential_base_global-material-0.unity3d/Shader/Custom_Selection_Highlight.shader",
+      "sourceShaderGuid": "b00f7a4065890c04cb60d7a3def14380",
+      "sourceShaderName": "Custom/Selection/Highlight",
+      "exportedDeclaredProperties": [
+        "_Color",
+        "_ColorAlphaWeight",
+        "_ColorIntensity",
+        "_Colorize",
+        "_FlareIntensity",
+        "_FlareTex",
+        "_HiColor",
+        "_Intensity",
+        "_MainTex",
+        "_Seed",
+        "_TexCoordTwoWeight",
+        "_UflareScale",
+        "_VflareScale",
+        "_VflareSpeed"
+      ],
+      "sourceSavedProperties": {
+        "serializedVersion": "3",
+        "m_TexEnvs": {
+          "_FlareTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "cb589f180b6800f41a1ba964eb117a67",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          },
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "a0de1001b8aa85149ad96c1c6147122a",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_ColorAlphaWeight": "1",
+          "_ColorIntensity": "1.5",
+          "_FlareIntensity": "0.6",
+          "_Intensity": "1.3",
+          "_MoteIntensity": "1.6",
+          "_Seed": "0",
+          "_TexCoordTwoWeight": "1",
+          "_UflareScale": "0.15",
+          "_Umote2Scale": "3",
+          "_UmoteScale": "4",
+          "_Uscale": "1.87",
+          "_VflareScale": "0.2",
+          "_VflareSpeed": "2.7",
+          "_Vmote2Scale": "0.4",
+          "_Vmote2Speed": "1.5",
+          "_VmoteScale": "0.7",
+          "_VmoteSpeed": "2",
+          "_Vscale": "0.6",
+          "_Vshift": "0",
+          "_Vspeed": "4"
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": "0.043137256",
+            "g": "0.8117647",
+            "b": "0",
+            "a": "1"
+          },
+          "_Colorize": {
+            "r": "0.25882354",
+            "g": "0.7294118",
+            "b": "0.1882353",
+            "a": "1"
+          },
+          "_HiColor": {
+            "r": "0.3764706",
+            "g": "0.7294118",
+            "b": "0.32941177",
+            "a": "1"
+          }
+        }
+      },
+      "textures": [
+        {
+          "property": "_FlareTex",
+          "sourceGuid": "cb589f180b6800f41a1ba964eb117a67",
+          "asset": "Assets/_Project/Art/NativeHighlights/Source/GenFX_Lines.png",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "property": "_MainTex",
+          "sourceGuid": "a0de1001b8aa85149ad96c1c6147122a",
+          "asset": "Assets/_Project/Art/NativeHighlights/Source/GenFX_Black32x32.png",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "savedButNotExportedDeclared": [
+        "_MoteIntensity",
+        "_Umote2Scale",
+        "_UmoteScale",
+        "_Uscale",
+        "_Vmote2Scale",
+        "_Vmote2Speed",
+        "_VmoteScale",
+        "_VmoteSpeed",
+        "_Vscale",
+        "_Vshift",
+        "_Vspeed"
+      ]
+    },
+    {
+      "name": "HighlightGreenMouseOverInPlay",
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/HighlightGreenMouseOverInPlay.mat",
+      "sourceGuid": "e0df137643a72aa4ba48a23c693c68d2",
+      "sourceSha256": "11bb12ed3e88e90fe428faf026c11d006c499e883ab976e203595c9f859ae3ca",
+      "sourceShader": "AssetBundles/essential_base_global-material-0.unity3d/Shader/Custom_Selection_Highlight.shader",
+      "sourceShaderGuid": "b00f7a4065890c04cb60d7a3def14380",
+      "sourceShaderName": "Custom/Selection/Highlight",
+      "exportedDeclaredProperties": [
+        "_Color",
+        "_ColorAlphaWeight",
+        "_ColorIntensity",
+        "_Colorize",
+        "_FlareIntensity",
+        "_FlareTex",
+        "_HiColor",
+        "_Intensity",
+        "_MainTex",
+        "_Seed",
+        "_TexCoordTwoWeight",
+        "_UflareScale",
+        "_VflareScale",
+        "_VflareSpeed"
+      ],
+      "sourceSavedProperties": {
+        "serializedVersion": "3",
+        "m_TexEnvs": {
+          "_FlareTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "cb589f180b6800f41a1ba964eb117a67",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          },
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "a0de1001b8aa85149ad96c1c6147122a",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_ColorAlphaWeight": "1",
+          "_ColorIntensity": "1.6",
+          "_FlareIntensity": "0.6",
+          "_Intensity": "1.4",
+          "_MoteIntensity": "1.6",
+          "_Seed": "0",
+          "_TexCoordTwoWeight": "1",
+          "_UflareScale": "0.15",
+          "_Umote2Scale": "3",
+          "_UmoteScale": "3",
+          "_Uscale": "1.87",
+          "_VflareScale": "0.2",
+          "_VflareSpeed": "4",
+          "_Vmote2Scale": "0.4",
+          "_Vmote2Speed": "1.5",
+          "_VmoteScale": "0.7",
+          "_VmoteSpeed": "2",
+          "_Vscale": "0.6",
+          "_Vshift": "0",
+          "_Vspeed": "4"
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": "0.043137256",
+            "g": "0.8117647",
+            "b": "0",
+            "a": "1"
+          },
+          "_Colorize": {
+            "r": "0.52156866",
+            "g": "0.9098039",
+            "b": "0.48235294",
+            "a": "1"
+          },
+          "_HiColor": {
+            "r": "0.3764706",
+            "g": "0.7294118",
+            "b": "0.32941177",
+            "a": "1"
+          }
+        }
+      },
+      "textures": [
+        {
+          "property": "_FlareTex",
+          "sourceGuid": "cb589f180b6800f41a1ba964eb117a67",
+          "asset": "Assets/_Project/Art/NativeHighlights/Source/GenFX_Lines.png",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "property": "_MainTex",
+          "sourceGuid": "a0de1001b8aa85149ad96c1c6147122a",
+          "asset": "Assets/_Project/Art/NativeHighlights/Source/GenFX_Black32x32.png",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "savedButNotExportedDeclared": [
+        "_MoteIntensity",
+        "_Umote2Scale",
+        "_UmoteScale",
+        "_Uscale",
+        "_Vmote2Scale",
+        "_Vmote2Speed",
+        "_VmoteScale",
+        "_VmoteSpeed",
+        "_Vscale",
+        "_Vshift",
+        "_Vspeed"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "prefab": "Card_Hand_Ally",
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Hand_Ally.prefab",
+      "sourceSha256": "914421ab3203986d5f7dc00c76e2a9860f4e4199e7fac77dd3f77d8f288a9fd3",
+      "sourceComponent": "114320592835458227",
+      "planeTransformChain": [
+        {
+          "name": "Card_Hand_Ally",
+          "position": [
+            -15.907494,
+            1.5,
+            -9.9
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "CardStateMgr",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Highlight",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "Highlight_Card_Plane",
+          "position": [
+            0.0,
+            0.028471231,
+            0.16382027
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            -4.371139e-08
+          ],
+          "scale": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        }
+      ],
+      "sourceMeshGuid": "7412b7c3c3195f240a43d4260fa4e8b2",
+      "sourceMesh": "AssetBundles/essential_base_global-mesh-0.unity3d/pPlane2.asset",
+      "templateMaterialGuid": "ac11f79907137e54791b0ac817a7b3d6",
+      "normalStaticMaskGuid": "0ce406ca9f2f80d4c9bf506e232d5ec2",
+      "normalStaticMaskAsset": "Assets/_Project/Art/NativeHighlights/Source/Card_InHand_Ally_Silhouette.png",
+      "greenStates": [
+        {
+          "state": 7,
+          "materialGuid": "03f92cf9f28837b4ea99174ac2656cd2",
+          "material": "GenFX_HighlightGreenMouseOver",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 6,
+          "materialGuid": "ac11f79907137e54791b0ac817a7b3d6",
+          "material": "GenFX_HighlightGreen",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 4,
+          "materialGuid": "ac11f79907137e54791b0ac817a7b3d6",
+          "material": "GenFX_HighlightGreen",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 5,
+          "materialGuid": "ac11f79907137e54791b0ac817a7b3d6",
+          "material": "GenFX_HighlightGreen",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "sourceSettings": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1371939378208658"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "00f3f6ae0ce9ff7dfc22cb8e9b7135e7",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_RenderPlane": {
+          "fileID": "1694121525821480"
+        },
+        "m_highlightType": "0",
+        "m_StaticSilouetteTexture": {
+          "fileID": "2800000",
+          "guid": "0ce406ca9f2f80d4c9bf506e232d5ec2",
+          "type": "3"
+        },
+        "m_StaticSilouetteTextureUnique": {
+          "fileID": "2800000",
+          "guid": "057ad7b341fbc594fb9b4a0424cefaa8",
+          "type": "3"
+        },
+        "m_BannerStaticSilouetteTexture": {
+          "fileID": "2800000",
+          "guid": "38a0d7d3a136b0a4a82d3665b94b2545",
+          "type": "3"
+        },
+        "m_BannerStaticSilouetteTextureUnique": {
+          "fileID": "2800000",
+          "guid": "5a5950243ce608c4484b4ba5cde8e11d",
+          "type": "3"
+        },
+        "m_MulticlassStaticSilouetteTexture": {
+          "fileID": "2800000",
+          "guid": "2ff6c523b99fab8448727de13bb11ef3",
+          "type": "3"
+        },
+        "m_MulticlassStaticSilouetteTextureUnique": {
+          "fileID": "2800000",
+          "guid": "32e2af98e2b0d734e9a22fce308922d8",
+          "type": "3"
+        },
+        "m_MulticlassBannerStaticSilouetteTexture": {
+          "fileID": "2800000",
+          "guid": "ee294381931415f4593cfdda691ffa2c",
+          "type": "3"
+        },
+        "m_MulticlassBannerStaticSilouetteTextureUnique": {
+          "fileID": "2800000",
+          "guid": "bdb08e72f4e90fd4080852633b76c4f6",
+          "type": "3"
+        },
+        "m_BattlegroundQuestSiloutteTexture": {
+          "fileID": "0"
+        },
+        "m_DeathKnightRuneBannerSilhouetteTexture": {
+          "fileID": "2800000",
+          "guid": "22acaef181d593f4d862940d0a540858",
+          "type": "3"
+        },
+        "m_DeathKnightRuneBannerSilhouetteTextureUnique": {
+          "fileID": "2800000",
+          "guid": "6bdbfbb2e0a33834783aa23c54f60504",
+          "type": "3"
+        },
+        "m_MulticlassDeathKnightRuneBannerSilhouetteTexture": {
+          "fileID": "0"
+        },
+        "m_MulticlassDeathKnightRuneBannerSilhouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_HistoryTranslation": {
+          "x": "0",
+          "y": "-0.05",
+          "z": "0"
+        },
+        "m_RenderQueue": "50",
+        "m_RenderQueueOffset": "3000",
+        "m_HighlightStates": [
+          {
+            "m_StateType": "10",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "70d48eb262e0a5d42adc4a2064d07f66",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "9",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "70d48eb262e0a5d42adc4a2064d07f66",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "1",
+            "m_Material": {
+              "fileID": "0"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "2",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "e6f105e9d716e6a488131a94d66adb13",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "3",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "d31d43b0bbb1e4f44830b9b8400940fc",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "8",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "a00f3b6b70891a84a8c79bbba3df8c45",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "7",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "03f92cf9f28837b4ea99174ac2656cd2",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "6",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "ac11f79907137e54791b0ac817a7b3d6",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "4",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "ac11f79907137e54791b0ac817a7b3d6",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "5",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "ac11f79907137e54791b0ac817a7b3d6",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "24",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "44d3efa3a6e30054eb6c3a759b064193",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "25",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "01f4fff49b9c1034c8cb4e4cc68f1e80",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "28",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "cadd91dda3de9c847a82b05c0f1ed098",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "16",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "bc6a95417c9dad2419ac6023a27ee0cf",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "26",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "62427bf1f3d1fdd4b9a450fcfc67d39e",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "27",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "0e1c66ad83cb9144b82ac5cbcc114f7d",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "53",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "62427bf1f3d1fdd4b9a450fcfc67d39e",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "54",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "0e1c66ad83cb9144b82ac5cbcc114f7d",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "55",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "7d9534b3af88ae446a31f04592f480c6",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          }
+        ],
+        "m_debugState": "0"
+      }
+    },
+    {
+      "prefab": "Card_Hand_Ability",
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Hand_Ability.prefab",
+      "sourceSha256": "da872f546ed21f157e3fef7d4877a0d1f89081cb906d0dfecb762224f4542680",
+      "sourceComponent": "114024252914577434",
+      "planeTransformChain": [
+        {
+          "name": "Card_Hand_Ability",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "CardStateMgr",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.7079994,
+            0.7079994,
+            0.7079994
+          ]
+        },
+        {
+          "name": "Highlight",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.4124305,
+            1.4124305,
+            1.4124305
+          ]
+        },
+        {
+          "name": "Highlight_Card_Plane",
+          "position": [
+            0.0,
+            0.041,
+            0.185
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            -4.371139e-08
+          ],
+          "scale": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        }
+      ],
+      "sourceMeshGuid": "7412b7c3c3195f240a43d4260fa4e8b2",
+      "sourceMesh": "AssetBundles/essential_base_global-mesh-0.unity3d/pPlane2.asset",
+      "templateMaterialGuid": "ac11f79907137e54791b0ac817a7b3d6",
+      "normalStaticMaskGuid": "92e6669e1b8ed5d458ba85e1f32a37d0",
+      "normalStaticMaskAsset": "Assets/_Project/Art/NativeHighlights/Source/Card_Inhand_Ability_Silhouette.png",
+      "greenStates": [
+        {
+          "state": 7,
+          "materialGuid": "03f92cf9f28837b4ea99174ac2656cd2",
+          "material": "GenFX_HighlightGreenMouseOver",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 6,
+          "materialGuid": "ac11f79907137e54791b0ac817a7b3d6",
+          "material": "GenFX_HighlightGreen",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 4,
+          "materialGuid": "ac11f79907137e54791b0ac817a7b3d6",
+          "material": "GenFX_HighlightGreen",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 5,
+          "materialGuid": "ac11f79907137e54791b0ac817a7b3d6",
+          "material": "GenFX_HighlightGreen",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "sourceSettings": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1875609422105747"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "00f3f6ae0ce9ff7dfc22cb8e9b7135e7",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_RenderPlane": {
+          "fileID": "1371939378208658"
+        },
+        "m_highlightType": "0",
+        "m_StaticSilouetteTexture": {
+          "fileID": "2800000",
+          "guid": "92e6669e1b8ed5d458ba85e1f32a37d0",
+          "type": "3"
+        },
+        "m_StaticSilouetteTextureUnique": {
+          "fileID": "2800000",
+          "guid": "7b21029cb1d1a2749a4ee2f9137a96ed",
+          "type": "3"
+        },
+        "m_BannerStaticSilouetteTexture": {
+          "fileID": "2800000",
+          "guid": "92cbb76d8a49a174da0e9a9b5b3627de",
+          "type": "3"
+        },
+        "m_BannerStaticSilouetteTextureUnique": {
+          "fileID": "2800000",
+          "guid": "a9adfda87bead394d90d770a2a973419",
+          "type": "3"
+        },
+        "m_MulticlassStaticSilouetteTexture": {
+          "fileID": "2800000",
+          "guid": "4beeada0e30959f4494492778c56d0b8",
+          "type": "3"
+        },
+        "m_MulticlassStaticSilouetteTextureUnique": {
+          "fileID": "2800000",
+          "guid": "eb5df1422d447db4eb254c8d9b7b581a",
+          "type": "3"
+        },
+        "m_MulticlassBannerStaticSilouetteTexture": {
+          "fileID": "2800000",
+          "guid": "cee8630933dabff4bbf0c54f162e9244",
+          "type": "3"
+        },
+        "m_MulticlassBannerStaticSilouetteTextureUnique": {
+          "fileID": "2800000",
+          "guid": "355597a06f0206845b8cca38d9f5baca",
+          "type": "3"
+        },
+        "m_BattlegroundQuestSiloutteTexture": {
+          "fileID": "2800000",
+          "guid": "c7fce48b8d23c924f9ce3ab529e0918d",
+          "type": "3"
+        },
+        "m_DeathKnightRuneBannerSilhouetteTexture": {
+          "fileID": "2800000",
+          "guid": "232f39d6eeccef94caf44b286e182bf3",
+          "type": "3"
+        },
+        "m_DeathKnightRuneBannerSilhouetteTextureUnique": {
+          "fileID": "2800000",
+          "guid": "3c99ae89e062b5d47b108b44b93ffcd8",
+          "type": "3"
+        },
+        "m_MulticlassDeathKnightRuneBannerSilhouetteTexture": {
+          "fileID": "0"
+        },
+        "m_MulticlassDeathKnightRuneBannerSilhouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_HistoryTranslation": {
+          "x": "0",
+          "y": "-0.05",
+          "z": "0"
+        },
+        "m_RenderQueue": "50",
+        "m_RenderQueueOffset": "3000",
+        "m_HighlightStates": [
+          {
+            "m_StateType": "10",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "70d48eb262e0a5d42adc4a2064d07f66",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "9",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "70d48eb262e0a5d42adc4a2064d07f66",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "1",
+            "m_Material": {
+              "fileID": "0"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "2",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "e6f105e9d716e6a488131a94d66adb13",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "3",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "d31d43b0bbb1e4f44830b9b8400940fc",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "8",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "a00f3b6b70891a84a8c79bbba3df8c45",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "7",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "03f92cf9f28837b4ea99174ac2656cd2",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "6",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "ac11f79907137e54791b0ac817a7b3d6",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "4",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "ac11f79907137e54791b0ac817a7b3d6",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "5",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "ac11f79907137e54791b0ac817a7b3d6",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "24",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "44d3efa3a6e30054eb6c3a759b064193",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "25",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "01f4fff49b9c1034c8cb4e4cc68f1e80",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "28",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "cadd91dda3de9c847a82b05c0f1ed098",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "16",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "bc6a95417c9dad2419ac6023a27ee0cf",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "48",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "1e78ff702b6ccee49afb46e5aa4f8535",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "49",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "4fc7b6d5665bb0f4593067654c24f012",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "26",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "62427bf1f3d1fdd4b9a450fcfc67d39e",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "27",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "0e1c66ad83cb9144b82ac5cbcc114f7d",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "53",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "62427bf1f3d1fdd4b9a450fcfc67d39e",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "54",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "0e1c66ad83cb9144b82ac5cbcc114f7d",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          }
+        ],
+        "m_debugState": "0"
+      }
+    },
+    {
+      "prefab": "Card_Play_Ally",
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Play_Ally.prefab",
+      "sourceSha256": "a779b693d3d1a67c3333eefccf1f995651cabe8d879f4bce81ed2646eacc39a2",
+      "sourceComponent": "114806657225351454",
+      "planeTransformChain": [
+        {
+          "name": "Card_Play_Ally",
+          "position": [
+            -18.298265,
+            1.3304632,
+            -10.695294
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "CardStateMgr",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            -0.0,
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "scale": [
+            0.7079994,
+            0.7079994,
+            0.7079994
+          ]
+        },
+        {
+          "name": "Highlight",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.4124305,
+            1.4124305,
+            1.4124305
+          ]
+        },
+        {
+          "name": "Highlight_Card_Plane",
+          "position": [
+            0.0,
+            0.16978598,
+            0.16382074
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            -4.371139e-08
+          ],
+          "scale": [
+            3.0068629,
+            3.0068629,
+            3.0068629
+          ]
+        }
+      ],
+      "sourceMeshGuid": "7412b7c3c3195f240a43d4260fa4e8b2",
+      "sourceMesh": "AssetBundles/essential_base_global-mesh-0.unity3d/pPlane2.asset",
+      "templateMaterialGuid": "70d48eb262e0a5d42adc4a2064d07f66",
+      "normalStaticMaskGuid": null,
+      "normalStaticMaskAsset": null,
+      "greenStates": [
+        {
+          "state": 7,
+          "materialGuid": "e0df137643a72aa4ba48a23c693c68d2",
+          "material": "HighlightGreenMouseOverInPlay",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 6,
+          "materialGuid": "8675311982939f345bcbf53c2835d5ca",
+          "material": "HighlightGreenInPlay",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 4,
+          "materialGuid": "8675311982939f345bcbf53c2835d5ca",
+          "material": "HighlightGreenInPlay",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 5,
+          "materialGuid": "8675311982939f345bcbf53c2835d5ca",
+          "material": "HighlightGreenInPlay",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "sourceSettings": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1724804207875695"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "00f3f6ae0ce9ff7dfc22cb8e9b7135e7",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_RenderPlane": {
+          "fileID": "1618682377417806"
+        },
+        "m_highlightType": "0",
+        "m_StaticSilouetteTexture": {
+          "fileID": "0"
+        },
+        "m_StaticSilouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_BannerStaticSilouetteTexture": {
+          "fileID": "0"
+        },
+        "m_BannerStaticSilouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_MulticlassStaticSilouetteTexture": {
+          "fileID": "0"
+        },
+        "m_MulticlassStaticSilouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_MulticlassBannerStaticSilouetteTexture": {
+          "fileID": "0"
+        },
+        "m_MulticlassBannerStaticSilouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_BattlegroundQuestSiloutteTexture": {
+          "fileID": "0"
+        },
+        "m_DeathKnightRuneBannerSilhouetteTexture": {
+          "fileID": "0"
+        },
+        "m_DeathKnightRuneBannerSilhouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_MulticlassDeathKnightRuneBannerSilhouetteTexture": {
+          "fileID": "0"
+        },
+        "m_MulticlassDeathKnightRuneBannerSilhouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_HistoryTranslation": {
+          "x": "0",
+          "y": "-0.25",
+          "z": "0"
+        },
+        "m_RenderQueue": "0",
+        "m_RenderQueueOffset": "3000",
+        "m_HighlightStates": [
+          {
+            "m_StateType": "1",
+            "m_Material": {
+              "fileID": "0"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "2",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "e6f105e9d716e6a488131a94d66adb13",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "3",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "d31d43b0bbb1e4f44830b9b8400940fc",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "7",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "e0df137643a72aa4ba48a23c693c68d2",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "6",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "8675311982939f345bcbf53c2835d5ca",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "4",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "8675311982939f345bcbf53c2835d5ca",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "5",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "8675311982939f345bcbf53c2835d5ca",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "10",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "70d48eb262e0a5d42adc4a2064d07f66",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "26",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "62427bf1f3d1fdd4b9a450fcfc67d39e",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "27",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "0e1c66ad83cb9144b82ac5cbcc114f7d",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "28",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "e6f105e9d716e6a488131a94d66adb13",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "38",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "a0baa594f0436434c91c09cb59d00c31",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "39",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "9b959ef2e044dfa4ba61dba7939a8829",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "43",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "e4a6417f189968441946261b1be2e179",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "44",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "adc4fa81293e7964894b24c04956f050",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "45",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "8acfa6507b3956f43a4dd94a9e67b1e0",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "46",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "755b3970e96185144bbdc367e44427c7",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "47",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "3d9e67efc1fa3c143901b09f7cbfa9aa",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "50",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "8675311982939f345bcbf53c2835d5ca",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "51",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "ff5d2c0d4e10f14438bb1864527b9036",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "52",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "123cdaa1861e90d4495465d1410fd05e",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          }
+        ],
+        "m_debugState": "0"
+      }
+    },
+    {
+      "prefab": "Card_Play_HeroPower",
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Play_HeroPower.prefab",
+      "sourceSha256": "3d21c990916e94767f338aa61ac5e4199e5fbc3c050e233bb18447127626ef74",
+      "sourceComponent": "114089843903986396",
+      "planeTransformChain": [
+        {
+          "name": "Card_Play_HeroPower",
+          "position": [
+            -17.004562,
+            2.479464,
+            -13.670411
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.95,
+            0.95,
+            0.95
+          ]
+        },
+        {
+          "name": "CardStateMgr",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.7079994,
+            0.7079994,
+            0.7079994
+          ]
+        },
+        {
+          "name": "Highlight",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.486769,
+            1.486769,
+            1.486769
+          ]
+        },
+        {
+          "name": "Highlight_Card_Plane",
+          "position": [
+            0.0,
+            0.075201675,
+            0.16382074
+          ],
+          "rotation": [
+            0.0,
+            1.0,
+            0.0,
+            -4.371139e-08
+          ],
+          "scale": [
+            2.501773,
+            2.501773,
+            2.501773
+          ]
+        }
+      ],
+      "sourceMeshGuid": "7412b7c3c3195f240a43d4260fa4e8b2",
+      "sourceMesh": "AssetBundles/essential_base_global-mesh-0.unity3d/pPlane2.asset",
+      "templateMaterialGuid": "ac11f79907137e54791b0ac817a7b3d6",
+      "normalStaticMaskGuid": "feb8f726b8a303d4e92eefe59e81e58d",
+      "normalStaticMaskAsset": "Assets/_Project/Art/NativeHighlights/Source/Hero_Power_Silhouette.png",
+      "greenStates": [
+        {
+          "state": 7,
+          "materialGuid": "e0df137643a72aa4ba48a23c693c68d2",
+          "material": "HighlightGreenMouseOverInPlay",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 6,
+          "materialGuid": "8675311982939f345bcbf53c2835d5ca",
+          "material": "HighlightGreenInPlay",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 4,
+          "materialGuid": "8675311982939f345bcbf53c2835d5ca",
+          "material": "HighlightGreenInPlay",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "state": 5,
+          "materialGuid": "8675311982939f345bcbf53c2835d5ca",
+          "material": "HighlightGreenInPlay",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "sourceSettings": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1724804207875695"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "00f3f6ae0ce9ff7dfc22cb8e9b7135e7",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_RenderPlane": {
+          "fileID": "1618682377417806"
+        },
+        "m_highlightType": "0",
+        "m_StaticSilouetteTexture": {
+          "fileID": "2800000",
+          "guid": "feb8f726b8a303d4e92eefe59e81e58d",
+          "type": "3"
+        },
+        "m_StaticSilouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_BannerStaticSilouetteTexture": {
+          "fileID": "0"
+        },
+        "m_BannerStaticSilouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_MulticlassStaticSilouetteTexture": {
+          "fileID": "0"
+        },
+        "m_MulticlassStaticSilouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_MulticlassBannerStaticSilouetteTexture": {
+          "fileID": "0"
+        },
+        "m_MulticlassBannerStaticSilouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_BattlegroundQuestSiloutteTexture": {
+          "fileID": "0"
+        },
+        "m_DeathKnightRuneBannerSilhouetteTexture": {
+          "fileID": "0"
+        },
+        "m_DeathKnightRuneBannerSilhouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_MulticlassDeathKnightRuneBannerSilhouetteTexture": {
+          "fileID": "0"
+        },
+        "m_MulticlassDeathKnightRuneBannerSilhouetteTextureUnique": {
+          "fileID": "0"
+        },
+        "m_HistoryTranslation": {
+          "x": "0",
+          "y": "-0.1",
+          "z": "0"
+        },
+        "m_RenderQueue": "0",
+        "m_RenderQueueOffset": "3000",
+        "m_HighlightStates": [
+          {
+            "m_StateType": "1",
+            "m_Material": {
+              "fileID": "0"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "2",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "e6f105e9d716e6a488131a94d66adb13",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "3",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "d31d43b0bbb1e4f44830b9b8400940fc",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "7",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "e0df137643a72aa4ba48a23c693c68d2",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "6",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "8675311982939f345bcbf53c2835d5ca",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "4",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "8675311982939f345bcbf53c2835d5ca",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "5",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "8675311982939f345bcbf53c2835d5ca",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "28",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "e6f105e9d716e6a488131a94d66adb13",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "10",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "70d48eb262e0a5d42adc4a2064d07f66",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "9",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "70d48eb262e0a5d42adc4a2064d07f66",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          },
+          {
+            "m_StateType": "16",
+            "m_Material": {
+              "fileID": "2100000",
+              "guid": "bc6a95417c9dad2419ac6023a27ee0cf",
+              "type": "2"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0",
+              "z": "0"
+            }
+          }
+        ],
+        "m_debugState": "0"
+      }
+    }
+  ],
+  "plane": {
+    "source": "AssetBundles/essential_base_global-mesh-0.unity3d/pPlane2.asset",
+    "sourceGuid": "7412b7c3c3195f240a43d4260fa4e8b2",
+    "sourceSha256": "ca53d9a3844429d71250b3432810bf8559052484e365efe16e433faaf8e3769d",
+    "vertexCount": 32,
+    "positions": [
+      [
+        0.499875009059906,
+        1.1023732791353753e-16,
+        -0.4964647889137268
+      ],
+      [
+        0.499875009059906,
+        1.1099454889860327e-16,
+        -0.499875009059906
+      ],
+      [
+        0.0,
+        1.1099454889860327e-16,
+        -0.499875009059906
+      ],
+      [
+        0.0,
+        8.520091996449703e-17,
+        -0.248660147190094
+      ],
+      [
+        -0.246067613363266,
+        8.667017140340352e-17,
+        -0.2465878129005432
+      ],
+      [
+        -0.499875009059906,
+        1.1099454889860327e-16,
+        -0.499875009059906
+      ],
+      [
+        -0.499875009059906,
+        0.0,
+        0.0
+      ],
+      [
+        0.2549738585948944,
+        8.520091996449703e-17,
+        -0.248660147190094
+      ],
+      [
+        0.499875009059906,
+        0.0,
+        0.0
+      ],
+      [
+        -0.24535149335861206,
+        0.0,
+        0.0
+      ],
+      [
+        -0.499875009059906,
+        -3.6762659278935126e-17,
+        0.14917248487472534
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.254973828792572,
+        0.0,
+        0.0
+      ],
+      [
+        -0.24535152316093445,
+        -3.6762659278935126e-17,
+        0.14917249977588654
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -3.3122942160971147e-17,
+        0.14917246997356415
+      ],
+      [
+        0.0,
+        -8.079775815453846e-17,
+        0.3638807535171509
+      ],
+      [
+        -0.24535155296325684,
+        -8.088121075217771e-17,
+        0.36388081312179565
+      ],
+      [
+        0.0,
+        -1.1099454889860327e-16,
+        0.499875009059906
+      ],
+      [
+        -0.499875009059906,
+        -8.617019697139687e-17,
+        0.3638807535171509
+      ],
+      [
+        -0.24535155296325684,
+        -1.1099454889860327e-16,
+        0.499875009059906
+      ],
+      [
+        -0.499875009059906,
+        -1.1099454889860327e-16,
+        0.499875009059906
+      ],
+      [
+        0.254973828792572,
+        -3.6762662587657577e-17,
+        0.14917249977588654
+      ],
+      [
+        0.4998750388622284,
+        -3.6762659278935126e-17,
+        0.14917248487472534
+      ],
+      [
+        0.499875009059906,
+        -8.617019697139687e-17,
+        0.3638807535171509
+      ],
+      [
+        0.0,
+        -3.3122942160971147e-17,
+        0.14917246997356415
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2549739181995392,
+        -8.088120413473281e-17,
+        0.36388078331947327
+      ],
+      [
+        0.499875009059906,
+        -1.1099454889860327e-16,
+        0.499875009059906
+      ],
+      [
+        0.0,
+        -8.079775815453846e-17,
+        0.3638807535171509
+      ],
+      [
+        0.2549738883972168,
+        -1.1099454889860327e-16,
+        0.499875009059906
+      ],
+      [
+        0.0,
+        -1.1099454889860327e-16,
+        0.499875009059906
+      ]
+    ],
+    "colorsBytes": [
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        255
+      ]
+    ],
+    "uv0": [
+      [
+        0.0,
+        0.99658203125
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.5,
+        1.0
+      ],
+      [
+        0.5,
+        0.74853515625
+      ],
+      [
+        0.74609375,
+        0.74658203125
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.5
+      ],
+      [
+        0.2449951171875,
+        0.74853515625
+      ],
+      [
+        0.0,
+        0.5
+      ],
+      [
+        0.74560546875,
+        0.5
+      ],
+      [
+        1.0,
+        0.350830078125
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.2449951171875,
+        0.5
+      ],
+      [
+        0.74560546875,
+        0.350830078125
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        0.350830078125
+      ],
+      [
+        0.5,
+        0.135986328125
+      ],
+      [
+        0.74560546875,
+        0.135986328125
+      ],
+      [
+        0.5,
+        0.0
+      ],
+      [
+        1.0,
+        0.135986328125
+      ],
+      [
+        0.74560546875,
+        0.0
+      ],
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.2449951171875,
+        0.350830078125
+      ],
+      [
+        -5.960464477539063e-08,
+        0.350830078125
+      ],
+      [
+        0.0,
+        0.135986328125
+      ],
+      [
+        0.5,
+        0.350830078125
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.2449951171875,
+        0.135986328125
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.135986328125
+      ],
+      [
+        0.2449951171875,
+        0.0
+      ],
+      [
+        0.5,
+        0.0
+      ]
+    ],
+    "uv1": [
+      [
+        0.25,
+        0.949999988079071
+      ],
+      [
+        0.25,
+        0.949999988079071
+      ],
+      [
+        0.5,
+        0.949999988079071
+      ],
+      [
+        0.498043030500412,
+        0.4971024692058563
+      ],
+      [
+        0.7521533370018005,
+        0.49678653478622437
+      ],
+      [
+        0.75,
+        0.949999988079071
+      ],
+      [
+        0.9987518787384033,
+        0.949999988079071
+      ],
+      [
+        0.2500642240047455,
+        0.498982310295105
+      ],
+      [
+        -0.0013344287872314453,
+        0.949999988079071
+      ],
+      [
+        0.996864378452301,
+        0.49915140867233276
+      ],
+      [
+        1.1711502075195312,
+        0.949999988079071
+      ],
+      [
+        0.49250528216362,
+        0.07000000029802322
+      ],
+      [
+        -0.001599643612280488,
+        0.4996045231819153
+      ],
+      [
+        1.1683682203292847,
+        0.4978494644165039
+      ],
+      [
+        0.9981111288070679,
+        0.07000000029802322
+      ],
+      [
+        1.172049641609192,
+        0.07000000029802322
+      ],
+      [
+        1.3012615442276,
+        0.06999999284744263
+      ],
+      [
+        1.3059306144714355,
+        0.4978494644165039
+      ],
+      [
+        1.4208316802978516,
+        0.06999999284744263
+      ],
+      [
+        1.3026080131530762,
+        0.949999988079071
+      ],
+      [
+        1.420578122138977,
+        0.4955631494522095
+      ],
+      [
+        1.4208316802978516,
+        0.949999988079071
+      ],
+      [
+        -0.1731504499912262,
+        0.5008341073989868
+      ],
+      [
+        -0.17390942573547363,
+        0.949999988079071
+      ],
+      [
+        -0.3056187629699707,
+        0.949999988079071
+      ],
+      [
+        -0.17463219165802002,
+        0.07000000029802322
+      ],
+      [
+        0.0018889009952545166,
+        0.07000000029802322
+      ],
+      [
+        -0.3034086227416992,
+        0.5008341670036316
+      ],
+      [
+        -0.42083168029785156,
+        0.949999988079071
+      ],
+      [
+        -0.30443236231803894,
+        0.06999999284744263
+      ],
+      [
+        -0.4206060469150543,
+        0.5008508563041687
+      ],
+      [
+        -0.42083168029785156,
+        0.06999999284744263
+      ]
+    ],
+    "indices": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      0,
+      4,
+      3,
+      2,
+      4,
+      2,
+      5,
+      4,
+      5,
+      6,
+      3,
+      7,
+      0,
+      7,
+      8,
+      0,
+      4,
+      6,
+      9,
+      9,
+      6,
+      10,
+      11,
+      3,
+      4,
+      7,
+      3,
+      11,
+      4,
+      9,
+      11,
+      11,
+      12,
+      7,
+      7,
+      12,
+      8,
+      9,
+      10,
+      13,
+      14,
+      9,
+      13,
+      14,
+      13,
+      15,
+      16,
+      15,
+      13,
+      17,
+      13,
+      10,
+      16,
+      13,
+      17,
+      17,
+      18,
+      16,
+      17,
+      10,
+      19,
+      17,
+      20,
+      18,
+      19,
+      20,
+      17,
+      19,
+      21,
+      20,
+      22,
+      8,
+      12,
+      22,
+      23,
+      8,
+      24,
+      23,
+      22,
+      12,
+      25,
+      22,
+      12,
+      26,
+      25,
+      24,
+      22,
+      27,
+      27,
+      22,
+      25,
+      27,
+      28,
+      24,
+      27,
+      25,
+      29,
+      27,
+      30,
+      28,
+      29,
+      30,
+      27,
+      29,
+      31,
+      30
+    ],
+    "note": "Original DXBC confirms UV0 silhouette mask, UV1 flare coordinate blending, and COLOR.r flare/alpha weight. UV1 is non-affine perimeter/radial mapping; never fit one affine world-to-UV1 mask projection."
+  },
+  "verifiedGpuInputSemantics": {
+    "evidence": "Docs/Recovery/Green-highlight-source",
+    "maskChannel": "UV0",
+    "flareChannel": "UV1 blended by _TexCoordTwoWeight",
+    "vertexWeight": "COLOR.r: twelve inner/center vertices=1; twenty outer vertices=0",
+    "sourceBlend": "SrcAlpha OneMinusSrcAlpha",
+    "colorPropertyTypes": "_Color/_HiColor/_Colorize are Vector, not Color",
+    "moteParametersActive": false
+  },
+  "limits": [
+    "No existing source asset, material, prefab, shader, scene or gameplay binding is modified.",
+    "GenFX_HighlightGreen is the hand ready profile; HighlightGreenInPlay is normal in-play AND hero-power ready profile.",
+    "In-play minion source provides no static silhouette: its normal/taunt mask must follow the evidenced original runtime capture/compositor.",
+    "Exported shader body is a dummy; original DXBC confirms saved mote/scroll floats are inactive for this shader. Do not invent additional mote motion.",
+    "No new noise, recolor, motion, blur radius or replacement mask is authored by this preparation."
+  ]
+}

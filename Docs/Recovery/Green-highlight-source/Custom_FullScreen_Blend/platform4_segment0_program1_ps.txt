@@ -1,0 +1,11 @@
+ps_4_0
+0002: dcl_constant_buffer cb0[131].xyzw
+0006: dcl_sampler s0
+0009: dcl_resource t0, extra=0x5555
+0013: dcl_input_ps v1.xy
+0016: dcl_output o0.xyzw
+0019: dcl_temps 1
+0021: sample_b r0.xyzw, v1.xyxx, t0.xyzw, s0, cb0[4].x
+0033: mov o0.xyz, r0.xyzx
+0038: mov o0.w, cb0[130].x
+0044: ret

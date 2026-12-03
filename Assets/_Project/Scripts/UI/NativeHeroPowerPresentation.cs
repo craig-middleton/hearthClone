@@ -17,7 +17,7 @@ namespace HearthstoneClone.UI
         public Vector3 sourceCenter;
         public float sourceDiameter;
         Player player;bool available,previousUsed,initialized;
-        AnimationClip motion;float started;
+        AnimationClip motion;float started;bool highlightSeeded;
         public void SetPlayer(Player owner,bool canUse){player=owner;available=canUse;}
         void OnEnable(){initialized=false;motion=null;}
         void OnDisable(){if(stage!=null)stage.gameObject.SetActive(false);}
@@ -56,6 +56,12 @@ namespace HearthstoneClone.UI
             if(!initialized){Sample(usedCurves,used?usedClip.length:0);previousUsed=used;initialized=true;}
             else if(used!=previousUsed){motion=used?usedClip:restoreClip;started=Time.time;previousUsed=used;}
             if(motion!=null){float time=Mathf.Min(motion.length,Time.time-started);Sample(motion==usedClip?usedCurves:restoreCurves,time);if(time>=motion.length)motion=null;}
+            if(!highlightSeeded)
+            {
+                // Original HighlightState retains its setup seed across state changes.
+                var paint=new MaterialPropertyBlock();highlight.GetPropertyBlock(paint);
+                paint.SetFloat("_Seed",Random.value);highlight.SetPropertyBlock(paint);highlightSeeded=true;
+            }
             highlight.enabled=available&&!used;
             cost.rectTransform.position=boardCamera.WorldToScreenPoint(gem.position);cost.text="2";
         }

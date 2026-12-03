@@ -1,0 +1,4 @@
+ps_4_0
+0002: dcl_output o0.xyzw
+0005: mov o0.xyzw, l(0.75, 0.75, 0.75, 1)
+0013: ret
