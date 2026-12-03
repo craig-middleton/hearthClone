@@ -15,7 +15,10 @@ namespace HearthstoneClone.UI
         public Camera boardCamera;
         public bool opponent;
         public event Action Completed;
-        public bool IsBusy => pending.Count != 0 || flights.Count != 0;
+        public bool IsOpeningBusy => openingCompleted != null;
+        public bool IsBusy => IsOpeningBusy || pending.Count != 0 || flights.Count != 0;
+        Action openingCompleted;
+        float openingStarted;
         public int ActiveCount => flights.Count;
         const float Units = 180f / 2.17f;
         static readonly Quaternion Plane = Quaternion.Euler(90, 0, 0);
@@ -37,7 +40,10 @@ namespace HearthstoneClone.UI
             public Vector3[] nodes;
             public float started;
             public Vector3 reflowStart;
-            public bool reflow;
+            public bool reflow, opening;
+            public Vector3 openingPosition;
+            public Quaternion openingRotation;
+            public float openingScale;
         }
 
         // Called only by PlayerHand.DrawCard after a successful, non-burned draw. Generated
@@ -66,6 +72,31 @@ namespace HearthstoneClone.UI
                     Hide(f, view);
                     Sample(f, 0);
                 }
+            }
+        }
+
+        // A kept starting card is reflowed by source ZoneHand.FocusCard(NORMAL),
+        // not drawn from the deck. Actual UI poses retarget only the two endpoints.
+        public bool BeginKeptOpening(IReadOnlyList<CardView> origins, IReadOnlyList<CardView> targets,
+            NativeMulliganPresentation layout, Action completed)
+        {
+            if(opponent || boardCamera==null || IsBusy || completed==null || origins.Count==0)return false;
+            if(origins.Any(v=>v==null||!targets.Any(t=>t.Card==v.Card)))return false;
+            try
+            {
+                for(int i=0;i<origins.Count;i++)
+                {
+                    var origin=origins[i];var target=targets.Single(t=>t.Card==origin.Card);
+                    var f=Create(target,0);f.opening=true;f.started=Time.time;
+                    float depth=boardCamera.WorldToScreenPoint(layout.SourceCardPosition(i,origins.Count)).z;
+                    PoseForRect((RectTransform)origin.transform,depth,out f.openingPosition,out f.openingRotation,out f.openingScale);
+                    flights.Add(target.Card,f);Hide(f,target);Sample(f,0);
+                }
+                openingStarted=Time.time;openingCompleted=completed;return true;
+            }
+            catch
+            {
+                ResetDraws();throw;
             }
         }
 
@@ -127,9 +158,16 @@ namespace HearthstoneClone.UI
             {
                 var f = pair.Value;
                 if (f.target == null) { Finish(pair.Key); continue; }
-                float elapsed = Time.unscaledTime - f.started;
+                float elapsed = (f.opening?Time.time:Time.unscaledTime) - f.started;
                 Sample(f, elapsed);
-                if (elapsed >= (opponent ? 1.75f : 2f)) Finish(pair.Key);
+                if (elapsed >= (f.opening ? .5f : opponent ? 1.75f : 2f)) Finish(pair.Key);
+            }
+            // This callback completes only the recovered .5s kept-card phase.
+            // Original subsequent Coin/board choreography remains unported;
+            // applying its1.5s wait at Confirm would be wrong for the second player.
+            if(openingCompleted!=null && Time.time-openingStarted>=.5f)
+            {
+                var done=openingCompleted;openingCompleted=null;done();
             }
             if (wasBusy && !IsBusy) Completed?.Invoke();
         }
@@ -138,23 +176,37 @@ namespace HearthstoneClone.UI
         // Euler interpolation, easing, and source durations are otherwise unchanged.
         void TargetPose(Flight f, out Vector3 position, out Quaternion rotation, out float scale)
         {
-            var rect = (RectTransform)f.target.transform;
-            var screen = RectTransformUtility.WorldToScreenPoint(null, rect.position);
             float depth = boardCamera.WorldToScreenPoint(opponent ? new Vector3(-7.75350189f, .60495643f, 1.261893f) : new Vector3(-8.1490879f, 2.87161303f, -9.713717f)).z;
-            var center = boardCamera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, depth));
-            // UI cards lie parallel to the camera image plane at the retargeted hand slot.
-            var canvasRotation = boardCamera.transform.rotation * rect.rotation;
-            if (opponent) canvasRotation *= Quaternion.Euler(0, 180, 0);
-            rotation = canvasRotation * Quaternion.Inverse(Plane);
-            float worldHeight = 2 * depth * Mathf.Tan(boardCamera.fieldOfView * .5f * Mathf.Deg2Rad);
-            float pixelHeight = rect.rect.height * rect.lossyScale.y;
-            scale = pixelHeight / Screen.height * worldHeight / (270f / Units);
-            position = center - rotation * (Center * scale);
+            PoseForRect((RectTransform)f.target.transform,depth,out position,out rotation,out scale,opponent);
+        }
+
+        void PoseForRect(RectTransform rect,float depth,out Vector3 position,out Quaternion rotation,out float scale,bool concealed=false)
+        {
+            var screen=RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center));
+            var center=boardCamera.ScreenToWorldPoint(new Vector3(screen.x,screen.y,depth));
+            rotation=boardCamera.transform.rotation*rect.rotation;
+            if(concealed)rotation*=Quaternion.Euler(0,180,0);
+            rotation*=Quaternion.Inverse(Plane);
+            float worldHeight=2*depth*Mathf.Tan(boardCamera.fieldOfView*.5f*Mathf.Deg2Rad);
+            float pixelHeight=Mathf.Min(rect.rect.height,rect.rect.width*1.5f)*rect.lossyScale.y;
+            scale=pixelHeight/Screen.height*worldHeight/(270f/Units);
+            position=center-rotation*(Center*scale);
         }
 
         void Sample(Flight f, float elapsed)
         {
             TargetPose(f, out var target, out var targetRotation, out var targetScale);
+            if(f.opening)
+            {
+                float move=elapsed>=.5f?1:NativeCardMotionMath.OutExpo(Mathf.Clamp01(elapsed/.5f));
+                float pose=elapsed>=.25f?1:NativeCardMotionMath.OutExpo(Mathf.Clamp01(elapsed/.25f));
+                var position=Vector3.LerpUnclamped(f.openingPosition,target,move);
+                var rotation=NativeCardMotionMath.Euler(f.openingRotation.eulerAngles,targetRotation.eulerAngles,pose);
+                float scale=Mathf.LerpUnclamped(f.openingScale,targetScale,pose);
+                f.root.transform.SetPositionAndRotation(position,rotation*Plane);
+                f.root.transform.localScale=Vector3.one*(scale/Units);
+                f.front.SetActive(true);f.back.SetActive(false);return;
+            }
             float duration = opponent ? 1.75f : 1.5f;
             Vector3 p; Quaternion q; float s;
             if (opponent)
@@ -195,6 +247,7 @@ namespace HearthstoneClone.UI
         }
         public void ResetDraws()
         {
+            openingCompleted=null;
             pending.Clear();
             foreach (var f in flights.Values) { Restore(f); if (f.root != null) { f.root.SetActive(false); Destroy(f.root); } }
             flights.Clear();

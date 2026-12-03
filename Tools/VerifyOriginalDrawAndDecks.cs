@@ -10,10 +10,17 @@ using UnityEngine.UI;
 public static class VerifyOriginalDrawAndDecks
 {
  static void Check(bool b,string m){if(!b)throw new Exception(m);}
+ static async Task Until(Func<bool> done,string message)
+ {var timer=System.Diagnostics.Stopwatch.StartNew();while(!done()){if(timer.Elapsed.TotalSeconds>60)throw new Exception(message);await Task.Delay(20);}}
  public static async Task<string> Main()
  {
-  await Task.Delay(150);var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();
-  var m=e.handDisplay.drawPresentation;Check(m.ActiveCount==1,"Turn-one deck draw missing");
+  await Task.Delay(150);var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
+  var oldStarter=e.startingPlayer;bool oldManual=e.manualControlMode;
+  try
+  {
+  e.frontEnd.ShowMenu();e.startingPlayer=StartingPlayerSelection.PlayerOne;e.manualControlMode=false;e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();
+  var m=e.handDisplay.drawPresentation;
+  await Until(()=>!m.IsOpeningBusy,"Kept opening did not finish before ordinary draw check");Check(m.ActiveCount==1,"Turn-one deck draw missing");
   var flags=BindingFlags.NonPublic|BindingFlags.Instance;
   var flights=(IDictionary)typeof(NativeCardDrawPresentation).GetField("flights",flags).GetValue(m);
   var f=flights.Values.Cast<object>().Single();var ft=f.GetType();var root=(GameObject)ft.GetField("root").GetValue(f);
@@ -36,9 +43,11 @@ public static class VerifyOriginalDrawAndDecks
    foreach(int n in new[]{30,26,19,12,5,1,0}){pile.SetRemaining(n);Check(pile.states.Count(s=>s.activeSelf)==(n==0?0:1),"Deck state overlap/empty deck error");}
   }
   e.frontEnd.ShowMenu();Check(!m.IsBusy&&(root==null||!root.activeInHierarchy),"Menu left draw active");
-  e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();Check(m.ActiveCount==1,"Restart lost draw");Check(e.endTurnButton.interactable,"Draw globally disabled End Turn");
-  var hand=(HearthstoneClone.Cards.PlayerHand)typeof(EffectTester).GetField("playerOneHand",flags).GetValue(e);int remaining=hand.Deck.Count;e.endTurnButton.onClick.Invoke();Check(hand.Deck.Count==remaining-1,"End Turn ignored during draw");
+  e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();await Until(()=>!m.IsOpeningBusy,"Restart kept opening did not finish");Check(m.ActiveCount==1,"Restart lost draw");Check(e.endTurnButton.interactable,"Draw globally disabled End Turn");
+  var hand=(HearthstoneClone.Cards.PlayerHand)typeof(EffectTester).GetField("playerOneHand",flags).GetValue(e);int remaining=hand.Deck.Count;e.endTurnButton.onClick.Invoke();await Until(()=>!e.IsOpponentTurn,"Opponent queue did not return control during draw");Check(hand.Deck.Count==remaining-1,"End Turn ignored during draw");
   e.frontEnd.ShowMenu();Check(!m.IsBusy,"Restart cancellation stuck");
   return "Turn-one draw, refresh continuity, nonblocking snapshot, hidden-card input, four-corner handoff, input restoration, hover draw order, both five-stage decks/empty state, menu and restart passed.";
+  }
+  finally{e.frontEnd.ShowMenu();e.startingPlayer=oldStarter;e.manualControlMode=oldManual;}
  }
 }

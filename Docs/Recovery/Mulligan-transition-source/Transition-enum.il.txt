@@ -1,0 +1,7 @@
+TYPE ZoneTransitionStyle
+ FIELD System.Int32 value__
+ FIELD ZoneTransitionStyle NORMAL = 0
+ FIELD ZoneTransitionStyle SLOW = 1
+ FIELD ZoneTransitionStyle VERY_SLOW = 2
+ FIELD ZoneTransitionStyle INSTANT = 3
+ FIELD ZoneTransitionStyle FAST = 4

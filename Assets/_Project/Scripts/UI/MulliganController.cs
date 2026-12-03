@@ -18,6 +18,8 @@ namespace HearthstoneClone.UI
         private readonly GameObject cardViewPrefab;
         private readonly Button confirmMulliganButton;
         private readonly Action onMulliganComplete;
+        private readonly Func<IReadOnlyList<CardView>, Action, bool> beginKeptExit;
+        private bool completionCancelled;
 
         // Keyed by CardInstance, which now has real per-copy identity (root fix for the
         // CardData reference-identity issue - see PROJECT_STATUS). Previously this had to key
@@ -27,6 +29,7 @@ namespace HearthstoneClone.UI
         private readonly List<GameObject> mulliganCardObjects = new List<GameObject>();
 
         public bool MulliganComplete { get; private set; } = false;
+        public bool IsConfirming { get; private set; }
 
         // confirmMulliganButton's onClick is NOT wired here - a restart (EffectTester's
         // BeginNewGame) constructs a new MulliganController per game, and wiring the button
@@ -34,13 +37,15 @@ namespace HearthstoneClone.UI
         // on every restart. EffectTester.Start() wires it exactly once, as a trampoline that
         // calls through the CURRENT mulliganController field, so restart just swaps what the
         // trampoline delegates to instead of adding another listener.
-        public MulliganController(PlayerHand playerOneHand, Transform mulliganPanel, GameObject cardViewPrefab, Button confirmMulliganButton, Action onMulliganComplete)
+        public MulliganController(PlayerHand playerOneHand, Transform mulliganPanel, GameObject cardViewPrefab, Button confirmMulliganButton, Action onMulliganComplete,
+            Func<IReadOnlyList<CardView>, Action, bool> beginKeptExit = null)
         {
             this.playerOneHand = playerOneHand;
             this.mulliganPanel = mulliganPanel;
             this.cardViewPrefab = cardViewPrefab;
             this.confirmMulliganButton = confirmMulliganButton;
             this.onMulliganComplete = onMulliganComplete;
+            this.beginKeptExit = beginKeptExit;
         }
 
         public void ShowMulliganUI()
@@ -54,6 +59,7 @@ namespace HearthstoneClone.UI
             }
 
             mulliganSelections.Clear();
+            if (confirmMulliganButton != null) confirmMulliganButton.interactable = true;
 
             foreach (Transform child in mulliganPanel)
             {
@@ -98,6 +104,7 @@ namespace HearthstoneClone.UI
 
         private void OnMulliganCardToggled(CardInstance card)
         {
+            if (MulliganComplete || IsConfirming || completionCancelled) return;
             if (mulliganSelections.Contains(card))
             {
                 mulliganSelections.Remove(card);
@@ -112,14 +119,51 @@ namespace HearthstoneClone.UI
         // exactly once (see the constructor's comment above).
         public void OnConfirmMulliganClicked()
         {
-            if (MulliganComplete) return;
+            if (MulliganComplete || IsConfirming || completionCancelled) return;
+
+            IsConfirming = true;
+            bool keptAll = mulliganSelections.Count == 0;
+            if (confirmMulliganButton != null)
+            {
+                confirmMulliganButton.interactable = false;
+                confirmMulliganButton.gameObject.SetActive(false);
+            }
+            var views = new List<CardView>();
+            foreach (var obj in mulliganCardObjects)
+            {
+                if (obj == null) continue;
+                var view = obj.GetComponent<CardView>();
+                if (view == null) continue;
+                if (view.button != null) view.button.interactable = false;
+                views.Add(view);
+            }
 
             playerOneHand.MulliganCards(new List<CardInstance>(mulliganSelections));
-
             mulliganSelections.Clear();
 
+            // Only the recovered keep-all exit is installed. Replacement selections
+            // retain the existing immediate path until their own source sequence exists.
+            // The completion flag stays false throughout the accepted presentation,
+            // so first draw/Coin/AI/clock remain behind the existing rules boundary.
+            if (keptAll && beginKeptExit != null && beginKeptExit(views, CompleteConfirmedMulligan)) return;
+            CompleteConfirmedMulligan();
+        }
+
+        // Menu/new-game teardown must cancel rather than finish the old match.
+        // A presenter may retain its callback until its own reset; this guard makes
+        // any late callback harmless even after the controller has been replaced.
+        public void CancelPendingCompletion()
+        {
+            completionCancelled = true;
+            IsConfirming = false;
+        }
+
+        private void CompleteConfirmedMulligan()
+        {
+            if (MulliganComplete || completionCancelled) return;
             foreach (GameObject obj in mulliganCardObjects)
             {
+                if (obj != null) obj.SetActive(false);
                 UnityEngine.Object.Destroy(obj);
             }
             mulliganCardObjects.Clear();
@@ -135,6 +179,7 @@ namespace HearthstoneClone.UI
             }
 
             MulliganComplete = true;
+            IsConfirming = false;
 
             onMulliganComplete?.Invoke();
         }

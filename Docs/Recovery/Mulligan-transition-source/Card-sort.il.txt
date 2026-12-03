@@ -1,0 +1,40 @@
+TYPE Zone
+ FIELD TAG_ZONE m_ServerTag
+ FIELD Player/Side m_Side
+ FIELD System.Single TRANSITION_SEC = 1
+ FIELD Player m_controller
+ FIELD System.Collections.Generic.List`1<Card> m_cards
+ FIELD System.Boolean m_layoutDirty
+ FIELD System.Int32 m_updatingLayout
+ FIELD System.Collections.Generic.List`1<Zone/UpdateLayoutCompleteListener> m_completeListeners
+ FIELD System.Collections.Generic.List`1<Zone/ContentsChangedListener> m_contentsChangedListeners
+ FIELD System.Int32 m_inputBlockerCount
+ FIELD System.Int32 m_layoutBlockerCount
+ METHOD System.Int32 Zone::CardSortComparison(Card,Card)
+  LOCAL 0 System.Int32
+  LOCAL 1 System.Int32
+  IL_0000: ldarg.0
+  IL_0001: callvirt System.Int32 Card::GetZonePosition()
+  IL_0006: stloc.0
+  IL_0007: ldarg.1
+  IL_0008: callvirt System.Int32 Card::GetZonePosition()
+  IL_000d: stloc.1
+  IL_000e: ldloc.0
+  IL_000f: ldloc.1
+  IL_0010: beq.s IL_0016
+  IL_0012: ldloc.0
+  IL_0013: ldloc.1
+  IL_0014: sub
+  IL_0015: ret
+  IL_0016: ldarg.0
+  IL_0017: callvirt Entity Card::GetEntity()
+  IL_001c: callvirt System.Int32 EntityBase::GetZonePosition()
+  IL_0021: stloc.0
+  IL_0022: ldarg.1
+  IL_0023: callvirt Entity Card::GetEntity()
+  IL_0028: callvirt System.Int32 EntityBase::GetZonePosition()
+  IL_002d: stloc.1
+  IL_002e: ldloc.0
+  IL_002f: ldloc.1
+  IL_0030: sub
+  IL_0031: ret

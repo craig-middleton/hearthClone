@@ -71,6 +71,7 @@ namespace HearthstoneClone.UI
         // Copied from the caller's list rather than aliased, so nothing outside can mutate what
         // Update is iterating between frames.
         private readonly List<CardView> views = new List<CardView>();
+        private int reservedEndSlots;
 
         // Held as a CardView reference, not an index: a rebuild replaces every view, and an
         // index would silently point at a different card afterwards.
@@ -89,13 +90,16 @@ namespace HearthstoneClone.UI
         // through HandDisplay.RenderHand the panel holds BOTH the previous hand's
         // pending-destroy CardViews and the new ones. Indexing off children would fan the
         // wrong count and put every card in the wrong slot for one frame.
-        public void ApplyLayout(List<CardView> renderedViews, bool interactive = true)
+        public void ApplyLayout(List<CardView> renderedViews, bool interactive = true, int reservedSlots = 0)
         {
             if (renderedViews == null) return;
 
             WarnIfLayoutGroupEnabled();
 
             interactionEnabled = interactive;
+            // Opening-only reservation for the second player's later Coin. No
+            // model card is created and ordinary hand layouts always reset this.
+            reservedEndSlots = Mathf.Max(0,reservedSlots);
 
             views.Clear();
             for (int i = 0; i < renderedViews.Count; i++)
@@ -118,7 +122,7 @@ namespace HearthstoneClone.UI
             // every draw and every card played.
             for (int i = 0; i < views.Count; i++)
             {
-                ApplyToCard(views[i], i, views.Count, hoveredIndex: -1, snap: true);
+                ApplyToCard(views[i], i, views.Count + reservedEndSlots, hoveredIndex: -1, snap: true);
             }
         }
 
@@ -223,7 +227,7 @@ namespace HearthstoneClone.UI
 
             for (int i = 0; i < n; i++)
             {
-                ApplyToCard(views[i], i, n, hoveredIndex, snap: false);
+                ApplyToCard(views[i], i, n + reservedEndSlots, hoveredIndex, snap: false);
             }
 
             if (pendingSiblingRestore)

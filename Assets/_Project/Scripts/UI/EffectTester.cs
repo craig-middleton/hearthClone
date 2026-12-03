@@ -36,7 +36,8 @@ namespace HearthstoneClone.UI
         // Draws hide/block only their own live card. They must not lock End Turn,
         // powers or other hand cards; combat effects retain their existing action lock.
         private bool PresentationBusy => (battleEffects!=null&&battleEffects.IsBusy)||
-            (areaSpellAnimator!=null&&areaSpellAnimator.IsBusy);
+            (areaSpellAnimator!=null&&areaSpellAnimator.IsBusy)||
+            (handDisplay!=null&&handDisplay.drawPresentation!=null&&handDisplay.drawPresentation.IsOpeningBusy);
         public bool ActionEffectsBusy => PresentationBusy;
         [Header("Turn timer")]
         [Min(.1f)] public float turnDurationSeconds = 75;
@@ -221,7 +222,7 @@ namespace HearthstoneClone.UI
             BeginNewGame();return true;
         }
         public void CancelPendingInput() {powerPending=false;targetingRibbon?.Hide();combatInputController?.ClearSelection();cardDragResolver?.CancelDrag();}
-        public void ResetPresentation(){battleEffects?.ResetEffects();areaSpellAnimator?.ClearEffects();handDisplay?.drawPresentation?.ResetDraws();opponentHandDisplay?.drawPresentation?.ResetDraws();}
+        public void ResetPresentation(){mulliganController?.CancelPendingCompletion();battleEffects?.ResetEffects();areaSpellAnimator?.ClearEffects();handDisplay?.drawPresentation?.ResetDraws();opponentHandDisplay?.drawPresentation?.ResetDraws();}
         private void OnPowerPressed(bool opponent)
         {
             var owner=opponent?playerTwo:playerOne;
@@ -348,7 +349,7 @@ namespace HearthstoneClone.UI
 
             aiController.PerformMulligan();
 
-            mulliganController = new MulliganController(playerOneHand, mulliganPanel, cardViewPrefab, confirmMulliganButton, OnMulliganComplete);
+            mulliganController = new MulliganController(playerOneHand, mulliganPanel, cardViewPrefab, confirmMulliganButton, OnMulliganComplete, BeginKeptMulliganExit);
             playerOneHand.CardDrawn+=(card,remaining)=>{if(mulliganController.MulliganComplete)handDisplay?.drawPresentation?.Queue(card,remaining);};
             playerTwoHand.CardDrawn+=(card,remaining)=>{if(mulliganController.MulliganComplete)opponentHandDisplay?.drawPresentation?.Queue(card,remaining);};
 
@@ -475,6 +476,22 @@ namespace HearthstoneClone.UI
                 CardData value = deck[i]; deck[i] = deck[swap]; deck[swap] = value;
             }
             return deck.GetRange(0, cardCount);
+        }
+
+        private bool BeginKeptMulliganExit(IReadOnlyList<CardView> origins,System.Action completed)
+        {
+            var draw=handDisplay!=null?handDisplay.drawPresentation:null;
+            var layout=mulliganPanel!=null?mulliganPanel.GetComponent<NativeMulliganPresentation>():null;
+            if(draw==null||layout==null||draw.boardCamera==null)return false;
+            RefreshHandDisplay();
+            var targets=handDisplay.handPanel.GetComponentsInChildren<CardView>();
+            var fan=handDisplay.handPanel.GetComponent<HandFanLayout>();
+            // Original exit includes a Coin slot, but the model Coin remains
+            // granted only in OnMulliganComplete, before the first real draw.
+            if(fan!=null)fan.ApplyLayout(new List<CardView>(targets),false,secondPlayer==playerOne&&coinCard!=null?1:0);
+            if(!draw.BeginKeptOpening(origins,targets,layout,completed))return false;
+            mulliganPanel.gameObject.SetActive(false);
+            return true;
         }
 
         private void OnMulliganComplete()

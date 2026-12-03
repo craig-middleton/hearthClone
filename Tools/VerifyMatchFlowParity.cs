@@ -84,6 +84,7 @@ public static class VerifyMatchFlowParity
                 returned = row[0].Card; row[0].button.onClick.Invoke();
             }
             e.confirmMulliganButton.onClick.Invoke();
+            await Until(()=>!e.handDisplay.drawPresentation.IsOpeningBusy,"Kept-card opening did not complete");
             Check(starter.Hand.Count == 4 && second.Hand.Count == 5 && starter.Deck.Count == 26 && second.Deck.Count == 26,
                 "First actual starter draw or separate second-player Coin changed opening counts");
             Check(CoinCount(starter, e) == 0 && CoinCount(second, e) == 1 && RegularCount(one, e) == 30 && RegularCount(two, e) == 30,

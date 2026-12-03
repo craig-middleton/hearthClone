@@ -1,0 +1,166 @@
+TYPE Card
+ FIELD UnityEngine.Vector3 ABOVE_DECK_OFFSET
+ FIELD UnityEngine.Vector3 IN_DECK_OFFSET
+ FIELD UnityEngine.Vector3 IN_DECK_SCALE
+ FIELD UnityEngine.Vector3 IN_DECK_ANGLES
+ FIELD UnityEngine.Quaternion IN_DECK_ROTATION
+ FIELD UnityEngine.Vector3 IN_DECK_HIDDEN_ANGLES
+ FIELD UnityEngine.Quaternion IN_DECK_HIDDEN_ROTATION
+ FIELD UnityEngine.Vector3 EVOLUTION_CARD_OFFSET_RIGHT
+ FIELD UnityEngine.Vector3 EVOLUTION_CARD_OFFSET_LEFT
+ FIELD UnityEngine.Vector3 EVOLUTION_CARD_OFFSET_RIGHT_2
+ FIELD UnityEngine.Vector3 EVOLUTION_CARD_OFFSET_LEFT_2
+ FIELD System.Single DEFAULT_KEYWORD_DEATH_DELAY_SEC = 0.3
+ FIELD System.Action`1<Card> HandToPlaySummonOutStart
+ FIELD Card/EmotePlayCallback OnEmotePlayCallback
+ FIELD Entity m_entity
+ FIELD DefLoader/DisposableCardDef m_cardDef
+ FIELD CardEffect m_playEffect
+ FIELD System.Collections.Generic.List`1<CardEffect> m_additionalPlayEffects
+ FIELD CardEffect m_attackEffect
+ FIELD CardEffect m_deathEffect
+ FIELD CardEffect m_lifetimeEffect
+ FIELD System.Collections.Generic.List`1<CardEffect> m_subOptionEffects
+ FIELD System.Collections.Generic.List`1<System.Collections.Generic.List`1<CardEffect>> m_additionalSubOptionEffects
+ FIELD System.Collections.Generic.List`1<CardEffect> m_triggerEffects
+ FIELD System.Collections.Generic.List`1<CardEffect> m_resetGameEffects
+ FIELD BaconLegendaryHeroSkin m_baconLegendaryHeroSkin
+ FIELD System.String BGQuestDescComponent = Card_Hand_BG_Quest_Text_Tray_Mesh
+ FIELD System.String DefaultDescComponent = Description_mesh
+ FIELD System.String NonBGQuestComponent = NonQuestObjects
+ FIELD System.String BGRewardVFX = BGRewardVFX
+ FIELD Blizzard.T5.Core.Map`2<Network/HistBlockStart,CardEffect> m_proxyEffects
+ FIELD System.Collections.Generic.List`1<CardEffect> m_allEffects
+ FIELD CardEffect m_customKeywordEffect
+ FIELD CardEffect m_customChoiceRevealEffect
+ FIELD CardEffect m_customChoiceConcealEffect
+ FIELD Blizzard.T5.Core.Map`2<SpellType,CardEffect> m_spellTableOverrideEffects
+ FIELD CardSound[] m_announcerLine
+ FIELD System.Collections.Generic.List`1<EmoteEntry> m_emotes
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customSummonSpell
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customSpawnSpell
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customSpawnSpellOverride
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customDeathSpell
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customDeathSpellOverride
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customDiscardSpell
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customDiscardSpellOverride
+ FIELD System.Int32 m_spellLoadCount
+ FIELD System.String m_actorPath
+ FIELD Actor m_actor
+ FIELD Actor m_actorWaitingToBeReplaced
+ FIELD System.Boolean m_actorReady
+ FIELD System.Boolean m_actorLoading
+ FIELD System.Boolean m_transitioningZones
+ FIELD System.Boolean m_hasBeenGrabbedByEnemyActionHandler
+ FIELD Zone m_zone
+ FIELD Zone m_prevZone
+ FIELD System.Boolean m_goingThroughDeathrattleReturnfromGraveyard
+ FIELD System.Int32 m_zonePosition
+ FIELD System.Int32 m_predictedZonePosition
+ FIELD ZonePositionChange m_minionWasMovedFromSrcToDst
+ FIELD System.Boolean m_doNotSort
+ FIELD System.Boolean m_beingDrawnByOpponent
+ FIELD System.Boolean m_cardStandInInteractive
+ FIELD ZoneTransitionStyle m_transitionStyle
+ FIELD System.Boolean m_doNotWarpToNewZone
+ FIELD System.Single m_transitionDelay
+ FIELD System.Boolean m_shouldShowTooltip
+ FIELD System.Boolean m_alwaysAllowTooltip
+ FIELD System.Boolean m_showTooltip
+ FIELD System.Boolean m_overPlayfield
+ FIELD System.Boolean m_overOpposingPlayfield
+ FIELD MoveMinionHoverTarget m_overMoveMinionTarget
+ FIELD System.Boolean m_mousedOver
+ FIELD System.Boolean m_mousedOverByOpponent
+ FIELD System.Boolean m_mousedOverByTeammate
+ FIELD System.Boolean m_shown
+ FIELD System.Boolean m_inputEnabled
+ FIELD System.Boolean m_attacking
+ FIELD System.Boolean m_moving
+ FIELD System.Int32 m_activeDeathEffectCount
+ FIELD System.Boolean m_ignoreDeath
+ FIELD System.Boolean m_suppressDeathEffects
+ FIELD System.Boolean m_suppressDeathSounds
+ FIELD System.Boolean m_suppressKeywordDeaths
+ FIELD System.Boolean m_suppressHandToDeckTransition
+ FIELD System.Boolean m_suppressPlayToHandTransition
+ FIELD System.Single m_keywordDeathDelaySec
+ FIELD System.Boolean m_suppressActorTriggerSpell
+ FIELD System.Int32 m_suppressPlaySoundCount
+ FIELD System.Boolean m_isBattleCrySource
+ FIELD System.Boolean m_secretTriggered
+ FIELD System.Boolean m_secretSheathed
+ FIELD System.Boolean m_isBaubleAnimating
+ FIELD Blizzard.T5.Game.Spells.ISpell m_activeSpawnSpell
+ FIELD System.Nullable`1<Player/Side> m_playZoneBlockerSide
+ FIELD System.Single m_delayBeforeHideInNullZoneVisuals
+ FIELD DisplayCardsInToolip m_cardsInTooltip
+ FIELD MagneticPlayData m_magneticPlayData
+ FIELD System.Boolean m_magneticTarget
+ FIELD ZoneChange m_latestZoneChange
+ FIELD System.Boolean m_skipMilling
+ FIELD System.Int32 m_cardDrawTracker
+ FIELD System.Nullable`1<System.Single> m_drawTimeScale
+ FIELD System.Int32 DRAW_FAST_THRESHOLD_START = 3
+ FIELD System.Int32 DRAW_FAST_THRESHOLD_MAX = 6
+ FIELD System.Single NORMAL_DRAW_TIME_SCALE = 1
+ FIELD System.Single FAST_DRAW_TIME_SCALE = 0.556
+ FIELD System.Boolean m_disableHeroPowerFlipSoundOnce
+ FIELD System.Boolean <IsBeingDragged>k__BackingField
+ FIELD System.Int32 m_lettuceAbilityActionOrder
+ FIELD System.Boolean m_lettuceAbilityActionOrderIsTied
+ FIELD Actor m_questRewardActor
+ FIELD Actor m_evolutionCardActor
+ FIELD Actor m_evolutionCardActor2
+ FIELD System.Boolean m_questRewardChanged
+ FIELD System.Boolean m_alwaysShowCardsInTooltip
+ FIELD System.Boolean m_useTransformPositionForBigCard
+ FIELD System.Int32 LARGE_MINION_COST = 7
+ FIELD System.Int32 MEDIUM_MINION_COST = 4
+ METHOD ZoneTransitionStyle Card::GetTransitionStyle()
+  IL_0000: ldarg.0
+  IL_0001: ldfld ZoneTransitionStyle Card::m_transitionStyle
+  IL_0006: ret
+ METHOD System.Void Card::SetTransitionStyle(ZoneTransitionStyle)
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld ZoneTransitionStyle Card::m_transitionStyle
+  IL_0007: ret
+ METHOD System.Single Card::GetTransitionDelay()
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Single Card::m_transitionDelay
+  IL_0006: ret
+ METHOD System.Void Card::SetTransitionDelay(System.Single)
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld System.Single Card::m_transitionDelay
+  IL_0007: ret
+ METHOD System.Void Card::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: newobj System.Void Blizzard.T5.Core.Map`2<SpellType,CardEffect>::.ctor()
+  IL_0006: stfld Blizzard.T5.Core.Map`2<SpellType,CardEffect> Card::m_spellTableOverrideEffects
+  IL_000b: ldarg.0
+  IL_000c: ldc.i4.3
+  IL_000d: newarr CardSound
+  IL_0012: stfld CardSound[] Card::m_announcerLine
+  IL_0017: ldarg.0
+  IL_0018: ldc.i4.1
+  IL_0019: stfld System.Boolean Card::m_actorReady
+  IL_001e: ldarg.0
+  IL_001f: ldc.i4.1
+  IL_0020: stfld System.Boolean Card::m_cardStandInInteractive
+  IL_0025: ldarg.0
+  IL_0026: ldc.i4.1
+  IL_0027: stfld System.Boolean Card::m_shown
+  IL_002c: ldarg.0
+  IL_002d: ldc.i4.1
+  IL_002e: stfld System.Boolean Card::m_inputEnabled
+  IL_0033: ldarg.0
+  IL_0034: ldc.r4 0.3
+  IL_0039: stfld System.Single Card::m_keywordDeathDelaySec
+  IL_003e: ldarg.0
+  IL_003f: ldc.i4.m1
+  IL_0040: stfld System.Int32 Card::m_lettuceAbilityActionOrder
+  IL_0045: ldarg.0
+  IL_0046: call System.Void UnityEngine.MonoBehaviour::.ctor()
+  IL_004b: ret

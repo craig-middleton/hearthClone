@@ -1,0 +1,92 @@
+{
+  "method": "Mono.Cecil metadata/IL inspection only. Client DLL is read, never loaded/executed.",
+  "managedPath": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+  "managedSha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+  "iTweenPath": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.iTween.dll",
+  "iTweenSha256": "04f0721435ac1cd14e68ffebd373db46205818cdbd4408d39ad72ee20021e1b3",
+  "readerSource": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/card-animation-audit/InspectManagedMetadata.cs",
+  "readerSourceSha256": "35d080b08a72ce740c8a00a9eaa87be6dc50017d8d0789183f74a4568b54c8a8",
+  "outputs": [
+    {
+      "asset": "Docs/Recovery/Mulligan-transition-source/Mulligan-end.il.txt",
+      "sha256": "ef9d1eb21aca2201a25f92c2e54974129f621eb1d7a66c7a60dcf277d1ca13c7",
+      "typeRegex": "^MulliganManager$",
+      "methodRegex": "^EndMulligan$"
+    },
+    {
+      "asset": "Docs/Recovery/Mulligan-transition-source/Mulligan-start-turn.il.txt",
+      "sha256": "f32b6da075e4c04fa7f82f5a7c10907bca0f327e07c2667ba5650ff3f8ea9a7c",
+      "typeRegex": "^MulliganManager/<WaitForBoardAnimToCompleteThenStartTurn>.*$",
+      "methodRegex": "^MoveNext$"
+    },
+    {
+      "asset": "Docs/Recovery/Mulligan-transition-source/Hand-layout.il.txt",
+      "sha256": "e95850fe750f5362053d011aaa3b5ec7a2a8564e8690f2c818a726cb94ad67b9",
+      "typeRegex": "^ZoneHand$",
+      "methodRegex": "^(UpdateLayout|FocusCard|GetCardScale|GetCardRotation|GetVisualCardCount|CalcCardCountAndScrunch|GetCardSlot)$"
+    },
+    {
+      "asset": "Docs/Recovery/Mulligan-transition-source/Mulligan-timing.il.txt",
+      "sha256": "4ed1610fbd0bb1e26f0fdb3d663d9563f1678d2ce3982d43178d0be8b4e747f1",
+      "typeRegex": "^MulliganManager/<(EndMulliganWithTiming|HandleCoinCard)>.*$",
+      "methodRegex": "^MoveNext$"
+    },
+    {
+      "asset": "Docs/Recovery/Mulligan-transition-source/iTween-clock.il.txt",
+      "sha256": "c7ef89edade4a93d0f68d267114b20b90a89a7610c6144a669bad5e19c51442c",
+      "typeRegex": "^iTween$",
+      "methodRegex": "^(RetrieveArgs|UpdatePercentage)$"
+    },
+    {
+      "asset": "Docs/Recovery/Mulligan-transition-source/iTween-defaults.il.txt",
+      "sha256": "74d42d81368f8f7f29d028caf7cf6cc11975bfc41ef024e376f187617568d0ad",
+      "typeRegex": "^iTween/Defaults$",
+      "methodRegex": "^\\.cctor$"
+    },
+    {
+      "asset": "Docs/Recovery/Mulligan-transition-source/Card-transition.il.txt",
+      "sha256": "1ea76520a987f4f183ce053f64fe4072684ca66fe763d078e20459327c199b12",
+      "typeRegex": "^Card$",
+      "methodRegex": "^(GetTransition.*|SetTransition.*|\\.ctor)$"
+    },
+    {
+      "asset": "Docs/Recovery/Mulligan-transition-source/Card-sort.il.txt",
+      "sha256": "445eca5103acf334163c27f36a69fe979d557c5863fa9cfbff6845c439de31b5",
+      "typeRegex": "^Zone$",
+      "methodRegex": "^CardSortComparison$"
+    },
+    {
+      "asset": "Docs/Recovery/Mulligan-transition-source/Transition-enum.il.txt",
+      "sha256": "9f4f0badbb81d17183df669591ba0a4a54631f50bf0d692ab6951e4c869563c9",
+      "typeRegex": "^ZoneTransitionStyle$",
+      "methodRegex": ".*"
+    }
+  ],
+  "confirmedOrdinaryDesktopKeptCardTransition": {
+    "origin": "current source mulligan card world pose",
+    "target": "ZoneHand.GetCardPosition/GetCardRotation/GetCardScale at sorted zone position",
+    "positionSeconds": 0.5,
+    "rotationScaleSeconds": 0.25,
+    "easeEnum": 16,
+    "easeName": "easeOutExpo",
+    "positionMode": "MoveTo position; direct interpolation, no path/arc",
+    "order": "all eligible cards started by one FocusCard loop; no index-based stagger",
+    "delay": "Card.GetTransitionDelay, then reset0; constructor default0",
+    "clock": "scaled Time.deltaTime; useRealTime defaultfalse, no ignoretimescale arg",
+    "sourceWaitTiming": "1.5s wait starts after optional Coin coroutine, not necessarily at layout start",
+    "initialEulerZDegrees": 352.5,
+    "friendlyTargetScale": [
+      0.62,
+      0.125,
+      0.62
+    ],
+    "opponentMoveSeconds": 1.5,
+    "sourceBoardBusyWaitSeconds": 1.5
+  },
+  "boundaries": [
+    "Normal transition style0 and stationary desktop friendly hand; focused/mobile/card-specific styles differ.",
+    "Existing project hand fan remains a retargeting adapter, not original world hand geometry.",
+    "Replacement return-to-deck/redeal and Coin summon have separate source paths and are not this kept-card exit.",
+    "Source board SplitSurface and1.5s wait are distinct from the kept-card .5s movement."
+  ]
+}

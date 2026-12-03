@@ -1,0 +1,381 @@
+TYPE MulliganManager
+ FIELD UnityEngine.AnimationClip cardAnimatesFromBoardToDeck
+ FIELD UnityEngine.AnimationClip cardAnimatesFromBoardToDeck_iPhone
+ FIELD UnityEngine.AnimationClip cardAnimatesFromTableToSky
+ FIELD UnityEngine.AnimationClip cardAnimatesFromDeckToBoard
+ FIELD UnityEngine.AnimationClip shuffleDeck
+ FIELD UnityEngine.AnimationClip myheroAnimatesToPosition
+ FIELD UnityEngine.AnimationClip hisheroAnimatesToPosition
+ FIELD UnityEngine.AnimationClip myheroAnimatesToPosition_iPhone
+ FIELD UnityEngine.AnimationClip hisheroAnimatesToPosition_iPhone
+ FIELD UnityEngine.GameObject coinPrefab
+ FIELD UnityEngine.GameObject weldPrefab
+ FIELD UnityEngine.GameObject mulliganChooseBannerPrefab
+ FIELD UnityEngine.GameObject mulliganDetailLabelPrefab
+ FIELD UnityEngine.GameObject mulliganKeepLabelPrefab
+ FIELD MulliganReplaceLabel mulliganReplaceLabelPrefab
+ FIELD UnityEngine.GameObject mulliganXlabelPrefab
+ FIELD UnityEngine.GameObject mulliganTimerPrefab
+ FIELD UnityEngine.GameObject heroLabelPrefab
+ FIELD MulliganButton mulliganButtonWidget
+ FIELD MulliganButton mulliganCancelConfirmationButtonWidget
+ FIELD UberText conditionalHelperTextLabel
+ FIELD System.Boolean mulliganRefreshButtonEnabled
+ FIELD System.Single heroRerollButtonFTUEDuration
+ FIELD System.Collections.Generic.List`1<MulliganManager/TagConditionalVFX> tagConditionalVFXPrefabs
+ FIELD System.Single PHONE_HEIGHT_OFFSET = 7
+ FIELD System.Single PHONE_CARD_Z_OFFSET = 0.2
+ FIELD System.Single PHONE_CARD_SCALE = 0.9
+ FIELD System.Single PHONE_ZONE_SIZE_ADJUST = 0.55
+ FIELD System.String MULLIGAN_BUTTON_PREFAB = MulliganButton.prefab:f58c065fc711b604c891cefd1faf722a
+ FIELD System.Single REFRESH_BUTTON_X_OFFSET = 2
+ FIELD System.String DEFAULT_MULLIGAN_CONFIM_TEXT_KEY = GLOBAL_CONFIRM
+ FIELD System.String MULLIGAN_CONFIM_WAITING_TEXT_KEY = GAMEPLAY_MULLIGAN_WAITING_CONFIRMATION
+ FIELD System.Single MULLIGAN_CONFIRM_CANCEL_BUTTON_OFFSET = 2
+ FIELD System.String REROLL_BUTTON_FTUE_TOOLTIP_BONE = FTUEBone
+ FIELD System.String REROLL_TOKEN_FTUE_TOOLTIP_BONE = RerollTokenFTUETooltipBone
+ FIELD PlatformDependentValue`1<System.String> PLATFORM_DEPENDENT_BONE_SUFFIX
+ FIELD PlatformDependentValue`1<System.Single> PLATFORM_DEPENDENT_Z_OFFSET
+ FIELD PlatformDependentValue`1<System.Single> PLATFORM_DEPENDENT_FTUE_ADJUSTMENT_SLOPE
+ FIELD PlatformDependentValue`1<System.Single> PLATFORM_DEPENDENT_FTUE_ADJUSTMENT_OFFSET
+ FIELD System.Single BATTLEGROUNDS_HERO_ENDING_POSITION_X = -7.7726
+ FIELD System.Single BATTLEGROUNDS_HERO_ENDING_POSITION_Y = 0.0055918
+ FIELD System.Single BATTLEGROUNDS_HERO_ENDING_POSITION_Z = -8.054
+ FIELD System.Single BATTLEGROUNDS_HERO_ENDING_SCALE = 1.134
+ FIELD PlatformDependentValue`1<UnityEngine.Vector3> FRIENDLY_PLAYER_CARD_SCALE
+ FIELD MulliganManager s_instance
+ FIELD System.Boolean mulliganActive
+ FIELD MulliganTimer m_mulliganTimer
+ FIELD NormalButton mulliganButton
+ FIELD NormalButton m_refreshButton
+ FIELD UnityEngine.GameObject myWeldEffect
+ FIELD UnityEngine.GameObject hisWeldEffect
+ FIELD UnityEngine.GameObject coinObject
+ FIELD UnityEngine.GameObject startingHandZone
+ FIELD UnityEngine.GameObject coinTossText
+ FIELD ZoneHand friendlySideHandZone
+ FIELD ZoneHand opposingSideHandZone
+ FIELD ZoneDeck friendlySideDeck
+ FIELD ZoneDeck opposingSideDeck
+ FIELD Actor myHeroCardActor
+ FIELD Actor hisHeroCardActor
+ FIELD Actor myHeroPowerCardActor
+ FIELD Actor hisHeroPowerCardActor
+ FIELD Blizzard.T5.Core.Map`2<Card,Actor> opponentHeroActors
+ FIELD Blizzard.T5.Core.Map`2<Card,Actor> choiceHeroActors
+ FIELD Blizzard.T5.Core.Map`2<Card,Actor> teammateHeroActors
+ FIELD System.Collections.Generic.List`1<Actor> fakeCardsOnLeft
+ FIELD System.Collections.Generic.List`1<Actor> fakeCardsOnRight
+ FIELD Card m_chosenHero
+ FIELD System.Boolean waitingForVersusText
+ FIELD GameStartVsLetters versusText
+ FIELD System.Boolean waitingForVersusVo
+ FIELD UnityEngine.AudioSource versusVo
+ FIELD System.Boolean introComplete
+ FIELD System.Boolean skipCardChoosing
+ FIELD System.Boolean m_introRunning
+ FIELD System.Collections.Generic.List`1<Card> m_startingCards
+ FIELD System.Collections.Generic.List`1<Card> m_startingOppCards
+ FIELD System.Int32 m_coinCardIndex
+ FIELD System.Int32 m_bonusCardIndex
+ FIELD UnityEngine.GameObject mulliganChooseBanner
+ FIELD UnityEngine.GameObject mulliganDetailLabel
+ FIELD UnityEngine.GameObject anomalyIcon
+ FIELD System.Collections.Generic.List`1<MulliganReplaceLabel> m_replaceLabels
+ FIELD UnityEngine.GameObject[] m_xLabels
+ FIELD System.Collections.Generic.List`1<UnityEngine.GameObject> m_tagConditionalVFXs
+ FIELD UnityEngine.GameObject m_overrideMulliganChooseBannerPrefab
+ FIELD Notification m_RerollButtonFTUENotification
+ FIELD Notification m_RerollTokenFTUENotification
+ FIELD System.Single m_lastBnetBarX
+ FIELD System.Boolean[] m_handCardsMarkedForReplace
+ FIELD System.Boolean[] m_handCardsMarkedForTentativeConfirm
+ FIELD UnityEngine.Vector3 coinLocation
+ FIELD System.Boolean friendlyPlayerGoesFirst
+ FIELD HeroLabel myheroLabel
+ FIELD HeroLabel hisheroLabel
+ FIELD Spell m_MyCustomSocketInSpell
+ FIELD Spell m_HisCustomSocketInSpell
+ FIELD System.Boolean m_isLoadingMyCustomSocketIn
+ FIELD System.Boolean m_isLoadingHisCustomSocketIn
+ FIELD System.Int32 pendingHeroCount
+ FIELD System.Int32 pendingFakeHeroCount
+ FIELD System.Int32 tentativeConfirmedChooseOneEntityId
+ FIELD System.Int32 tentativeFallbackChooseOneEntityId
+ FIELD System.Single ANIMATION_TIME_DEAL_CARD
+ FIELD System.Boolean friendlyPlayerHasReplacementCards
+ FIELD System.Boolean opponentPlayerHasReplacementCards
+ FIELD Actor m_teammateActor
+ FIELD System.Boolean m_waitingForUserInput
+ FIELD Notification innkeeperMulliganDialog
+ FIELD System.Boolean m_resuming
+ FIELD UnityEngine.Coroutine m_customIntroCoroutine
+ FIELD System.Collections.IEnumerator m_DimLightsOnceBoardLoads
+ FIELD System.Collections.IEnumerator m_WaitForBoardThenLoadButton
+ FIELD System.Collections.IEnumerator m_WaitForHeroesAndStartAnimations
+ FIELD System.Collections.IEnumerator m_ResumeMulligan
+ FIELD System.Collections.IEnumerator m_DealStartingCards
+ FIELD System.Collections.IEnumerator m_ShowMultiplayerWaitingArea
+ FIELD System.Collections.IEnumerator m_RemoveOldCardsAnimation
+ FIELD System.Collections.IEnumerator m_PlayStartingTaunts
+ FIELD System.Collections.IEnumerator m_Spectator_WaitForFriendlyPlayerThenProcessEntitiesChosen
+ FIELD System.Collections.IEnumerator m_ContinueMulliganWhenBoardLoads
+ FIELD System.Collections.IEnumerator m_WaitAFrameBeforeSendingEventToMulliganButton
+ FIELD System.Collections.IEnumerator m_WaitAFrameBeforeSendingEventToMulliganRefreshButton
+ FIELD System.Collections.IEnumerator m_ShrinkStartingHandBanner
+ FIELD System.Collections.IEnumerator m_AnimateCoinTossText
+ FIELD System.Collections.IEnumerator m_UpdateChooseBanner
+ FIELD System.Collections.IEnumerator m_RemoveUIButtons
+ FIELD System.Collections.IEnumerator m_WaitForOpponentToFinishMulligan
+ FIELD System.Collections.IEnumerator m_EndMulliganWithTiming
+ FIELD System.Collections.IEnumerator m_HandleCoinCard
+ FIELD System.Collections.IEnumerator m_EnableHandCollidersAfterCardsAreDealt
+ FIELD System.Collections.IEnumerator m_SkipMulliganForResume
+ FIELD System.Collections.IEnumerator m_SkipMulliganWhenIntroComplete
+ FIELD System.Collections.IEnumerator m_WaitForBoardAnimToCompleteThenStartTurn
+ METHOD System.Void MulliganManager::EndMulligan()
+  LOCAL 0 System.Int32
+  IL_0000: ldarg.0
+  IL_0001: ldc.i4.0
+  IL_0002: stfld System.Boolean MulliganManager::m_waitingForUserInput
+  IL_0007: ldarg.0
+  IL_0008: ldfld System.Collections.Generic.List`1<MulliganReplaceLabel> MulliganManager::m_replaceLabels
+  IL_000d: brfalse.s IL_0036
+  IL_000f: ldc.i4.0
+  IL_0010: stloc.0
+  IL_0011: br.s IL_0028
+  IL_0013: ldarg.0
+  IL_0014: ldfld System.Collections.Generic.List`1<MulliganReplaceLabel> MulliganManager::m_replaceLabels
+  IL_0019: ldloc.0
+  IL_001a: callvirt !0 System.Collections.Generic.List`1<MulliganReplaceLabel>::get_Item(System.Int32)
+  IL_001f: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+  IL_0024: ldloc.0
+  IL_0025: ldc.i4.1
+  IL_0026: add
+  IL_0027: stloc.0
+  IL_0028: ldloc.0
+  IL_0029: ldarg.0
+  IL_002a: ldfld System.Collections.Generic.List`1<MulliganReplaceLabel> MulliganManager::m_replaceLabels
+  IL_002f: callvirt System.Int32 System.Collections.Generic.List`1<MulliganReplaceLabel>::get_Count()
+  IL_0034: blt.s IL_0013
+  IL_0036: ldarg.0
+  IL_0037: ldfld NormalButton MulliganManager::mulliganButton
+  IL_003c: ldnull
+  IL_003d: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_0042: brfalse.s IL_0054
+  IL_0044: ldarg.0
+  IL_0045: ldfld NormalButton MulliganManager::mulliganButton
+  IL_004a: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_004f: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+  IL_0054: ldarg.0
+  IL_0055: ldfld MulliganButton MulliganManager::mulliganButtonWidget
+  IL_005a: ldnull
+  IL_005b: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_0060: brfalse.s IL_0072
+  IL_0062: ldarg.0
+  IL_0063: ldfld MulliganButton MulliganManager::mulliganButtonWidget
+  IL_0068: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_006d: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+  IL_0072: ldarg.0
+  IL_0073: ldfld NormalButton MulliganManager::m_refreshButton
+  IL_0078: ldnull
+  IL_0079: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_007e: brfalse.s IL_0090
+  IL_0080: ldarg.0
+  IL_0081: ldfld NormalButton MulliganManager::m_refreshButton
+  IL_0086: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_008b: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+  IL_0090: ldarg.0
+  IL_0091: ldfld MulliganButton MulliganManager::mulliganCancelConfirmationButtonWidget
+  IL_0096: ldnull
+  IL_0097: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_009c: brfalse.s IL_00ae
+  IL_009e: ldarg.0
+  IL_009f: ldfld MulliganButton MulliganManager::mulliganCancelConfirmationButtonWidget
+  IL_00a4: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_00a9: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+  IL_00ae: ldarg.0
+  IL_00af: call System.Void MulliganManager::DestroyXobjects()
+  IL_00b4: ldarg.0
+  IL_00b5: call System.Void MulliganManager::DestroyChooseBanner()
+  IL_00ba: ldarg.0
+  IL_00bb: call System.Void MulliganManager::DisableBaconMulliganElements()
+  IL_00c0: ldarg.0
+  IL_00c1: call System.Void MulliganManager::DestroyDetailLabel()
+  IL_00c6: ldarg.0
+  IL_00c7: call System.Void MulliganManager::DestroyAnomalyIcon()
+  IL_00cc: ldarg.0
+  IL_00cd: call System.Void MulliganManager::DestroyTagConditionalVFXs()
+  IL_00d2: ldarg.0
+  IL_00d3: ldfld GameStartVsLetters MulliganManager::versusText
+  IL_00d8: ldnull
+  IL_00d9: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_00de: brfalse.s IL_00f0
+  IL_00e0: ldarg.0
+  IL_00e1: ldfld GameStartVsLetters MulliganManager::versusText
+  IL_00e6: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_00eb: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+  IL_00f0: ldarg.0
+  IL_00f1: ldfld UnityEngine.AudioSource MulliganManager::versusVo
+  IL_00f6: ldnull
+  IL_00f7: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_00fc: brfalse.s IL_010e
+  IL_00fe: call SoundManager SoundManager::Get()
+  IL_0103: ldarg.0
+  IL_0104: ldfld UnityEngine.AudioSource MulliganManager::versusVo
+  IL_0109: callvirt System.Void SoundManager::Destroy(UnityEngine.AudioSource)
+  IL_010e: ldarg.0
+  IL_010f: ldfld UnityEngine.GameObject MulliganManager::coinTossText
+  IL_0114: ldnull
+  IL_0115: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_011a: brfalse.s IL_0127
+  IL_011c: ldarg.0
+  IL_011d: ldfld UnityEngine.GameObject MulliganManager::coinTossText
+  IL_0122: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+  IL_0127: ldarg.0
+  IL_0128: ldfld HeroLabel MulliganManager::hisheroLabel
+  IL_012d: ldnull
+  IL_012e: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_0133: brfalse.s IL_0140
+  IL_0135: ldarg.0
+  IL_0136: ldfld HeroLabel MulliganManager::hisheroLabel
+  IL_013b: callvirt System.Void HeroLabel::FadeOut()
+  IL_0140: ldarg.0
+  IL_0141: ldfld HeroLabel MulliganManager::myheroLabel
+  IL_0146: ldnull
+  IL_0147: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_014c: brfalse.s IL_0159
+  IL_014e: ldarg.0
+  IL_014f: ldfld HeroLabel MulliganManager::myheroLabel
+  IL_0154: callvirt System.Void HeroLabel::FadeOut()
+  IL_0159: ldarg.0
+  IL_015a: call System.Void MulliganManager::DestoryHeroSkinSocketInEffects()
+  IL_015f: ldarg.0
+  IL_0160: ldfld Actor MulliganManager::myHeroCardActor
+  IL_0165: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_016a: ldc.r4 0
+  IL_016f: ldc.r4 0
+  IL_0174: ldc.r4 0
+  IL_0179: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_017e: callvirt System.Void UnityEngine.Transform::set_localPosition(UnityEngine.Vector3)
+  IL_0183: ldarg.0
+  IL_0184: ldfld Actor MulliganManager::hisHeroCardActor
+  IL_0189: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_018e: ldc.r4 0
+  IL_0193: ldc.r4 0
+  IL_0198: ldc.r4 0
+  IL_019d: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_01a2: callvirt System.Void UnityEngine.Transform::set_localPosition(UnityEngine.Vector3)
+  IL_01a7: ldarg.0
+  IL_01a8: ldfld Actor MulliganManager::myHeroCardActor
+  IL_01ad: callvirt System.Void Actor::Show()
+  IL_01b2: call GameState GameState::Get()
+  IL_01b7: callvirt System.Boolean GameState::IsGameOver()
+  IL_01bc: brfalse.s IL_01bf
+  IL_01be: ret
+  IL_01bf: ldarg.0
+  IL_01c0: ldfld Actor MulliganManager::myHeroCardActor
+  IL_01c5: callvirt GemObject Actor::GetHealthObject()
+  IL_01ca: callvirt System.Void GemObject::Show()
+  IL_01cf: ldarg.0
+  IL_01d0: ldfld Actor MulliganManager::hisHeroCardActor
+  IL_01d5: callvirt GemObject Actor::GetHealthObject()
+  IL_01da: callvirt System.Void GemObject::Show()
+  IL_01df: ldarg.0
+  IL_01e0: ldfld Actor MulliganManager::myHeroCardActor
+  IL_01e5: callvirt GemObject Actor::GetAttackObject()
+  IL_01ea: ldnull
+  IL_01eb: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_01f0: brfalse.s IL_0202
+  IL_01f2: ldarg.0
+  IL_01f3: ldfld Actor MulliganManager::myHeroCardActor
+  IL_01f8: callvirt GemObject Actor::GetAttackObject()
+  IL_01fd: callvirt System.Void GemObject::Show()
+  IL_0202: ldarg.0
+  IL_0203: ldfld Actor MulliganManager::hisHeroCardActor
+  IL_0208: callvirt GemObject Actor::GetAttackObject()
+  IL_020d: ldnull
+  IL_020e: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_0213: brfalse.s IL_0225
+  IL_0215: ldarg.0
+  IL_0216: ldfld Actor MulliganManager::hisHeroCardActor
+  IL_021b: callvirt GemObject Actor::GetAttackObject()
+  IL_0220: callvirt System.Void GemObject::Show()
+  IL_0225: ldarg.0
+  IL_0226: ldfld ZoneHand MulliganManager::friendlySideHandZone
+  IL_022b: callvirt System.Void ZoneHand::ForceStandInUpdate()
+  IL_0230: ldarg.0
+  IL_0231: ldfld ZoneHand MulliganManager::friendlySideHandZone
+  IL_0236: ldc.i4.0
+  IL_0237: callvirt System.Void ZoneHand::SetDoNotUpdateLayout(System.Boolean)
+  IL_023c: ldarg.0
+  IL_023d: ldfld ZoneHand MulliganManager::friendlySideHandZone
+  IL_0242: callvirt System.Void Zone::UpdateLayout()
+  IL_0247: ldarg.0
+  IL_0248: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingOppCards
+  IL_024d: brfalse.s IL_027b
+  IL_024f: ldarg.0
+  IL_0250: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingOppCards
+  IL_0255: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_025a: ldc.i4.0
+  IL_025b: ble.s IL_027b
+  IL_025d: ldarg.0
+  IL_025e: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingOppCards
+  IL_0263: ldarg.0
+  IL_0264: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingOppCards
+  IL_0269: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_026e: ldc.i4.1
+  IL_026f: sub
+  IL_0270: callvirt !0 System.Collections.Generic.List`1<Card>::get_Item(System.Int32)
+  IL_0275: ldc.i4.0
+  IL_0276: callvirt System.Void Card::SetDoNotSort(System.Boolean)
+  IL_027b: ldarg.0
+  IL_027c: ldfld ZoneHand MulliganManager::opposingSideHandZone
+  IL_0281: ldc.i4.0
+  IL_0282: callvirt System.Void ZoneHand::SetDoNotUpdateLayout(System.Boolean)
+  IL_0287: ldarg.0
+  IL_0288: ldfld ZoneHand MulliganManager::opposingSideHandZone
+  IL_028d: callvirt System.Void Zone::UpdateLayout()
+  IL_0292: ldarg.0
+  IL_0293: ldfld ZoneDeck MulliganManager::friendlySideDeck
+  IL_0298: ldc.i4.0
+  IL_0299: callvirt System.Void ZoneDeck::SetSuppressEmotes(System.Boolean)
+  IL_029e: ldarg.0
+  IL_029f: ldfld ZoneDeck MulliganManager::opposingSideDeck
+  IL_02a4: ldc.i4.0
+  IL_02a5: callvirt System.Void ZoneDeck::SetSuppressEmotes(System.Boolean)
+  IL_02aa: call Board Board::Get()
+  IL_02af: callvirt System.Void Board::SplitSurface()
+  IL_02b4: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+  IL_02b9: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_02be: brfalse.s IL_02d4
+  IL_02c0: call Gameplay Gameplay::Get()
+  IL_02c5: callvirt System.Void Gameplay::RemoveNameBanners()
+  IL_02ca: call Gameplay Gameplay::Get()
+  IL_02cf: callvirt System.Void Gameplay::AddGamePlayNameBannerPhone()
+  IL_02d4: ldarg.0
+  IL_02d5: ldfld Spell MulliganManager::m_MyCustomSocketInSpell
+  IL_02da: ldnull
+  IL_02db: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_02e0: brfalse.s IL_02ed
+  IL_02e2: ldarg.0
+  IL_02e3: ldfld Spell MulliganManager::m_MyCustomSocketInSpell
+  IL_02e8: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+  IL_02ed: ldarg.0
+  IL_02ee: ldfld Spell MulliganManager::m_HisCustomSocketInSpell
+  IL_02f3: ldnull
+  IL_02f4: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_02f9: brfalse.s IL_0306
+  IL_02fb: ldarg.0
+  IL_02fc: ldfld Spell MulliganManager::m_HisCustomSocketInSpell
+  IL_0301: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+  IL_0306: ldarg.0
+  IL_0307: ldarg.0
+  IL_0308: call System.Collections.IEnumerator MulliganManager::EndMulliganWithTiming()
+  IL_030d: stfld System.Collections.IEnumerator MulliganManager::m_EndMulliganWithTiming
+  IL_0312: ldarg.0
+  IL_0313: ldarg.0
+  IL_0314: ldfld System.Collections.IEnumerator MulliganManager::m_EndMulliganWithTiming
+  IL_0319: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_031e: pop
+  IL_031f: ret

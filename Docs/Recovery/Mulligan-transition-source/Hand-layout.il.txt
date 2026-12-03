@@ -1,0 +1,514 @@
+TYPE ZoneHand
+ FIELD UnityEngine.GameObject m_iPhoneCardPosition
+ FIELD UnityEngine.GameObject m_leftArrow
+ FIELD UnityEngine.GameObject m_rightArrow
+ FIELD UnityEngine.GameObject m_manaGemPosition
+ FIELD ManaCrystalMgr m_manaGemMgr
+ FIELD UnityEngine.GameObject m_playCardButton
+ FIELD UnityEngine.GameObject m_iPhonePreviewBone
+ FIELD Float_MobileOverride m_SelectCardOffsetZ
+ FIELD Float_MobileOverride m_SelectCardScale
+ FIELD Float_MobileOverride m_TouchDragResistanceFactorY
+ FIELD TwinspellHoldSpell m_CardWithReplacementsHoldSpell
+ FIELD UnityEngine.Vector3 m_enlargedHandPosition
+ FIELD UnityEngine.Vector3 m_enlargedHandScale
+ FIELD UnityEngine.Vector3 m_enlargedHandCardScale
+ FIELD System.Single m_enlargedHandDefaultCardSpacing
+ FIELD System.Single m_enlargedHandCardMinX
+ FIELD System.Single m_enlargedHandCardMaxX
+ FIELD System.Single m_heroWidthInHand
+ FIELD System.Single m_handHidingDistance
+ FIELD UnityEngine.GameObject m_heroHitbox
+ FIELD System.Single m_tinyHandMouseOverYOffset
+ FIELD System.Single m_tinyHandMouseOverZOffset
+ FIELD System.Single m_tinyHandMobileHoverDelaySeconds
+ FIELD System.Single MOUSE_OVER_SCALE = 1.5
+ FIELD System.Single HAND_SCALE = 0.62
+ FIELD System.Single HAND_SCALE_Y = 0.125
+ FIELD System.Single HAND_SCALE_OPPONENT = 0.682
+ FIELD System.Single HAND_SCALE_OPPONENT_Y = 0.125
+ FIELD System.Single ANGLE_OF_CARDS = 40
+ FIELD System.Single DEFAULT_ANIMATE_TIME = 0.35
+ FIELD System.Single DRIFT_AMOUNT = 0.08
+ FIELD System.Single Z_ROTATION_ON_LEFT = 352.5
+ FIELD System.Single Z_ROTATION_ON_RIGHT = 3
+ FIELD System.Single RESISTANCE_BASE = 10
+ FIELD Card m_lastMousedOverCard
+ FIELD System.Single m_maxWidth
+ FIELD System.Boolean m_doNotUpdateLayout
+ FIELD UnityEngine.Vector3 m_centerOfHand
+ FIELD System.Boolean m_enemyHand
+ FIELD ZoneTransitionStyle m_transitionStyleOverride
+ FIELD Card m_overrideFocusCard
+ FIELD System.Boolean m_handEnlarged
+ FIELD UnityEngine.Vector3 m_startingPosition
+ FIELD UnityEngine.Vector3 m_startingScale
+ FIELD System.Boolean m_handMoving
+ FIELD System.Boolean m_targetingMode
+ FIELD System.Int32 m_touchedSlot
+ FIELD CardStandIn m_hiddenStandIn
+ FIELD TwinspellHoldSpell m_CardWithReplacementsHoldSpellInstance
+ FIELD System.Int32 m_playingCardWithReplacementsEntityId
+ FIELD System.Int32 m_deckActionEntityID
+ FIELD ZoneHand/ReservedSlotInfo m_reservedSlotInfo
+ FIELD System.Boolean m_replacementCardPreviewDirty
+ FIELD System.Collections.Generic.List`1<CardStandIn> standIns
+ FIELD System.Boolean <IsCardFocused>k__BackingField
+ FIELD System.Action`1<System.Boolean> HandEnlargedChanged
+ FIELD System.Action`1<System.Boolean> MobileHandStateChange
+ METHOD System.Int32 ZoneHand::GetVisualCardCount()
+  LOCAL 0 System.Int32
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Collections.Generic.List`1<Card> Zone::m_cards
+  IL_0006: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_000b: stloc.0
+  IL_000c: ldarg.0
+  IL_000d: ldfld ZoneHand/ReservedSlotInfo ZoneHand::m_reservedSlotInfo
+  IL_0012: callvirt System.Boolean ZoneHand/ReservedSlotInfo::IsReservingSlots()
+  IL_0017: brfalse.s IL_002c
+  IL_0019: ldloc.0
+  IL_001a: ldarg.0
+  IL_001b: ldfld ZoneHand/ReservedSlotInfo ZoneHand::m_reservedSlotInfo
+  IL_0020: callvirt System.Collections.Generic.List`1<System.Int32> ZoneHand/ReservedSlotInfo::GetReservedSlots()
+  IL_0025: callvirt System.Int32 System.Collections.Generic.List`1<System.Int32>::get_Count()
+  IL_002a: add
+  IL_002b: stloc.0
+  IL_002c: ldloc.0
+  IL_002d: ret
+ METHOD System.Void ZoneHand::UpdateLayout()
+  LOCAL 0 System.Int32
+  LOCAL 1 Card
+  // unrelated branch instructions omitted; original method offsets retained
+ METHOD System.Void ZoneHand::UpdateLayout(Card)
+  // unrelated branch instructions omitted; original method offsets retained
+ METHOD System.Void ZoneHand::UpdateLayout(Card,System.Boolean)
+  // unrelated branch instructions omitted; original method offsets retained
+ METHOD System.Void ZoneHand::UpdateLayout(Card,System.Boolean,System.Int32)
+  LOCAL 0 System.Int32
+  LOCAL 1 Card
+  LOCAL 2 Blizzard.T5.Game.Spells.ISpell
+  LOCAL 3 SpectatorManager
+  LOCAL 4 MulliganManager
+  LOCAL 5 SignatureDisplayPreference
+  // unrelated branch instructions omitted; original method offsets retained
+  IL_01d5: ldarg.0
+  IL_01d6: ldfld System.Collections.Generic.List`1<Card> Zone::m_cards
+  IL_01db: ldnull
+  IL_01dc: ldftn System.Int32 Zone::CardSortComparison(Card,Card)
+  IL_01e2: newobj System.Void System.Comparison`1<Card>::.ctor(System.Object,System.IntPtr)
+  IL_01e7: callvirt System.Void System.Collections.Generic.List`1<Card>::Sort(System.Comparison`1<!0>)
+  IL_01ec: ldarg.0
+  IL_01ed: ldarg.1
+  IL_01ee: ldarg.3
+  IL_01ef: call System.Void ZoneHand::FocusCard(Card,System.Int32)
+  IL_01f4: ret
+ METHOD System.Void ZoneHand::FocusCard(Card,System.Int32)
+  LOCAL 0 System.Int32
+  LOCAL 1 System.Single
+  LOCAL 2 Actor
+  LOCAL 3 Actor
+  LOCAL 4 GameLayer
+  LOCAL 5 UnityEngine.Vector3
+  LOCAL 6 UnityEngine.Vector3
+  LOCAL 7 System.Int32
+  LOCAL 8 Network/Options/Option/SubOption
+  LOCAL 9 System.Int32
+  LOCAL 10 Card
+  LOCAL 11 System.Single
+  LOCAL 12 System.Single
+  LOCAL 13 iTween/EaseType
+  LOCAL 14 System.Single
+  LOCAL 15 ZoneTransitionStyle
+  LOCAL 16 UnityEngine.Vector3
+  LOCAL 17 UnityEngine.Vector3
+  LOCAL 18 UnityEngine.Vector3
+  LOCAL 19 System.Single
+  LOCAL 20 System.Single
+  LOCAL 21 System.Single
+  LOCAL 22 System.Single
+  LOCAL 23 System.Single
+  LOCAL 24 TooltipPanelManager/TooltipBoneSource
+  LOCAL 25 System.Nullable`1<System.Single>
+  LOCAL 26 System.Nullable`1<UnityEngine.Vector3>
+  LOCAL 27 CardStandIn
+  LOCAL 28 System.String
+  LOCAL 29 System.Collections.Hashtable
+  LOCAL 30 System.Collections.Hashtable
+  LOCAL 31 System.Collections.Hashtable
+  LOCAL 32 SignatureDisplayPreference
+  // unrelated branch instructions omitted; original method offsets retained
+  IL_01d1: ldc.i4.0
+  IL_01d2: stloc.0
+  IL_01d3: ldc.r4 0
+  IL_01d8: stloc.1
+  IL_01d9: ldc.i4.0
+  IL_01da: stloc.s V_9
+  IL_01dc: br IL_079a
+  IL_01e1: ldarg.0
+  IL_01e2: ldfld System.Collections.Generic.List`1<Card> Zone::m_cards
+  IL_01e7: ldloc.s V_9
+  IL_01e9: callvirt !0 System.Collections.Generic.List`1<Card>::get_Item(System.Int32)
+  IL_01ee: stloc.s V_10
+  IL_01f0: ldarg.0
+  IL_01f1: ldloc.s V_10
+  IL_01f3: call System.Boolean ZoneHand::CanAnimateCard(Card)
+  IL_01f8: brfalse IL_0794
+  IL_01fd: ldloc.0
+  IL_01fe: ldc.i4.1
+  IL_01ff: add
+  IL_0200: stloc.0
+  IL_0201: ldloc.s V_10
+  IL_0203: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0208: ldloc.s V_10
+  IL_020a: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_020f: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_localEulerAngles()
+  IL_0214: ldfld System.Single UnityEngine.Vector3::x
+  IL_0219: ldloc.s V_10
+  IL_021b: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0220: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_localEulerAngles()
+  IL_0225: ldfld System.Single UnityEngine.Vector3::y
+  IL_022a: ldc.r4 352.5
+  IL_022f: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0234: call UnityEngine.Quaternion UnityEngine.Quaternion::Euler(UnityEngine.Vector3)
+  IL_0239: callvirt System.Void UnityEngine.Transform::set_rotation(UnityEngine.Quaternion)
+  IL_023e: ldc.r4 0.5
+  IL_0243: stloc.s V_11
+  IL_0245: ldarg.0
+  IL_0246: ldfld System.Boolean ZoneHand::m_handMoving
+  IL_024b: brfalse.s IL_0254
+  IL_024d: ldc.r4 0.25
+  IL_0252: stloc.s V_11
+  IL_0254: ldarg.0
+  IL_0255: ldfld System.Boolean ZoneHand::m_enemyHand
+  IL_025a: brfalse.s IL_0263
+  IL_025c: ldc.r4 1.5
+  IL_0261: stloc.s V_11
+  IL_0263: ldc.r4 0.25
+  IL_0268: stloc.s V_12
+  IL_026a: ldc.i4.s 16
+  IL_026c: stloc.s V_13
+  IL_026e: ldloc.s V_10
+  IL_0270: callvirt System.Single Card::GetTransitionDelay()
+  IL_0275: stloc.s V_14
+  IL_0277: ldloc.s V_10
+  IL_0279: ldc.r4 0
+  IL_027e: callvirt System.Void Card::SetTransitionDelay(System.Single)
+  IL_0283: ldloc.s V_10
+  IL_0285: callvirt ZoneTransitionStyle Card::GetTransitionStyle()
+  IL_028a: stloc.s V_15
+  IL_028c: ldloc.s V_10
+  IL_028e: ldc.i4.0
+  IL_028f: callvirt System.Void Card::SetTransitionStyle(ZoneTransitionStyle)
+  IL_0294: ldloc.s V_15
+  IL_0296: brfalse.s IL_02ea
+  IL_0298: ldloc.s V_15
+  IL_029a: ldc.i4.1
+  IL_029b: sub
+  IL_029c: switch IL_02b3,IL_02bd,IL_02de,IL_02d0
+  IL_02b1: br.s IL_02de
+  IL_02b3: ldc.i4.s 15
+  IL_02b5: stloc.s V_13
+  IL_02b7: ldloc.s V_11
+  IL_02b9: stloc.s V_12
+  IL_02bb: br.s IL_02de
+  IL_02bd: ldc.i4.5
+  IL_02be: stloc.s V_13
+  IL_02c0: ldc.r4 1
+  IL_02c5: stloc.s V_12
+  IL_02c7: ldc.r4 1
+  IL_02cc: stloc.s V_11
+  IL_02ce: br.s IL_02de
+  IL_02d0: ldc.r4 0.35
+  IL_02d5: stloc.s V_12
+  IL_02d7: ldc.r4 0.35
+  IL_02dc: stloc.s V_11
+  IL_02de: ldloc.s V_10
+  IL_02e0: callvirt Actor Card::GetActor()
+  IL_02e5: callvirt System.Void Actor::TurnOnCollider()
+  IL_02ea: ldarg.0
+  IL_02eb: ldloc.s V_10
+  IL_02ed: ldarg.2
+  IL_02ee: call UnityEngine.Vector3 ZoneHand::GetCardPosition(Card,System.Int32)
+  IL_02f3: stloc.s V_16
+  IL_02f5: ldarg.0
+  IL_02f6: ldloc.s V_10
+  IL_02f8: ldarg.2
+  IL_02f9: call UnityEngine.Vector3 ZoneHand::GetCardRotation(Card,System.Int32)
+  IL_02fe: stloc.s V_17
+  IL_0300: ldarg.0
+  IL_0301: call UnityEngine.Vector3 ZoneHand::GetCardScale()
+  IL_0306: stloc.s V_18
+  IL_0308: ldloc.s V_10
+  // unrelated branch instructions omitted; original method offsets retained
+  IL_05b2: ldloc.s V_15
+  IL_05b4: ldc.i4.3
+  IL_05b5: beq.s IL_05c0
+  IL_05b7: ldarg.0
+  IL_05b8: ldfld ZoneTransitionStyle ZoneHand::m_transitionStyleOverride
+  IL_05bd: ldc.i4.3
+  IL_05be: bne.un.s IL_0604
+  IL_05c0: ldloc.s V_10
+  IL_05c2: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_05c7: ldc.i4.1
+  IL_05c8: call System.Void iTween::Stop(UnityEngine.GameObject,System.Boolean)
+  IL_05cd: ldloc.s V_10
+  IL_05cf: ldc.i4.0
+  IL_05d0: callvirt System.Void Card::EnableTransitioningZones(System.Boolean)
+  IL_05d5: ldloc.s V_10
+  IL_05d7: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_05dc: ldloc.s V_16
+  IL_05de: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_05e3: ldloc.s V_10
+  IL_05e5: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_05ea: ldloc.s V_17
+  IL_05ec: callvirt System.Void UnityEngine.Transform::set_localEulerAngles(UnityEngine.Vector3)
+  IL_05f1: ldloc.s V_10
+  IL_05f3: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_05f8: ldloc.s V_18
+  IL_05fa: callvirt System.Void UnityEngine.Transform::set_localScale(UnityEngine.Vector3)
+  IL_05ff: br IL_0794
+  IL_0604: ldloc.s V_10
+  IL_0606: ldc.i4.1
+  IL_0607: callvirt System.Void Card::EnableTransitioningZones(System.Boolean)
+  IL_060c: call ZoneMgr ZoneMgr::Get()
+  IL_0611: callvirt System.String ZoneMgr::GetTweenName<ZoneHand>()
+  IL_0616: stloc.s V_28
+  IL_0618: call iTweenManager iTweenManager::Get()
+  IL_061d: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0622: stloc.s V_29
+  IL_0624: ldloc.s V_29
+  IL_0626: ldstr "scale"
+  IL_062b: ldloc.s V_18
+  IL_062d: box UnityEngine.Vector3
+  IL_0632: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0637: ldloc.s V_29
+  IL_0639: ldstr "delay"
+  IL_063e: ldloc.s V_14
+  IL_0640: box System.Single
+  IL_0645: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_064a: ldloc.s V_29
+  IL_064c: ldstr "time"
+  IL_0651: ldloc.s V_12
+  IL_0653: box System.Single
+  IL_0658: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_065d: ldloc.s V_29
+  IL_065f: ldstr "easetype"
+  IL_0664: ldloc.s V_13
+  IL_0666: box iTween/EaseType
+  IL_066b: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0670: ldloc.s V_29
+  IL_0672: ldstr "name"
+  IL_0677: ldloc.s V_28
+  IL_0679: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_067e: ldloc.s V_10
+  IL_0680: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0685: ldloc.s V_29
+  IL_0687: call System.Void iTween::ScaleTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_068c: call iTweenManager iTweenManager::Get()
+  IL_0691: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0696: stloc.s V_30
+  IL_0698: ldloc.s V_30
+  IL_069a: ldstr "rotation"
+  IL_069f: ldloc.s V_17
+  IL_06a1: box UnityEngine.Vector3
+  IL_06a6: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_06ab: ldloc.s V_30
+  IL_06ad: ldstr "delay"
+  IL_06b2: ldloc.s V_14
+  IL_06b4: box System.Single
+  IL_06b9: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_06be: ldloc.s V_30
+  IL_06c0: ldstr "time"
+  IL_06c5: ldloc.s V_12
+  IL_06c7: box System.Single
+  IL_06cc: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_06d1: ldloc.s V_30
+  IL_06d3: ldstr "easetype"
+  IL_06d8: ldloc.s V_13
+  IL_06da: box iTween/EaseType
+  IL_06df: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_06e4: ldloc.s V_30
+  IL_06e6: ldstr "name"
+  IL_06eb: ldloc.s V_28
+  IL_06ed: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_06f2: ldloc.s V_10
+  IL_06f4: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_06f9: ldloc.s V_30
+  IL_06fb: call System.Void iTween::RotateTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_0700: call iTweenManager iTweenManager::Get()
+  IL_0705: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_070a: stloc.s V_31
+  IL_070c: ldloc.s V_31
+  IL_070e: ldstr "position"
+  IL_0713: ldloc.s V_16
+  IL_0715: box UnityEngine.Vector3
+  IL_071a: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_071f: ldloc.s V_31
+  IL_0721: ldstr "delay"
+  IL_0726: ldloc.s V_14
+  IL_0728: box System.Single
+  IL_072d: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0732: ldloc.s V_31
+  IL_0734: ldstr "time"
+  IL_0739: ldloc.s V_11
+  IL_073b: box System.Single
+  IL_0740: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0745: ldloc.s V_31
+  IL_0747: ldstr "easetype"
+  IL_074c: ldloc.s V_13
+  IL_074e: box iTween/EaseType
+  IL_0753: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0758: ldloc.s V_31
+  IL_075a: ldstr "name"
+  IL_075f: ldloc.s V_28
+  IL_0761: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0766: ldloc.s V_10
+  IL_0768: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_076d: ldloc.s V_31
+  IL_076f: call System.Void iTween::MoveTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_0774: ldc.i4.3
+  IL_0775: newarr System.Single
+  IL_077a: dup
+  IL_077b: ldc.i4.0
+  IL_077c: ldloc.1
+  IL_077d: stelem.r4
+  IL_077e: dup
+  IL_077f: ldc.i4.1
+  IL_0780: ldloc.s V_14
+  IL_0782: ldloc.s V_11
+  IL_0784: add
+  IL_0785: stelem.r4
+  IL_0786: dup
+  IL_0787: ldc.i4.2
+  IL_0788: ldloc.s V_14
+  IL_078a: ldloc.s V_12
+  IL_078c: add
+  IL_078d: stelem.r4
+  IL_078e: call System.Single UnityEngine.Mathf::Max(System.Single[])
+  IL_0793: stloc.1
+  // unrelated branch instructions omitted; original method offsets retained
+ METHOD System.Int32 ZoneHand::GetCardSlot(Card)
+  LOCAL 0 System.Int32
+  LOCAL 1 System.Collections.Generic.List`1/Enumerator<System.Int32>
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Collections.Generic.List`1<Card> Zone::m_cards
+  IL_0006: ldarg.1
+  IL_0007: callvirt System.Int32 System.Collections.Generic.List`1<Card>::IndexOf(!0)
+  IL_000c: stloc.0
+  IL_000d: ldarg.0
+  IL_000e: ldfld ZoneHand/ReservedSlotInfo ZoneHand::m_reservedSlotInfo
+  IL_0013: callvirt System.Boolean ZoneHand/ReservedSlotInfo::IsReservingSlots()
+  IL_0018: brfalse.s IL_0054
+  IL_001a: ldarg.0
+  IL_001b: ldfld ZoneHand/ReservedSlotInfo ZoneHand::m_reservedSlotInfo
+  IL_0020: callvirt System.Collections.Generic.List`1<System.Int32> ZoneHand/ReservedSlotInfo::GetReservedSlots()
+  IL_0025: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<System.Int32>::GetEnumerator()
+  IL_002a: stloc.1
+  IL_002b: br.s IL_003b
+  IL_002d: ldloca.s V_1
+  IL_002f: call !0 System.Collections.Generic.List`1/Enumerator<System.Int32>::get_Current()
+  IL_0034: ldloc.0
+  IL_0035: bgt.s IL_003b
+  IL_0037: ldloc.0
+  IL_0038: ldc.i4.1
+  IL_0039: add
+  IL_003a: stloc.0
+  IL_003b: ldloca.s V_1
+  IL_003d: call System.Boolean System.Collections.Generic.List`1/Enumerator<System.Int32>::MoveNext()
+  IL_0042: brtrue.s IL_002d
+  IL_0044: leave.s IL_0054
+  IL_0046: ldloca.s V_1
+  IL_0048: constrained. System.Collections.Generic.List`1/Enumerator<System.Int32>
+  IL_004e: callvirt System.Void System.IDisposable::Dispose()
+  IL_0053: endfinally
+  IL_0054: ldloc.0
+  IL_0055: ret
+ METHOD System.Void ZoneHand::CalcCardCountAndScrunch(System.Int32,System.Int32&,System.Boolean&)
+  IL_0000: ldarg.1
+  IL_0001: ldc.i4.0
+  IL_0002: blt.s IL_0009
+  IL_0004: ldarg.2
+  IL_0005: ldarg.1
+  IL_0006: stind.i4
+  IL_0007: br.s IL_0011
+  IL_0009: ldarg.2
+  IL_000a: ldarg.0
+  IL_000b: call System.Int32 ZoneHand::GetVisualCardCount()
+  IL_0010: stind.i4
+  IL_0011: ldarg.3
+  IL_0012: ldarg.0
+  IL_0013: ldarg.2
+  IL_0014: ldind.i4
+  IL_0015: call System.Boolean ZoneHand::IsHandScrunched(System.Int32)
+  IL_001a: stind.i1
+  IL_001b: ldarg.0
+  IL_001c: ldfld System.Boolean ZoneHand::m_enemyHand
+  IL_0021: brtrue.s IL_0032
+  IL_0023: ldarg.2
+  IL_0024: ldarg.2
+  IL_0025: ldind.i4
+  IL_0026: call TurnStartManager TurnStartManager::Get()
+  IL_002b: callvirt System.Int32 TurnStartManager::GetNumCardsToDraw()
+  IL_0030: sub
+  IL_0031: stind.i4
+  IL_0032: ret
+ METHOD UnityEngine.Vector3 ZoneHand::GetCardRotation(Card)
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: ldc.i4.m1
+  IL_0003: call UnityEngine.Vector3 ZoneHand::GetCardRotation(Card,System.Int32)
+  IL_0008: ret
+ METHOD UnityEngine.Vector3 ZoneHand::GetCardRotation(Card,System.Int32)
+  IL_0000: ldarg.0
+  IL_0001: ldarg.0
+  IL_0002: ldarg.1
+  IL_0003: call System.Int32 ZoneHand::GetCardSlot(Card)
+  IL_0008: ldarg.2
+  IL_0009: call UnityEngine.Vector3 ZoneHand::GetCardRotation(System.Int32,System.Int32)
+  IL_000e: ret
+ METHOD UnityEngine.Vector3 ZoneHand::GetCardRotation(System.Int32,System.Int32)
+  LOCAL 0 System.Int32
+  LOCAL 1 System.Boolean
+  LOCAL 2 System.Single
+  IL_0000: ldc.i4.0
+  IL_0001: stloc.0
+  IL_0002: ldc.i4.0
+  IL_0003: stloc.1
+  IL_0004: ldarg.0
+  IL_0005: ldarg.2
+  IL_0006: ldloca.s V_0
+  IL_0008: ldloca.s V_1
+  IL_000a: call System.Void ZoneHand::CalcCardCountAndScrunch(System.Int32,System.Int32&,System.Boolean&)
+  IL_000f: ldc.r4 0
+  IL_0014: stloc.2
+  IL_0015: ldarg.0
+  IL_0016: ldarg.1
+  IL_0017: ldloc.0
+  IL_0018: ldloc.1
+  IL_0019: ldloca.s V_2
+  IL_001b: call System.Void ZoneHand::CalcRotationY(System.Int32,System.Int32,System.Boolean,System.Single&)
+  IL_0020: ldc.r4 0
+  IL_0025: ldloc.2
+  IL_0026: ldc.r4 352.5
+  IL_002b: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0030: ret
+ METHOD UnityEngine.Vector3 ZoneHand::GetCardScale()
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Boolean ZoneHand::m_enemyHand
+  IL_0006: brfalse.s IL_001d
+  IL_0008: ldc.r4 0.682
+  IL_000d: ldc.r4 0.125
+  IL_0012: ldc.r4 0.682
+  IL_0017: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_001c: ret
+  IL_001d: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+  IL_0022: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_0027: brfalse.s IL_0030
+  IL_0029: ldarg.0
+  IL_002a: ldfld UnityEngine.Vector3 ZoneHand::m_enlargedHandCardScale
+  IL_002f: ret
+  IL_0030: ldc.r4 0.62
+  IL_0035: ldc.r4 0.125
+  IL_003a: ldc.r4 0.62
+  IL_003f: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0044: ret

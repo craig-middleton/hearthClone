@@ -1266,3 +1266,18 @@ and unlit zeroATK/sick minions observed. Compressed names, unresolved duplicate 
 portraits and mixed mulligan/native-sequence presentation remain visible. Three
 snapshots and detailed review saved; no production changes. Next pause forUltra
 source sequence reconstruction; no overall exact-parity claim.
+
+
+## 3 December2026 — Ultra kept-card exit and GameView repair
+
+Recovered normal ZoneHand .5/.25 outExpo/scaled-time kept-card exit and sourceCoin/
+board wait distinction. Installed keep-all phase with existing model boundary and
+ownedworld snapshots, futureCoin slotreservation and cancellation/reentry guards.
+Enhanced3/4 geometry/lifecycle checks, openingcontracts and ordinarydraw regression
+passed. FullCoin/replacement/board choreography remains incomplete; no newmovement
+capture before userrequestedstop. Source/integration docs preserve evidence/limits.
+
+Separately requested GameView flood fix: local4K exceeded Unity budget for reported
+128MBgraphicsmemory, causing clampedwarning everyOnGUI. SelectedFullHD and checked
+clampedfalse plus30freshlive repaints/0warnings, then stoppedPlay/autotick. Reusable
+Editor repairtool committed; no game rendering policy or logfilter changed.
