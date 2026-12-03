@@ -1255,3 +1255,14 @@ updated hand-state/geometry/input suite pass; same-aspect full-row preview inspe
 Normal first-two-turn visuals/sequences remain next work. Craig requested a commit;
 HANDOFF is overwritten in the same main commit. Full details/limits are in
 Docs/Recovery/Original-green-highlight-integration.md.
+
+
+## 3 December2026 — High first-two-player-turn visual review
+
+Normal project opening captured at actual1136x768 using realUI, unchanged75s clock,
+normal decks/deal/mana andAI, no modelinjection. AI started; Shieldbearer played on
+first human turn; Coin then Warhorse prototype on second. Eligible card/power glows
+and unlit zeroATK/sick minions observed. Compressed names, unresolved duplicate rider
+portraits and mixed mulligan/native-sequence presentation remain visible. Three
+snapshots and detailed review saved; no production changes. Next pause forUltra
+source sequence reconstruction; no overall exact-parity claim.

@@ -1,9 +1,22 @@
 # HearthClone — rolling handoff
 
-3 December2026. Craig explicitly requested a commit from this session. This is the
-original green-ready-glow checkpoint; use git log -1 for its containing commit.
-Previous verified/pushed baseline c43405b. This SINGLE handoff is overwritten in the
-SAME main commit; verify remote hash before reporting push success.
+3 December2026. HIGH normal-opening visual review completed after the verified/pushed
+37315f7 glow checkpoint. Use git log -1 for this containing review commit. This single
+handoff is included in the SAME main commit; verify push before claiming success.
+
+Latest review: actual1136x768 normal first TWO PLAYER turns completed through real
+UI drag/clicks, unchanged75s clock/decks/mana/AI, no model injection. AI started;
+human Shieldbearer firstturn; secondturn Coin then Warhorse prototype.7captures and
+trace external chat outputs/Opening-review;3selected snapshots tracked inDocs/Previews.
+Details/findings: Docs/Recovery/First-two-turn-visual-review.md. New work is review
+and evidence only: no production gameplay/scene/layout changes. No exact-game claim.
+
+Latest final state: referenceGameView selection restored, PlaySTOPPED, auto-tickOFF;
+HearthstoneTable clean14roots. Prior glow tests below were not rerun this review.
+Next recommend ULTRA and PAUSE for source opening/mulligan/hero intro/deal/draw/play
+sequence reconstruction. First inspect large hover/name rasterization because names
+are visibly compressed; prototype rider-card portraits are unresolved, not guesses
+to silently replace. Preserve source glow, camera/mana geometry and unrelated4files.
 
 ## User target and effort boundary
 
@@ -16,11 +29,10 @@ integration permitted. No generated replacement art, invented tweens or board pl
 Screenshot's10mana/Warlock/fullboard composition is an appearance reference, not a
 legal opening or mandate to change the Mage class. Do not restart broad audits.
 
-Craig resumed after the ULTRA recommendation. This source-shader step is complete
-as a focused checkpoint. Recommend HIGH for next visual review and routine normal
-opening comparisons, and PAUSE for his switch/continue. Actual UI effort cannot be
-inspected/changed by agent. Later major intro/deal/summon source reconstruction needs
-an Ultra recommendation and pause. Credits/refill resumes this checkpoint exactly.
+Craig resumed the recommended HIGH review with continue. Normal opening captures
+and comparison are now complete as a focused review; source reconstruction is next.
+Recommend ULTRA and pause for his switch/continue. Actual UI effort cannot be inspected
+or changed by agent. Credits/refill resumes this checkpoint exactly.
 
 ## Completed here
 
@@ -73,10 +85,10 @@ an Ultra recommendation and pause. Credits/refill resumes this checkpoint exactl
 
 ## Remaining and next concrete step
 
-First HIGH: reproduce unmodified normal first-two-player-turn flow at actual
-reference aspect, capture mulligan/firstdraw/firstplay/interveningAI/seconddraw; compare
-cards/hand/hero/power proportions, glow readiness and hover to reference. Show visual
-checkpoints. Do not call source math/flag tests complete visual parity.
+HIGH capture/review completed above. Captures show correct eligibility states but
+compressed names, prototype identity/art duplication and mixed mulligan presentation.
+Hover still needs its own large-card comparison. Do not call settled snapshots or
+source math/flag tests complete animation/visual parity.
 
 Then ULTRA for original opening/intro/deal/draw/play sequences one action at a time.
 CPU raster edge coverage/depthclip/UNORMlastbits and local shader phase origin remain
