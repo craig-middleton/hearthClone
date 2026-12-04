@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Last updated: 2026-12-04 — Ordinary mulligan Confirm now uses the correct source actor/128vertex body, source-defined position/scale, original font glyphs/outline and hover bone; source collider projects its input target. Overlay projection keeps it in front of existing hero UI.47baseline card-title textures now preserve glyph proportions and fit without clipping; no art/data/geometry changed. Fresh Confirm/native-card checks pass; kept-phase recapture and Coin sequence evidence recorded. Source intro/particles/Coin/deal/replacement/whole-opening timing remain incomplete. Read HANDOFF.md._
+_Last updated: 2026-12-04 — Ordinary mulligan Confirm now uses the correct source actor/128vertex body, source-defined position/scale, original font glyphs/outline and hover bone; source collider projects its input target. Overlay projection keeps it in front of existing hero UI.47baseline card-title textures now preserve glyph proportions and fit without clipping; no art/data/geometry changed. Fresh Confirm/native-card checks pass; kept-phase recapture and Coin sequence evidence recorded. Source intro/particles/Coin/deal/replacement/whole-opening timing remain incomplete. Hotfix removed an orphaned editor glyph canvas causing Confirm on every screen; authoring cleanup now runs in finally. Read HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.

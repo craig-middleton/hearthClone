@@ -1,9 +1,25 @@
 # HearthClone — rolling handoff
 
-4 December2026. Resumed interrupted3December work after credits warning; finishing
-Confirm/button/font checkpoint. Use git log -1 for containingcommit. Previous
-verified/pushed baseline b207869. This SINGLE handoff is overwritten in SAME main
-commit. Verify remote/LFS before reporting push; no futurepush claim in this file.
+4 December2026 hotfix after0e6278b. User reported a large Confirm label on every
+screen. Found EXACT orphan: Temporary active Confirm text canvas/Temporary Confirm
+source glyph generator, sceneNULL, DontSave root, stillactive after an earlier
+failed authoring run. This was NOT the actual mulligancontrol's visibility logic.
+Removed1ownedorphan from LIVE Editor without navigating/resetting user'smatch.
+Secondcleanup removed0; globalTMPscan found0temporaryConfirm labels; liveGameView
+capture shows middleclear/realConfirm inactive. Current USER PLAY SESSION LEFT
+RUNNING/untouched, NOT stopped orautotickchanged bythishotfix.
+
+Tools/InstallNativeMulliganConfirm.cs now wraps glyph generation intry/finally so
+DestroyImmediate(textStage) alwaysruns; dry-runcompilation passed. New narrowrepair
+Tools/CleanupMulliganConfirmPreview.cs only matches ownedname+DontSave+glyphchild,
+neverrealbutton/fontassets. No runtime/scene/art changes inthishotfix. Didnot reset
+currentgame to testmenu/collection; the removedpersistentcanvas was screenindependent.
+Previouscontroltests below testedrealcontrol only and missedthisEditororphan.
+Docs/Recovery/Confirm-preview-regression.md records cause/fix/verification limits.
+
+Use git log -1 for containingcommit. Previousverified/pushed baseline0e6278b.
+SINGLEhand off included in SAME maincommit; verifyremote beforepushclaim. Recommend
+High for next routinevisualreview; no settingchange requested duringurgentbugfix.
 
 ## Completed here
 

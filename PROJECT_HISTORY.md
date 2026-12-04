@@ -1297,3 +1297,12 @@ checks and nativecardinteraction checks passed; sourcebutton screenshotinspected
 preview caughtdescender/longtitleclipping, correctedbeforeinstall. Hashes/border
 checks recorded;47originalPNGpaths/GUIDsretained. Coin researchprovedpreConfirm
 rigordering; noincorrectpostConfirmpatchinstalled. SeeConfirm-and-title-integration.
+
+
+## 4 December2026 — persistent Confirm authoring-canvas regression
+
+User found a largeConfirm on every screen after0e6278b. Exactcause was orphaned
+DontSave temporaryglyphcanvas from failedauthoring, notrealcontrolvisibility.
+Removed1liveEditororphan withoutresetting currentmatch; scan/captureclear, second
+repair0. Installer now usesfinally cleanup; dry-runcompiles. Priorcontroltests
+missedindependentEditortransient. SeeConfirm-preview-regression.md.

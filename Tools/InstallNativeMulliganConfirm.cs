@@ -56,16 +56,20 @@ public static class InstallNativeMulliganConfirm
   if(textMaterial==null){textMaterial=new Material(font.material);AssetDatabase.CreateAsset(textMaterial,F+"Caption_Compatibility.mat");}
   textMaterial.SetFloat("_OutlineWidth",2f/(font.atlasPadding+1));textMaterial.SetColor("_OutlineColor",Color.black);textMaterial.EnableKeyword("OUTLINE_ON");EditorUtility.SetDirty(textMaterial);AssetDatabase.SaveAssetIfDirty(textMaterial);
   var textStage=new GameObject("Temporary active Confirm text canvas",typeof(RectTransform),typeof(Canvas));textStage.hideFlags=HideFlags.HideAndDontSave;textStage.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;
+  NativeDamageSplatGraphic captionGraphic=null;
+  try
+  {
   var generator=new GameObject("Temporary Confirm source glyph generator",typeof(RectTransform),typeof(TextMeshProUGUI));generator.transform.SetParent(textStage.transform,false);
   var text=generator.GetComponent<TextMeshProUGUI>();text.font=font;text.fontSharedMaterial=textMaterial;text.text="Confirm";text.fontStyle=FontStyles.Bold;
   text.color=Color.white;text.fontSize=40;text.alignment=TextAlignmentOptions.Center;text.enableAutoSizing=false;text.textWrappingMode=TextWrappingModes.NoWrap;text.overflowMode=TextOverflowModes.Overflow;Canvas.ForceUpdateCanvases();text.ForceMeshUpdate(true,true);
   var glyphMesh=text.mesh;int glyphVertices=text.textInfo.meshInfo[0].vertexCount;if(glyphVertices!=28)throw new Exception("Expected seven original Confirm glyphs, found "+glyphVertices+" vertices");float size=.005f;var bounds=text.textBounds;
   while((bounds.size.x*size>.81f||bounds.size.y*size>.47f)&&size>.001f)size=Mathf.Max(.001f,size*.95f);
-  var captionGraphic=Graphic(button.transform,"Original Confirm source glyphs");
+  captionGraphic=Graphic(button.transform,"Original Confirm source glyphs");
   captionGraphic.sourcePoints=glyphMesh.vertices.Take(glyphVertices).Select(v=>(v-bounds.center)*size).ToArray();var uv0=new List<Vector4>();glyphMesh.GetUVs(0,uv0);
   captionGraphic.sourceGlyphUV0=uv0.Take(glyphVertices).ToArray();captionGraphic.sourceUV1=glyphMesh.uv2.Take(glyphVertices).ToArray();captionGraphic.sourceTriangles=glyphMesh.triangles.Take(glyphVertices/4*6).ToArray();
   captionGraphic.glyphUnitScale=size;captionGraphic.paint=font.atlasTexture;captionGraphic.material=textMaterial;
-  UnityEngine.Object.DestroyImmediate(textStage);
+  }
+  finally { UnityEngine.Object.DestroyImmediate(textStage); }
   var native=button.GetComponent<NativeMulliganConfirmPresentation>();if(native==null)native=button.gameObject.AddComponent<NativeMulliganConfirmPresentation>();
   native.input=button;native.boardCamera=board.boardCamera;native.actor=actor.transform;native.buttonBody=moving;native.mouseOverBone=actor.transform.Find("MouseOverBone");native.body=body;native.paint=paintGraphic;native.caption=captionGraphic;native.textAnchor=textAnchor;
   foreach(var t in actor.GetComponentsInChildren<Transform>(true))t.gameObject.layer=board.boardCamera.gameObject.layer;
