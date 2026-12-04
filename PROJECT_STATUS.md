@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Last updated: 2026-12-03 — Keep-all mulligan cards now exit with recovered .5s move/.25s rotation-scale/outExpo/scaled-time source motion, retargeted to current UI. Input/AI/clock/Coin/draw wait for the phase; forced3/4 lifecycle/corner/timing tests, opening contracts and ordinary draw checks pass. Replacement/Coin/board/whole-opening sequences remain incomplete; no new movement capture before requested stop. Fixed repeated GameView clamp warnings by changing local4K selection to verified-safe FullHD. Craig requested commit and stop; read HANDOFF.md._
+_Last updated: 2026-12-04 — Ordinary mulligan Confirm now uses the correct source actor/128vertex body, source-defined position/scale, original font glyphs/outline and hover bone; source collider projects its input target. Overlay projection keeps it in front of existing hero UI.47baseline card-title textures now preserve glyph proportions and fit without clipping; no art/data/geometry changed. Fresh Confirm/native-card checks pass; kept-phase recapture and Coin sequence evidence recorded. Source intro/particles/Coin/deal/replacement/whole-opening timing remain incomplete. Read HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.

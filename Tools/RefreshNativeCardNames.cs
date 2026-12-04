@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using HearthstoneClone.UI;
+using HearthstoneClone.Cards;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -15,7 +16,7 @@ public static class RefreshNativeCardNames
         {
             string path=AssetDatabase.GetAssetPath(item.texture);
             if(item.card==null||string.IsNullOrEmpty(path))throw new Exception("Unbound source name");
-            item.texture=NativeCardTextBaker.Bake(Path.GetDirectoryName(path),Path.GetFileNameWithoutExtension(path),item.card.cardName,font,Color.white,true);
+            item.texture=PrototypeCardTypographyBaker.Bake(item.card,item.card.cardType==CardType.Spell,path);
         }
         var root=PrefabUtility.LoadPrefabContents("Assets/_Project/Prefabs/HearthstoneTable/TableCard.prefab");
         try
@@ -36,6 +37,6 @@ public static class RefreshNativeCardNames
         }
         finally{PrefabUtility.UnloadPrefabContents(root);}
         EditorUtility.SetDirty(library);AssetDatabase.SaveAssets();
-        return "Rebaked "+library.names.Length+" original Belwe titles at consistent ink height, with a thinner compatibility outline; source mesh/UVs unchanged.";
+        return "Rebaked "+library.names.Length+" original Belwe titles with proportion-preserving source fit and outline; source mesh/UVs unchanged.";
     }
 }

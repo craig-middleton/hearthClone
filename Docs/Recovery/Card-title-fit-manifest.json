@@ -1,0 +1,476 @@
+{
+  "date": "2026-12-04",
+  "scope": "47 existing baseline title textures, in-place GUIDs retained; source fonts/shared actor dimensions, uniform fit/ink-centering; no card data/art/mesh changes",
+  "titles": [
+    {
+      "name": "Ancient Colossus",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_AncientColossus_71271437.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/00_TestCard_AncientColossus.png",
+      "beforeSha256": "9a8da0c3349b99722164d50b818e26a36874f925429f80b2a69f8d0aeda15339",
+      "afterSha256": "e573a01049d78522f827d842d119ac49e0524189dd3a5b286722fc3cc160c084",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Arcane Bolt",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_ArcaneBolt_c303905c.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/01_TestCard_ArcaneBolt.png",
+      "beforeSha256": "5232a1cb6f7da8040ef67aa4035fd4f215e6eed87f081bc062c253f751c636b9",
+      "afterSha256": "83d9697f6c8c716dad0fea2de35876f72dea726b03017bab741e96fb31f421c1",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Bear",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Bear_894287c8.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/02_TestCard_Bear.png",
+      "beforeSha256": "631290b47cc3af797302fbff485b36e650cc2042bf52c901fc2c4c8b75650c46",
+      "afterSha256": "fef6d1540c520c86bd58c3aaa4dfe51827848ca5942307310669f3beab7cccba",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Blizzard",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Blizzard_817ae0d3.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/03_TestCard_Blizzard.png",
+      "beforeSha256": "dec52d5f31a524b266df98640c9b1391111eec6593f03116f40aa555e8ef5b7c",
+      "afterSha256": "b2aa8faadb191301cd1d5fc7aba037e644875d7f3f34f7c959a361b6e40ea8cc",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Boulderfist",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Boulderfist_074cc6e1.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/04_TestCard_Boulderfist.png",
+      "beforeSha256": "b687bb4407c9f2331b85e54aa07011a7db9015c92363371b6a0ed446be437682",
+      "afterSha256": "80c34e2a5bb995dade01b7f13b9a8108089f1a16e603c47ede455e83c72f53cb",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Charging Rhino",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_ChargingRhino_9b0d6fd7.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/05_TestCard_ChargingRhino.png",
+      "beforeSha256": "1b2c508b1ef3e08479628e6357fad3591070a744814e5dd1e7ccaa3b83f3f3b2",
+      "afterSha256": "c530c06d6b5d33fadbc6394bbbaad561d9a5f32cc1cc71f34486cfc0d9c10afb",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "The Coin",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Coin_792b9831.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/06_TestCard_Coin.png",
+      "beforeSha256": "2150baee57c788a9bd27e74c8246c7c07bb1647600133854e24afb8107485d9b",
+      "afterSha256": "d83f2555ab78c8af94d289262bfd571fb4cd7e8f718d462020663f2c33a171e1",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Fireball",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Fireball_e3e0e00a.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/07_TestCard_Fireball.png",
+      "beforeSha256": "b5cbd484b170535f9d84776b730669a2336feb10fdd7cc1b76fb6f0071c842c6",
+      "afterSha256": "6c98ebb5fe1375ba9424d7b14eb1bcca6de546f42368769c768e8f28409056b7",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Frostbolt",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Frostbolt_f9ebf41c.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/08_TestCard_Frostbolt.png",
+      "beforeSha256": "3c483c01163e4460a7e965db907b0c0eb7e18148016c6f986c1170b844c84839",
+      "afterSha256": "6e7e5bce2f4c887c8c4fdea47ede98e3160e0bb85db0c961860cb6ce4ea96153",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Goblin",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Goblin_71d4bd64.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/09_TestCard_Goblin.png",
+      "beforeSha256": "7e8c3fab11dcd437b21de977302a114be0af723bd93ce1b31b8ec2d556b0bafd",
+      "afterSha256": "959dae47c1616af59b3b65d06309a0721d6e234600631ec1907df25ef5971933",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Mage Pupil",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_MagePupil_c8b725af.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/10_TestCard_MagePupil.png",
+      "beforeSha256": "60910e11eb61adf1815c333db4d1504a847b09163666a6d0f7e0130fb272bbfc",
+      "afterSha256": "fdb61957b6dde463a2368ca78b78202b81761be1b1be9adb2c51eb0af60dbe18",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Murloc",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Murloc_1ea89779.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/11_TestCard_Murloc.png",
+      "beforeSha256": "ced2c08fe0777f8fafc9e1c27c6181c2fd598961fa3e856cbe64a7f6d060bf29",
+      "afterSha256": "07d669a850fa917d84e8f41d95d4d98522cf0f0b897bed9aec789c033b797f6c",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Rebirth's Touch",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_RebirthsTouch_461273fa.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/12_TestCard_RebirthsTouch.png",
+      "beforeSha256": "d02c9c955eb557d3a94a364bd77f3d5a0a44e9185680156b098654c5ad98594a",
+      "afterSha256": "ea847c97e14e698179dddc7c0552d88625ce247fe52ee7f0e10889239c645b60",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "River Crocodile",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_RiverCroc_08a61c6f.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/13_TestCard_RiverCroc.png",
+      "beforeSha256": "6cc9bf870961b99f7ff6642fb64408eee4dc23ed63eeb59b544f64c4e4551152",
+      "afterSha256": "d9c47d8c19ff58b07ef0e95daffaadd7ee3f75add58a69e2da2b7e3369f56908",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Shieldbearer",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Shieldbearer_bc678929.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/14_TestCard_Shieldbearer.png",
+      "beforeSha256": "5a2342c25a8b97e27cc8250e2ec79c4e8dccfe3eb64e5ec1c05449f728dd74aa",
+      "afterSha256": "c2a5fcc9e92e3d7e6ca2f19f8afbfb559f1ae04269639108585cb818eef7dcc1",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Stone Guardian",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_StoneGuardian_8b58af1d.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/15_TestCard_StoneGuardian.png",
+      "beforeSha256": "f28f40ccb21fe9dcd750b810d174e4588eb019ec7decd485ca525322127a4844",
+      "afterSha256": "a7227d25d0f8f9234040c56104736def385556ca126c3312424abf3dc6b86db7",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Verdant Growth",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_VerdantGrowth_342e832d.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/16_TestCard_VerdantGrowth.png",
+      "beforeSha256": "c7c27ad96e2617c30da410e3882ace0529d9f4664e8416a935281349004fca42",
+      "afterSha256": "b3374c18ad894102a3e48de00aeb4c7b5d2632f35e1f6cfb2dfad6b09c492497",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Warhorse",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Warhorse_ac0a6144.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/17_TestCard_Warhorse.png",
+      "beforeSha256": "9b4fc5bde33e2c4b33c175e85e7af97738639bca600e37fdb567103242ec18e2",
+      "afterSha256": "192c74a2af82846bf6d2d2a9b57c43a723392cc1f365ae4f9c2cd0308cacb00b",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Watchman",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Watchman_0e31a5bd.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/18_TestCard_Watchman.png",
+      "beforeSha256": "d29cdcc0b4f89b76a515a22ceb0cb670217f52f22d8b6a8ff0c544e218703cfb",
+      "afterSha256": "74f384f543f01fdc2f05b98773d24967aea88259d8eae4a59ae2c8d3509e41f7",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Wisp",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Wisp_f50943ce.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/19_TestCard_Wisp.png",
+      "beforeSha256": "bbbb9032fda112f52bfa83a91a84bfa094da829f6e7e327adb376c7f2bba6a4b",
+      "afterSha256": "be07e30a8e9b30f957dae4a46f03791d2bdb29089ea356caba5ee48ea627ec66",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Ancient Colossus",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_AncientColossus_965ce396.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/20_TestCard_AncientColossus.png",
+      "beforeSha256": "9a8da0c3349b99722164d50b818e26a36874f925429f80b2a69f8d0aeda15339",
+      "afterSha256": "e573a01049d78522f827d842d119ac49e0524189dd3a5b286722fc3cc160c084",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Arcane Bolt",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_ArcaneBolt_1ac1caef.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/21_TestCard_ArcaneBolt.png",
+      "beforeSha256": "5232a1cb6f7da8040ef67aa4035fd4f215e6eed87f081bc062c253f751c636b9",
+      "afterSha256": "83d9697f6c8c716dad0fea2de35876f72dea726b03017bab741e96fb31f421c1",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Bear",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Bear_bb302eaf.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/22_TestCard_Bear.png",
+      "beforeSha256": "631290b47cc3af797302fbff485b36e650cc2042bf52c901fc2c4c8b75650c46",
+      "afterSha256": "fef6d1540c520c86bd58c3aaa4dfe51827848ca5942307310669f3beab7cccba",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Blizzard",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Blizzard_3839b9e2.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/23_TestCard_Blizzard.png",
+      "beforeSha256": "dec52d5f31a524b266df98640c9b1391111eec6593f03116f40aa555e8ef5b7c",
+      "afterSha256": "b2aa8faadb191301cd1d5fc7aba037e644875d7f3f34f7c959a361b6e40ea8cc",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Boulderfist",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Boulderfist_9e52f0a8.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/24_TestCard_Boulderfist.png",
+      "beforeSha256": "b687bb4407c9f2331b85e54aa07011a7db9015c92363371b6a0ed446be437682",
+      "afterSha256": "80c34e2a5bb995dade01b7f13b9a8108089f1a16e603c47ede455e83c72f53cb",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Charging Rhino",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_ChargingRhino_88b035f4.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/25_TestCard_ChargingRhino.png",
+      "beforeSha256": "1b2c508b1ef3e08479628e6357fad3591070a744814e5dd1e7ccaa3b83f3f3b2",
+      "afterSha256": "c530c06d6b5d33fadbc6394bbbaad561d9a5f32cc1cc71f34486cfc0d9c10afb",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "The Coin",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Coin_7a751756.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/26_TestCard_Coin.png",
+      "beforeSha256": "2150baee57c788a9bd27e74c8246c7c07bb1647600133854e24afb8107485d9b",
+      "afterSha256": "d83f2555ab78c8af94d289262bfd571fb4cd7e8f718d462020663f2c33a171e1",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Fireball",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Fireball_6a2a4893.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/27_TestCard_Fireball.png",
+      "beforeSha256": "b5cbd484b170535f9d84776b730669a2336feb10fdd7cc1b76fb6f0071c842c6",
+      "afterSha256": "6c98ebb5fe1375ba9424d7b14eb1bcca6de546f42368769c768e8f28409056b7",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Frostbolt",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Frostbolt_cb05b185.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/28_TestCard_Frostbolt.png",
+      "beforeSha256": "3c483c01163e4460a7e965db907b0c0eb7e18148016c6f986c1170b844c84839",
+      "afterSha256": "6e7e5bce2f4c887c8c4fdea47ede98e3160e0bb85db0c961860cb6ce4ea96153",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Goblin",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Goblin_e3593a27.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/29_TestCard_Goblin.png",
+      "beforeSha256": "7e8c3fab11dcd437b21de977302a114be0af723bd93ce1b31b8ec2d556b0bafd",
+      "afterSha256": "959dae47c1616af59b3b65d06309a0721d6e234600631ec1907df25ef5971933",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Mage Pupil",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_MagePupil_e86febe8.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/30_TestCard_MagePupil.png",
+      "beforeSha256": "60910e11eb61adf1815c333db4d1504a847b09163666a6d0f7e0130fb272bbfc",
+      "afterSha256": "fdb61957b6dde463a2368ca78b78202b81761be1b1be9adb2c51eb0af60dbe18",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Murloc",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Murloc_3c582adb.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/31_TestCard_Murloc.png",
+      "beforeSha256": "ced2c08fe0777f8fafc9e1c27c6181c2fd598961fa3e856cbe64a7f6d060bf29",
+      "afterSha256": "07d669a850fa917d84e8f41d95d4d98522cf0f0b897bed9aec789c033b797f6c",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Rebirth's Touch",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_RebirthsTouch_3fdbcd72.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/32_TestCard_RebirthsTouch.png",
+      "beforeSha256": "d02c9c955eb557d3a94a364bd77f3d5a0a44e9185680156b098654c5ad98594a",
+      "afterSha256": "ea847c97e14e698179dddc7c0552d88625ce247fe52ee7f0e10889239c645b60",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "River Crocodile",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_RiverCroc_9a67ea36.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/33_TestCard_RiverCroc.png",
+      "beforeSha256": "6cc9bf870961b99f7ff6642fb64408eee4dc23ed63eeb59b544f64c4e4551152",
+      "afterSha256": "d9c47d8c19ff58b07ef0e95daffaadd7ee3f75add58a69e2da2b7e3369f56908",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Shieldbearer",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Shieldbearer_f08b9662.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/34_TestCard_Shieldbearer.png",
+      "beforeSha256": "5a2342c25a8b97e27cc8250e2ec79c4e8dccfe3eb64e5ec1c05449f728dd74aa",
+      "afterSha256": "c2a5fcc9e92e3d7e6ca2f19f8afbfb559f1ae04269639108585cb818eef7dcc1",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Stone Guardian",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_StoneGuardian_ec9e725f.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/35_TestCard_StoneGuardian.png",
+      "beforeSha256": "f28f40ccb21fe9dcd750b810d174e4588eb019ec7decd485ca525322127a4844",
+      "afterSha256": "a7227d25d0f8f9234040c56104736def385556ca126c3312424abf3dc6b86db7",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Verdant Growth",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_VerdantGrowth_88d508af.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/36_TestCard_VerdantGrowth.png",
+      "beforeSha256": "c7c27ad96e2617c30da410e3882ace0529d9f4664e8416a935281349004fca42",
+      "afterSha256": "b3374c18ad894102a3e48de00aeb4c7b5d2632f35e1f6cfb2dfad6b09c492497",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Warhorse",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Warhorse_1aeeeba4.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/37_TestCard_Warhorse.png",
+      "beforeSha256": "9b4fc5bde33e2c4b33c175e85e7af97738639bca600e37fdb567103242ec18e2",
+      "afterSha256": "192c74a2af82846bf6d2d2a9b57c43a723392cc1f365ae4f9c2cd0308cacb00b",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Watchman",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Watchman_60a98b7b.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/38_TestCard_Watchman.png",
+      "beforeSha256": "d29cdcc0b4f89b76a515a22ceb0cb670217f52f22d8b6a8ff0c544e218703cfb",
+      "afterSha256": "74f384f543f01fdc2f05b98773d24967aea88259d8eae4a59ae2c8d3509e41f7",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Wisp",
+      "asset": "Assets/_Project/Art/NativeCards/Names/TestCard_Wisp_111fe150.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/39_TestCard_Wisp.png",
+      "beforeSha256": "bbbb9032fda112f52bfa83a91a84bfa094da829f6e7e327adb376c7f2bba6a4b",
+      "afterSha256": "be07e30a8e9b30f957dae4a46f03791d2bdb29089ea356caba5ee48ea627ec66",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Ironfur Grizzly",
+      "asset": "Assets/_Project/Art/NativeCards/Names/IronfurGrizzly_9afc0c22.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/40_IronfurGrizzly.png",
+      "beforeSha256": "c7fff500bb2cda84774bcbc30153a8828d28a1625cd05b794f8c4f69f81d2c32",
+      "afterSha256": "5140f6ff9d50cf84ea2f0b84bdef24607956d0eb936800b6273d0f4b3d0dffd6",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Shielded Guardian",
+      "asset": "Assets/_Project/Art/NativeCards/Names/ShieldedGuardian_908ccdb6.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/41_ShieldedGuardian.png",
+      "beforeSha256": "54a168ab45f4a24baf9e136edaf3cf0f06e7f5cb5c54c84b4d6b46a30017a4e5",
+      "afterSha256": "002bb2ef06a8833bed8aac35cdf28a87966f60e7fe38823b2ce0205b69cd931d",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Stormwind Rider",
+      "asset": "Assets/_Project/Art/NativeCards/Names/StormwindRider_b9c2b1fe.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/42_StormwindRider.png",
+      "beforeSha256": "0e56d869cedec594d6bacce6dda9933b7b6b6720b78eee13790bddb77cc6b58a",
+      "afterSha256": "1b6f5027fba076e6c9499267c2a2ef8071f04d89e14318e5585d797a6a902ec1",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Wolf Rider",
+      "asset": "Assets/_Project/Art/NativeCards/Names/WolfRider_60f71bae.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/43_WolfRider.png",
+      "beforeSha256": "4442f5368452e9707787879e03b42b9e3dbadf21d7a9fe1bb6ab5eb6dbc398af",
+      "afterSha256": "a17b11aaafccbe35d666e5e1ae77bf74a022ecb0af6f9357ae91c99e51410020",
+      "width": 600,
+      "height": 95,
+      "borderInk": 0
+    },
+    {
+      "name": "Arcane Explosion",
+      "asset": "Assets/_Project/Art/NativeCards/Names/ArcaneExplosion_76bd4a67.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/44_ArcaneExplosion.png",
+      "beforeSha256": "4799e2df3dd1a001bbb70153e2423d20ea92da71f57801937098ca45c5083bf6",
+      "afterSha256": "94efa808da0ce3aa8001e3a5064a5a9b5cc9c7859f22a11889114b39bf241ef5",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Cone of Cold",
+      "asset": "Assets/_Project/Art/NativeCards/Names/ConeofCold_0eab61cb.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/45_ConeofCold.png",
+      "beforeSha256": "a7e690532360b1c8fe6caf630077d510d63446feb7f842f8443489a066121ca0",
+      "afterSha256": "7e4d1069bed244192cb202e7c663c8cdf9b1ca1a3e62d450ffdd6de232eada64",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    },
+    {
+      "name": "Flamestrike",
+      "asset": "Assets/_Project/Art/NativeCards/Names/Flamestrike_a503b236.png",
+      "preview": "Assets/_Project/Art/NativeCardTitlePreview/46_Flamestrike.png",
+      "beforeSha256": "efbd596f14012b4098e30785d5032693f1272bd9fb6e6baf04d431ecff329d93",
+      "afterSha256": "0c057318d4c13bbbe296e9086f655d7d2c2bcbd46b7d599eb7c25739dee47ff9",
+      "width": 600,
+      "height": 88,
+      "borderInk": 0
+    }
+  ]
+}

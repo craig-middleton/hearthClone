@@ -1281,3 +1281,19 @@ Separately requested GameView flood fix: local4K exceeded Unity budget for repor
 128MBgraphicsmemory, causing clampedwarning everyOnGUI. SelectedFullHD and checked
 clampedfalse plus30freshlive repaints/0warnings, then stoppedPlay/autotick. Reusable
 Editor repairtool committed; no game rendering policy or logfilter changed.
+
+
+## 4 December2026 — ordinary Confirm and proportion-preserving titles
+
+User's Confirm complaint exposed wrongsourceactor: the oldadapter used alternate
+MulliganManager/ConfirmButton, not dynamicallyloaded normalMulliganButton. Restored
+normal128vertexmesh/runtimepose/scale/textfont/hoverbone. Directworldrender was hidden
+byUIhero; nowprojectssourcebody/glyphs intoexistingUI, with originalcolliderinput.
+DedicatedConfirm atlas fixes numeric-onlyfontfallback;28usedglyphverticesexclude
+TMPsparecapacity. SourceBirth/particleFXremain separate. Freshbothstartercontrol
+checks and nativecardinteraction checks passed; sourcebutton screenshotinspected.
+
+47baseline titles switchedfromYstretch tosharedsource typography/uniforminkfit;
+preview caughtdescender/longtitleclipping, correctedbeforeinstall. Hashes/border
+checks recorded;47originalPNGpaths/GUIDsretained. Coin researchprovedpreConfirm
+rigordering; noincorrectpostConfirmpatchinstalled. SeeConfirm-and-title-integration.

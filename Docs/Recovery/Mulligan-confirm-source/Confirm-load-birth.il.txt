@@ -1,0 +1,121 @@
+TYPE MulliganManager/<WaitAFrameBeforeSendingEventToMulliganButton>d__194
+ FIELD System.Int32 <>1__state
+ FIELD System.Object <>2__current
+ FIELD NormalButton button
+ METHOD System.Boolean MulliganManager/<WaitAFrameBeforeSendingEventToMulliganButton>d__194::MoveNext()
+  LOCAL 0 System.Int32
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Int32 MulliganManager/<WaitAFrameBeforeSendingEventToMulliganButton>d__194::<>1__state
+  IL_0006: stloc.0
+  IL_0007: ldloc.0
+  IL_0008: brfalse.s IL_0010
+  IL_000a: ldloc.0
+  IL_000b: ldc.i4.1
+  IL_000c: beq.s IL_0027
+  IL_000e: ldc.i4.0
+  IL_000f: ret
+  IL_0010: ldarg.0
+  IL_0011: ldc.i4.m1
+  IL_0012: stfld System.Int32 MulliganManager/<WaitAFrameBeforeSendingEventToMulliganButton>d__194::<>1__state
+  IL_0017: ldarg.0
+  IL_0018: ldnull
+  IL_0019: stfld System.Object MulliganManager/<WaitAFrameBeforeSendingEventToMulliganButton>d__194::<>2__current
+  IL_001e: ldarg.0
+  IL_001f: ldc.i4.1
+  IL_0020: stfld System.Int32 MulliganManager/<WaitAFrameBeforeSendingEventToMulliganButton>d__194::<>1__state
+  IL_0025: ldc.i4.1
+  IL_0026: ret
+  IL_0027: ldarg.0
+  IL_0028: ldc.i4.m1
+  IL_0029: stfld System.Int32 MulliganManager/<WaitAFrameBeforeSendingEventToMulliganButton>d__194::<>1__state
+  IL_002e: ldarg.0
+  IL_002f: ldfld NormalButton MulliganManager/<WaitAFrameBeforeSendingEventToMulliganButton>d__194::button
+  IL_0034: ldfld UnityEngine.GameObject NormalButton::m_button
+  IL_0039: callvirt !!0 UnityEngine.GameObject::GetComponent<PlayMakerFSM>()
+  IL_003e: ldstr "Birth"
+  IL_0043: callvirt System.Void PlayMakerFSM::SendEvent(System.String)
+  IL_0048: ldc.i4.0
+  IL_0049: ret
+TYPE MulliganManager/<WaitForBoardThenLoadButton>d__150
+ FIELD System.Int32 <>1__state
+ FIELD System.Object <>2__current
+ FIELD MulliganManager <>4__this
+ METHOD System.Boolean MulliganManager/<WaitForBoardThenLoadButton>d__150::MoveNext()
+  LOCAL 0 System.Int32
+  LOCAL 1 MulliganManager
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Int32 MulliganManager/<WaitForBoardThenLoadButton>d__150::<>1__state
+  IL_0006: stloc.0
+  IL_0007: ldarg.0
+  IL_0008: ldfld MulliganManager MulliganManager/<WaitForBoardThenLoadButton>d__150::<>4__this
+  IL_000d: stloc.1
+  IL_000e: ldloc.0
+  IL_000f: brfalse.s IL_0017
+  IL_0011: ldloc.0
+  IL_0012: ldc.i4.1
+  IL_0013: beq.s IL_0030
+  IL_0015: ldc.i4.0
+  IL_0016: ret
+  IL_0017: ldarg.0
+  IL_0018: ldc.i4.m1
+  IL_0019: stfld System.Int32 MulliganManager/<WaitForBoardThenLoadButton>d__150::<>1__state
+  IL_001e: br.s IL_0037
+  IL_0020: ldarg.0
+  IL_0021: ldnull
+  IL_0022: stfld System.Object MulliganManager/<WaitForBoardThenLoadButton>d__150::<>2__current
+  IL_0027: ldarg.0
+  IL_0028: ldc.i4.1
+  IL_0029: stfld System.Int32 MulliganManager/<WaitForBoardThenLoadButton>d__150::<>1__state
+  IL_002e: ldc.i4.1
+  IL_002f: ret
+  IL_0030: ldarg.0
+  IL_0031: ldc.i4.m1
+  IL_0032: stfld System.Int32 MulliganManager/<WaitForBoardThenLoadButton>d__150::<>1__state
+  IL_0037: call Gameplay Gameplay::Get()
+  IL_003c: callvirt BoardLayout Gameplay::GetBoardLayout()
+  IL_0041: ldnull
+  IL_0042: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0047: brtrue.s IL_0020
+  IL_0049: call GameState GameState::Get()
+  IL_004e: ldc.i4.5
+  IL_004f: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_0054: brfalse.s IL_0079
+  IL_0056: call IAssetLoader AssetLoader::Get()
+  IL_005b: ldstr "MulliganButton.prefab:f58c065fc711b604c891cefd1faf722a"
+  IL_0060: call AssetReference AssetReference::op_Implicit(System.String)
+  IL_0065: ldloc.1
+  IL_0066: ldftn System.Void MulliganManager::OnMulliganButtonLoaded(AssetReference,UnityEngine.GameObject,System.Object)
+  IL_006c: newobj System.Void PrefabCallback`1<UnityEngine.GameObject>::.ctor(System.Object,System.IntPtr)
+  IL_0071: ldnull
+  IL_0072: ldc.i4.2
+  IL_0073: callvirt System.Boolean IAssetLoader::InstantiatePrefab(AssetReference,PrefabCallback`1<UnityEngine.GameObject>,System.Object,AssetLoadingOptions)
+  IL_0078: pop
+  IL_0079: call GameState GameState::Get()
+  IL_007e: ldc.i4.1
+  IL_007f: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_0084: brfalse.s IL_00a9
+  IL_0086: call IAssetLoader AssetLoader::Get()
+  IL_008b: ldstr "MulliganButton.prefab:f58c065fc711b604c891cefd1faf722a"
+  IL_0090: call AssetReference AssetReference::op_Implicit(System.String)
+  IL_0095: ldloc.1
+  IL_0096: ldftn System.Void MulliganManager::OnMulliganRefreshButtonLoaded(AssetReference,UnityEngine.GameObject,System.Object)
+  IL_009c: newobj System.Void PrefabCallback`1<UnityEngine.GameObject>::.ctor(System.Object,System.IntPtr)
+  IL_00a1: ldnull
+  IL_00a2: ldc.i4.2
+  IL_00a3: callvirt System.Boolean IAssetLoader::InstantiatePrefab(AssetReference,PrefabCallback`1<UnityEngine.GameObject>,System.Object,AssetLoadingOptions)
+  IL_00a8: pop
+  IL_00a9: ldloc.1
+  IL_00aa: ldfld UberText MulliganManager::conditionalHelperTextLabel
+  IL_00af: ldnull
+  IL_00b0: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_00b5: brfalse.s IL_00db
+  IL_00b7: ldloc.1
+  IL_00b8: ldfld UberText MulliganManager::conditionalHelperTextLabel
+  IL_00bd: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_00c2: call Board Board::Get()
+  IL_00c7: ldstr "MulliganHelperTextPosition"
+  IL_00cc: callvirt UnityEngine.Transform Board::FindBone(System.String)
+  IL_00d1: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_00d6: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_00db: ldc.i4.0
+  IL_00dc: ret

@@ -1,0 +1,208 @@
+{
+  "method": "Own Mono.Cecil inspector reads original client DLL as data; never original code execution",
+  "managedPath": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+  "managedSha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+  "sourceRoot": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Interface-native-source/ExportedProject/Assets",
+  "sourceFiles": [
+    {
+      "path": "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganManager.prefab",
+      "sha256": "cb870f66f270fc71b2af8ebcfc561409c7d49a3b2436d1f2c0d6373dfd2b2fc2"
+    },
+    {
+      "path": "AssetBundles/essential_base_global-prefab-0.unity3d/Coin.prefab",
+      "sha256": "215c2b5db3bcce616cb30f1f0c8eb92df4435a39034de794e74203f00435f169"
+    },
+    {
+      "path": "AssetBundles/essential_base_global-prefab-0.unity3d/BoardStandardGame.prefab",
+      "sha256": "6686571e356cb8f05474b5dc237678c29d56e5dffc14b13d1e3a53be8a2861d5"
+    },
+    {
+      "path": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Hand_Ability.prefab",
+      "sha256": "ebf555568c2d4ca0870bd06e2eef4119784ba64afc19da09b9f84ec7fb48c1c6"
+    },
+    {
+      "path": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Hand_Ability_SpellTable.prefab",
+      "sha256": "284c9149faae5d7493c45e277d0da97d9735318658b63c5237f4c1a9eac9c6c1"
+    },
+    {
+      "path": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Hand_Ability_SummonIn.prefab",
+      "sha256": "29813bd368b2017b44a3daffc3d1f2270c9e16f207200133d168617743f983a6"
+    }
+  ],
+  "outputs": [
+    {
+      "asset": "Docs/Recovery/Coin-opening-source/Coin-manager.il.txt",
+      "sha256": "26a81f4727b9d92fed79e871e6c86f8814d3766a1730308c3ac97ac2fbc4088b",
+      "typeRegex": "^MulliganManager$",
+      "methodRegex": "^(ShouldHandleCoinCard|GetCoinCardFromFriendlyHand|PutCoinCardInSpawnPosition|CoinCardSummonFinishedCallback)$",
+      "ranges": null
+    },
+    {
+      "asset": "Docs/Recovery/Coin-opening-source/Coin-effect.il.txt",
+      "sha256": "e744adb217e08f0bfda4bb269f148b3b8cd8ea3a9729317d9e4ae371fa725817",
+      "typeRegex": "^CoinEffect$",
+      "methodRegex": ".*",
+      "ranges": null
+    },
+    {
+      "asset": "Docs/Recovery/Coin-opening-source/Coin-initial-creation.il.txt",
+      "sha256": "f9e941078b2df969dab489d54f3e300fb6d6da9bb16a62d7877ce69e5ef1002b",
+      "typeRegex": "^MulliganManager$",
+      "methodRegex": "^BeginMulligan$",
+      "ranges": [
+        [
+          188,
+          229
+        ]
+      ]
+    },
+    {
+      "asset": "Docs/Recovery/Coin-opening-source/Coin-initial-deal-order.il.txt",
+      "sha256": "0d9dfe8441d5733e5ae155c21c5bbdf328d4f3de1040c47fcc0953d747c08c90",
+      "typeRegex": "^MulliganManager/<DealStartingCards>.*$",
+      "methodRegex": "^MoveNext$",
+      "ranges": [
+        [
+          1540,
+          2856
+        ],
+        [
+          4351,
+          4543
+        ]
+      ]
+    },
+    {
+      "asset": "Docs/Recovery/Coin-opening-source/Coin-game-option.il.txt",
+      "sha256": "3b7a2796fbf33a178d5d416e37eef05caae0aa6e524e51c6403380b49cc584d7",
+      "typeRegex": "^GameEntityOption$",
+      "methodRegex": ".*",
+      "ranges": null
+    }
+  ],
+  "boardBones": {
+    "MulliganCoinPosition": [
+      {
+        "name": "BoardStandardGame",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      {
+        "name": "Bones",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      {
+        "name": "MulliganCoinPosition",
+        "position": {
+          "x": -3.4434102,
+          "y": 0.18274975,
+          "z": -4.9946103
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    ],
+    "MulliganCoinCardSpawnPosition": [
+      {
+        "name": "BoardStandardGame",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      {
+        "name": "Bones",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      {
+        "name": "MulliganCoinCardSpawnPosition",
+        "position": {
+          "x": -5.152034,
+          "y": 7.417501,
+          "z": -6.066995
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1.1,
+          "y": 1.1,
+          "z": 1.1
+        }
+      }
+    ]
+  },
+  "conditional": "IsMulliganPhase && GameEntityOption.HANDLE_COIN (8)",
+  "initialPhysicalCoin": "Created inactive at BeginMulligan; activated and CoinEffect.DoAnim called during DealStartingCards after base deal and before extra fourth-card deal/Confirm",
+  "endSecondPlayer": "If active physicalCoin: .5s -> Birth -> .1s; then Coin CARD Summon spell, fixed1s wait; later1.5s board wait",
+  "summonFinished": "RefreshActor, UpdateActorComponents, DoNotSortfalse, destroy physicalCoin, VERY_SLOW2, friendlyZone.UpdateLayout",
+  "actorSpellBoundary": "Generic Card_Hand_Ability SpellTable type2 maps SummonIn, but exact Coin CardDef actor/override binding remains unverified; do not assume"
+}

@@ -1,0 +1,71 @@
+TYPE NormalButton
+ FIELD UnityEngine.GameObject m_button
+ FIELD UnityEngine.TextMesh m_buttonText
+ FIELD UberText m_buttonUberText
+ FIELD UnityEngine.GameObject m_mouseOverBone
+ FIELD System.Single m_userOverYOffset
+ FIELD UnityEngine.Vector3 m_originalButtonPosition
+ FIELD System.Int32 buttonID
+ METHOD System.Void NormalButton::Awake()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void NormalButton::SetOriginalButtonPosition()
+  IL_0006: ret
+ METHOD System.Void NormalButton::OnOver(PegUIElement/InteractionState)
+  IL_0000: ldarg.0
+  IL_0001: ldfld UnityEngine.GameObject NormalButton::m_mouseOverBone
+  IL_0006: ldnull
+  IL_0007: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_000c: brfalse.s IL_002f
+  IL_000e: ldarg.0
+  IL_000f: ldfld UnityEngine.GameObject NormalButton::m_button
+  IL_0014: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0019: ldarg.0
+  IL_001a: ldfld UnityEngine.GameObject NormalButton::m_mouseOverBone
+  IL_001f: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0024: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0029: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_002e: ret
+  IL_002f: ldarg.0
+  IL_0030: ldfld UnityEngine.GameObject NormalButton::m_button
+  IL_0035: callvirt UnityEngine.GameObject UnityEngine.GameObject::get_gameObject()
+  IL_003a: ldarg.0
+  IL_003b: ldflda UnityEngine.Vector3 NormalButton::m_originalButtonPosition
+  IL_0040: ldfld System.Single UnityEngine.Vector3::y
+  IL_0045: ldarg.0
+  IL_0046: ldfld System.Single NormalButton::m_userOverYOffset
+  IL_004b: add
+  IL_004c: call System.Void TransformUtil::SetLocalPosY(UnityEngine.GameObject,System.Single)
+  IL_0051: ret
+ METHOD System.Void NormalButton::OnOut(PegUIElement/InteractionState)
+  IL_0000: ldarg.0
+  IL_0001: ldfld UnityEngine.GameObject NormalButton::m_button
+  IL_0006: callvirt UnityEngine.GameObject UnityEngine.GameObject::get_gameObject()
+  IL_000b: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0010: ldarg.0
+  IL_0011: ldfld UnityEngine.Vector3 NormalButton::m_originalButtonPosition
+  IL_0016: callvirt System.Void UnityEngine.Transform::set_localPosition(UnityEngine.Vector3)
+  IL_001b: ret
+ METHOD System.Void NormalButton::SetText(System.String)
+  IL_0000: ldarg.0
+  IL_0001: ldfld UberText NormalButton::m_buttonUberText
+  IL_0006: ldnull
+  IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_000c: brfalse.s IL_001b
+  IL_000e: ldarg.0
+  IL_000f: ldfld UnityEngine.TextMesh NormalButton::m_buttonText
+  IL_0014: ldarg.1
+  IL_0015: callvirt System.Void UnityEngine.TextMesh::set_text(System.String)
+  IL_001a: ret
+  IL_001b: ldarg.0
+  IL_001c: ldfld UberText NormalButton::m_buttonUberText
+  IL_0021: ldarg.1
+  IL_0022: callvirt System.Void UberText::set_Text(System.String)
+  IL_0027: ret
+ METHOD System.Void NormalButton::SetOriginalButtonPosition()
+  IL_0000: ldarg.0
+  IL_0001: ldarg.0
+  IL_0002: ldfld UnityEngine.GameObject NormalButton::m_button
+  IL_0007: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_000c: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_localPosition()
+  IL_0011: stfld UnityEngine.Vector3 NormalButton::m_originalButtonPosition
+  IL_0016: ret

@@ -1,0 +1,3750 @@
+{
+  "sourceRoot": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets",
+  "source": "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganButton.prefab",
+  "sourceSha256": "fb11db5268545dca58e39bd1935cf15ee96e9448747699f9b7af4e4ef957faa1",
+  "sourceGuid": "22713195a1e810744bfaddcfc21a0212",
+  "safePrefab": "Assets/_Project/Art/NativeMulliganConfirm/MulliganButton_Renderable.prefab",
+  "files": [
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/ButtonFloaty_Echo.mat",
+      "sourceGuid": "d296dac10d561e341aa8c7fadd258440",
+      "sourceSha256": "58b0eba307a7aa465ffe25205cf2bb99186f8531bfbf658fd29d064c2cac9605",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirm/Source/ButtonFloaty_Echo.mat",
+      "assetGuid": "29ad074ffbee7afe1c37a869c82475a1",
+      "treatment": "original data with dependency GUID remap; material shader detached only"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/Button_Floaty2.png",
+      "sourceGuid": "4607046a71d73dc448126b53a54d035d",
+      "sourceSha256": "0dff15c94d92db9345ce57b4737117bfdc15ffdc4ff098a98646011992367a82",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirm/Source/Button_Floaty2.png",
+      "assetGuid": "0461dfb8b57d1bbf2dc85c344c97b5a5",
+      "treatment": "byte-identical PNG"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/ButtonFloaty_Glow.mat",
+      "sourceGuid": "95c71a326b7cf0f468abe113e2d9b5e6",
+      "sourceSha256": "9a3f1ddeb75615048f5e9c2ecd82c277ad350401c304e5e7a7de25916fc79057",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirm/Source/ButtonFloaty_Glow.mat",
+      "assetGuid": "5a9b4a2f737f22e0c02c41990a0af233",
+      "treatment": "original data with dependency GUID remap; material shader detached only"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/ButtonFloaty_Desaturate.mat",
+      "sourceGuid": "846051555ff416749860463af3d3b837",
+      "sourceSha256": "4626fd58df3a063e6387d17790df932d317f26691b3a8edd0882979644157ab4",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirm/Source/ButtonFloaty_Desaturate.mat",
+      "assetGuid": "9bb0f638a8eb13eeb544f4e1ac79d990",
+      "treatment": "original data with dependency GUID remap; material shader detached only"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/Button_Floaty2.mat",
+      "sourceGuid": "57a26b7e29862e543a07137c9bdd0f46",
+      "sourceSha256": "94fd1c1142ed5449a93903ff9daac1ba564c6085dd16334fdcc924e9de763809",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirm/Source/Button_Floaty2.mat",
+      "assetGuid": "0933a6ba63e39177b240609e87885991",
+      "treatment": "original data with dependency GUID remap; material shader detached only"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyInHandScryLines.anim",
+      "sourceGuid": "57256fb10223ed342a4a0dae1768b516",
+      "sourceSha256": "a3c3a47950e481c0ba8db1b08f4d2bcd0c4720302834d8e64f8dfd640847b678",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirm/Source/AllyInHandScryLines.anim",
+      "assetGuid": "ef02f2e56c65a3d256e3f403c6d2f961",
+      "treatment": "original data with dependency GUID remap; material shader detached only"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonFloaty2.asset",
+      "sourceGuid": "3597ec1219452e64b92f8d41b4a430c9",
+      "sourceSha256": "6833b6fbfb3e629a505a30957d6e0f8ca0cee0f28251b17df2023843f5c5f640",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirm/Source/ButtonFloaty2.asset",
+      "assetGuid": "e79ec1f071cbf1510a03f2610ed16ec9",
+      "treatment": "original data with dependency GUID remap; material shader detached only"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonFloaty2_GlowQuad_mesh.asset",
+      "sourceGuid": "287a1b2d2a251924ab7da04f5299122f",
+      "sourceSha256": "a81d91ae75343b6096bb7254293e01dc60f47a10ed8ae1bfb929b98ded72b70a",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirm/Source/ButtonFloaty2_GlowQuad_mesh.asset",
+      "assetGuid": "af80a8482655d47477e4b9c413950c17",
+      "treatment": "original data with dependency GUID remap; material shader detached only"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonFloaty2_EchoQuad_mesh.asset",
+      "sourceGuid": "1cd1cd4b8a3ace94ea837530e85985a1",
+      "sourceSha256": "d86b50d945825441fedd02f81537b9ec52ec63f40272a61d631677aadd8ff5f9",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirm/Source/ButtonFloaty2_EchoQuad_mesh.asset",
+      "assetGuid": "c8b01c5e26c07f6fc277f1b1ed4bdddd",
+      "treatment": "original data with dependency GUID remap; material shader detached only"
+    }
+  ],
+  "materials": [
+    {
+      "sourceGuid": "d296dac10d561e341aa8c7fadd258440",
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/ButtonFloaty_Echo.mat",
+      "sourceSha256": "58b0eba307a7aa465ffe25205cf2bb99186f8531bfbf658fd29d064c2cac9605",
+      "shader": "AssetBundles/essential_base_global-material-0.unity3d/Shader/Hero_Additive_Additive.shader",
+      "shaderName": "Hero/Additive/Additive",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "4607046a71d73dc448126b53a54d035d",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_GlowAddMul": 0,
+          "_GlowIntensity": 0,
+          "_InvFade": 1,
+          "_LightingBlend": 0
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_GlowColor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_TintColor": {
+            "r": 0.16761245,
+            "g": 0.3155933,
+            "b": 0.6784314,
+            "a": 0
+          }
+        }
+      }
+    },
+    {
+      "sourceGuid": "95c71a326b7cf0f468abe113e2d9b5e6",
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/ButtonFloaty_Glow.mat",
+      "sourceSha256": "9a3f1ddeb75615048f5e9c2ecd82c277ad350401c304e5e7a7de25916fc79057",
+      "shader": "AssetBundles/essential_base_global-material-0.unity3d/Shader/Hero_Additive_Additive.shader",
+      "shaderName": "Hero/Additive/Additive",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "4607046a71d73dc448126b53a54d035d",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_GlowAddMul": 0,
+          "_GlowIntensity": 0,
+          "_InvFade": 1,
+          "_LightingBlend": 0
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_GlowColor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_TintColor": {
+            "r": 0.053825453,
+            "g": 0.11775625,
+            "b": 0.27450982,
+            "a": 0.7019608
+          }
+        }
+      }
+    },
+    {
+      "sourceGuid": "846051555ff416749860463af3d3b837",
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/ButtonFloaty_Desaturate.mat",
+      "sourceSha256": "4626fd58df3a063e6387d17790df932d317f26691b3a8edd0882979644157ab4",
+      "shader": "AssetBundles/essential_base_global-shader-0.unity3d/d86e90a59f42d4150b59032bda498ee1.shader",
+      "shaderName": "Hero/Unlit/Unlit_Texture_Desaturate",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "4607046a71d73dc448126b53a54d035d",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 0.95,
+              "y": 0.95
+            },
+            "m_Offset": {
+              "x": 0.025,
+              "y": 0.025
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_AvgLum": 0.5,
+          "_BumpScale": 1,
+          "_Contrast": 0,
+          "_Cutoff": 0.5,
+          "_Desaturate": 1,
+          "_DetailNormalMapScale": 1,
+          "_DstBlend": 0,
+          "_GlossMapScale": 1,
+          "_Glossiness": 0.5,
+          "_GlossyReflections": 1,
+          "_Intensity": 1,
+          "_LightingBlend": 0,
+          "_Metallic": 0,
+          "_Mode": 0,
+          "_OcclusionStrength": 1,
+          "_Parallax": 0.02,
+          "_SmoothnessTextureChannel": 0,
+          "_SpecularHighlights": 1,
+          "_SrcBlend": 1,
+          "_UVSec": 0,
+          "_ZWrite": 1
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_EmissionColor": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceGuid": "57a26b7e29862e543a07137c9bdd0f46",
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/Button_Floaty2.mat",
+      "sourceSha256": "94fd1c1142ed5449a93903ff9daac1ba564c6085dd16334fdcc924e9de763809",
+      "shader": "AssetBundles/essential_base_global-shader-0.unity3d/f491574005d2a4a2aa1e9e6ba75d4541.shader",
+      "shaderName": "Hero/Unlit/Unlit_Texture",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "4607046a71d73dc448126b53a54d035d",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 0.95,
+              "y": 0.95
+            },
+            "m_Offset": {
+              "x": 0.025,
+              "y": 0.025
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_LightingBlend": 0
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      }
+    }
+  ],
+  "clips": [
+    {
+      "sourceGuid": "57256fb10223ed342a4a0dae1768b516",
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/AllyInHandScryLines.anim",
+      "name": "AllyInHandScryLines",
+      "sourceSha256": "a3c3a47950e481c0ba8db1b08f4d2bcd0c4720302834d8e64f8dfd640847b678",
+      "maxKeyTime": 1.35,
+      "exportStopTime": 1
+    }
+  ],
+  "transforms": [
+    {
+      "path": "MulliganButton",
+      "active": 1,
+      "position": {
+        "x": -7.7875953,
+        "y": 1.8953846,
+        "z": 1.5983543
+      },
+      "rotation": {
+        "x": 0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      },
+      "scale": {
+        "x": 1.1471478,
+        "y": 1.1471478,
+        "z": 1.1471478
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton",
+      "active": 1,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0.7071068,
+        "z": -0.7071068,
+        "w": 0
+      },
+      "scale": {
+        "x": 1.2145845,
+        "y": 1.2145833,
+        "z": 1.2145845
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/FX_Evaporate",
+      "active": 1,
+      "position": {
+        "x": 0,
+        "y": 0.017534632,
+        "z": 4.180577e-09
+      },
+      "rotation": {
+        "x": 0,
+        "y": -1,
+        "z": 0,
+        "w": -4.371139e-08
+      },
+      "scale": {
+        "x": 0.78,
+        "y": 0.4,
+        "z": 0.78
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer",
+      "active": 1,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/ButtonFloaty2_mesh",
+      "active": 1,
+      "position": {
+        "x": 0.00060438516,
+        "y": 0.0172996,
+        "z": 0.0011796847
+      },
+      "rotation": {
+        "x": -0.05137809,
+        "y": 0.00094495865,
+        "z": 0.01836485,
+        "w": 0.99851
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/ButtonFloaty2_mesh/ButtonFloaty2GlowEcho_mesh",
+      "active": 1,
+      "position": {
+        "x": 0,
+        "y": 0.114389405,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": -4.3711385e-08,
+        "z": 0,
+        "w": 1
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/ButtonFloaty2_mesh/ButtonFloaty2Glow_mesh",
+      "active": 1,
+      "position": {
+        "x": -5.496172e-08,
+        "y": 0.1143896,
+        "z": -0.03363135
+      },
+      "rotation": {
+        "x": 9.930311e-08,
+        "y": 3.1774338e-08,
+        "z": 1.5243302e-07,
+        "w": 1
+      },
+      "scale": {
+        "x": 1.1111814,
+        "y": 1.1111814,
+        "z": 1.1111814
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/FX_FloatyMotes1",
+      "active": 1,
+      "position": {
+        "x": 0.025577612,
+        "y": 0.015,
+        "z": 0.018
+      },
+      "rotation": {
+        "x": -1.15202326e-07,
+        "y": -0.7071068,
+        "z": -0.7071068,
+        "w": 1.15202326e-07
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/FX_FloatyMotes1/FX_GasyMotes1",
+      "active": 1,
+      "position": {
+        "x": -7.3541497e-16,
+        "y": 5.0017785e-09,
+        "z": 0.03
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/FX_FloatyMotes1/FX_GasyMotes2",
+      "active": 1,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -0.07
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/UberText",
+      "active": 1,
+      "position": {
+        "x": 0.013739956,
+        "y": 0.12679097,
+        "z": -0.014141757
+      },
+      "rotation": {
+        "x": -3.1007968e-08,
+        "y": -0.7071068,
+        "z": 0.7071068,
+        "w": -3.1007968e-08
+      },
+      "scale": {
+        "x": 1.0554689,
+        "y": 1.055469,
+        "z": 1.055469
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainerDisabled",
+      "active": 1,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainerDisabled/ButtonFloaty2_mesh",
+      "active": 1,
+      "position": {
+        "x": 0.00060438516,
+        "y": 0.0172996,
+        "z": 0.0011796847
+      },
+      "rotation": {
+        "x": -0.05137809,
+        "y": 0.00094495865,
+        "z": 0.01836485,
+        "w": 0.99851
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "path": "MulliganButton/MouseOverBone",
+      "active": 1,
+      "position": {
+        "x": 0,
+        "y": -1.299178e-08,
+        "z": -0.108982965
+      },
+      "rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      },
+      "scale": {
+        "x": 0.8717273,
+        "y": 0.8717271,
+        "z": 0.8717271
+      }
+    },
+    {
+      "path": "MulliganButton/FXColliderBlocker",
+      "active": 1,
+      "position": {
+        "x": 0,
+        "y": -0.02,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    }
+  ],
+  "originalComponents": [
+    {
+      "class": 114,
+      "fileId": 114705390221481576,
+      "path": "MulliganButton",
+      "script": "Scripts/Assembly-CSharp/NormalButton.cs",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1709254077376921
+        },
+        "m_Enabled": 1,
+        "m_EditorHideFlags": 0,
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "b053c131bd5ad22a4a995530e199f2d1",
+          "type": 3
+        },
+        "m_Name": null,
+        "m_EditorClassIdentifier": null,
+        "m_button": {
+          "fileID": 1730242686860875
+        },
+        "m_buttonText": {
+          "fileID": 0
+        },
+        "m_buttonUberText": {
+          "fileID": 114967328832014496
+        },
+        "m_mouseOverBone": {
+          "fileID": 1372920208702427
+        },
+        "m_userOverYOffset": -0.05
+      }
+    },
+    {
+      "class": 114,
+      "fileId": 114256069497284392,
+      "path": "MulliganButton",
+      "script": "Scripts/Assembly-CSharp/SoundDef.cs",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1709254077376921
+        },
+        "m_Enabled": 1,
+        "m_EditorHideFlags": 0,
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "550cdba90b33df16c70ae79e174db442",
+          "type": 3
+        },
+        "m_Name": null,
+        "m_EditorClassIdentifier": null,
+        "m_AudioClip": null,
+        "m_Category": 1,
+        "m_RandomClips": [],
+        "m_RandomPitchMin": 1,
+        "m_RandomPitchMax": 1,
+        "m_RandomVolumeMin": 1,
+        "m_RandomVolumeMax": 1,
+        "m_IgnoreDucking": 0,
+        "m_persistPastGameEnd": 0,
+        "m_InstanceLimited": 0,
+        "m_InstanceLimitedDuration": 0,
+        "m_InstanceLimitMaximum": 1,
+        "m_LimitMaxOutOption": 0
+      }
+    },
+    {
+      "class": 114,
+      "fileId": 114002669891404536,
+      "path": "MulliganButton/Button_FloatyButton",
+      "script": "Scripts/PlayMaker/PlayMakerFSM.cs",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1730242686860875
+        },
+        "m_Enabled": 1,
+        "m_EditorHideFlags": 0,
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "93b76d6ca32738635d1a0d8b86cbf7a3",
+          "type": 3
+        },
+        "m_Name": null,
+        "m_EditorClassIdentifier": null,
+        "fsm": {
+          "dataVersion": 2,
+          "usedInTemplate": {
+            "fileID": 0
+          },
+          "name": "FSM",
+          "startState": "State 1",
+          "states": [
+            {
+              "name": "State 1",
+              "description": null,
+              "colorIndex": 0,
+              "position": {
+                "serializedVersion": 2,
+                "x": 64,
+                "y": 112,
+                "width": 100,
+                "height": 16
+              },
+              "isBreakpoint": 0,
+              "isSequence": 0,
+              "hideUnused": 1,
+              "transitions": [],
+              "actionData": {
+                "actionNames": [
+                  "HutongGames.PlayMaker.Actions.SetVisibilityRecursiveAction",
+                  "HutongGames.PlayMaker.Actions.SetVisibilityRecursiveAction",
+                  "HutongGames.PlayMaker.Actions.SetMaterialColor",
+                  "HutongGames.PlayMaker.Actions.SetMaterialColor"
+                ],
+                "customNames": [
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "actionEnabled": 266305,
+                "actionIsOpen": 266305,
+                "actionStartIndex": "0000000004000000080000000e000000",
+                "actionHashCodes": "c3deae00c3deae0031ae640331ae6403",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1618682377417806
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1044625135789424
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 0
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 0
+                      }
+                    }
+                  }
+                ],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "_Color"
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "_Color"
+                  }
+                ],
+                "fsmObjectParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "typeName": null,
+                    "value": {
+                      "fileID": 0
+                    }
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "typeName": null,
+                    "value": {
+                      "fileID": 0
+                    }
+                  }
+                ],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [],
+                "fsmIntParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  }
+                ],
+                "fsmBoolParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  }
+                ],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": {
+                      "r": 1,
+                      "g": 1,
+                      "b": 1,
+                      "a": 0
+                    }
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    }
+                  }
+                ],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [],
+                "byteData": 16781312,
+                "arrayParamSizes": null,
+                "arrayParamTypes": [],
+                "customTypeSizes": null,
+                "customTypeNames": [],
+                "paramDataType": 1400000011000000010000000100000014000000110000000100000001000000140000001000000020000000120000001900000001000000140000001000000020000000120000001900000001000000,
+                "paramName": [
+                  "gameObject",
+                  "visible",
+                  "resetOnExit",
+                  "includeChildren",
+                  "gameObject",
+                  "visible",
+                  "resetOnExit",
+                  "includeChildren",
+                  "gameObject",
+                  "materialIndex",
+                  "material",
+                  "namedColor",
+                  "color",
+                  "everyFrame",
+                  "gameObject",
+                  "materialIndex",
+                  "material",
+                  "namedColor",
+                  "color",
+                  "everyFrame"
+                ],
+                "paramDataPos": 10329000128004017873269644722856911782043431179902482279646070505724474363808190905322488316084919080300420120928431898624,
+                "paramByteDataSize": 173291866211550441071285245134806670331978128939591319013347170534604629638629284984415418870824751324257386401909552126791778304
+              }
+            },
+            {
+              "name": "Birth State",
+              "description": null,
+              "colorIndex": 0,
+              "position": {
+                "serializedVersion": 2,
+                "x": 192,
+                "y": 112,
+                "width": 100,
+                "height": 48
+              },
+              "isBreakpoint": 0,
+              "isSequence": 0,
+              "hideUnused": 0,
+              "transitions": [
+                {
+                  "fsmEvent": {
+                    "name": "Enabled",
+                    "isSystemEvent": 0,
+                    "isGlobal": 0
+                  },
+                  "toState": "State 4",
+                  "linkStyle": 0,
+                  "linkConstraint": 0,
+                  "linkTarget": 0,
+                  "colorIndex": 0
+                },
+                {
+                  "fsmEvent": {
+                    "name": "Disabled",
+                    "isSystemEvent": 0,
+                    "isGlobal": 0
+                  },
+                  "toState": "State 6",
+                  "linkStyle": 0,
+                  "linkConstraint": 0,
+                  "linkTarget": 0,
+                  "colorIndex": 0
+                }
+              ],
+              "actionData": {
+                "actionNames": [
+                  "HutongGames.PlayMaker.Actions.SpellStateAction",
+                  "HutongGames.PlayMaker.Actions.SetVisibilityRecursiveAction",
+                  "HutongGames.PlayMaker.Actions.SetAnimationSpeed",
+                  "HutongGames.PlayMaker.Actions.AnimationPlaythroughAction",
+                  "HutongGames.PlayMaker.Actions.Wait",
+                  "HutongGames.PlayMaker.Actions.AudioPlaythroughAction",
+                  "PlayMaker.ConditionalExpression.ConditionalExpression"
+                ],
+                "customNames": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "actionEnabled": 1,
+                "actionIsOpen": 1,
+                "actionStartIndex": "000000000100000005000000090000000e000000110000001d000000",
+                "actionHashCodes": "8d4bb503c3deae0055198403ed835b0248c0110153e02700490c8701",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [
+                  {
+                    "ownerOption": 0,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 0
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1618682377417806
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1884547391421755
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1884547391421755
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 0,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 0
+                      }
+                    }
+                  }
+                ],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "AllyInHandScryLines"
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "AllyInHandScryLines"
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": null
+                  },
+                  {
+                    "useVariable": 1,
+                    "name": "enabled",
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": null
+                  }
+                ],
+                "fsmObjectParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "typeName": "UnityEngine.AudioClip",
+                    "value": {
+                      "fileID": 8300000,
+                      "guid": "f072f0b78620bc44abd2b0f6af6eed5e",
+                      "type": 3
+                    }
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "typeName": "SoundDef",
+                    "value": {
+                      "fileID": 114618682377417806,
+                      "guid": "c7e83613babd038468da71ce5bd684f6",
+                      "type": 2
+                    }
+                  }
+                ],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1.5
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.2
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.5
+                  }
+                ],
+                "fsmIntParams": [],
+                "fsmBoolParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 1,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1
+                  }
+                ],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [
+                  "FINISHED",
+                  null,
+                  "Enabled",
+                  "Disabled"
+                ],
+                "byteData": 5851715540094435512338972474742948073567770640384,
+                "arrayParamSizes": null,
+                "arrayParamTypes": [],
+                "customTypeSizes": null,
+                "customTypeNames": [],
+                "paramDataType": "140000001400000011000000010000000100000014000000120000000f00000001000000140000001200000012000000070000000f0000000f0000001700000001000000140000000f00000018000000020000001800000017000000010000000100000001000000020000000000000007000000120000001700000017000000010000000100000011000000",
+                "paramName": [
+                  "m_SpellObject",
+                  "gameObject",
+                  "visible",
+                  "resetOnExit",
+                  "includeChildren",
+                  "gameObject",
+                  "animName",
+                  "speed",
+                  "everyFrame",
+                  "m_GameObject",
+                  "m_AnimName",
+                  "m_PhoneAnimName",
+                  "m_PlayMode",
+                  "m_CrossFadeSec",
+                  "time",
+                  "finishEvent",
+                  "realTime",
+                  "m_GameObject",
+                  "m_VolumeScale",
+                  "m_OneShotClip",
+                  "m_Delay",
+                  "m_OneShotSound",
+                  "m_FinishedEvent",
+                  "m_IsMinionSummonVO",
+                  "m_IsKeywordVO",
+                  "m_InstanceLimited",
+                  "m_InstanceLimitedDuration",
+                  "m_InstanceLimitMaximum",
+                  "m_LimitMaxOutOption",
+                  "expression",
+                  "isTrueEvent",
+                  "isFalseEvent",
+                  "everyFrame",
+                  "rawResult",
+                  "storeResult"
+                ],
+                "paramDataPos": "00000000010000000000000000000000010000000200000000000000000000000200000003000000010000000200000003000000010000000200000000000000070000000400000003000000000000000800000001000000010000000c0000000d0000000e0000000f00000013000000170000000300000002000000030000001b0000001c00000001000000",
+                "paramByteDataSize": 24258096638093723970310162945170329652908072523830368291620067155781377582119240642047445098448815278724926307467519521682221974777649835851635480542132124794452059169057797244122349668900572938864349179619033821322501546768859136
+              }
+            },
+            {
+              "name": "State 2",
+              "description": null,
+              "colorIndex": 0,
+              "position": {
+                "serializedVersion": 2,
+                "x": 183,
+                "y": 249,
+                "width": 100,
+                "height": 32
+              },
+              "isBreakpoint": 0,
+              "isSequence": 0,
+              "hideUnused": 0,
+              "transitions": [
+                {
+                  "fsmEvent": {
+                    "name": "FINISHED",
+                    "isSystemEvent": 1,
+                    "isGlobal": 1
+                  },
+                  "toState": "None State",
+                  "linkStyle": 0,
+                  "linkConstraint": 0,
+                  "linkTarget": 0,
+                  "colorIndex": 0
+                }
+              ],
+              "actionData": {
+                "actionNames": [
+                  "HutongGames.PlayMaker.Actions.SetVisibilityRecursiveAction",
+                  "HutongGames.PlayMaker.Actions.ParticlePlayAction",
+                  "HutongGames.PlayMaker.Actions.InvokeMethod",
+                  "HutongGames.PlayMaker.Actions.iTweenFadeToAction",
+                  "HutongGames.PlayMaker.Actions.Wait"
+                ],
+                "customNames": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "actionEnabled": 17043521,
+                "actionIsOpen": 65,
+                "actionStartIndex": "0000000004000000060000000d0000001a000000",
+                "actionHashCodes": "c3deae0015264c0159f9a004e6d03f0248c01101",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1618682377417806
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1243736805655561
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1709867586078768
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1709867586078768
+                      }
+                    }
+                  }
+                ],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "UberText"
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "UpdateNow"
+                  },
+                  {
+                    "useVariable": 1,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": null
+                  }
+                ],
+                "fsmObjectParams": [],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.4
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.4
+                  }
+                ],
+                "fsmIntParams": [],
+                "fsmBoolParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1
+                  }
+                ],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [
+                  null,
+                  null,
+                  "FINISHED"
+                ],
+                "byteData": 21673573206720512,
+                "arrayParamSizes": null,
+                "arrayParamTypes": [],
+                "customTypeSizes": null,
+                "customTypeNames": [],
+                "paramDataType": "1400000011000000010000000100000014000000110000001400000012000000120000000f000000110000000f0000001100000014000000120000000f0000000f0000000f00000007000000070000001100000017000000170000001100000011000000110000000f0000001700000001000000",
+                "paramName": [
+                  "gameObject",
+                  "visible",
+                  "resetOnExit",
+                  "includeChildren",
+                  "m_GameObject",
+                  "m_IncludeChildren",
+                  "gameObject",
+                  "behaviour",
+                  "methodName",
+                  "delay",
+                  "repeating",
+                  "repeatDelay",
+                  "cancelOnExit",
+                  "gameObject",
+                  "id",
+                  "m_Alpha",
+                  "time",
+                  "delay",
+                  "easeType",
+                  "loopType",
+                  "m_IncludeChildren",
+                  "startEvent",
+                  "finishEvent",
+                  "realTime",
+                  "stopOnExit",
+                  "loopDontFinish",
+                  "time",
+                  "finishEvent",
+                  "realTime"
+                ],
+                "paramDataPos": "000000000000000000000000010000000100000001000000020000000000000001000000000000000200000001000000030000000300000002000000020000000300000004000000020000000600000004000000000000000100000005000000060000000700000005000000020000000a000000",
+                "paramByteDataSize": 18249763558259390163303704539077812319028662800000944827278148784058695703261200141049044375074290238304146288179726269749127123315971661662114166689907857993972743470986859977443536343620911104
+              }
+            },
+            {
+              "name": "Death State",
+              "description": null,
+              "colorIndex": 0,
+              "position": {
+                "serializedVersion": 2,
+                "x": 848,
+                "y": 166,
+                "width": 100,
+                "height": 32
+              },
+              "isBreakpoint": 0,
+              "isSequence": 0,
+              "hideUnused": 0,
+              "transitions": [
+                {
+                  "fsmEvent": {
+                    "name": "FINISHED",
+                    "isSystemEvent": 1,
+                    "isGlobal": 1
+                  },
+                  "toState": "None State",
+                  "linkStyle": 0,
+                  "linkConstraint": 0,
+                  "linkTarget": 0,
+                  "colorIndex": 0
+                }
+              ],
+              "actionData": {
+                "actionNames": [
+                  "HutongGames.PlayMaker.Actions.AudioPlaythroughAction",
+                  "HutongGames.PlayMaker.Actions.SetVisibilityRecursiveAction",
+                  "HutongGames.PlayMaker.Actions.ParticlePlayAction"
+                ],
+                "customNames": [
+                  null,
+                  null,
+                  null
+                ],
+                "actionEnabled": 4161,
+                "actionIsOpen": 4161,
+                "actionStartIndex": "000000000c00000010000000",
+                "actionHashCodes": "53e02700c3deae0015264c01",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [
+                  {
+                    "ownerOption": 0,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 0
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1618682377417806
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1724804207875695
+                      }
+                    }
+                  }
+                ],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [],
+                "fsmObjectParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "typeName": "UnityEngine.AudioClip",
+                    "value": {
+                      "fileID": 8300000,
+                      "guid": "f9173601bda346b4ab7f54ce3b2f33d1",
+                      "type": 3
+                    }
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "typeName": "SoundDef",
+                    "value": {
+                      "fileID": 114618682377417806,
+                      "guid": "91a49a835664fa14aa28a845ebede3f1",
+                      "type": 2
+                    }
+                  }
+                ],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.5
+                  }
+                ],
+                "fsmIntParams": [],
+                "fsmBoolParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  }
+                ],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [
+                  null
+                ],
+                "byteData": 18014398509481985,
+                "arrayParamSizes": null,
+                "arrayParamTypes": [],
+                "customTypeSizes": null,
+                "customTypeNames": [],
+                "paramDataType": "140000000f00000018000000020000001800000017000000010000000100000001000000020000000000000007000000140000001100000001000000010000001400000011000000",
+                "paramName": [
+                  "m_GameObject",
+                  "m_VolumeScale",
+                  "m_OneShotClip",
+                  "m_Delay",
+                  "m_OneShotSound",
+                  "m_FinishedEvent",
+                  "m_IsMinionSummonVO",
+                  "m_IsKeywordVO",
+                  "m_InstanceLimited",
+                  "m_InstanceLimitedDuration",
+                  "m_InstanceLimitMaximum",
+                  "m_LimitMaxOutOption",
+                  "gameObject",
+                  "visible",
+                  "resetOnExit",
+                  "includeChildren",
+                  "m_GameObject",
+                  "m_IncludeChildren"
+                ],
+                "paramDataPos": "000000000000000000000000000000000100000000000000040000000500000006000000070000000b0000000f000000010000000000000013000000140000000200000001000000",
+                "paramByteDataSize": 146783911423364576743100307975365635511820093905272446688312044742262218789147263716317562105076411241857024
+              }
+            },
+            {
+              "name": "State 3",
+              "description": null,
+              "colorIndex": 0,
+              "position": {
+                "serializedVersion": 2,
+                "x": 839,
+                "y": 103,
+                "width": 100,
+                "height": 32
+              },
+              "isBreakpoint": 0,
+              "isSequence": 0,
+              "hideUnused": 0,
+              "transitions": [
+                {
+                  "fsmEvent": {
+                    "name": "FINISHED",
+                    "isSystemEvent": 1,
+                    "isGlobal": 1
+                  },
+                  "toState": "Death State",
+                  "linkStyle": 0,
+                  "linkConstraint": 0,
+                  "linkTarget": 0,
+                  "colorIndex": 0
+                }
+              ],
+              "actionData": {
+                "actionNames": [
+                  "HutongGames.PlayMaker.Actions.SpellStateAction",
+                  "HutongGames.PlayMaker.Actions.SetAnimationSpeed",
+                  "HutongGames.PlayMaker.Actions.AnimationPlaythroughAction",
+                  "HutongGames.PlayMaker.Actions.Wait",
+                  "HutongGames.PlayMaker.Actions.iTweenFadeToAction"
+                ],
+                "customNames": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "actionEnabled": 17043521,
+                "actionIsOpen": 16781312,
+                "actionStartIndex": "0000000001000000050000000a0000000d000000",
+                "actionHashCodes": "8d4bb50355198403ed835b0248c01101e6d03f02",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [
+                  {
+                    "ownerOption": 0,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 0
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1884547391421755
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1884547391421755
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1709867586078768
+                      }
+                    }
+                  }
+                ],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "AllyInHandScryLines"
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "AllyInHandScryLines"
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": null
+                  },
+                  {
+                    "useVariable": 1,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": null
+                  }
+                ],
+                "fsmObjectParams": [],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 2
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.2
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.3
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  }
+                ],
+                "fsmIntParams": [],
+                "fsmBoolParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1
+                  }
+                ],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [
+                  "FINISHED",
+                  null,
+                  null
+                ],
+                "byteData": 18889465988653185499136,
+                "arrayParamSizes": null,
+                "arrayParamTypes": [],
+                "customTypeSizes": null,
+                "customTypeNames": [],
+                "paramDataType": "1400000014000000120000000f00000001000000140000001200000012000000070000000f0000000f000000170000000100000014000000120000000f0000000f0000000f0000000700000007000000110000001700000017000000110000001100000011000000",
+                "paramName": [
+                  "m_SpellObject",
+                  "gameObject",
+                  "animName",
+                  "speed",
+                  "everyFrame",
+                  "m_GameObject",
+                  "m_AnimName",
+                  "m_PhoneAnimName",
+                  "m_PlayMode",
+                  "m_CrossFadeSec",
+                  "time",
+                  "finishEvent",
+                  "realTime",
+                  "gameObject",
+                  "id",
+                  "m_Alpha",
+                  "time",
+                  "delay",
+                  "easeType",
+                  "loopType",
+                  "m_IncludeChildren",
+                  "startEvent",
+                  "finishEvent",
+                  "realTime",
+                  "stopOnExit",
+                  "loopDontFinish"
+                ],
+                "paramDataPos": "000000000100000000000000000000000000000002000000010000000200000001000000010000000200000000000000050000000300000003000000030000000400000005000000060000000a000000000000000100000002000000010000000200000003000000",
+                "paramByteDataSize": 13729595320261219429963801598855953858069074315181214364826885094954978647563638750264856797841917606729211122825074833240872353732416940755647992490419552256
+              }
+            },
+            {
+              "name": "None State",
+              "description": null,
+              "colorIndex": 0,
+              "position": {
+                "serializedVersion": 2,
+                "x": 454,
+                "y": 429,
+                "width": 100,
+                "height": 16
+              },
+              "isBreakpoint": 0,
+              "isSequence": 0,
+              "hideUnused": 0,
+              "transitions": [],
+              "actionData": {
+                "actionNames": [
+                  "HutongGames.PlayMaker.Actions.SpellStateAction"
+                ],
+                "customNames": [
+                  null
+                ],
+                "actionEnabled": 1,
+                "actionIsOpen": 1,
+                "actionStartIndex": 0,
+                "actionHashCodes": "8d4bb503",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [
+                  {
+                    "ownerOption": 0,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 0
+                      }
+                    }
+                  }
+                ],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [],
+                "fsmObjectParams": [],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [],
+                "fsmIntParams": [],
+                "fsmBoolParams": [],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [],
+                "byteData": null,
+                "arrayParamSizes": null,
+                "arrayParamTypes": [],
+                "customTypeSizes": null,
+                "customTypeNames": [],
+                "paramDataType": 14000000,
+                "paramName": [
+                  "m_SpellObject"
+                ],
+                "paramDataPos": 0,
+                "paramByteDataSize": 0
+              }
+            },
+            {
+              "name": "State 4",
+              "description": null,
+              "colorIndex": 0,
+              "position": {
+                "serializedVersion": 2,
+                "x": 465,
+                "y": 114,
+                "width": 100,
+                "height": 32
+              },
+              "isBreakpoint": 0,
+              "isSequence": 0,
+              "hideUnused": 0,
+              "transitions": [
+                {
+                  "fsmEvent": {
+                    "name": "FINISHED",
+                    "isSystemEvent": 1,
+                    "isGlobal": 1
+                  },
+                  "toState": "State 2",
+                  "linkStyle": 0,
+                  "linkConstraint": 0,
+                  "linkTarget": 0,
+                  "colorIndex": 0
+                }
+              ],
+              "actionData": {
+                "actionNames": [
+                  "HutongGames.PlayMaker.Actions.SpellStateAction",
+                  "HutongGames.PlayMaker.Actions.SetVisibilityRecursiveAction",
+                  "HutongGames.PlayMaker.Actions.SetVisibilityRecursiveAction",
+                  "HutongGames.PlayMaker.Actions.SetAnimationSpeed",
+                  "HutongGames.PlayMaker.Actions.AnimationPlaythroughAction",
+                  "HutongGames.PlayMaker.Actions.Wait",
+                  "HutongGames.PlayMaker.Actions.AudioPlaythroughAction"
+                ],
+                "customNames": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "actionEnabled": 69810262081,
+                "actionIsOpen": 1090519040,
+                "actionStartIndex": "000000000100000005000000090000000d0000001200000015000000",
+                "actionHashCodes": "8d4bb503c3deae00c3deae0055198403ed835b0248c0110153e02700",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [
+                  {
+                    "ownerOption": 0,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 0
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1618682377417806
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1044625135789424
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1884547391421755
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1884547391421755
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 0,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 0
+                      }
+                    }
+                  }
+                ],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "AllyInHandScryLines"
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "AllyInHandScryLines"
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": null
+                  }
+                ],
+                "fsmObjectParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "typeName": "UnityEngine.AudioClip",
+                    "value": {
+                      "fileID": 8300000,
+                      "guid": "f072f0b78620bc44abd2b0f6af6eed5e",
+                      "type": 3
+                    }
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "typeName": "SoundDef",
+                    "value": {
+                      "fileID": 114618682377417806,
+                      "guid": "c7e83613babd038468da71ce5bd684f6",
+                      "type": 2
+                    }
+                  }
+                ],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1.5
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.2
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.5
+                  }
+                ],
+                "fsmIntParams": [],
+                "fsmBoolParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  }
+                ],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [
+                  "FINISHED",
+                  null
+                ],
+                "byteData": 5847435190812892540859743962816973618680753553408,
+                "arrayParamSizes": null,
+                "arrayParamTypes": [],
+                "customTypeSizes": null,
+                "customTypeNames": [],
+                "paramDataType": "14000000140000001100000001000000010000001400000011000000010000000100000014000000120000000f00000001000000140000001200000012000000070000000f0000000f0000001700000001000000140000000f00000018000000020000001800000017000000010000000100000001000000020000000000000007000000",
+                "paramName": [
+                  "m_SpellObject",
+                  "gameObject",
+                  "visible",
+                  "resetOnExit",
+                  "includeChildren",
+                  "gameObject",
+                  "visible",
+                  "resetOnExit",
+                  "includeChildren",
+                  "gameObject",
+                  "animName",
+                  "speed",
+                  "everyFrame",
+                  "m_GameObject",
+                  "m_AnimName",
+                  "m_PhoneAnimName",
+                  "m_PlayMode",
+                  "m_CrossFadeSec",
+                  "time",
+                  "finishEvent",
+                  "realTime",
+                  "m_GameObject",
+                  "m_VolumeScale",
+                  "m_OneShotClip",
+                  "m_Delay",
+                  "m_OneShotSound",
+                  "m_FinishedEvent",
+                  "m_IsMinionSummonVO",
+                  "m_IsKeywordVO",
+                  "m_InstanceLimited",
+                  "m_InstanceLimitedDuration",
+                  "m_InstanceLimitMaximum",
+                  "m_LimitMaxOutOption"
+                ],
+                "paramDataPos": "0000000001000000000000000000000001000000020000000100000002000000030000000300000000000000000000000400000004000000010000000200000005000000010000000200000000000000090000000500000003000000000000000a00000001000000010000000e0000000f00000010000000110000001500000019000000",
+                "paramByteDataSize": 86182071747820017898469881407224981230627337062840385832301385101931799360710585845257138457464274071600387483491934938879264732521727030750489285119294508275493737183140609026574737402329820463917355531119551840256
+              }
+            },
+            {
+              "name": "State 6",
+              "description": null,
+              "colorIndex": 0,
+              "position": {
+                "serializedVersion": 2,
+                "x": 465,
+                "y": 177,
+                "width": 100,
+                "height": 32
+              },
+              "isBreakpoint": 0,
+              "isSequence": 0,
+              "hideUnused": 0,
+              "transitions": [
+                {
+                  "fsmEvent": {
+                    "name": "FINISHED",
+                    "isSystemEvent": 1,
+                    "isGlobal": 1
+                  },
+                  "toState": "State 5",
+                  "linkStyle": 0,
+                  "linkConstraint": 0,
+                  "linkTarget": 0,
+                  "colorIndex": 0
+                }
+              ],
+              "actionData": {
+                "actionNames": [
+                  "HutongGames.PlayMaker.Actions.SpellStateAction",
+                  "HutongGames.PlayMaker.Actions.SetVisibilityRecursiveAction",
+                  "HutongGames.PlayMaker.Actions.SetVisibilityRecursiveAction",
+                  "HutongGames.PlayMaker.Actions.Wait"
+                ],
+                "customNames": [
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "actionEnabled": 266305,
+                "actionIsOpen": 4161,
+                "actionStartIndex": "00000000010000000500000009000000",
+                "actionHashCodes": "8d4bb503c3deae00c3deae0048c01101",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [
+                  {
+                    "ownerOption": 0,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 0
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1618682377417806
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1044625135789424
+                      }
+                    }
+                  }
+                ],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [],
+                "fsmObjectParams": [],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.05
+                  }
+                ],
+                "fsmIntParams": [],
+                "fsmBoolParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  }
+                ],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [
+                  "FINISHED"
+                ],
+                "byteData": 262208,
+                "arrayParamSizes": null,
+                "arrayParamTypes": [],
+                "customTypeSizes": null,
+                "customTypeNames": [],
+                "paramDataType": "1400000014000000110000000100000001000000140000001100000001000000010000000f0000001700000001000000",
+                "paramName": [
+                  "m_SpellObject",
+                  "gameObject",
+                  "visible",
+                  "resetOnExit",
+                  "includeChildren",
+                  "gameObject",
+                  "visible",
+                  "resetOnExit",
+                  "includeChildren",
+                  "time",
+                  "finishEvent",
+                  "realTime"
+                ],
+                "paramDataPos": 463168356949264781694382019761059061747111281483348923292546681887645710155776,
+                "paramByteDataSize": 1645504655400920657571856117512329431274602967032385943315415040
+              }
+            },
+            {
+              "name": "State 5",
+              "description": null,
+              "colorIndex": 0,
+              "position": {
+                "serializedVersion": 2,
+                "x": 464,
+                "y": 261,
+                "width": 100,
+                "height": 32
+              },
+              "isBreakpoint": 0,
+              "isSequence": 0,
+              "hideUnused": 0,
+              "transitions": [
+                {
+                  "fsmEvent": {
+                    "name": "FINISHED",
+                    "isSystemEvent": 1,
+                    "isGlobal": 1
+                  },
+                  "toState": "None State",
+                  "linkStyle": 0,
+                  "linkConstraint": 0,
+                  "linkTarget": 0,
+                  "colorIndex": 0
+                }
+              ],
+              "actionData": {
+                "actionNames": [
+                  "HutongGames.PlayMaker.Actions.SetVisibilityRecursiveAction",
+                  "HutongGames.PlayMaker.Actions.InvokeMethod",
+                  "HutongGames.PlayMaker.Actions.iTweenFadeToAction",
+                  "HutongGames.PlayMaker.Actions.Wait"
+                ],
+                "customNames": [
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "actionEnabled": 266305,
+                "actionIsOpen": 262209,
+                "actionStartIndex": "00000000040000000b00000018000000",
+                "actionHashCodes": "c3deae0059f9a004e6d03f0248c01101",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1044625135789424
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1709867586078768
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": 1,
+                    "gameObject": {
+                      "useVariable": 0,
+                      "name": null,
+                      "tooltip": null,
+                      "showInInspector": 0,
+                      "networkSync": 0,
+                      "value": {
+                        "fileID": 1709867586078768
+                      }
+                    }
+                  }
+                ],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "UberText"
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": "UpdateNow"
+                  },
+                  {
+                    "useVariable": 1,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": null
+                  }
+                ],
+                "fsmObjectParams": [],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.4
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0.4
+                  }
+                ],
+                "fsmIntParams": [],
+                "fsmBoolParams": [
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 0
+                  },
+                  {
+                    "useVariable": 0,
+                    "name": null,
+                    "tooltip": null,
+                    "showInInspector": 0,
+                    "networkSync": 0,
+                    "value": 1
+                  }
+                ],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [
+                  null,
+                  null,
+                  "FINISHED"
+                ],
+                "byteData": 21673573206720512,
+                "arrayParamSizes": null,
+                "arrayParamTypes": [],
+                "customTypeSizes": null,
+                "customTypeNames": [],
+                "paramDataType": "140000001100000001000000010000001400000012000000120000000f000000110000000f0000001100000014000000120000000f0000000f0000000f00000007000000070000001100000017000000170000001100000011000000110000000f0000001700000001000000",
+                "paramName": [
+                  "gameObject",
+                  "visible",
+                  "resetOnExit",
+                  "includeChildren",
+                  "gameObject",
+                  "behaviour",
+                  "methodName",
+                  "delay",
+                  "repeating",
+                  "repeatDelay",
+                  "cancelOnExit",
+                  "gameObject",
+                  "id",
+                  "m_Alpha",
+                  "time",
+                  "delay",
+                  "easeType",
+                  "loopType",
+                  "m_IncludeChildren",
+                  "startEvent",
+                  "finishEvent",
+                  "realTime",
+                  "stopOnExit",
+                  "loopDontFinish",
+                  "time",
+                  "finishEvent",
+                  "realTime"
+                ],
+                "paramDataPos": "00000000000000000000000001000000010000000000000001000000000000000100000001000000020000000200000002000000020000000300000004000000020000000600000003000000000000000100000004000000050000000600000005000000020000000a000000",
+                "paramByteDataSize": 64836184628303037994014717565526283916556816677715406268867144433651701629845832077055847175992263369528343478990191537903257772013487972313447068893931935434917941102127056420864
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "FINISHED",
+              "isSystemEvent": 1,
+              "isGlobal": 1
+            },
+            {
+              "name": "Birth",
+              "isSystemEvent": 0,
+              "isGlobal": 1
+            },
+            {
+              "name": "Death",
+              "isSystemEvent": 0,
+              "isGlobal": 1
+            },
+            {
+              "name": "None",
+              "isSystemEvent": 0,
+              "isGlobal": 1
+            },
+            {
+              "name": "Enabled",
+              "isSystemEvent": 0,
+              "isGlobal": 0
+            },
+            {
+              "name": "Disabled",
+              "isSystemEvent": 0,
+              "isGlobal": 0
+            }
+          ],
+          "globalTransitions": [
+            {
+              "fsmEvent": {
+                "name": "None",
+                "isSystemEvent": 0,
+                "isGlobal": 1
+              },
+              "toState": "None State",
+              "linkStyle": 0,
+              "linkConstraint": 0,
+              "linkTarget": 0,
+              "colorIndex": 0
+            },
+            {
+              "fsmEvent": {
+                "name": "Birth",
+                "isSystemEvent": 0,
+                "isGlobal": 1
+              },
+              "toState": "Birth State",
+              "linkStyle": 0,
+              "linkConstraint": 0,
+              "linkTarget": 0,
+              "colorIndex": 0
+            },
+            {
+              "fsmEvent": {
+                "name": "Death",
+                "isSystemEvent": 0,
+                "isGlobal": 1
+              },
+              "toState": "State 3",
+              "linkStyle": 0,
+              "linkConstraint": 0,
+              "linkTarget": 0,
+              "colorIndex": 0
+            }
+          ],
+          "variables": {
+            "floatVariables": [],
+            "intVariables": [
+              {
+                "useVariable": 1,
+                "name": null,
+                "tooltip": null,
+                "showInInspector": 0,
+                "networkSync": 0,
+                "value": 0
+              }
+            ],
+            "boolVariables": [
+              {
+                "useVariable": 1,
+                "name": "enabled",
+                "tooltip": null,
+                "showInInspector": 0,
+                "networkSync": 0,
+                "value": 1
+              }
+            ],
+            "stringVariables": [],
+            "vector2Variables": [],
+            "vector3Variables": [],
+            "colorVariables": [],
+            "rectVariables": [],
+            "quaternionVariables": [],
+            "gameObjectVariables": [],
+            "objectVariables": [],
+            "materialVariables": [],
+            "textureVariables": [],
+            "arrayVariables": [],
+            "enumVariables": [],
+            "categories": [
+              null
+            ],
+            "variableCategoryIDs": 0
+          },
+          "description": null,
+          "docUrl": null,
+          "showStateLabel": 1,
+          "maxLoopCount": 0,
+          "watermark": null,
+          "password": null,
+          "locked": 0,
+          "manualUpdate": 0,
+          "outVariableIndices": null,
+          "keepDelayedEventsOnStateExit": 0,
+          "preprocessed": 0,
+          "ExposedEvents": [],
+          "OutputEvents": [],
+          "RestartOnEnable": 1,
+          "ResetVariablesOnEnable": 0,
+          "EnableDebugFlow": 1,
+          "EnableBreakpoints": 1,
+          "editorFlags": 3,
+          "activeStateName": null,
+          "mouseEvents": 0,
+          "handleLevelLoaded": 0,
+          "handleTriggerEnter2D": 0,
+          "handleTriggerExit2D": 0,
+          "handleTriggerStay2D": 0,
+          "handleCollisionEnter2D": 0,
+          "handleCollisionExit2D": 0,
+          "handleCollisionStay2D": 0,
+          "handleTriggerEnter": 0,
+          "handleTriggerExit": 0,
+          "handleTriggerStay": 0,
+          "handleCollisionEnter": 0,
+          "handleCollisionExit": 0,
+          "handleCollisionStay": 0,
+          "handleParticleCollision": 0,
+          "handleControllerColliderHit": 0,
+          "handleJointBreak": 0,
+          "handleJointBreak2D": 0,
+          "handleOnGUI": 0,
+          "handleFixedUpdate": 0,
+          "handleLateUpdate": 0,
+          "handleApplicationEvents": 0,
+          "handleUiEvents": 0,
+          "handleLegacyNetworking": 0,
+          "handleAnimatorMove": 0,
+          "handleAnimatorIK": 0
+        },
+        "fsmTemplate": {
+          "fileID": 0
+        },
+        "eventHandlerComponentsAdded": 0
+      }
+    },
+    {
+      "class": 114,
+      "fileId": 114470112387431263,
+      "path": "MulliganButton/Button_FloatyButton",
+      "script": "Scripts/Assembly-CSharp/Spell.cs",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1730242686860875
+        },
+        "m_Enabled": 1,
+        "m_EditorHideFlags": 0,
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "86749e4728f392d8c511bd0046f2e4ef",
+          "type": 3
+        },
+        "m_Name": null,
+        "m_EditorClassIdentifier": null,
+        "m_Location": 2,
+        "m_LocationTransformName": null,
+        "m_SetParentToLocation": 0,
+        "m_Facing": 0,
+        "m_FacingOptions": {
+          "m_RotateX": 1,
+          "m_RotateY": 1
+        },
+        "m_source": {
+          "fileID": 0
+        },
+        "m_BlockServerEvents": 0,
+        "m_BlockPowerProcessing": {
+          "m_OnEnterDeathState": 0
+        },
+        "m_ObjectContainer": {
+          "fileID": 0
+        },
+        "m_TargetReticle": 0,
+        "m_ZonesToDisable": null,
+        "m_ZoneLayoutDelayForDeaths": 0,
+        "m_UseFastActorTriggers": 0,
+        "m_ExclusivelyUseMetadataForTargeting": 0
+      }
+    },
+    {
+      "class": 114,
+      "fileId": 114621510681728303,
+      "path": "MulliganButton/Button_FloatyButton",
+      "script": "Scripts/Assembly-CSharp/SoundDef.cs",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1730242686860875
+        },
+        "m_Enabled": 1,
+        "m_EditorHideFlags": 0,
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "550cdba90b33df16c70ae79e174db442",
+          "type": 3
+        },
+        "m_Name": null,
+        "m_EditorClassIdentifier": null,
+        "m_AudioClip": null,
+        "m_Category": 1,
+        "m_RandomClips": [],
+        "m_RandomPitchMin": 1,
+        "m_RandomPitchMax": 1,
+        "m_RandomVolumeMin": 1,
+        "m_RandomVolumeMax": 1,
+        "m_IgnoreDucking": 0,
+        "m_persistPastGameEnd": 0,
+        "m_InstanceLimited": 0,
+        "m_InstanceLimitedDuration": 0,
+        "m_InstanceLimitMaximum": 1,
+        "m_LimitMaxOutOption": 0
+      }
+    },
+    {
+      "class": 33,
+      "fileId": 33946936116752871,
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/ButtonFloaty2_mesh",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1703437598541787
+        },
+        "m_Mesh": {
+          "fileID": 4300000,
+          "guid": "3597ec1219452e64b92f8d41b4a430c9",
+          "type": 2
+        }
+      }
+    },
+    {
+      "class": 23,
+      "fileId": 23711914853252429,
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/ButtonFloaty2_mesh",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1703437598541787
+        },
+        "m_Enabled": 1,
+        "m_CastShadows": 0,
+        "m_ReceiveShadows": 0,
+        "m_DynamicOccludee": 1,
+        "m_StaticShadowCaster": 0,
+        "m_MotionVectors": 1,
+        "m_LightProbeUsage": 0,
+        "m_ReflectionProbeUsage": 1,
+        "m_RayTracingMode": 2,
+        "m_RayTraceProcedural": 0,
+        "m_RayTracingAccelStructBuildFlagsOverride": 0,
+        "m_RayTracingAccelStructBuildFlags": 1,
+        "m_SmallMeshCulling": 1,
+        "m_ForceMeshLod": -1,
+        "m_MeshLodSelectionBias": 0,
+        "m_RenderingLayerMask": 1,
+        "m_RendererPriority": 0,
+        "m_Materials": [
+          {
+            "fileID": 2100000,
+            "guid": "57a26b7e29862e543a07137c9bdd0f46",
+            "type": 2
+          }
+        ],
+        "m_StaticBatchInfo": {
+          "firstSubMesh": 0,
+          "subMeshCount": 0
+        },
+        "m_StaticBatchRoot": {
+          "fileID": 0
+        },
+        "m_ProbeAnchor": {
+          "fileID": 0
+        },
+        "m_LightProbeVolumeOverride": {
+          "fileID": 0
+        },
+        "m_ScaleInLightmap": 1,
+        "m_ReceiveGI": 1,
+        "m_PreserveUVs": 0,
+        "m_IgnoreNormalsForChartDetection": 0,
+        "m_ImportantGI": 0,
+        "m_StitchLightmapSeams": 0,
+        "m_SelectedEditorRenderState": 3,
+        "m_MinimumChartSize": 4,
+        "m_AutoUVMaxDistance": 0.5,
+        "m_AutoUVMaxAngle": 89,
+        "m_LightmapParameters": {
+          "fileID": 0
+        },
+        "m_GlobalIlluminationMeshLod": 0,
+        "m_SortingLayerID": 0,
+        "m_SortingLayer": 0,
+        "m_SortingOrder": 0,
+        "m_MaskInteraction": 0,
+        "m_AdditionalVertexStreams": {
+          "fileID": 0
+        }
+      }
+    },
+    {
+      "class": 33,
+      "fileId": 33587397909062814,
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/ButtonFloaty2_mesh/ButtonFloaty2GlowEcho_mesh",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1884547391421755
+        },
+        "m_Mesh": {
+          "fileID": 4300000,
+          "guid": "1cd1cd4b8a3ace94ea837530e85985a1",
+          "type": 2
+        }
+      }
+    },
+    {
+      "class": 23,
+      "fileId": 23875609422105747,
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/ButtonFloaty2_mesh/ButtonFloaty2GlowEcho_mesh",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1884547391421755
+        },
+        "m_Enabled": 0,
+        "m_CastShadows": 0,
+        "m_ReceiveShadows": 0,
+        "m_DynamicOccludee": 1,
+        "m_StaticShadowCaster": 0,
+        "m_MotionVectors": 1,
+        "m_LightProbeUsage": 0,
+        "m_ReflectionProbeUsage": 1,
+        "m_RayTracingMode": 2,
+        "m_RayTraceProcedural": 0,
+        "m_RayTracingAccelStructBuildFlagsOverride": 0,
+        "m_RayTracingAccelStructBuildFlags": 1,
+        "m_SmallMeshCulling": 1,
+        "m_ForceMeshLod": -1,
+        "m_MeshLodSelectionBias": 0,
+        "m_RenderingLayerMask": 1,
+        "m_RendererPriority": 0,
+        "m_Materials": [
+          {
+            "fileID": 2100000,
+            "guid": "d296dac10d561e341aa8c7fadd258440",
+            "type": 2
+          }
+        ],
+        "m_StaticBatchInfo": {
+          "firstSubMesh": 0,
+          "subMeshCount": 0
+        },
+        "m_StaticBatchRoot": {
+          "fileID": 0
+        },
+        "m_ProbeAnchor": {
+          "fileID": 0
+        },
+        "m_LightProbeVolumeOverride": {
+          "fileID": 0
+        },
+        "m_ScaleInLightmap": 1,
+        "m_ReceiveGI": 1,
+        "m_PreserveUVs": 0,
+        "m_IgnoreNormalsForChartDetection": 0,
+        "m_ImportantGI": 0,
+        "m_StitchLightmapSeams": 0,
+        "m_SelectedEditorRenderState": 3,
+        "m_MinimumChartSize": 4,
+        "m_AutoUVMaxDistance": 0.5,
+        "m_AutoUVMaxAngle": 89,
+        "m_LightmapParameters": {
+          "fileID": 0
+        },
+        "m_GlobalIlluminationMeshLod": 0,
+        "m_SortingLayerID": 0,
+        "m_SortingLayer": 0,
+        "m_SortingOrder": 0,
+        "m_MaskInteraction": 0,
+        "m_AdditionalVertexStreams": {
+          "fileID": 0
+        }
+      }
+    },
+    {
+      "class": 111,
+      "fileId": 111371939378208658,
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/ButtonFloaty2_mesh/ButtonFloaty2GlowEcho_mesh",
+      "data": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1884547391421755
+        },
+        "m_Enabled": 1,
+        "m_Animation": {
+          "fileID": 7400000,
+          "guid": "57256fb10223ed342a4a0dae1768b516",
+          "type": 2
+        },
+        "m_Animations": [
+          {
+            "fileID": 7400000,
+            "guid": "57256fb10223ed342a4a0dae1768b516",
+            "type": 2
+          }
+        ],
+        "m_WrapMode": 0,
+        "m_PlayAutomatically": 0,
+        "m_AnimatePhysics": 0,
+        "m_UpdateMode": 0,
+        "m_CullingType": 0
+      }
+    },
+    {
+      "class": 33,
+      "fileId": 33320256170494724,
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/ButtonFloaty2_mesh/ButtonFloaty2Glow_mesh",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1099118695303065
+        },
+        "m_Mesh": {
+          "fileID": 4300000,
+          "guid": "287a1b2d2a251924ab7da04f5299122f",
+          "type": 2
+        }
+      }
+    },
+    {
+      "class": 23,
+      "fileId": 23017697238300914,
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/ButtonFloaty2_mesh/ButtonFloaty2Glow_mesh",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1099118695303065
+        },
+        "m_Enabled": 1,
+        "m_CastShadows": 0,
+        "m_ReceiveShadows": 0,
+        "m_DynamicOccludee": 1,
+        "m_StaticShadowCaster": 0,
+        "m_MotionVectors": 1,
+        "m_LightProbeUsage": 0,
+        "m_ReflectionProbeUsage": 1,
+        "m_RayTracingMode": 2,
+        "m_RayTraceProcedural": 0,
+        "m_RayTracingAccelStructBuildFlagsOverride": 0,
+        "m_RayTracingAccelStructBuildFlags": 1,
+        "m_SmallMeshCulling": 1,
+        "m_ForceMeshLod": -1,
+        "m_MeshLodSelectionBias": 0,
+        "m_RenderingLayerMask": 1,
+        "m_RendererPriority": 0,
+        "m_Materials": [
+          {
+            "fileID": 2100000,
+            "guid": "95c71a326b7cf0f468abe113e2d9b5e6",
+            "type": 2
+          }
+        ],
+        "m_StaticBatchInfo": {
+          "firstSubMesh": 0,
+          "subMeshCount": 0
+        },
+        "m_StaticBatchRoot": {
+          "fileID": 0
+        },
+        "m_ProbeAnchor": {
+          "fileID": 0
+        },
+        "m_LightProbeVolumeOverride": {
+          "fileID": 0
+        },
+        "m_ScaleInLightmap": 1,
+        "m_ReceiveGI": 1,
+        "m_PreserveUVs": 0,
+        "m_IgnoreNormalsForChartDetection": 0,
+        "m_ImportantGI": 0,
+        "m_StitchLightmapSeams": 0,
+        "m_SelectedEditorRenderState": 3,
+        "m_MinimumChartSize": 4,
+        "m_AutoUVMaxDistance": 0.5,
+        "m_AutoUVMaxAngle": 89,
+        "m_LightmapParameters": {
+          "fileID": 0
+        },
+        "m_GlobalIlluminationMeshLod": 0,
+        "m_SortingLayerID": 0,
+        "m_SortingLayer": 0,
+        "m_SortingOrder": 0,
+        "m_MaskInteraction": 0,
+        "m_AdditionalVertexStreams": {
+          "fileID": 0
+        }
+      }
+    },
+    {
+      "class": 111,
+      "fileId": 111733206282342372,
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/ButtonFloaty2_mesh/ButtonFloaty2Glow_mesh",
+      "data": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1099118695303065
+        },
+        "m_Enabled": 1,
+        "m_Animation": {
+          "fileID": 7400000,
+          "guid": "57256fb10223ed342a4a0dae1768b516",
+          "type": 2
+        },
+        "m_Animations": [
+          {
+            "fileID": 7400000,
+            "guid": "57256fb10223ed342a4a0dae1768b516",
+            "type": 2
+          }
+        ],
+        "m_WrapMode": 0,
+        "m_PlayAutomatically": 0,
+        "m_AnimatePhysics": 0,
+        "m_UpdateMode": 0,
+        "m_CullingType": 0
+      }
+    },
+    {
+      "class": 114,
+      "fileId": 114967328832014496,
+      "path": "MulliganButton/Button_FloatyButton/UberText",
+      "script": "Scripts/Blizzard.T5.UberText.Runtime/UberText.cs",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1709867586078768
+        },
+        "m_Enabled": 1,
+        "m_EditorHideFlags": 0,
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "44bf9868ee9fa88f6602bb1fbc1f3af0",
+          "type": 3
+        },
+        "m_Name": null,
+        "m_EditorClassIdentifier": null,
+        "m_Text": "Confirm",
+        "m_GameStringLookup": 0,
+        "m_UseEditorText": 0,
+        "m_Width": 0.81,
+        "m_Height": 0.47,
+        "m_LineSpacing": 1,
+        "m_Font": {
+          "fileID": 12800000,
+          "guid": "d2ff47d496f734641a53674a55752dc4",
+          "type": 3
+        },
+        "m_FontSize": 40,
+        "m_MinFontSize": 4,
+        "m_CharacterSize": 5,
+        "m_MinCharacterSize": 1,
+        "m_RichText": 1,
+        "m_TextColor": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0
+        },
+        "m_BoldSize": 1,
+        "m_WordWrap": 0,
+        "m_ForceWrapLargeWords": 0,
+        "m_IndentBulletPoints": 0,
+        "m_ResizeToFit": 1,
+        "m_ResizeToFitAndGrow": 0,
+        "m_ResizeToGrowStep": 0.05,
+        "m_Underwear": 0,
+        "m_UnderwearFlip": 0,
+        "m_UnderwearWidth": 0.2,
+        "m_UnderwearHeight": 0.2,
+        "m_Alignment": 1,
+        "m_Anchor": 1,
+        "m_RenderToTexture": 0,
+        "m_RenderOnObject": {
+          "fileID": 0
+        },
+        "m_Resolution": 256,
+        "m_Outline": 1,
+        "m_OutlineSize": 2,
+        "m_OutlineColor": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        },
+        "m_AntiAlias": 0,
+        "m_AntiAliasAmount": 0.5,
+        "m_AntiAliasEdge": 0.5,
+        "m_Shadow": 0,
+        "m_ShadowOffset": 1,
+        "m_ShadowDepthOffset": 0,
+        "m_ShadowColor": {
+          "r": 0.1,
+          "g": 0.1,
+          "b": 0.1,
+          "a": 0.333
+        },
+        "m_ShadowBlur": 1.5,
+        "m_ShadowRenderQueueOffset": -1,
+        "m_RenderQueue": 10,
+        "m_AmbientLightBlend": 0,
+        "m_AdditionalMaterials": [],
+        "m_GradientUpperColor": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_GradientLowerColor": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "m_Cache": 1,
+        "m_LocalizedSettings": {
+          "m_LocaleAdjustments": []
+        }
+      }
+    },
+    {
+      "class": 33,
+      "fileId": 33919942235722503,
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainerDisabled/ButtonFloaty2_mesh",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1589667821646929
+        },
+        "m_Mesh": {
+          "fileID": 4300000,
+          "guid": "3597ec1219452e64b92f8d41b4a430c9",
+          "type": 2
+        }
+      }
+    },
+    {
+      "class": 23,
+      "fileId": 23107629493147155,
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainerDisabled/ButtonFloaty2_mesh",
+      "data": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1589667821646929
+        },
+        "m_Enabled": 1,
+        "m_CastShadows": 0,
+        "m_ReceiveShadows": 0,
+        "m_DynamicOccludee": 1,
+        "m_StaticShadowCaster": 0,
+        "m_MotionVectors": 1,
+        "m_LightProbeUsage": 0,
+        "m_ReflectionProbeUsage": 1,
+        "m_RayTracingMode": 2,
+        "m_RayTraceProcedural": 0,
+        "m_RayTracingAccelStructBuildFlagsOverride": 0,
+        "m_RayTracingAccelStructBuildFlags": 1,
+        "m_SmallMeshCulling": 1,
+        "m_ForceMeshLod": -1,
+        "m_MeshLodSelectionBias": 0,
+        "m_RenderingLayerMask": 1,
+        "m_RendererPriority": 0,
+        "m_Materials": [
+          {
+            "fileID": 2100000,
+            "guid": "846051555ff416749860463af3d3b837",
+            "type": 2
+          }
+        ],
+        "m_StaticBatchInfo": {
+          "firstSubMesh": 0,
+          "subMeshCount": 0
+        },
+        "m_StaticBatchRoot": {
+          "fileID": 0
+        },
+        "m_ProbeAnchor": {
+          "fileID": 0
+        },
+        "m_LightProbeVolumeOverride": {
+          "fileID": 0
+        },
+        "m_ScaleInLightmap": 1,
+        "m_ReceiveGI": 1,
+        "m_PreserveUVs": 0,
+        "m_IgnoreNormalsForChartDetection": 0,
+        "m_ImportantGI": 0,
+        "m_StitchLightmapSeams": 0,
+        "m_SelectedEditorRenderState": 3,
+        "m_MinimumChartSize": 4,
+        "m_AutoUVMaxDistance": 0.5,
+        "m_AutoUVMaxAngle": 89,
+        "m_LightmapParameters": {
+          "fileID": 0
+        },
+        "m_GlobalIlluminationMeshLod": 0,
+        "m_SortingLayerID": 0,
+        "m_SortingLayer": 0,
+        "m_SortingOrder": 0,
+        "m_MaskInteraction": 0,
+        "m_AdditionalVertexStreams": {
+          "fileID": 0
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Safe prefab contains only original render meshes/hierarchy/material placeholders; original MonoBehaviours, Animation, colliders and particle components removed.",
+    "Source material properties/clips are data; root must assign verified compatibility shaders and safe channel evaluation.",
+    "Root position is an authored source pose; runtime widget/mulligan placement must use independently recovered logic.",
+    "No scene or existing asset/binding changed."
+  ]
+}

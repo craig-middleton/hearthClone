@@ -1,0 +1,102 @@
+TYPE CoinEffect
+ FIELD UnityEngine.GameObject coinSpawnObject
+ FIELD System.String coinSpawnAnim
+ FIELD UnityEngine.GameObject coin
+ FIELD System.String coinDropAnim
+ FIELD UnityEngine.GameObject coinGlow
+ FIELD System.String coinDropAnim2
+ FIELD System.String animToUse
+ FIELD System.String coinGlowDropAnim
+ FIELD System.String coinGlowDropAnim2
+ FIELD System.String GlowanimToUse
+ METHOD System.Void CoinEffect::DoAnim(System.Boolean)
+  LOCAL 0 UnityEngine.Animation
+  LOCAL 1 UnityEngine.Animation
+  IL_0000: ldarg.1
+  IL_0001: brfalse.s IL_001d
+  IL_0003: ldarg.0
+  IL_0004: ldarg.0
+  IL_0005: ldfld System.String CoinEffect::coinDropAnim2
+  IL_000a: stfld System.String CoinEffect::animToUse
+  IL_000f: ldarg.0
+  IL_0010: ldarg.0
+  IL_0011: ldfld System.String CoinEffect::coinGlowDropAnim2
+  IL_0016: stfld System.String CoinEffect::GlowanimToUse
+  IL_001b: br.s IL_0035
+  IL_001d: ldarg.0
+  IL_001e: ldarg.0
+  IL_001f: ldfld System.String CoinEffect::coinDropAnim
+  IL_0024: stfld System.String CoinEffect::animToUse
+  IL_0029: ldarg.0
+  IL_002a: ldarg.0
+  IL_002b: ldfld System.String CoinEffect::coinGlowDropAnim
+  IL_0030: stfld System.String CoinEffect::GlowanimToUse
+  IL_0035: ldarg.0
+  IL_0036: ldfld UnityEngine.GameObject CoinEffect::coinSpawnObject
+  IL_003b: ldc.i4.1
+  IL_003c: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_0041: ldarg.0
+  IL_0042: ldfld UnityEngine.GameObject CoinEffect::coin
+  IL_0047: ldc.i4.1
+  IL_0048: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_004d: ldarg.0
+  IL_004e: ldfld UnityEngine.GameObject CoinEffect::coinGlow
+  IL_0053: ldc.i4.1
+  IL_0054: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_0059: ldarg.0
+  IL_005a: ldfld UnityEngine.GameObject CoinEffect::coinSpawnObject
+  IL_005f: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.Animation>()
+  IL_0064: stloc.0
+  IL_0065: ldloc.0
+  IL_0066: ldarg.0
+  IL_0067: ldfld System.String CoinEffect::coinSpawnAnim
+  IL_006c: callvirt System.Void UnityEngine.Animation::Stop(System.String)
+  IL_0071: ldarg.0
+  IL_0072: ldfld UnityEngine.GameObject CoinEffect::coin
+  IL_0077: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.Animation>()
+  IL_007c: stloc.1
+  IL_007d: ldloc.1
+  IL_007e: ldarg.0
+  IL_007f: ldfld System.String CoinEffect::animToUse
+  IL_0084: callvirt System.Void UnityEngine.Animation::Stop(System.String)
+  IL_0089: ldarg.0
+  IL_008a: ldfld UnityEngine.GameObject CoinEffect::coinGlow
+  IL_008f: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.Animation>()
+  IL_0094: dup
+  IL_0095: ldarg.0
+  IL_0096: ldfld System.String CoinEffect::GlowanimToUse
+  IL_009b: callvirt System.Void UnityEngine.Animation::Stop(System.String)
+  IL_00a0: ldloc.0
+  IL_00a1: ldarg.0
+  IL_00a2: ldfld System.String CoinEffect::coinSpawnAnim
+  IL_00a7: callvirt System.Boolean UnityEngine.Animation::Play(System.String)
+  IL_00ac: pop
+  IL_00ad: ldloc.1
+  IL_00ae: ldarg.0
+  IL_00af: ldfld System.String CoinEffect::animToUse
+  IL_00b4: callvirt System.Boolean UnityEngine.Animation::Play(System.String)
+  IL_00b9: pop
+  IL_00ba: ldarg.0
+  IL_00bb: ldfld System.String CoinEffect::GlowanimToUse
+  IL_00c0: callvirt System.Boolean UnityEngine.Animation::Play(System.String)
+  IL_00c5: pop
+  IL_00c6: ret
+ METHOD System.Void CoinEffect::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: ldstr "CoinSpawn1_edit"
+  IL_0006: stfld System.String CoinEffect::coinSpawnAnim
+  IL_000b: ldarg.0
+  IL_000c: ldstr "MulliganCoinDropGo2Card"
+  IL_0011: stfld System.String CoinEffect::coinDropAnim
+  IL_0016: ldarg.0
+  IL_0017: ldstr "MulliganCoinDrop2_Edit"
+  IL_001c: stfld System.String CoinEffect::coinDropAnim2
+  IL_0021: ldarg.0
+  IL_0022: ldstr "MulliganCoinDrop1Glow_Edit"
+  IL_0027: stfld System.String CoinEffect::coinGlowDropAnim
+  IL_002c: ldarg.0
+  IL_002d: ldstr "MulliganCoinDrop2Glow_Edit"
+  IL_0032: stfld System.String CoinEffect::coinGlowDropAnim2
+  IL_0037: ldarg.0
+  IL_0038: call System.Void UnityEngine.MonoBehaviour::.ctor()
+  IL_003d: ret

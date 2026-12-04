@@ -1,93 +1,105 @@
 # HearthClone — rolling handoff
 
-3 December2026. Craig requested finish/commit/STOP now. STOP after this checkpoint
-and verified push; do not begin another source step. Use git log -1 for containing
-commit; previous verified/pushed baseline a2ac564. This SINGLE handoff is overwritten
-in SAME main commit. No future push success claimed in this document.
+4 December2026. Resumed interrupted3December work after credits warning; finishing
+Confirm/button/font checkpoint. Use git log -1 for containingcommit. Previous
+verified/pushed baseline b207869. This SINGLE handoff is overwritten in SAME main
+commit. Verify remote/LFS before reporting push; no futurepush claim in this file.
 
-## Completed in this Ultra session
+## Completed here
 
-- Source kept-card exit recovered safely from original managed metadata: .5s direct
-  move, .25s rotate/scale, outExpo, scaled clock, no arc/per-indexstagger. Original
-  client code was never executed/imported. NEW source docs/prep/focused hashed IL:
-  Docs/Recovery/Mulligan-kept-card-motion-source.md and Mulligan-transition-source/;
-  Tools/PrepareOriginalMulliganTransition.py reads originals as data.
-- Keep-all Confirm now animates through NativeCardDrawPresentation owned worldCanvas
-  snapshots instead of instantly destroying the row. MulliganComplete false gates
-  input/AI/clock/Coin/firstdraw until that .5s phase completes. CardInstance identity,
-  hand rebuild rebinds and original ordinary-draw ownership retained. Second-player
-  fan reserves futureCoin slot without granting it early. Actual UI endpoints are
-  retargeted; source hand anisotropic scale/pre-rotation are not blindly applied.
-- Confirm/selection reentry blocked; menu/newmatch cancels before presenter reset;
-  stale callbacks cannot restart old games. Replacements/missingpresenter retain
-  existing immediate behavior. No invented replacement animations.
-- Requested GameView warning fix: selected4K exceeded Unity's128MB renderer budget.
-  SetSafeGameViewResolution selects existing FullHD1920x1080, checks clampedfalse,
-  and repairs saved reference-fixture restore index. No warning suppression/scene
-  render setting change. Exact cause/numericproof: Docs/Recovery/Game-view-size-warning.md.
+- User reported weird/mispositioned Confirm. Source revealed old UI used alternate
+  MulliganManager/ConfirmButton widget atX1000; normalconstructed uses dynamically
+  loaded MulliganButton.prefab. Correct128vertexbutton mesh/nativebevel/textureST,
+  rootScale1.1471478 and runtimepose(-7.740872,2.87161303,-8.0540152), Euler90/90/90.
+- Existinghero/shade overlay hidesdirectworldbutton; NativeMulliganConfirmPresentation
+  projects fullsourcebody and glyphs into sameUI composition, sourcefaceculling and
+  depthordering bakedfornormalcamera. No fullboardplate/new art. Inputrectangle
+  projects originalROOTcollider1.9x.9x.28. Hovercopies onlysourceMouseOverBoneWORLD
+  position; exitrestorescachedlocalpos, no inventedtween. Canonicalactor safeclasses
+  onlyTransforms/MeshFilters/MeshRenderers; source scripts neverexecuted/imported.
+- Caption now exactoriginalBelwe_Outline TTF in dedicatedstaticTMPatlas with7glyphs;
+  oldnumeric-onlyfontfallback removed. Source40font/5charactersize/.81x.47box,
+  blackoutline2 conversion. Project28usedvertices/42indices, fullUV0.w+UV1; avoidTMP
+  sparebufferquad. BodyshaderDXBC provesLightingBlend0/defaultwhite+textureRGB.
+  Settledbody/text only; sourceBirthfade/motes/echo timing stillnotinstalled.
+-47baseline titlePNGs rebakedfromoriginalsharedBelwe/actorformatting, uniforminkfit
+  andcentering, replacing Y-onlystretch. Descenders/longnames nowfit withoutborder
+  clipping. All47installedSHA/borderchecksrecorded; existingPNGpaths/GUIDs/meshes/
+  UV/art/data/libraryrefs retained.2priorstudy overridesretainpriorassets. Canonical
+  Tools/InstallSourceCardTitles.cs; RefreshNativeCardNames uses samebaker. Owned
+  titlepreviewfolder deleted; no unrelatedfont/materialSaveAssets performed.
+- Kept-card phase sampled/inspected atactual1136x768:.08s pausedsample3snapshots,
+  clockoff. This is controlledphaseevidence, not recordedrealtimeanimation.
+- Coin research/provenance complete: physicalCoin starts BEFOREConfirm afterbase
+  deal/1.1swait/hooks, then2swait andbonusfourthcard; postconfirmBirth continuesrig.
+  No wrongpostconfirmCoinDrop installed. ExactCoin-cardSummon override stillunproven;
+  fullinitialdeal/Coin/board sequencing remains nextmajorstep.
 
-## Verification actually performed
+## Actual verification
 
-- Fresh production compilation clean.
-- Enhanced VerifyKeptMulliganTransition passed forced3/4starters: identities/counts,
-  no prematureCoin/draw/AI/clock, rejectedinput/doubleconfirm/selection, correct final
-  hand/decks/Coin, cancellation/restart/stalecallbacks. Native-face projected corners
-  at0/.5s, independent sourceoutExpo point at.125s, scaledTime pause passed too.
-- VerifyMatchFlowParity(openings) passed BOTH starters and real replacement path.
-- Updated VerifyOriginalDrawAndDecks passed firstdraw/refresh continuity/hiddeninput/
-  fourcornerhandoff, ordinarydraw EndTurn availability, bothdeckwidgets and restart.
-- GameView repair twice: FullHD target, clampedfalse; clear old Console then30live
-  repaints again produced0errors/0warnings. No log filtering. Stop afterward.
-- Final HearthstoneTable clean/notdirty,14roots; PlaySTOPPED, auto-tickOFF. No fixture
-  saved. No new transition screenshot/video before requested stop. No fullmatch,
-  build/audio listening/profile/exactvisualparity approval. Earlier glow GPU18/hand
-  tests and normal firsttwo-turn captures remain previous-checkpoint evidence.
+- Final productioncompilation clean. New narrowConfirminstaller completed/savedscene.
+- Fresh VerifyNativeMulliganConfirm passedBOTHstarters: canonical128body/28glyph
+  vertices inliveCanvas, sourcepose/scale, no unsafeactorcomponents, realvisiblecentre
+  raycast/click, exacthover/restore, confirm/menu/restartcleanup.
+- Fresh VerifyNativeCards passed nativevalues/curvedtitlebinding/concealment,
+  mulliganidentity/tint/raycasts, hover/dragghost andcollection/manualreveal checks.
+- Fresh enhancedVerifyKeptMulliganTransition passed both3/4starters, no premature
+  Coin/draw/AI/clock, input/reentry, identities/counts/cancel/stalecallback/restart;
+  sourceprojectedcorners at0/.5, outExpo.125point andscaledTimepause included.
+-47installed titlePNGhashes verified againstmanifest; allclearcaptureedges. Compared
+  sameaspect/injected3cardtitlefixture before/after (NOT normaldeal). NewConfirm
+  inspected innormal seeded4cardmulligan. Trackedpreviews underDocs/Previews.
+- Final HearthstoneTable clean14roots, PlaySTOPPED, auto-tickOFF, referenceGameView
+  restored tosafeFullHD. FinalConsole0errors/0warnings withoutfiltering. No savedtest
+  fixture. No fullmatch/build/audio/profile/wholevisualparityclaim.
 
-## Limits / precise next step after resume
+## Files / next effort boundary
 
-Current effort ULTRA explicitly confirmed. No switch request now because Craig asked
-stop. Resume source work here without restarting the wholeaudit. Recommend High at
-next routine review boundary and pause; Ultra before further complex reconstruction.
+Main integration/evidence: Docs/Recovery/Confirm-and-title-integration.md,
+Original-mulligan-confirm-source.md, Mulligan-confirm-assets-source.md and
+Mulligan-confirm-{source,shader-source}/. Card-title-fit-manifest.json and
+Card-titles-before/after.png. Normal screenshot Original-mulligan-confirm.png;
+Kept-card-exit-sample.png ispausedphase only. SourceCoin docs:
+Original-Coin-opening-sequence.md, Coin-opening-assets-source.md/.json,
+Coin-opening-source/. Prep/authoring/verification scripts underTools.
 
-This installs ONLY keep-all card phase. Original Coin sequence, source board split/
-lights/powerfade and1.5second board wait AFTER optionalCoin handling remain unported.
-The callback currently starts game after .5s phase; wholeopening timing is NOT source
-parity. Do not add a universal1.5s delay atConfirm (wrong for secondplayer). Details:
-Docs/Recovery/Mulligan-kept-card-integration.md. Initialdeal/replacement travel/clips/
-audio/full3D hand/hover remain. First resume capture/inspect newkeep-all movement at
-actual referenceaspect, then recover next distinctCoin/board/replacement stage.
+Current effort ULTRA last explicitlyconfirmed. This sourcebutton/title checkpoint
+is finished. Recommend HIGH for Craig's next visual review/routine layout work and
+PAUSE for switch/continue. Agent cannot inspect/change UI effort. RecommendULTRA
+again before majororiginalinitialdeal/Coin/shader/sequence reconstruction.
 
-Other visible gaps: compressed card names,15unresolvedprototypeidentities/duplicate
-portraits, native history/lighting. Reference and preceding review:
-Docs/Recovery/First-two-turn-visual-review.md; original screenshot
-/home/craig-middleton/Pictures/Screenshots/Screenshot From 2026-11-13 13-25-59.png.
-Focus firstTWO PLAYERturns includingAI. Screenshot10mana/Warlock/fullboard is visual
-reference, not openingrules or mandate tochange class. Original laptop assets ONLY;
-no generated replacements/tweens/boardplates. Preserve approved mana/board/source
-portraits/framingFOV34.870445/rowanchors and original green shader.
+User focus remains firstTWO PLAYERturns inclopponent turns using ONLY laptoporiginal
+assets/transforms/curves/fonts/audio. Screenshotreference:
+/home/craig-middleton/Pictures/Screenshots/Screenshot From 2026-11-13 13-25-59.png
+Late10mana/Warlock/fullboard isappearance, not openingrules/classchange. Preserve
+approvedboard/mana/sourceportraits, FOV34.870445/heightmatch/rows andsourcegreen shader.
+Unfinished: fullintro/deal/Coin/replacement/board split/lights/powerfade/sounds,
+sourcehandgeometry, history/lighting and15prototypeidentity/artbindings. GlyphTMP/
+outline/projection/depthcomposition are compatibility, not exactUberText shader.
+No arbitrarysourcewidening or fakeCoinplane. Keep-all .5phase remainsinstalled;
+wholeopeningclockstilldiffers fromoriginalCoin-dependentboardwait. Sourcebutton
+Birthglow/motes/intro omitted honestly; ordinarysettledcontrol isrestored.
 
-## Workspace and safe continuation
+## Workspace / safe continuation
 
 Project /home/craig-middleton/Documents/Codex/2026-11-12/if-x20/outputs/HearthClone
 Chat /home/craig-middleton/Documents/Codex/2026-11-28/continue-hearthclone-in-home-craig-middleton
-Main GitHub https://github.com/craig-middleton/hearthClone.git, GitLFS. Unity6000.6.9f1
-open; Hub only if needed. Never SampleAnimation mixed original clips (nativecrash).
-Only own safe channel evaluation; never execute original clientmanaged logic.
-Source recovery external if-x20/recovery, Desktop exports and Steam install; exact
-paths/hashes in source docs. GitHub alone has no Editor/external laptop source access.
-Tools/editor_api.py privately reads ignored credentials; never print tokens. Commands
-serialize: finish longscripts before anotherAPIcommand/capture; extended scripts also
-need extendedHTTPtimeout. Play+auto-tick for tests; stop+auto-tickoff; never savefixtures.
-Keep GameView at FullHD; temporary1136x768 reference fitsmemorybudget and must restore
-FullHD, not old4K index6. Repair tool can be rerun in any clone's Editor.
+GitHub https://github.com/craig-middleton/hearthClone.git — main,GitLFS. Unity6000.6.9f1
+open; Hubonly ifneeded. Never SampleAnimation mixedoriginalclips (nativecrash),
+never execute/importclientmanagedlogic. Source recovery/Steam/Desktop paths and
+hashes inDocs; GitHub alone doesnot provideexternalLaptop source/Editor access.
+Tools/editor_api.py readsignoredcredentialsprivately; neverprinttokens. Freshnetwork
+permission granted4December. SerializeAPIcommands, finishlongscriptsbeforecapture;
+longscriptsneedlongHTTPtimeout too. VerifyPlaystate beforefixture; neverrunUIShowMenu
+inEdit. Restorefixture/GameView, StopPlay, auto-tickOFF; never savefixtures.
+Keep safeFullHD;1136x768reference fitsreported128MBbudget. Don'trestore4Kindex6.
 
-## Preserved unrelated/unowned edits — EXCLUDE
+## Preserve unrelated/unowned files — EXCLUDE
 
-Leave untouched/uncommitted:
 - Assets/_Project/RecoveredDecks/Deck_50_mesh.mat
 - Assets/_Project/RecoveredDecks/Deck_75_mesh.mat
 - Assets/_Recovery.meta
 - Docs/Previews/Native-hero-powers-first.png
 
-Intended source/code/tests/tools/docs belong in this checkpoint. No follow-up commit
-solely for embedding its hash; verify origin/main hash/LFS before reporting push.
+All intendedbutton/title/sourceevidence/docs belong incheckpoint. No secondcommit
+solely to addcontaininghash; verify origin/main andLFS afterpush.

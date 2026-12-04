@@ -1,0 +1,140 @@
+TYPE MulliganManager/<DealStartingCards>d__193
+ FIELD System.Int32 <>1__state
+ FIELD System.Object <>2__current
+ FIELD MulliganManager <>4__this
+ FIELD System.Single <spaceForEachCard>5__2
+ FIELD System.Single <spacingToUse>5__3
+ FIELD System.Single <leftSideOfZone>5__4
+ FIELD System.Single <rightSideOfZone>5__5
+ FIELD System.Single <timingBonus>5__6
+ FIELD System.Int32 <numCardsToDealExcludingBonusCard>5__7
+ FIELD System.Single <cardHeightOffset>5__8
+ FIELD System.Single <cardZpos>5__9
+ FIELD System.Single <xOffset>5__10
+ FIELD System.Int32 <i>5__11
+ FIELD UnityEngine.GameObject <topCard>5__12
+ METHOD System.Boolean MulliganManager/<DealStartingCards>d__193::MoveNext()
+  LOCAL 0 System.Int32
+  LOCAL 1 MulliganManager
+  LOCAL 2 Player
+  LOCAL 3 System.Single
+  LOCAL 4 System.Single
+  LOCAL 5 Banner
+  LOCAL 6 System.Collections.Generic.List`1/Enumerator<Card>
+  LOCAL 7 UnityEngine.Bounds
+  LOCAL 8 UnityEngine.Vector3[]
+  LOCAL 9 System.Collections.Hashtable
+  LOCAL 10 System.Collections.Hashtable
+  LOCAL 11 System.Int32
+  LOCAL 12 UnityEngine.Transform
+  LOCAL 13 UnityEngine.Vector3[]
+  LOCAL 14 System.Collections.Hashtable
+  LOCAL 15 System.Collections.Hashtable
+  LOCAL 16 System.Int32
+  LOCAL 17 System.Collections.Hashtable
+  LOCAL 18 System.Int32
+  LOCAL 19 Option
+  // unrelated instructions omitted; original offsets retained
+  IL_0dd0: ldloc.1
+  IL_0dd1: ldfld NormalButton MulliganManager::mulliganButton
+  IL_0dd6: ldnull
+  IL_0dd7: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0ddc: brfalse.s IL_0deb
+  IL_0dde: call GameState GameState::Get()
+  IL_0de3: ldc.i4.5
+  IL_0de4: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_0de9: brfalse.s IL_0db8
+  IL_0deb: call GameState GameState::Get()
+  IL_0df0: ldc.i4.5
+  IL_0df1: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_0df6: brfalse IL_1041
+  IL_0dfb: ldloc.1
+  IL_0dfc: ldfld NormalButton MulliganManager::mulliganButton
+  IL_0e01: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0e06: ldloc.1
+  IL_0e07: ldfld UnityEngine.GameObject MulliganManager::startingHandZone
+  IL_0e0c: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0e11: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0e16: ldfld System.Single UnityEngine.Vector3::x
+  IL_0e1b: ldloc.1
+  IL_0e1c: ldfld ZoneHand MulliganManager::friendlySideHandZone
+  IL_0e21: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0e26: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0e2b: ldfld System.Single UnityEngine.Vector3::y
+  IL_0e30: ldloc.1
+  IL_0e31: ldfld Actor MulliganManager::myHeroCardActor
+  IL_0e36: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0e3b: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0e40: ldfld System.Single UnityEngine.Vector3::z
+  IL_0e45: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0e4a: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_0e4f: ldloc.1
+  IL_0e50: ldfld NormalButton MulliganManager::mulliganButton
+  IL_0e55: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0e5a: ldc.r4 90
+  IL_0e5f: ldc.r4 90
+  IL_0e64: ldc.r4 90
+  IL_0e69: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0e6e: callvirt System.Void UnityEngine.Transform::set_localEulerAngles(UnityEngine.Vector3)
+  IL_0e73: ldloc.1
+  IL_0e74: ldfld NormalButton MulliganManager::mulliganButton
+  IL_0e79: ldc.i4.2
+  IL_0e7a: ldloc.1
+  IL_0e7b: ldftn System.Void MulliganManager::OnMulliganButtonReleased(UIEvent)
+  IL_0e81: newobj System.Void UIEvent/Handler::.ctor(System.Object,System.IntPtr)
+  IL_0e86: callvirt System.Boolean PegUIElement::AddEventListener(UIEventType,UIEvent/Handler)
+  IL_0e8b: pop
+  IL_0e8c: ldloc.1
+  IL_0e8d: ldfld MulliganButton MulliganManager::mulliganButtonWidget
+  IL_0e92: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0e97: ldloc.1
+  IL_0e98: ldfld UnityEngine.GameObject MulliganManager::startingHandZone
+  IL_0e9d: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0ea2: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0ea7: ldfld System.Single UnityEngine.Vector3::x
+  IL_0eac: ldloc.1
+  IL_0ead: ldfld ZoneHand MulliganManager::friendlySideHandZone
+  IL_0eb2: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0eb7: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0ebc: ldfld System.Single UnityEngine.Vector3::y
+  IL_0ec1: ldloc.1
+  IL_0ec2: ldfld Actor MulliganManager::myHeroCardActor
+  IL_0ec7: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0ecc: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0ed1: ldfld System.Single UnityEngine.Vector3::z
+  IL_0ed6: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0edb: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_0ee0: ldloc.1
+  IL_0ee1: ldfld MulliganButton MulliganManager::mulliganButtonWidget
+  IL_0ee6: ldc.i4.2
+  IL_0ee7: ldloc.1
+  IL_0ee8: ldftn System.Void MulliganManager::OnMulliganButtonReleased(UIEvent)
+  IL_0eee: newobj System.Void UIEvent/Handler::.ctor(System.Object,System.IntPtr)
+  IL_0ef3: callvirt System.Boolean MulliganButton::AddEventListener(UIEventType,UIEvent/Handler)
+  // unrelated instructions omitted; original offsets retained
+  IL_0f6b: pop
+  IL_0f6c: ldloc.1
+  IL_0f6d: ldloc.1
+  IL_0f6e: ldloc.1
+  IL_0f6f: ldfld NormalButton MulliganManager::mulliganButton
+  IL_0f74: call System.Collections.IEnumerator MulliganManager::WaitAFrameBeforeSendingEventToMulliganButton(NormalButton)
+  IL_0f79: stfld System.Collections.IEnumerator MulliganManager::m_WaitAFrameBeforeSendingEventToMulliganButton
+  IL_0f7e: ldloc.1
+  IL_0f7f: ldloc.1
+  IL_0f80: ldfld System.Collections.IEnumerator MulliganManager::m_WaitAFrameBeforeSendingEventToMulliganButton
+  IL_0f85: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_0f8a: pop
+  IL_0f8b: call GameMgr GameMgr::Get()
+  IL_0f90: callvirt System.Boolean GameMgr::IsSpectator()
+  IL_0f95: brtrue IL_1041
+  // unrelated instructions omitted; original offsets retained
+  IL_118c: call GameState GameState::Get()
+  IL_1191: ldc.i4.5
+  IL_1192: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_1197: brfalse.s IL_11aa
+  IL_1199: ldloc.1
+  IL_119a: ldfld NormalButton MulliganManager::mulliganButton
+  IL_119f: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.Collider>()
+  IL_11a4: ldc.i4.1
+  IL_11a5: callvirt System.Void UnityEngine.Collider::set_enabled(System.Boolean)
+  // unrelated instructions omitted; original offsets retained

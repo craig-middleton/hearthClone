@@ -73,6 +73,18 @@ public static class PrototypeCardTypographyBaker
             float pad = (outlineRadius + 1) * SourceWidth / width;
             text.margin = new Vector4(pad, pad, pad, pad);
             text.ForceMeshUpdate();
+            // TMP and original UberText use different font/line-box units. Fit
+            // the actual ink uniformly inside the source rectangle, including
+            // raster-outline padding; never stretch a glyph on only one axis.
+            // Centering by the ink also keeps descenders out of the capture edge.
+            var inkBounds=text.textBounds;
+            if(inkBounds.size.x>0 && inkBounds.size.y>0)
+            {
+                float fit=Mathf.Min(1,(SourceWidth-2*pad)/inkBounds.size.x,
+                    (sourceHeight-2*pad)/inkBounds.size.y);
+                text.transform.localScale=Vector3.one*fit;
+                text.transform.localPosition=-inkBounds.center*fit;
+            }
             foreach (var child in stage.GetComponentsInChildren<Transform>(true)) child.gameObject.layer = Layer;
 
             var cameraObject = new GameObject("Isolated prototype name camera", typeof(Camera))
