@@ -1,5 +1,7 @@
 # HearthClone — rolling handoff
 
+Unity subsequently normalized the new Confirm-surface MonoImporter metadata; this follow-up saves those default importer settings with the same runtime checkpoint. Verified/pushed implementation baseline22ba3ce. No code/art/scene change or new test claim in this metadata follow-up.
+
 10 December 2026, Ultra source mulligan corrections after Craig's supplied Paladin
 mulligan reference. Use git log -1 for this containing checkpoint; older verified/
 pushed baseline7256b10 (High review), c899788 (orphan Confirm canvas hotfix).
