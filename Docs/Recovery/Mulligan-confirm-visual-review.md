@@ -1,5 +1,7 @@
 # Mulligan and Confirm visual review
 
+Later 10 December Ultra corrections supersede the settled-only/no-glow adapter: see [reference comparison](Mulligan-reference-comparison.md). Earlier results below describe their own checkpoint.
+
 10 December 2026. Craig confirmed High for this review, then reported a blue overlay
 on the button. This checkpoint changes verification and documentation only; no
 runtime code, scene, original asset or material was changed.

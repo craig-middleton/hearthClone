@@ -17,7 +17,7 @@ namespace HearthstoneClone.UI
         public Vector2 sourceZoneSize = new Vector2(10, 5);
         public float sourceHandHeight = 2.87161303f;
         public float sourceCardScale = 1.1f;
-        public Vector2 compositionOffset = new Vector2(0,75);
+        public Vector2 compositionOffset = Vector2.zero;
         public float sourceBadgeWidth = 2.1f;
         public float sourceCrossWidth = 1.8f;
 
@@ -26,10 +26,11 @@ namespace HearthstoneClone.UI
 
         public Vector3 SourceCardPosition(int index, int count)
         {
-            // Adapt the source spacing to the actual visible hand. This local
-            // player receives three cards and no Coin: do not reserve a phantom slot.
-            float spacing = sourceZoneSize.x / (count + 1);
-            return new Vector3(sourceZoneCenter.x - sourceZoneSize.x * .5f + spacing * (1f + index),
+            // DealStartingCards' settled desktop row divides the zone into equal
+            // cells. First-player cards reflow here after their narrower deal;
+            // the second-player row already uses these cells. Coin is excluded.
+            float spacing = sourceZoneSize.x / Mathf.Max(1, count);
+            return new Vector3(sourceZoneCenter.x - sourceZoneSize.x * .5f + spacing * (.5f + index),
                 sourceHandHeight, sourceZoneCenter.z - .3f);
         }
 
@@ -97,6 +98,7 @@ namespace HearthstoneClone.UI
 
         void SizePart(GameObject item, Vector2 position, float width, string key)
         {
+            if (item == null) return;
             var rect = (RectTransform)item.transform;
             rect.anchoredPosition = position;
             rect.sizeDelta = new Vector2(width, width / library.Get(key).aspect);
@@ -106,7 +108,8 @@ namespace HearthstoneClone.UI
         {
             var marker = view.gameObject.AddComponent<NativeMulliganCard>();
             var badgePosition = new Vector2(0, -cardSize.y * .5f - 20);
-            marker.keep = Part("Keep", view.transform, "keep", badgePosition, 180).gameObject;
+            // Ordinary mulligan only creates a badge when replacing a card.
+            // The historical green Keep prefab is not used by this source path.
             marker.replace = Part("Replace", view.transform, "replace", badgePosition, 180).gameObject;
             var label = new GameObject("Replace text", typeof(RectTransform), typeof(TextMeshProUGUI));
             label.transform.SetParent(marker.replace.transform, false);

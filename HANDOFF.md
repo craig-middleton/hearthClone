@@ -1,90 +1,124 @@
 # HearthClone — rolling handoff
 
-10 December 2026: High mulligan/Confirm visual review completed. This checkpoint
-changes a verification tool, documentation and one screenshot ONLY. No runtime
-code, scene, original art or material changed. Use git log -1 for this commit;
-previous verified/pushed checkpoint c899788 (orphaned Confirm canvas hotfix).
+10 December 2026, Ultra source mulligan corrections after Craig's supplied Paladin
+mulligan reference. Use git log -1 for this containing checkpoint; older verified/
+pushed baseline7256b10 (High review), c899788 (orphan Confirm canvas hotfix).
+This pass changes runtime presentation, narrow authoring/verification, scene/assets,
+source evidence and before/after captures. It does NOT make the screen identical.
 
-## User instruction and effort boundary
+## Effort / user boundary
 
-Craig confirmed HIGH for the mulligan screen/Confirm check, reported a blue overlay,
-and reiterated that the target is the real game's exact appearance using original
-laptop assets. Asked “high or ultra?”; recommended ULTRA for next original material/
-effect reconstruction. PAUSE for Craig to switch and say continue. Do not claim that
-layer checks prove visual parity. Agent cannot inspect/change the setting.
+Craig said continue after recommendation to switch to Ultra, then supplied
+/home/craig-middleton/Downloads/hs-paladin-mulligan-2.jpg asking what was missing.
+Compared at its620×350aspect using actual1240×700normal3card opening. No golden
+Paladin deck/class switch implied; existing Mage/Warrior rules retained.
+Recommend HIGH for next visual review and PAUSE for Craig to switch/continue.
+Agent cannot inspect/change actual effort. Return to ULTRA for later complex
+banner/particles/full original opening reconstruction.
 
-## Findings and verification
+## Implemented / demonstrated source corrections
 
-- Fresh normal seeded four-card opening at actual 1136×768 inspected. Root input
-  Image RGBA(0,0,0,0), no sprite; body/caption Graphic and renderer tints white.
-  Exactly three UI Graphics: invisible input, source128-vertex body,28-vertex text.
-  All four original world Renderers are off (including glow/echo/disabled body).
-- Temporarily disabling body removes ALL blue, leaving caption. Restored in Play;
-  no saved change. Blue comes from original Button_Floaty2 texture; no separate
-  blue overlay found. This DOES NOT prove correct colour-space/shading/composition.
-- Existing VerifyNativeMulliganConfirm passed before changes. Expanded verifier
-  passed both starters at actual1136×768: original pose/scale/mesh/font, transparent
-  background/source paint/no extra Graphics or world renderers, real centre
-  card+Confirm raycasts, original hover/restore, keep-all and one-card replacement,
-  X/replace/keep/glow isolation, rejected instance removed, menu/deck/restart cleanup.
-  Global exact-name baking-canvas guard now checks the independent editor transient
-  previously missed. No orphan found. Tool compiled through Pipeline; no production
-  code recompile required. No full match/build/audio listening/performance check.
-- Tracked Docs/Previews/Mulligan-confirm-review.png is actual1136×768 normal opening,
-  not a screenshot resize from16:9. Chat outputs/Mulligan-body-isolation.png is local
-  untracked evidence. First wider-aspect capture is not the tracked reference.
-- Final Editor saved HearthstoneTable clean,14roots; Play STOPPED, auto-tick OFF,
-  temporary aspect removed, previous GameView restored. Console0errors/0warnings,
-  no clearing/filtering. Session began in clean Edit; no user's match was displaced.
+- Settled card X uses midpoint cells W/count for both3/4cards. Old W/(count+1) was
+  initial-deal spacing, not first-player settled endpoint. No invented reflow added.
+- No ordinary green KEEP graphics; replacement X/label and green selectable outline
+  retain correct toggle/instance behavior. Legacy keep field retained/nullsafe.
+- Removed historical75UIunit card lift: both default and scene compositionOffset0.
+  Source desktop cardHeightOffset0, Y=friendlyhandY,Z=startingzoneZ−.3. Independent
+  real rectscreen centres now match camera.WorldToScreenPoint(sourceworldcentres).
+- Restored original persistent4vertexmainGlow for Confirm. Prior settled-body-only
+  assumption was wrong: State2 recursively enables renderers; only Echo is animated
+  away. Corrected docs also State4 hides both containers. BaseLoader required for
+  original FSM hex arrays; previous safe_load corrupted some hex-as-number evidence.
+- NativeMulliganConfirmSurface renders128vertexbody+4vertexGlow with original
+  camera perspective/depth into a tiny cropped ARGBHalf target, then premult UI
+  composite. Original meshes/UV/ST(.95,.95,.025,.025)/tint/pose/hover preserved;
+  world renderers remain disabled to prevent duplicates. Original-font TMP caption
+  unchanged. Owns/reuses/releases target and command buffer on resize/disable/destroy.
+  Not a full-board bitmap or per-card camera. Birth/Echo/particles not installed.
+- Blue ambient MULTIPLIER replaces old .4black shade on existing underlay before
+  cards/header/Confirm. Source ambient(.1607843,.1921569,.282353) converted to current
+  Linear colourspace. This is DISCLOSED compatibility: existing board/hero adapters
+  ignore ambient/directional lighting. It is not the originalDiffuse/Split/Mask
+  shader family, exact normal-dependent lighting or3secondRaiseTheLights sequence.
+  Source ambient/directional0 evidenced, not an original scrimopacity. Avoid doubling
+  oldshade. Normal board presentation/sourcepaint/mana socket/camera remain unchanged.
 
-## Next work, after Ultra switch
+## Actual verification
 
-Read Docs/Recovery/Mulligan-confirm-visual-review.md. Control remains pale/flat and
-covers hero in current composition; source pose is proven, visual approval is not.
-Inspect full source material/UV/render state and enabled/birth setup, measure
-colour-space/projection differences, fix demonstrated mismatches using original
-assets/dependencies. Do not arbitrarily recolour/reposition or invent effects.
-Canonical source: Original-mulligan-confirm-source.md, Mulligan-confirm-assets-source.md,
-Mulligan-confirm-shader-source/, Art/NativeMulliganConfirm/SourceConfiguration.json.
-Runtime NativeMulliganConfirmPresentation projects body and glyphs into overlay;
-NativeDamageSplatGraphic is shared with damage text. Tools/InstallNativeMulliganConfirm
-uses try/finally around glyph stage (c899788); CleanupMulliganConfirmPreview narrowly
-repairs older orphan. Do not execute original behaviour or SampleAnimation mixed clips.
+- Final production compile clean; narrow installers saved14rootHearthstoneTable.
+- VerifyNativeMulligan final: independent3/4sourceX endpoints and real projected
+  centres, no initialbadges, replace/deselect/glow isolation, identity and dismissal.
+- VerifyNativeMulliganConfirm final: both starters, sourcepose/mesh/font/hover,
+  actualcentrecard/Confirm raycasts, keep-all/replacement, resource cleanup,
+  menu/deck/restart and global orphaned bakingcanvas guard. No orphan found.
+- VerifyKeptMulliganTransition final both starters after zerooffset change:
+  projectedcorners/outExpo/scaledtime; identities/counts, deferredCoin/draw/AI/clock,
+  input/reentry/cancel/stalecallback/restart allpass. Replacement motion still absent.
+- VerifyOriginalConfirmRendering6 independent original additive GPU cases pass,
+  including zeroalphaEcho/sourceColorupload. First expectedrawRGB failed; oracle
+  now independently applies Color-property Linear conversion, production unchanged.
+- VerifyOriginalConfirmProjection fullcamera GPU readback cropped independently
+  matches production at1240×700,1136×768,1920×1080: meanerror≤.000002,max≤.000977,
+  zero pixels witherror>.02. Outsidebody additive, coverage, UIbounds, disable release/
+  deferredDestroy/re-enable pass. Last geometry-only rowlift did not change surface.
+- VerifyMulliganAmbientAdapter final pass: sourceendpoint/Linearconversion,
+  independent multiplicativeRGB/retainedalpha, clipinside/outside, no input capture.
+- Final before/after ACTUAL1240×700, same seed/firststarter/3cards, no modelinjection.
+  Docs/Previews/Mulligan-reference-{before,after}.png. SuppliedJPEG external toGit.
+- Final stopped in clean Edit,14roots, auto-tickOFF, temporary viewport entries
+  removed, safeFullHD restored. Console0errors/0warnings without clearing/filtering.
+  No standalonebuild/fullmatch/audio listening/performance/userapproval claim.
 
-## Prior installed checkpoint and limits
+## Next work and files
 
-0e6278b restored ordinary MulliganButton source128-vertex geometry, original font,
-source pose/scale/hover/collider;47baseline titlePNGs now fit uniformly without
-clipping, no art/data/mesh substitutions. See Confirm-and-title-integration.md and
-Card-title-fit-manifest.json. TMP/UI projection are compatibility, not exact original
-shader/rasterization. Birth fade/echo/particles remain absent.
-b207869 restored source keep-all exit (.5s position/.25s rotation-scale,outExpo,
-scaled time), no early Coin/draw/AI/clock/input; cancellation/identity tests recorded.
-GameView4K flood was fixed by safeFullHD; don't restore4Kindex6 or suppress warnings.
-Original green-highlight source shader math/geometry installed37315f7; preserve it.
+Read Docs/Recovery/Mulligan-reference-comparison.md, Mulligan-settled-state-source.md,
+Mulligan-lighting-source.md + sourceIL directory. Normalbluebody colours matched
+4738pixels mean8biterror.28 before pass; no arbitrary bodyrecolour justified.
+New sourceglow/lighting brings closer, not visualcompletion. Reference still differs:
+header lower/smaller without scrolling bluehalo/motes; card/control proportions;
+Confirm birth/particles; golden variants/animatedportraits; full intro/deal/replacement/
+Coin/boardlights/sounds. Golden reference doesnot imply every normalcard gets gold.
+Source ChoiceBanner bone and cameraFOV34.870445/cardscale1.1 are correct; FOV25 is
+Mercenaries zoom, not proven ordinarymulligan. Don't guess a genericzoom tofitimage.
+Next Ultra stage should restore sourcebanner glow/motes and Confirmbirth/particles,
+then sourceviewport/composition investigation and fullinitialdeal/Coin ordering.
 
-Full initial deal/Coin/board sequence NOT installed. Physical Coin starts BEFORE
-Confirm; do not append a guessed postconfirm drop. Postconfirm Birth continues rig.
-Exact Coin-card Summon binding still unproven. See Original-Coin-opening-sequence.md,
-Coin-opening-assets-source.md/.json and Coin-opening-source/. Broader lighting,
-history, sourcehand geometry and15prototype card identities remain unresolved.
-User scope: first TWO PLAYER turns incl opponent turns, original laptop assets only.
-Late10mana supplied screenshot is appearance/layout/glow reference, not opening state.
-Preserve board, mana recess, source portraits, FOV34.870445/heightmatch/rows.
+Runtime NativeMulliganPresentation/Card, NativeMulliganConfirmPresentation/Surface.
+New OriginalConfirmSurface/Composite shaders underArt/NativeMulliganConfirm;
+MulliganAmbientAdapter underArt/NativeMulligan. NativeDamageSplatGraphic remains
+shared unchanged. Canonical authoring: Tools/InstallNativeMulliganConfirm THEN
+Tools/InstallMulliganAmbientAdapter (also resets rowlift). Do NOT rerun old broad
+InstallNativeMulligan over this scene: it authors superseded Confirm/greyshade/layout.
+Tools/VerifyOriginalConfirmRendering/Projection, VerifyMulliganAmbientAdapter and
+existing mulligan/kept verifiers record scopes above.
 
-## Workspace and commit discipline
+## Prior checkpoints / remaining global scope
+
+0e6278b ordinarysourcebutton/font +47uniformfit titles, originalPNGpaths/GUIDs retained;
+see Confirm-and-title-integration.md/Card-title-fit-manifest.json. b207869 source
+keep-all exit(.5position/.25rotscale,outExpo,scaledtime), no earlyclock/modelgrant.
+Originalgreenhighlight shader/geometry37315f7 preserved. Sourceportraits/staticframing
+c43405b and attack/splatsba0f8cf remain previous tested checkpoints, not freshly
+broadregressed here.15prototypeidentities still unmapped; no guessed portrait fixes.
+First TWO PLAYERturns incl opponent remain user scope, only original laptopassets.
+PhysicalCoin starts BEFOREConfirm; postconfirmBirth continues rig. ExactCoin-card
+Summon binding unproven; no guessedpostconfirmDrop. See Original-Coin-opening-sequence,
+Coin-opening-assets-source and Coin-opening-source/. Fullboard/choreography absent.
+
+## Workspace / safety / commit rules
 
 Project /home/craig-middleton/Documents/Codex/2026-11-12/if-x20/outputs/HearthClone
 Chat /home/craig-middleton/Documents/Codex/2026-11-28/continue-hearthclone-in-home-craig-middleton
-Unity6000.6.9f1; original sources are external laptop install/Desktop/recovery, not
-all available from GitHub. Tools/editor_api.py reads ignored credentials privately;
-never print tokens. Session network granted for loopback10December. Serialize Unity
-commands, await running scripts; don't edit Assets during runtime tests. Hub only
-if Editor needs opening. Never save test fixtures or execute original client logic.
-Main commits authorized; stage intended files only; overwrite THIS handoff in same
-commit. Verify push before claiming success. No follow-up just to embed own hash.
+Unity6000.6.9f1. OriginalexternalSteam/Desktop/recovery sources are not all inGitHub.
+Tools/editor_api.py reads ignoredcredentials privately; never print tokens. Loopback
+network granted10December. Serialize UnityAPIcalls and await runtime scripts;
+never editAssets during tests. Neverexecuteoriginalclient/Animation.SampleAnimation
+mixedclips(nativecrash). Hubonly ifEditorneedsopening. Never savefixtures. FullHD
+fits128MB budget; don'trestore4Kindex6 or suppressGameViewwarnings.
+Main commits authorized. Stage intendedfiles only; overwrite THIS single HANDOFF in
+samecommit. Verifypush beforeclaim. No secondcommit justtoembed containinghash.
 
-## Unrelated/unowned files — preserve and exclude
+## Preserve/exclude unrelated files
 
 - Assets/_Project/RecoveredDecks/Deck_50_mesh.mat
 - Assets/_Project/RecoveredDecks/Deck_75_mesh.mat

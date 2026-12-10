@@ -40,9 +40,9 @@ public static class VerifyNativeMulliganConfirm
     CheckLayers(n);
     Check(Vector3.Distance(n.actor.position,new Vector3(-7.740872f,2.87161303f,-8.0540152f))<.0001f,"Wrong source runtime position");
     Check(Quaternion.Angle(n.actor.rotation,Quaternion.Euler(90,90,90))<.001f&&Mathf.Abs(n.actor.localScale.x-1.1471478f)<.00001f,"Source orientation/scale lost");
-    Check(n.paint.sourcePoints.Length==128&&n.paint.sourceTriangles.Length>0&&!n.body.enabled,"Original depth mesh not projected into overlay");
+    Check(n.paint.bodyMesh.vertexCount==128&&n.paint.glowMesh.vertexCount==4&&!n.body.enabled&&n.glow.name=="ButtonFloaty2Glow_mesh","Original body/glow meshes missing from depth surface");
     Check(n.caption.sourcePoints.Length==28&&n.caption.sourceGlyphUV0.Length==28&&n.caption.sourceGlyphUV0.Any(v=>v.w!=0),"Source Confirm caption has missing glyph data");
-    Check(n.paint.canvasRenderer.GetMesh().vertexCount==128&&n.caption.canvasRenderer.GetMesh().vertexCount==28,"Overlay did not render source body/glyphs");
+    Check(n.paint.Target!=null&&n.paint.Target.IsCreated()&&n.paint.canvasRenderer.GetMesh().vertexCount==4&&n.caption.canvasRenderer.GetMesh().vertexCount==28,"Overlay did not render owned body/glow surface and source glyphs");
     Check(!n.paint.raycastTarget&&!n.caption.raycastTarget,"Source visuals intercept input");
     Check(n.actor.GetComponentsInChildren<Component>(true).All(c=>c is Transform||c is MeshFilter||c is MeshRenderer),"Unsafe source behavior in actor");
     var pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,position=n.boardCamera.WorldToScreenPoint(n.body.bounds.center)};
@@ -54,8 +54,10 @@ public static class VerifyNativeMulliganConfirm
     CheckLayers(n);
     ExecuteEvents.Execute(n.gameObject,pointer,ExecuteEvents.pointerExitHandler);await Frame();
     Check(Vector3.Distance(n.buttonBody.localPosition,resting)<.0001f,"Hover exit did not restore original pose");
+    var owned=n.paint.Target;
     ExecuteEvents.Execute(e.confirmMulliganButton.gameObject,pointer,ExecuteEvents.pointerClickHandler);await Frame();
     Check(!e.confirmMulliganButton.gameObject.activeSelf&&!n.actor.gameObject.activeSelf,"Confirm left source button visible");
+    Check(n.paint.Target==null&&(owned==null||!owned.IsCreated()),"Confirm retained its owned surface target");
     NoPreviewCanvas();
     e.frontEnd.ShowMenu();await Frame();Check(!n.actor.gameObject.activeInHierarchy,"Menu left original button visible");NoPreviewCanvas();
 
@@ -68,8 +70,8 @@ public static class VerifyNativeMulliganConfirm
     hits.Clear();EventSystem.current.RaycastAll(cardPointer,hits);
     Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<Button>()==selected.button,"Opening card centre is not selectable");
     ExecuteEvents.Execute(selected.button.gameObject,cardPointer,ExecuteEvents.pointerClickHandler);await Frame();
-    Check(marker.cross.activeSelf&&marker.replace.activeSelf&&!marker.keep.activeSelf&&!marker.readyOutline.enabled,"Replacement marks/glow incorrect");
-    Check(cards.Skip(1).All(v=>v.GetComponent<NativeMulliganCard>().keep.activeSelf),"Replacement changed another card's keep state");
+    Check(marker.cross.activeSelf&&marker.replace.activeSelf&&(marker.keep==null||!marker.keep.activeSelf)&&!marker.readyOutline.enabled,"Replacement marks/glow incorrect");
+    Check(cards.Skip(1).All(v=>{var mark=v.GetComponent<NativeMulliganCard>();return (mark.keep==null||!mark.keep.activeSelf)&&!mark.cross.activeSelf&&!mark.replace.activeSelf&&mark.readyOutline.enabled;}),"Replacement changed another card's kept state");
     ExecuteEvents.Execute(e.confirmMulliganButton.gameObject,pointer,ExecuteEvents.pointerClickHandler);await Frame();
     Check(!n.gameObject.activeInHierarchy&&!n.actor.gameObject.activeInHierarchy,"Replacement confirmation left the button visible");
     Check(!e.handDisplay.handPanel.GetComponentsInChildren<CardView>().Any(v=>ReferenceEquals(v.Card,replaced)),"Rejected card instance remains in hand");
@@ -78,7 +80,7 @@ public static class VerifyNativeMulliganConfirm
     Check(!n.gameObject.activeInHierarchy&&!n.actor.gameObject.activeInHierarchy,"Deck screen left the button visible");NoPreviewCanvas();
     e.frontEnd.ShowMenu();await Frame();
    }
-   return "PASS both starters: canonical body/glyphs/source pose, transparent input background/no extra tint or graphics/world renderers, real card and Confirm centre raycasts, exact hover/restore, keep-all and replacement confirmation, menu/deck/restart cleanup and global editor-preview leak checks. Source particles/intro and exact visual parity remain separate.";
+   return "PASS both starters: canonical body/glow/glyphs/source pose, owned perspective/depth target cleanup, transparent input background/no extra tint or graphics/world renderers, real card and Confirm centre raycasts, exact hover/restore, keep-all and replacement confirmation, menu/deck/restart cleanup and global editor-preview leak checks. Source particles/intro and exact visual parity remain separate.";
   }
   finally{e.frontEnd.ShowMenu();e.startingPlayer=old;e.manualControlMode=manual;UnityEngine.Random.state=random;}
  }

@@ -53,18 +53,32 @@ an idle or hover halo by reusing the old fallback's extra overlay.
 
 Raw prefab active flags are not sufficient: both normal and disabled containers
 are authored active. Original FSM State1 recursively hides both. Enabled Birth
-State4 shows GameObjectContainer and hides GameObjectContainerDisabled, plays the
-Echo's AllyInHandScryLines at speed1.5, then State2 shows normal container, plays
-normal particles, invokes UberText.UpdateNow and fades text toalpha1 over.4s.
+State4 hides BOTH GameObjectContainer and GameObjectContainerDisabled, plays the
+Echo's AllyInHandScryLines at speed1.5, then State2 recursively shows the normal
+container, plays normal particles, invokes UberText.UpdateNow and fades text to
+alpha1 over.4s. The earlier version of this document incorrectly said State4
+immediately showed the normal container.
 NoneState is the settled spell state. Disabled branch State6→State5 shows the
 disabled container instead. Do not render both coplanar body variants.
 
-Echo/mainGlow use AllyInHandScryLines material alpha/renderer channels. The clip
-ramps TintColor.a0→.5019608→0 and disables its renderer at1.35s. ExportedStopTime1
-is not the maximum key time. This is not a proven looping idle pulse. For a
-settled-only adapter, body+opaque text with disabled body/echo/glow off is the
-source-backed endpoint. Birth particles, audio, fades and full FSM are separate
-integration work; no blanket compatibility completion claim.
+Echo/mainGlow both contain AllyInHandScryLines Animation data, but only Echo is
+explicitly played by the enabled Birth/Death actions. Both Animation components
+have playAutomatically0. The clip ramps TintColor.a0→.5019608→0 and disables its
+renderer at1.35s; this does not disable the separate, unplayed mainGlow. State2's
+SetVisibilityRecursiveAction has includeChildren=true and resetOnExit=false. Its
+original managed implementation enables every descendant Renderer and leaves the
+state in place on exit. MainGlow therefore remains enabled with its saved material
+tint(.053825453,.11775625,.27450982,.7019608). The earlier claim that body+opaque text
+with both glow/echo off was the source-backed settled endpoint was incorrect.
+MainGlow is a persistent additive layer, not a guessed looping pulse. Birth
+particles, audio, fades and full FSM are separate integration work; no blanket
+compatibility completion claim. See [settled-state re-audit](Mulligan-settled-state-source.md).
+
+10December re-audit read both original prefabs with yaml.BaseLoader to preserve
+hexadecimal action arrays. Earlier source JSON prepared with yaml.safe_load can
+coerce numeric-looking hex byteData/offsets as YAML1.1 numbers. Use original bytes
+for action-enabled/reset/includeChildren decoding; do not trust the coerced JSON
+for those binary arrays or rerun preparation over authored assets blindly.
 
 ## Exact shader evidence
 

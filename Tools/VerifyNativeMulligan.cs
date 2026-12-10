@@ -13,17 +13,28 @@ public static class VerifyNativeMulligan
  static void Click(Button button)=>ExecuteEvents.Execute(button.gameObject,new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,position=button.transform.position},ExecuteEvents.pointerClickHandler);
  public static async Task<string> Main()
  {
-  await Task.Delay(150);var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();e.frontEnd.Play();await Task.Delay(50);
+  var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var oldStarter=e.startingPlayer;
+  try
+  {
+  e.startingPlayer=StartingPlayerSelection.PlayerOne;
+  await Task.Delay(150);e.frontEnd.ShowMenu();e.frontEnd.Play();await Task.Delay(50);
   var views=e.mulliganPanel.GetComponentsInChildren<CardView>();Check(views.Length==3,"Starting hand count changed");
   var style=e.mulliganPanel.GetComponent<NativeMulliganPresentation>();Check(style!=null&&style.library.shapes.Length==5,"Native source art missing");
-  foreach(var view in views){var marker=view.GetComponent<NativeMulliganCard>();Check(marker!=null&&marker.keep.activeSelf&&!marker.cross.activeSelf,"Keep state missing");var rect=(RectTransform)view.transform;var expected=style.SourceCardSize(style.SourceCardPosition(Array.IndexOf(views,view),views.Length));Check(Vector2.Distance(rect.rect.size,expected)<.5f,"Mulligan card lost original desktop scale");Check(Vector2.Distance(rect.anchoredPosition,style.Project(style.SourceCardPosition(Array.IndexOf(views,view),views.Length)))<.5f,"Mulligan card not aligned to original StartingHandZone slot");}
+  var threeOffsets=new[]{-1f/3,0,1f/3};var fourOffsets=new[]{-3f/8,-1f/8,1f/8,3f/8};
+  foreach(var offsets in new[]{threeOffsets,fourOffsets})for(int i=0;i<offsets.Length;i++)
+   Check(Mathf.Abs(style.SourceCardPosition(i,offsets.Length).x-(style.sourceZoneCenter.x+style.sourceZoneSize.x*offsets[i]))<.0001f,"Mulligan spacing is not the source settled three/four-card endpoint");
+  foreach(var view in views){var marker=view.GetComponent<NativeMulliganCard>();Check(marker!=null&&(marker.keep==null||!marker.keep.activeSelf)&&!marker.replace.activeSelf&&!marker.cross.activeSelf&&marker.readyOutline.enabled,"Initial card should show only its selectable glow, without a Keep/Replace badge");var rect=(RectTransform)view.transform;var expected=style.SourceCardSize(style.SourceCardPosition(Array.IndexOf(views,view),views.Length));Check(Vector2.Distance(rect.rect.size,expected)<.5f,"Mulligan card lost original desktop scale");Check(Vector2.Distance(rect.anchoredPosition,style.Project(style.SourceCardPosition(Array.IndexOf(views,view),views.Length)))<.5f,"Mulligan card not aligned to original StartingHandZone slot");}
+  Check(style.compositionOffset==Vector2.zero,"Historical card lift displaced source world centres");
+  for(int i=0;i<views.Length;i++)Check(Vector2.Distance(views[i].transform.position,style.boardCamera.WorldToScreenPoint(style.SourceCardPosition(i,views.Length)))<.5f,"Card centre differs from independent source camera projection");
   Check(style.boardCamera!=null&&!e.mulliganPanel.GetComponent<HorizontalLayoutGroup>().enabled,"Source projection is being overwritten by layout group");
   var selected=views[1];var instance=selected.Card;Click(selected.button);var mark=selected.GetComponent<NativeMulliganCard>();
   Check(mark.readyOutline!=null&&!mark.readyOutline.enabled&&!mark.readyOutline.raycastTarget,"Replacement retained selectable glow or blocked input");
   Check(views.Where(v=>v!=selected).All(v=>v.GetComponent<NativeMulliganCard>().readyOutline.enabled),"Kept cards lost their original selectable outline");
-  Check(mark.cross.activeSelf&&mark.replace.activeSelf&&!mark.keep.activeSelf,"Replace click did not show source X/badge");
-  Check(views.Where(v=>v!=selected).All(v=>v.GetComponent<NativeMulliganCard>().keep.activeSelf),"Replace click changed another card");
-  Check(new[]{mark.keep,mark.replace,mark.cross}.SelectMany(o=>o.GetComponentsInChildren<Graphic>(true)).All(g=>!g.raycastTarget),"Mulligan marks intercept input");
+  Check(mark.cross.activeSelf&&mark.replace.activeSelf&&(mark.keep==null||!mark.keep.activeSelf),"Replace click did not show source X/badge");
+  Check(views.Where(v=>v!=selected).All(v=>{var m=v.GetComponent<NativeMulliganCard>();return (m.keep==null||!m.keep.activeSelf)&&!m.replace.activeSelf&&!m.cross.activeSelf;}),"Replace click changed another card");
+  Check(new[]{mark.keep,mark.replace,mark.cross}.Where(o=>o!=null).SelectMany(o=>o.GetComponentsInChildren<Graphic>(true)).All(g=>!g.raycastTarget),"Mulligan marks intercept input");
+  Click(selected.button);Check(!mark.cross.activeSelf&&!mark.replace.activeSelf&&(mark.keep==null||!mark.keep.activeSelf)&&mark.readyOutline.enabled,"Returning to keep should clear badges and restore the source glow");
+  Click(selected.button);
   var overlay=UnityEngine.Object.FindAnyObjectByType<MatchPresentation>();
   var headline=overlay.mulliganHeading.transform.Find("Starting Hand").GetComponent<TMP_Text>();
   var parchment=(RectTransform)overlay.mulliganHeading.transform.Find("Original parchment banner");
@@ -35,6 +46,8 @@ public static class VerifyNativeMulligan
   Check(!e.handDisplay.handPanel.GetComponentsInChildren<CardView>().Any(v=>ReferenceEquals(v.Card,instance)),"Chosen instance was not replaced");
   e.frontEnd.ShowMenu();e.frontEnd.Play();await Task.Delay(50);Check(e.mulliganPanel.GetComponentsInChildren<CardView>().Length==3,"Restart duplicates/misses cards");
   Click(e.confirmMulliganButton);await Task.Delay(50);e.frontEnd.ShowMenu();Check(!overlay.mulliganHeading.activeInHierarchy,"Menu left mulligan overlay active");
-  return "Original banner/confirm/keep-replace-X art, source camera/zone desktop layout, real replacement clicks/per-copy identity, full viewport shade, confirm cleanup, and restart/menu passed.";
+  return "Original banner/confirm/replace-X art, no ordinary Keep labels, settled three/four-card spacing, source camera/desktop scale, real replacement and deselection/per-copy identity, full viewport shade, confirm cleanup, and restart/menu passed.";
+  }
+  finally{e.frontEnd.ShowMenu();e.startingPlayer=oldStarter;}
  }
 }

@@ -11,7 +11,9 @@ namespace HearthstoneClone.UI
         public Camera boardCamera;
         public Transform actor,buttonBody,mouseOverBone;
         public Renderer body;
-        public NativeDamageSplatGraphic paint,caption;
+        public Transform glow;
+        public NativeMulliganConfirmSurface paint;
+        public NativeDamageSplatGraphic caption;
         public Transform textAnchor;
         Vector3 restingBody;
         bool hovered;
@@ -39,7 +41,7 @@ namespace HearthstoneClone.UI
             rect.position=(min+max)*.5f;rect.sizeDelta=(max-min)/canvas.scaleFactor;
             // Existing heroes/shade are overlay UI. Project the full source mesh
             // and glyph geometry into that same composition, retaining 3D pose.
-            paint.Project(boardCamera,body.transform.localToWorldMatrix,1);
+            paint.Render(boardCamera,body.transform,glow);
             caption.Project(boardCamera,textAnchor.localToWorldMatrix,1,true);
         }
     }

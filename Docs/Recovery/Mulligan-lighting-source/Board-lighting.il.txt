@@ -1,0 +1,247 @@
+TYPE Board
+ FIELD System.String[] DEFAULT_BOARD_CLICK_SOUNDS
+ FIELD System.String GOLDEN_HERO_TRAY_FRIENDLY = HeroTray_Golden_Friendly.prefab:53559bff3e3c2414d8ea4c731e363ff7
+ FIELD System.String GOLDEN_HERO_TRAY_OPPONENT = HeroTray_Golden_Opponent.prefab:073fa61999554054e9cc93c518349e15
+ FIELD System.String DECK_SWAP_SPELL_NAME = ReuseFX_Generic_DeckSwap_AE.prefab:5f5b7d1747ecaee43adbce86abaa87a1
+ FIELD UnityEngine.Color MULLIGAN_AMBIENT_LIGHT_COLOR
+ FIELD System.Single MULLIGAN_LIGHT_INTENSITY = 0
+ FIELD UnityEngine.Color m_AmbientColor
+ FIELD UnityEngine.Light m_DirectionalLight
+ FIELD System.Single m_DirectionalLightIntensity
+ FIELD UnityEngine.GameObject m_FriendlyHeroTray
+ FIELD UnityEngine.GameObject m_OpponentHeroTray
+ FIELD UnityEngine.GameObject m_FriendlyHeroPhoneTray
+ FIELD UnityEngine.GameObject m_OpponentHeroPhoneTray
+ FIELD UnityEngine.Transform m_BoneParent
+ FIELD UnityEngine.GameObject m_SplitPlaySurface
+ FIELD UnityEngine.GameObject m_CombinedPlaySurface
+ FIELD UnityEngine.Transform m_ColliderParent
+ FIELD UnityEngine.GameObject m_MouseClickDustEffect
+ FIELD UnityEngine.Color m_ShadowColor
+ FIELD UnityEngine.Color m_DeckColor
+ FIELD UnityEngine.Color m_EndTurnButtonColor
+ FIELD UnityEngine.Color m_HistoryTileColor
+ FIELD UnityEngine.Color m_GoldenHeroTrayColor
+ FIELD System.Collections.Generic.List`1<PlayMakerFSM> m_BoardStateChangingObjects
+ FIELD Spell m_leaderboardDamageCapFX
+ FIELD System.Collections.Generic.List`1<Board/BoardSpecialEvents> m_SpecialEvents
+ FIELD UnityEngine.GameObject m_SpecialEventObject
+ FIELD System.Boolean m_DenySpecialEvents
+ FIELD MusicPlaylistType m_BoardMusic
+ FIELD MusicPlaylistType m_MulliganMusic
+ FIELD UnityEngine.Texture m_GemManaPhoneTexture
+ FIELD UnityEngine.GameObject m_tableTop
+ FIELD UnityEngine.GameObject m_frame
+ FIELD UnityEngine.GameObject m_playArea
+ FIELD System.Collections.Generic.List`1<UnityEngine.GameObject> m_TopLeftBoardAssets
+ FIELD System.Collections.Generic.List`1<UnityEngine.GameObject> m_TopRightBoardAssets
+ FIELD System.Collections.Generic.List`1<UnityEngine.GameObject> m_BottomLeftBoardAssets
+ FIELD System.Collections.Generic.List`1<UnityEngine.GameObject> m_BottomRightBoardAssets
+ FIELD Board s_instance
+ FIELD System.Boolean m_raisedLights
+ FIELD Spell m_FriendlyTraySpellEffect
+ FIELD Spell m_OpponentTraySpellEffect
+ FIELD Spell m_deckSwapSpellEffect
+ FIELD System.Int32 m_boardDbId
+ FIELD UnityEngine.Color m_TrayTint
+ FIELD Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Texture> m_friendlyHeroTrayTexture
+ FIELD Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Texture> m_friendlyHeroPhoneTrayTexture
+ FIELD Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Texture> m_opponentHeroTrayTexture
+ FIELD Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Texture> m_opponentHeroPhoneTrayTexture
+ FIELD Pool`1<UnityEngine.GameObject> m_pooledDustEffects
+ FIELD System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.ParticleSystem[]> m_cachedParticleSystems
+ FIELD System.Int32 MAX_DUST_VFX = 10
+ FIELD Board/AllAssetsLoadedCallback m_AllAssetsLoadedCallback
+ METHOD System.Void Board::RaiseTheLights()
+  IL_0000: ldarg.0
+  IL_0001: ldc.r4 1
+  IL_0006: call System.Void Board::RaiseTheLights(System.Single)
+  IL_000b: ret
+ METHOD System.Void Board::RaiseTheLights(System.Single)
+  LOCAL 0 System.Single
+  LOCAL 1 System.Action`1<System.Object>
+  LOCAL 2 System.Collections.Hashtable
+  LOCAL 3 System.Action`1<System.Object>
+  LOCAL 4 System.Collections.Hashtable
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Boolean Board::m_raisedLights
+  IL_0006: brfalse.s IL_0009
+  IL_0008: ret
+  IL_0009: ldc.r4 3
+  IL_000e: ldarg.1
+  IL_000f: div
+  IL_0010: stloc.0
+  IL_0011: ldsfld System.Action`1<System.Object> Board/<>c::<>9__66_0
+  IL_0016: dup
+  IL_0017: brtrue.s IL_0030
+  IL_0019: pop
+  IL_001a: ldsfld Board/<>c Board/<>c::<>9
+  IL_001f: ldftn System.Void Board/<>c::<RaiseTheLights>b__66_0(System.Object)
+  IL_0025: newobj System.Void System.Action`1<System.Object>::.ctor(System.Object,System.IntPtr)
+  IL_002a: dup
+  IL_002b: stsfld System.Action`1<System.Object> Board/<>c::<>9__66_0
+  IL_0030: stloc.1
+  IL_0031: call iTweenManager iTweenManager::Get()
+  IL_0036: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_003b: stloc.2
+  IL_003c: ldloc.2
+  IL_003d: ldstr "from"
+  IL_0042: call UnityEngine.Color UnityEngine.RenderSettings::get_ambientLight()
+  IL_0047: box UnityEngine.Color
+  IL_004c: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0051: ldloc.2
+  IL_0052: ldstr "to"
+  IL_0057: ldarg.0
+  IL_0058: ldfld UnityEngine.Color Board::m_AmbientColor
+  IL_005d: box UnityEngine.Color
+  IL_0062: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0067: ldloc.2
+  IL_0068: ldstr "time"
+  IL_006d: ldloc.0
+  IL_006e: box System.Single
+  IL_0073: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0078: ldloc.2
+  IL_0079: ldstr "easetype"
+  IL_007e: ldc.i4.2
+  IL_007f: box iTween/EaseType
+  IL_0084: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0089: ldloc.2
+  IL_008a: ldstr "onupdate"
+  IL_008f: ldloc.1
+  IL_0090: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0095: ldloc.2
+  IL_0096: ldstr "onupdatetarget"
+  IL_009b: ldarg.0
+  IL_009c: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_00a1: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00a6: ldarg.0
+  IL_00a7: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_00ac: ldloc.2
+  IL_00ad: call System.Void iTween::ValueTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_00b2: ldarg.0
+  IL_00b3: ldftn System.Void Board::<RaiseTheLights>b__66_1(System.Object)
+  IL_00b9: newobj System.Void System.Action`1<System.Object>::.ctor(System.Object,System.IntPtr)
+  IL_00be: stloc.3
+  IL_00bf: call iTweenManager iTweenManager::Get()
+  IL_00c4: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_00c9: stloc.s V_4
+  IL_00cb: ldloc.s V_4
+  IL_00cd: ldstr "from"
+  IL_00d2: ldarg.0
+  IL_00d3: ldfld UnityEngine.Light Board::m_DirectionalLight
+  IL_00d8: callvirt System.Single UnityEngine.Light::get_intensity()
+  IL_00dd: box System.Single
+  IL_00e2: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00e7: ldloc.s V_4
+  IL_00e9: ldstr "to"
+  IL_00ee: ldarg.0
+  IL_00ef: ldfld System.Single Board::m_DirectionalLightIntensity
+  IL_00f4: box System.Single
+  IL_00f9: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00fe: ldloc.s V_4
+  IL_0100: ldstr "time"
+  IL_0105: ldloc.0
+  IL_0106: box System.Single
+  IL_010b: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0110: ldloc.s V_4
+  IL_0112: ldstr "easetype"
+  IL_0117: ldc.i4.2
+  IL_0118: box iTween/EaseType
+  IL_011d: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0122: ldloc.s V_4
+  IL_0124: ldstr "onupdate"
+  IL_0129: ldloc.3
+  IL_012a: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_012f: ldloc.s V_4
+  IL_0131: ldstr "onupdatetarget"
+  IL_0136: ldarg.0
+  IL_0137: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_013c: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0141: ldarg.0
+  IL_0142: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0147: ldloc.s V_4
+  IL_0149: call System.Void iTween::ValueTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_014e: ldarg.0
+  IL_014f: ldc.i4.1
+  IL_0150: stfld System.Boolean Board::m_raisedLights
+  IL_0155: call GameMgr GameMgr::Get()
+  IL_015a: callvirt System.Boolean GameMgr::IsTraditionalTutorial()
+  IL_015f: brfalse.s IL_016b
+  IL_0161: call Gameplay Gameplay::Get()
+  IL_0166: callvirt System.Void Gameplay::DoTraditionalTutorialShow()
+  IL_016b: ret
+ METHOD System.Void Board::SetMulliganLighting()
+  IL_0000: ldarg.0
+  IL_0001: ldfld UnityEngine.Color Board::MULLIGAN_AMBIENT_LIGHT_COLOR
+  IL_0006: call System.Void UnityEngine.RenderSettings::set_ambientLight(UnityEngine.Color)
+  IL_000b: ldarg.0
+  IL_000c: ldfld UnityEngine.Light Board::m_DirectionalLight
+  IL_0011: ldc.r4 0
+  IL_0016: callvirt System.Void UnityEngine.Light::set_intensity(System.Single)
+  IL_001b: ret
+ METHOD System.Void Board::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: ldc.i4.5
+  IL_0002: newarr System.String
+  IL_0007: dup
+  IL_0008: ldc.i4.0
+  IL_0009: ldstr "board_common_dirt_poke_1.prefab:db7d81ea320f3bb4b9fa44bcd371d379"
+  IL_000e: stelem.ref
+  IL_000f: dup
+  IL_0010: ldc.i4.1
+  IL_0011: ldstr "board_common_dirt_poke_2.prefab:a078131beb0546444b4ccfc41ec5c547"
+  IL_0016: stelem.ref
+  IL_0017: dup
+  IL_0018: ldc.i4.2
+  IL_0019: ldstr "board_common_dirt_poke_3.prefab:7fbdaca211c05b94382e3142dfdbb306"
+  IL_001e: stelem.ref
+  IL_001f: dup
+  IL_0020: ldc.i4.3
+  IL_0021: ldstr "board_common_dirt_poke_4.prefab:d2713c07dcb56904da5ce08da04b5d26"
+  IL_0026: stelem.ref
+  IL_0027: dup
+  IL_0028: ldc.i4.4
+  IL_0029: ldstr "board_common_dirt_poke_5.prefab:c7234b85b15bca047b7ce32dc96bc851"
+  IL_002e: stelem.ref
+  IL_002f: stfld System.String[] Board::DEFAULT_BOARD_CLICK_SOUNDS
+  IL_0034: ldarg.0
+  IL_0035: ldc.r4 0.1607843
+  IL_003a: ldc.r4 0.1921569
+  IL_003f: ldc.r4 0.282353
+  IL_0044: ldc.r4 1
+  IL_0049: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+  IL_004e: stfld UnityEngine.Color Board::MULLIGAN_AMBIENT_LIGHT_COLOR
+  IL_0053: ldarg.0
+  IL_0054: call UnityEngine.Color UnityEngine.Color::get_white()
+  IL_0059: stfld UnityEngine.Color Board::m_AmbientColor
+  IL_005e: ldarg.0
+  IL_005f: ldc.r4 0.275
+  IL_0064: stfld System.Single Board::m_DirectionalLightIntensity
+  IL_0069: ldarg.0
+  IL_006a: ldc.r4 0.098
+  IL_006f: ldc.r4 0.098
+  IL_0074: ldc.r4 0.235
+  IL_0079: ldc.r4 0.45
+  IL_007e: newobj System.Void UnityEngine.Color::.ctor(System.Single,System.Single,System.Single,System.Single)
+  IL_0083: stfld UnityEngine.Color Board::m_ShadowColor
+  IL_0088: ldarg.0
+  IL_0089: call UnityEngine.Color UnityEngine.Color::get_white()
+  IL_008e: stfld UnityEngine.Color Board::m_DeckColor
+  IL_0093: ldarg.0
+  IL_0094: call UnityEngine.Color UnityEngine.Color::get_white()
+  IL_0099: stfld UnityEngine.Color Board::m_EndTurnButtonColor
+  IL_009e: ldarg.0
+  IL_009f: call UnityEngine.Color UnityEngine.Color::get_white()
+  IL_00a4: stfld UnityEngine.Color Board::m_HistoryTileColor
+  IL_00a9: ldarg.0
+  IL_00aa: call UnityEngine.Color UnityEngine.Color::get_white()
+  IL_00af: stfld UnityEngine.Color Board::m_GoldenHeroTrayColor
+  IL_00b4: ldarg.0
+  IL_00b5: ldc.i4 202
+  IL_00ba: stfld MusicPlaylistType Board::m_BoardMusic
+  IL_00bf: ldarg.0
+  IL_00c0: call UnityEngine.Color UnityEngine.Color::get_white()
+  IL_00c5: stfld UnityEngine.Color Board::m_TrayTint
+  IL_00ca: ldarg.0
+  IL_00cb: call System.Void UnityEngine.MonoBehaviour::.ctor()
+  IL_00d0: ret

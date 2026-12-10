@@ -1,5 +1,7 @@
 # Confirm control and card-title checkpoint
 
+Later 10 December Ultra corrections supersede the settled-only/no-glow adapter: see [reference comparison](Mulligan-reference-comparison.md). Earlier results below describe their own checkpoint.
+
 4 December2026. User reported a strange-looking/mispositioned Confirm button while
 credits were running out; resumed after interruption to finish verification.
 

@@ -1319,3 +1319,19 @@ Actual 1136×768 screenshot inspected; cleanup restored previous GameView, stopp
 Play/auto-tick, clean 14-root scene and Console 0 errors/0 warnings. See
 Mulligan-confirm-visual-review.md. High confirmed; recommended Ultra and paused for
 original material/effect reconstruction. Unrelated four files preserved.
+
+## 10 December 2026 — supplied mulligan reference and source corrections
+
+Craig supplied hs-paladin-mulligan-2.jpg, showing the missing dark board/blue effects,
+wider row and absent KEEP labels. Source IL proved settledW/count versus initial
+dealW/(count+1), no ordinaryKEEPlabels, desktopoffset0 and persistent mainConfirmGlow.
+Corrected these; tiny depth/perspective source mesh render replaces affinebodyUI.
+Source ambient values drive explicit multiplicative underlay because current board
+shader ignores lighting. Normal framing/sourcepaint/mana preserved. OriginalFOV25
+was Mercenaries-only evidence, so no guessedzoom. Source docs corrected erroneous
+State4show/mainGlowoff claims and YAMLhex coercion warning. Fresh UI/kept-transition,
+6GPUblend cases,3viewport fullcamera/cropped comparisons andambient blend/clip pass.
+Actual1240×700 normal3card before/after recorded. Final cleanEdit14roots/Playoff/
+auto-tickoff/safeFullHD/Console0errors0warnings. Reference proportions/fullparticles/
+source lighting/deal/Coin remain unfinished; no identical appearance claim.
+See Mulligan-reference-comparison.md. Recommend High visualreview and pause.

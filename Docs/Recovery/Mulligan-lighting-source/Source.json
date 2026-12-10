@@ -1,0 +1,62 @@
+{
+  "method": "Own Mono.Cecil inspector reads original installed client DLL as metadata/IL; original code never loaded or executed. Raw serialized original shader was read/disassembled without execution.",
+  "managedFile": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+  "managedSha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+  "sourceFiles": [
+    {
+      "path": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/ORG-native-source/ExportedProject/Assets/AssetBundles/initial_base_qualityhigh_global-b6b43e63-prefab-0.unity3d/ORG.prefab",
+      "sha256": "3255213293519bda2764c314a49d40150174d5f66ace62d2a0a58894136540e8"
+    },
+    {
+      "path": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets/AssetBundles/essential_base_global-material-0.unity3d/Mulligan_Banner_Glow.mat",
+      "sha256": "16c82929ee89026726cf0fd3a8a1ac85ab50568f36d434d69b3925f1f109d886"
+    },
+    {
+      "path": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets/AssetBundles/essential_base_global-mesh-0.unity3d/BannerMulligan.prefab",
+      "sha256": "ef8561b09157f46c8b40a07aeb2716f04ae60ce43c3e81a663dfd6a149076708"
+    },
+    {
+      "path": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets/AssetBundles/essential_base_global-prefab-0.unity3d/Mulligan_Banner_Choose.prefab",
+      "sha256": "5344a6e14cfb192135ec9c13b29bde7904b95f4bfced7000016b16b77f5143e6"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "Docs/Recovery/Mulligan-lighting-source/Mulligan-lighting-control.il.txt",
+      "typeRegex": "^MulliganManager/<DimLightsOnceBoardLoads>.*$",
+      "methodRegex": "^MoveNext$",
+      "sha256": "e3ae2990e39da8ab1fd348bbf718591fa248ab6da501b3c324b327172b1656f8"
+    },
+    {
+      "file": "Docs/Recovery/Mulligan-lighting-source/Board-lighting.il.txt",
+      "typeRegex": "^Board$",
+      "methodRegex": "^(SetMulliganLighting|RaiseTheLights|\\.ctor)$",
+      "sha256": "11267ed0e687a315008626327ec808f61b58e95735bc86164e8bdae13b9686d6"
+    },
+    {
+      "file": "Docs/Recovery/Mulligan-lighting-source/iTween-EaseType.il.txt",
+      "sha256": "fbdea137b20d29da14e7b2cb581c9cd2299c6a60aefda1fd63a2001822b243c1",
+      "typeRegex": "^iTween/EaseType$",
+      "methodRegex": ".*"
+    }
+  ],
+  "ambientMulligan": [
+    0.1607843,
+    0.1921569,
+    0.282353,
+    1
+  ],
+  "directionalMulligan": 0,
+  "ambientNormalORG": [
+    0.8088235,
+    0.7031458,
+    0.642301,
+    1
+  ],
+  "directionalNormalORG": 0.275,
+  "normalRaiseSeconds": 3,
+  "raiseEaseType": 2,
+  "raiseEaseName": "easeInOutQuad",
+  "iTweenManagedFile": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.iTween.dll",
+  "iTweenManagedSha256": "04f0721435ac1cd14e68ffebd373db46205818cdbd4408d39ad72ee20021e1b3"
+}

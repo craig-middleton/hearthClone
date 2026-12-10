@@ -1,0 +1,37 @@
+TYPE iTween/EaseType
+ FIELD System.Int32 value__
+ FIELD iTween/EaseType easeInQuad = 0
+ FIELD iTween/EaseType easeOutQuad = 1
+ FIELD iTween/EaseType easeInOutQuad = 2
+ FIELD iTween/EaseType easeInCubic = 3
+ FIELD iTween/EaseType easeOutCubic = 4
+ FIELD iTween/EaseType easeInOutCubic = 5
+ FIELD iTween/EaseType easeInQuart = 6
+ FIELD iTween/EaseType easeOutQuart = 7
+ FIELD iTween/EaseType easeInOutQuart = 8
+ FIELD iTween/EaseType easeInQuint = 9
+ FIELD iTween/EaseType easeOutQuint = 10
+ FIELD iTween/EaseType easeInOutQuint = 11
+ FIELD iTween/EaseType easeInSine = 12
+ FIELD iTween/EaseType easeOutSine = 13
+ FIELD iTween/EaseType easeInOutSine = 14
+ FIELD iTween/EaseType easeInExpo = 15
+ FIELD iTween/EaseType easeOutExpo = 16
+ FIELD iTween/EaseType easeInOutExpo = 17
+ FIELD iTween/EaseType easeInCirc = 18
+ FIELD iTween/EaseType easeOutCirc = 19
+ FIELD iTween/EaseType easeInOutCirc = 20
+ FIELD iTween/EaseType linear = 21
+ FIELD iTween/EaseType spring = 22
+ FIELD iTween/EaseType easeInBounce = 23
+ FIELD iTween/EaseType easeOutBounce = 24
+ FIELD iTween/EaseType easeInOutBounce = 25
+ FIELD iTween/EaseType easeInBack = 26
+ FIELD iTween/EaseType easeOutBack = 27
+ FIELD iTween/EaseType easeInOutBack = 28
+ FIELD iTween/EaseType easeInElastic = 29
+ FIELD iTween/EaseType easeOutElastic = 30
+ FIELD iTween/EaseType easeInOutElastic = 31
+ FIELD iTween/EaseType punch = 32
+ FIELD iTween/EaseType easeInSineOutExpo = 33
+ FIELD iTween/EaseType easeOutElasticLight = 34

@@ -29,19 +29,16 @@ public static class InstallNativeMulliganConfirm
   var textAnchor=moving.Find("UberText");if(textAnchor==null)throw new Exception("Original text anchor missing");
   var button=e.confirmMulliganButton;foreach(Transform child in button.transform.Cast<Transform>().ToArray())UnityEngine.Object.DestroyImmediate(child.gameObject);
   button.GetComponent<UnityEngine.UI.Image>().color=Color.clear;
-  var paintGraphic=Graphic(button.transform,"Original Confirm source mesh");
-  var mesh=body.GetComponent<MeshFilter>().sharedMesh;paintGraphic.sourcePoints=mesh.vertices;
-  paintGraphic.sourceUV=mesh.uv.Select(v=>Vector2.Scale(v,new Vector2(.95f,.95f))+new Vector2(.025f,.025f)).ToArray();
-  var points=mesh.vertices.Select(body.transform.TransformPoint).ToArray();var indices=mesh.triangles;
-  var visible=new List<(float depth,int a,int b,int c)>();
-  for(int i=0;i<indices.Length;i+=3)
-  {
-   int a=indices[i],b=indices[i+1],c=indices[i+2];var center=(points[a]+points[b]+points[c])/3;
-   if(Vector3.Dot(Vector3.Cross(points[b]-points[a],points[c]-points[a]),board.boardCamera.transform.position-center)<=0)continue;
-   visible.Add((board.boardCamera.WorldToScreenPoint(center).z,a,b,c));
-  }
-  paintGraphic.sourceTriangles=visible.OrderByDescending(t=>t.depth).SelectMany(t=>new[]{t.a,t.b,t.c}).ToArray();
-  paintGraphic.paint=paint;paintGraphic.material=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/NativeCards/OpaquePaint.mat");
+  var surfaceMaterial=Material(F+"SettledSurface_Compatibility.mat","HearthClone/Original Confirm Surface");
+  surfaceMaterial.SetTexture("_MainTex",paint);surfaceMaterial.SetVector("_BodyTextureST",new Vector4(.95f,.95f,.025f,.025f));
+  surfaceMaterial.SetColor("_TintColor",new Color(.053825453f,.11775625f,.27450982f,.7019608f));
+  EditorUtility.SetDirty(surfaceMaterial);AssetDatabase.SaveAssetIfDirty(surfaceMaterial);
+  var compositeMaterial=Material(F+"SurfaceComposite_Compatibility.mat","HearthClone/UI/Original Confirm Composite");
+  var surfaceObject=new GameObject("Original Confirm source surface",typeof(RectTransform),typeof(CanvasRenderer),typeof(NativeMulliganConfirmSurface));surfaceObject.transform.SetParent(button.transform,false);
+  var paintGraphic=surfaceObject.GetComponent<NativeMulliganConfirmSurface>();paintGraphic.raycastTarget=false;
+  var glow=body.transform.Find("ButtonFloaty2Glow_mesh");
+  paintGraphic.bodyMesh=body.GetComponent<MeshFilter>().sharedMesh;paintGraphic.glowMesh=glow.GetComponent<MeshFilter>().sharedMesh;
+  paintGraphic.paint=paint;paintGraphic.sourceMaterial=surfaceMaterial;paintGraphic.material=compositeMaterial;
   foreach(var r in actor.GetComponentsInChildren<Renderer>(true))r.enabled=false;
   var font=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(F+"ConfirmFont.asset");
   if(font==null)
@@ -71,11 +68,19 @@ public static class InstallNativeMulliganConfirm
   }
   finally { UnityEngine.Object.DestroyImmediate(textStage); }
   var native=button.GetComponent<NativeMulliganConfirmPresentation>();if(native==null)native=button.gameObject.AddComponent<NativeMulliganConfirmPresentation>();
-  native.input=button;native.boardCamera=board.boardCamera;native.actor=actor.transform;native.buttonBody=moving;native.mouseOverBone=actor.transform.Find("MouseOverBone");native.body=body;native.paint=paintGraphic;native.caption=captionGraphic;native.textAnchor=textAnchor;
+  native.input=button;native.boardCamera=board.boardCamera;native.actor=actor.transform;native.buttonBody=moving;native.mouseOverBone=actor.transform.Find("MouseOverBone");native.body=body;native.glow=glow;native.paint=paintGraphic;native.caption=captionGraphic;native.textAnchor=textAnchor;
   foreach(var t in actor.GetComponentsInChildren<Transform>(true))t.gameObject.layer=board.boardCamera.gameObject.layer;
   foreach(var c in actor.GetComponentsInChildren<Component>(true))if(c!=null&&PrefabUtility.IsPartOfPrefabInstance(c))PrefabUtility.RecordPrefabInstancePropertyModifications(c);
   actor.SetActive(false);EditorSceneManager.MarkSceneDirty(e.gameObject.scene);EditorSceneManager.SaveScene(e.gameObject.scene);
-  return "Correct ordinary MulliganButton source128vertexbody/runtimepose/scale/textfont+anchor/hoverbone installed; input uses projected sourcecollider. Birth/particle sequence remains separate.";
+  return "Correct ordinary MulliganButton source128vertexbody plus original persistent4vertexGlow, perspective/depth surface, runtimepose/textfont/hoverbone installed; projected sourcecollider input. Birth/particles remain separate.";
+ }
+ static Material Material(string path,string shaderName)
+ {
+  var shader=Shader.Find(shaderName);if(shader==null)throw new Exception("Missing compatibility shader: "+shaderName);
+  var material=AssetDatabase.LoadAssetAtPath<Material>(path);
+  if(material==null){material=new Material(shader);AssetDatabase.CreateAsset(material,path);}
+  else if(material.shader!=shader){material.shader=shader;EditorUtility.SetDirty(material);}
+  AssetDatabase.SaveAssetIfDirty(material);return material;
  }
  static NativeDamageSplatGraphic Graphic(Transform parent,string name)
  {
