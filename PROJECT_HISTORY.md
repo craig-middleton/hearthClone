@@ -1306,3 +1306,16 @@ DontSave temporaryglyphcanvas from failedauthoring, notrealcontrolvisibility.
 Removed1liveEditororphan withoutresetting currentmatch; scan/captureclear, second
 repair0. Installer now usesfinally cleanup; dry-runcompiles. Priorcontroltests
 missedindependentEditortransient. SeeConfirm-preview-regression.md.
+
+## 10 December 2026 — High mulligan/Confirm visual review
+
+Fresh live layer isolation found blue belongs to the original Button_Floaty2 body,
+with transparent legacy input Image and no enabled glow/disabled/world duplicate.
+Hiding only body removes all blue, leaving the caption. This does not certify
+brightness/composition; appearance remains unapproved. No runtime/scene/art change.
+Expanded VerifyNativeMulliganConfirm passed both starters with keep-all/replacement,
+card/Confirm raycasts, source hover, menu/deck/restart and global baking-canvas guards.
+Actual 1136×768 screenshot inspected; cleanup restored previous GameView, stopped
+Play/auto-tick, clean 14-root scene and Console 0 errors/0 warnings. See
+Mulligan-confirm-visual-review.md. High confirmed; recommended Ultra and paused for
+original material/effect reconstruction. Unrelated four files preserved.
