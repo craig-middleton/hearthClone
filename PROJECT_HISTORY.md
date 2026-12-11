@@ -1335,3 +1335,14 @@ Actual1240×700 normal3card before/after recorded. Final cleanEdit14roots/Playof
 auto-tickoff/safeFullHD/Console0errors0warnings. Reference proportions/fullparticles/
 source lighting/deal/Coin remain unfinished; no identical appearance claim.
 See Mulligan-reference-comparison.md. Recommend High visualreview and pause.
+
+## High visual review after the mulligan source corrections
+
+Craig confirmedHigh, then said the result looks muchbetter. Fresh actual1240×700
+seeded3card capture reviewed against supplied620×350reference. Live measurements
+show rowcentreY~166 matches but spacing111vs~149, ConfirmcentreY277vs~313 and header
+lower/narrower. Detailedapproximatecomparison and source-effects priority recorded
+in Mulligan-high-visual-review.md. No runtime/asset/scene change. Play stopped,
+viewport restored, auto-tickoff, clean14roots/Console0errors0warnings. Craig doesnot
+need individualUnitylaunchannouncements. RecommendUltra/pause for banner/Confirm
+sourceeffects. Prior implementation tests were not unnecessarily rerun.

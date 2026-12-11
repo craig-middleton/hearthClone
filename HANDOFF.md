@@ -1,22 +1,41 @@
 # HearthClone — rolling handoff
 
-The new Confirm-surface script metadata received a final newline during file normalization. That whitespace-only change is saved; its GUID and importer behavior are unchanged. Verified/pushed implementation baseline22ba3ce. This note corrects the earlier description as importer-setting normalization. No new code/art/scene change or test claim accompanies the metadata cleanup.
+High visual review completed after verified/pushed baseline2ec17aa; implementation
+baseline22ba3ce. This checkpoint adds review documentation ONLY. Use git log -1 for
+the containing commit. No production code/art/camera/scene changed this review.
 
-10 December 2026, Ultra source mulligan corrections after Craig's supplied Paladin
-mulligan reference. Use git log -1 for this containing checkpoint; older verified/
-pushed baseline7256b10 (High review), c899788 (orphan Confirm canvas hotfix).
-This pass changes runtime presentation, narrow authoring/verification, scene/assets,
-source evidence and before/after captures. It does NOT make the screen identical.
+## Current boundary and user feedback
 
-## Effort / user boundary
+Craig explicitly switched to HIGH and requested comparison with supplied
+/home/craig-middleton/Downloads/hs-paladin-mulligan-2.jpg. After fresh capture he said
+“that looks much better”. Preserve the improved baseline; exact parity is not approved.
+He can watch Unity launch and said individual launch announcements are unnecessary.
+Run authorized checks as needed; preserve any active user play session.
 
-Craig said continue after recommendation to switch to Ultra, then supplied
-/home/craig-middleton/Downloads/hs-paladin-mulligan-2.jpg asking what was missing.
-Compared at its620×350aspect using actual1240×700normal3card opening. No golden
-Paladin deck/class switch implied; existing Mage/Warrior rules retained.
-Recommend HIGH for next visual review and PAUSE for Craig to switch/continue.
-Agent cannot inspect/change actual effort. Return to ULTRA for later complex
-banner/particles/full original opening reconstruction.
+Review complete. Recommend ULTRA for original banner glow/motes and Confirm birth/
+particles reconstruction; PAUSE until Craig confirms switch/continue. Do not start
+that dependent work in High. Agent cannot inspect/change actual effort setting.
+
+## Fresh High review findings
+
+Docs/Recovery/Mulligan-high-visual-review.md records comparison and approximate
+reference bounds versus measured live UI. ACTUAL1240×700 normal seeded3card opening,
+no model injection; local chat outputs/Mulligan-High-review.png inspected. Existing
+tracked after image remains representative; no duplicate screenshot added to Git.
+At620×350comparison scale: card centreY165.8 matches reference~165–168; centres
+X201,312,423 still tighter than reference~172,320,469 (spacing111 vs~149). Confirm
+centreY276.6 vs reference~313: about36px too high; width55.4 vs~70–73. Header top41
+vs reference near5, width180 vs~220. Reference bounds approximate/JPEG/glow-dependent;
+cardroot rect79×119 is not directly equivalent to visible golden frame bounds.
+Biggest remaining visual gaps: bannerbluehalo/motes, Confirm birth/particles,
+card/header/control proportions, golden variants and opening-state secondary UI.
+Do not shift the now-correct rowheight or invent a FOV25 zoom. Investigate complete
+source viewport/presentation context. Current board dimming is still compatibility.
+
+Final Unity clean savedHearthstoneTable14roots, PlaySTOPPED, auto-tickOFF, temporary
+viewport removed/prior safeFullHD restored; Console0errors/0warnings without clearing.
+No new code tests/build/fullmatch/audio/performance claim. Prior actual checks below
+remain historical implementation verification, not rerun this visual-only review.
 
 ## Implemented / demonstrated source corrections
 
