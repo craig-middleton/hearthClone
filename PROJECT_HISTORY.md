@@ -1358,3 +1358,12 @@ paint/curves/modules; ownedresources cleared.12GPUmath,depth,2starters/2viewport
 lifecycle and existingmulligan/keptflow checks pass with limits in integrationdoc.
 Final cleanEdit14roots,Playoff,autotickoff,safeFullHD,currentConsole0/0. Original
 SoundDef hookup/fullopening/proportions remain. RecommendHigh/pause forreview.
+
+## 11 December2026 — High effects reference review
+
+Fresh1240×700normal3card captures show newbluebanner/Confirm effects, no obvious
+quadbackground or earlierbillboardstreaking. Composition remains main gap; earlier
+row/header/controlmetrics retained unchanged. Reference localJPEG missing; attached
+image/earlierbounds used, no newreferencepixelmeasurement. No productionchange.
+Recorded Mulligan-effects-visual-review.md; cleanEdit14roots,Playoff,autotickoff,
+FullHDrestored,currentConsole0/0. RecommendUltra/pause for sourceviewport/projection.

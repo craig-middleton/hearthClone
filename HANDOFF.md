@@ -1,19 +1,47 @@
 # HearthClone — rolling handoff
 
-11 December2026: Ultra original banner/Confirm effects integrated and verified.
-Previous verified/pushed checkpoint042e0d9 (High visual review); implementation
-baseline22ba3ce. Use git log -1 for containing commit. This checkpoint changes
-runtime effects, safe original asset copies, shaders, narrow installer/tests,
-source evidence, scene and screenshot. Improved layout is preserved.
+11 December2026: High review of original banner/Confirm effects completed.
+Previous verified/pushed implementation0852451. This checkpoint adds review notes
+ONLY; no production code/art/layout/camera/scene change. Use git log -1 for commit.
 
 ## User / effort boundary
 
-Craig explicitly switched to ULTRA and asked for original banner glow and Confirm
-effects; resumed with “continue” after worker usage limits. Root completed the work.
-He previously said “that looks much better”; preserve improved board/layout.
-No per-Unity-launch announcements needed. Preserve any active user match.
-Recommend HIGH for next visual review and PAUSE for Craig to switch/continue.
-Agent cannot inspect/change effort. Return Ultra for future complex source opening.
+Craig explicitly switched to HIGH and requested reference review. Source effects
+are a clear improvement; no new user approval of exact parity. No per-Unity-launch
+announcements needed; preserve active user matches. This review began in clean Edit.
+Recommend ULTRA for next source viewport/projection/composition investigation and
+PAUSE for Craig to switch/continue. Agent cannot inspect/change effort itself.
+Do not make guessed camera/position/radiance changes at this review boundary.
+
+## Fresh review / next priority
+
+Docs/Recovery/Mulligan-effects-visual-review.md records findings/limits. Two fresh
+normal seeded3card frames at ACTUAL1240×700 inspected, no model injection. First
+at BirthAge1.52/caption1/168Confirm+251bannerparticles. Source bluebanner outline,
+clouds/motes and Confirmmotes/gas now present; no obvious opaquequad or oldbillboard
+streaking in samples. These are snapshots, not realtimeanimation recording.
+Reference localJPEG now missing fromDownloads; scoped filename search found no
+replacement. Review used attachedreference already seen inthread plus earlier
+approximate measurements; no new pixel-equality/colour score claimed.
+Currentlocal evidence: chat outputs/Mulligan-effects-High-review-{A,B}.png.
+Existing tracked Mulligan-original-effects.png remains representative; no duplicates.
+
+Biggest remaining discrepancy is composition: row remains narrower/smaller, header
+lower/narrower, Confirmhigher/smaller. Earlier620×350metrics stillapply because layout
+unchanged: rowcentres201/312/423 vsref~172/320/469; rowY165.8 nearref165–168.
+ConfirmY276.6 vs~313,width55.4 vs~70–73; header top41 vsnear5. Neweffects reduce
+missingvisualenergy; reference rim still sharper/bluer and ourshaze softer/purpler.
+Do NOT tune colours/density by guess before spatial context is resolved.
+Next Ultra: trace full source camera projection/aspect/viewport mapping and runtime
+parenttransforms so cardscale/spacing/header/Confirm can be corrected coherently.
+Normal approvedboard/mana and near-correct cardrowY must remain. SourceFOV25 was
+Mercenaries-specific, not proven constructedmulligan zoom. Goldenvariants and full
+intro/deal/replacement/Coin/lights/audio remain unfinished.
+
+Final Unity CLEAN14roots,PlaySTOPPED,auto-tickOFF,temporaryviewportremoved/prior
+safeFullHDrestored. CurrentConsole0errors/0warnings (Pipeline4oldwarnings), no
+clearing/filtering. No gameplayregressions/build/audio/performance suite rerun on
+this visual-only review. Historical implementation checks below retain their scope.
 
 ## Installed source effects
 
