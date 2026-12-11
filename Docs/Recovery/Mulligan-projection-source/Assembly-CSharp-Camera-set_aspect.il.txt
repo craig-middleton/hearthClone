@@ -1,0 +1,297 @@
+System.Void LegendarySkin::Awake()
+IL_0000: call !!0 Blizzard.T5.Services.ServiceManager::Get<Blizzard.T5.VFXManager.VFXManager>()
+IL_0005: brfalse.s IL_002d
+IL_0007: call !!0 Blizzard.T5.Services.ServiceManager::Get<Blizzard.T5.VFXManager.VFXManager>()
+IL_000c: dup
+IL_000d: ldfld System.Action`1<Blizzard.T5.VFXManager.VFXInfo> Blizzard.T5.VFXManager.VFXManager::OnVFXLoaded
+IL_0012: ldarg.0
+IL_0013: ldftn System.Void LegendarySkin::OnVFXLoaded(Blizzard.T5.VFXManager.VFXInfo)
+IL_0019: newobj System.Void System.Action`1<Blizzard.T5.VFXManager.VFXInfo>::.ctor(System.Object,System.IntPtr)
+IL_001e: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_0023: castclass System.Action`1<Blizzard.T5.VFXManager.VFXInfo>
+IL_0028: stfld System.Action`1<Blizzard.T5.VFXManager.VFXInfo> Blizzard.T5.VFXManager.VFXManager::OnVFXLoaded
+IL_002d: ldarg.0
+IL_002e: ldfld UnityEngine.Camera LegendarySkin::RTTCamera
+IL_0033: ldnull
+IL_0034: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0039: brfalse.s IL_0062
+IL_003b: ldarg.0
+IL_003c: ldc.i4.0
+IL_003d: call System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_0042: ldstr "RTTCamera is not assigned on "
+IL_0047: ldarg.0
+IL_0048: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_004d: callvirt System.String UnityEngine.Object::get_name()
+IL_0052: ldstr ", disabling LegendarySkin component."
+IL_0057: call System.String System.String::Concat(System.String,System.String,System.String)
+IL_005c: newobj System.Void System.NullReferenceException::.ctor(System.String)
+IL_0061: throw
+IL_0062: ldarg.0
+IL_0063: ldfld UnityEngine.GameObject LegendarySkin::CameraBone
+IL_0068: ldnull
+IL_0069: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_006e: brfalse IL_0115
+IL_0073: ldarg.0
+IL_0074: ldfld LegendarySkin/CameraBoneUsage LegendarySkin::BoneUsage
+IL_0079: stloc.2
+IL_007a: ldloc.2
+IL_007b: brfalse.s IL_0086
+IL_007d: ldloc.2
+IL_007e: ldc.i4.1
+IL_007f: beq.s IL_00cf
+IL_0081: br IL_0115
+IL_0086: ldarg.0
+IL_0087: ldfld UnityEngine.Camera LegendarySkin::RTTCamera
+IL_008c: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_0091: ldarg.0
+IL_0092: ldfld UnityEngine.GameObject LegendarySkin::CameraBone
+IL_0097: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_009c: ldarg.0
+IL_009d: ldfld UnityEngine.Camera LegendarySkin::RTTCamera
+IL_00a2: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_00a7: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_up()
+IL_00ac: callvirt System.Void UnityEngine.Transform::LookAt(UnityEngine.Transform,UnityEngine.Vector3)
+IL_00b1: ldarg.0
+IL_00b2: ldfld UnityEngine.Camera LegendarySkin::RTTCamera
+IL_00b7: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_00bc: ldarg.0
+IL_00bd: ldfld UnityEngine.GameObject LegendarySkin::CameraBone
+IL_00c2: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_00c7: ldc.i4.1
+IL_00c8: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_00cd: br.s IL_0115
+IL_00cf: ldarg.0
+IL_00d0: ldfld UnityEngine.Camera LegendarySkin::RTTCamera
+IL_00d5: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_00da: ldarg.0
+IL_00db: ldfld UnityEngine.GameObject LegendarySkin::CameraBone
+IL_00e0: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_00e5: ldc.i4.0
+IL_00e6: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_00eb: ldarg.0
+IL_00ec: ldfld UnityEngine.Camera LegendarySkin::RTTCamera
+IL_00f1: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_00f6: call UnityEngine.Vector3 UnityEngine.Vector3::get_zero()
+IL_00fb: callvirt System.Void UnityEngine.Transform::set_localPosition(UnityEngine.Vector3)
+IL_0100: ldarg.0
+IL_0101: ldfld UnityEngine.Camera LegendarySkin::RTTCamera
+IL_0106: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_010b: call UnityEngine.Vector3 UnityEngine.Vector3::get_one()
+IL_0110: callvirt System.Void UnityEngine.Transform::set_localScale(UnityEngine.Vector3)
+IL_0115: ldarg.0
+IL_0116: ldfld System.Int32 LegendarySkin::TextureSize
+IL_011b: call System.Int32 UnityEngine.Mathf::NextPowerOfTwo(System.Int32)
+IL_0120: stloc.0
+IL_0121: ldc.i4.1
+IL_0122: stloc.1
+IL_0123: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+IL_0128: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+IL_012d: brfalse.s IL_0170
+IL_012f: ldc.i4 1024
+IL_0134: stloc.3
+IL_0135: call MemoryCategory PlatformSettings::get_Memory()
+IL_013a: brtrue.s IL_0142
+IL_013c: ldc.i4 512
+IL_0141: stloc.3
+IL_0142: ldloc.0
+IL_0143: ldloc.3
+IL_0144: ble.s IL_0150
+IL_0146: ldloc.3
+IL_0147: ldloc.0
+IL_0148: ldc.i4.2
+IL_0149: div
+IL_014a: call System.Int32 UnityEngine.Mathf::Min(System.Int32,System.Int32)
+IL_014f: stloc.0
+IL_0150: call Logger Log::get_Performance()
+IL_0155: ldstr "Legendary skin RT textureSize: "
+IL_015a: ldloca.s V_0
+IL_015c: call System.String System.Int32::ToString()
+IL_0161: call System.String System.String::Concat(System.String,System.String)
+IL_0166: call !!0[] System.Array::Empty<System.Object>()
+IL_016b: callvirt System.Void Logger::PrintDebug(System.String,System.Object[])
+IL_0170: ldarg.0
+IL_0171: ldfld LegendarySkin/AntiAliasingSetting LegendarySkin::AntiAliasingLevel
+IL_0176: stloc.s V_4
+IL_0178: ldloc.s V_4
+IL_017a: switch IL_0191,IL_0195,IL_0199,IL_019d
+IL_018f: br.s IL_019f
+IL_0191: ldc.i4.1
+IL_0192: stloc.1
+IL_0193: br.s IL_019f
+IL_0195: ldc.i4.2
+IL_0196: stloc.1
+IL_0197: br.s IL_019f
+IL_0199: ldc.i4.4
+IL_019a: stloc.1
+IL_019b: br.s IL_019f
+IL_019d: ldc.i4.8
+IL_019e: stloc.1
+IL_019f: call MemoryCategory PlatformSettings::get_Memory()
+IL_01a4: brtrue.s IL_01a8
+IL_01a6: ldc.i4.1
+IL_01a7: stloc.1
+IL_01a8: ldarg.0
+IL_01a9: ldarg.0
+IL_01aa: call !!0 UnityEngine.Component::GetComponentInChildren<UnityEngine.Animator>()
+IL_01af: stfld UnityEngine.Animator LegendarySkin::m_animator
+IL_01b4: ldarg.0
+IL_01b5: ldloc.0
+IL_01b6: ldloc.0
+IL_01b7: ldc.i4.s 24
+IL_01b9: ldc.i4.0
+IL_01ba: newobj System.Void UnityEngine.RenderTexture::.ctor(System.Int32,System.Int32,System.Int32,UnityEngine.RenderTextureFormat)
+IL_01bf: stfld UnityEngine.RenderTexture LegendarySkin::m_renderTexture
+IL_01c4: ldarg.0
+IL_01c5: ldfld UnityEngine.RenderTexture LegendarySkin::m_renderTexture
+IL_01ca: ldloc.1
+IL_01cb: callvirt System.Void UnityEngine.RenderTexture::set_antiAliasing(System.Int32)
+IL_01d0: ldarg.0
+IL_01d1: ldfld UnityEngine.RenderTexture LegendarySkin::m_renderTexture
+IL_01d6: ldc.i4.1
+IL_01d7: callvirt System.Void UnityEngine.Texture::set_filterMode(UnityEngine.FilterMode)
+IL_01dc: ldarg.0
+IL_01dd: ldfld UnityEngine.RenderTexture LegendarySkin::m_renderTexture
+IL_01e2: ldarg.0
+IL_01e3: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_01e8: callvirt System.String UnityEngine.Object::get_name()
+IL_01ed: callvirt System.Void UnityEngine.Object::set_name(System.String)
+IL_01f2: ldarg.0
+IL_01f3: ldloc.0
+IL_01f4: stfld System.Int32 LegendarySkin::m_dynamicResolution
+IL_01f9: ldarg.0
+IL_01fa: ldarg.0
+IL_01fb: ldc.i4.1
+IL_01fc: call !!0[] UnityEngine.Component::GetComponentsInChildren<UnityEngine.Renderer>(System.Boolean)
+IL_0201: stfld UnityEngine.Renderer[] LegendarySkin::m_allRenderers
+IL_0206: ldarg.0
+IL_0207: ldfld UnityEngine.Renderer[] LegendarySkin::m_allRenderers
+IL_020c: stloc.s V_5
+IL_020e: ldc.i4.0
+IL_020f: stloc.s V_6
+IL_0211: br.s IL_0240
+IL_0213: ldloc.s V_5
+IL_0215: ldloc.s V_6
+IL_0217: ldelem.ref
+IL_0218: stloc.s V_7
+IL_021a: ldloc.s V_7
+IL_021c: isinst UnityEngine.SkinnedMeshRenderer
+IL_0221: brfalse.s IL_0232
+IL_0223: ldloc.s V_7
+IL_0225: isinst UnityEngine.SkinnedMeshRenderer
+IL_022a: ldc.i4.1
+IL_022b: callvirt System.Void UnityEngine.SkinnedMeshRenderer::set_updateWhenOffscreen(System.Boolean)
+IL_0230: br.s IL_023a
+IL_0232: ldloc.s V_7
+IL_0234: ldc.i4.0
+IL_0235: callvirt System.Void UnityEngine.Renderer::set_enabled(System.Boolean)
+IL_023a: ldloc.s V_6
+IL_023c: ldc.i4.1
+IL_023d: add
+IL_023e: stloc.s V_6
+IL_0240: ldloc.s V_6
+IL_0242: ldloc.s V_5
+IL_0244: ldlen
+IL_0245: conv.i4
+IL_0246: blt.s IL_0213
+IL_0248: ldarg.0
+IL_0249: ldfld UnityEngine.Camera LegendarySkin::RTTCamera
+IL_024e: ldc.r4 1
+IL_0253: callvirt System.Void UnityEngine.Camera::set_aspect(System.Single)
+IL_0258: ldarg.0
+IL_0259: ldfld UnityEngine.Camera LegendarySkin::RTTCamera
+IL_025e: ldc.i4.0
+IL_025f: callvirt System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_0264: ldarg.0
+IL_0265: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_026a: callvirt !!0[] UnityEngine.GameObject::GetComponentsInChildren<UnityEngine.Camera>()
+IL_026f: stloc.s V_8
+IL_0271: ldc.i4.0
+IL_0272: stloc.s V_6
+IL_0274: br.s IL_029a
+IL_0276: ldloc.s V_8
+IL_0278: ldloc.s V_6
+IL_027a: ldelem.ref
+IL_027b: stloc.s V_9
+IL_027d: ldloc.s V_9
+IL_027f: ldarg.0
+IL_0280: ldfld UnityEngine.Camera LegendarySkin::RTTCamera
+IL_0285: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_028a: brfalse.s IL_0294
+IL_028c: ldloc.s V_9
+IL_028e: ldc.i4.0
+IL_028f: callvirt System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_0294: ldloc.s V_6
+IL_0296: ldc.i4.1
+IL_0297: add
+IL_0298: stloc.s V_6
+IL_029a: ldloc.s V_6
+IL_029c: ldloc.s V_8
+IL_029e: ldlen
+IL_029f: conv.i4
+IL_02a0: blt.s IL_0276
+IL_02a2: ret
+System.Void LuckyDrawIgmBackground::Awake()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.Camera LuckyDrawIgmBackground::m_backgroundSceneCamera
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_001e
+IL_000e: call LuckyDrawManager LuckyDrawManager::Get()
+IL_0013: ldstr "Unable to render IGM background since there was no camera component set."
+IL_0018: callvirt System.Void LuckyDrawManager::LogError(System.String)
+IL_001d: ret
+IL_001e: ldarg.0
+IL_001f: ldfld UnityEngine.Camera LuckyDrawIgmBackground::m_backgroundSceneCamera
+IL_0024: ldc.r4 1
+IL_0029: callvirt System.Void UnityEngine.Camera::set_aspect(System.Single)
+IL_002e: ldarg.0
+IL_002f: ldfld System.Int32 LuckyDrawIgmBackground::m_backgroundTextureSize
+IL_0034: call System.Int32 UnityEngine.Mathf::NextPowerOfTwo(System.Int32)
+IL_0039: stloc.0
+IL_003a: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+IL_003f: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+IL_0044: brfalse.s IL_0087
+IL_0046: ldc.i4 1024
+IL_004b: stloc.1
+IL_004c: call MemoryCategory PlatformSettings::get_Memory()
+IL_0051: brtrue.s IL_0059
+IL_0053: ldc.i4 512
+IL_0058: stloc.1
+IL_0059: ldloc.0
+IL_005a: ldloc.1
+IL_005b: ble.s IL_0067
+IL_005d: ldloc.1
+IL_005e: ldloc.0
+IL_005f: ldc.i4.2
+IL_0060: div
+IL_0061: call System.Int32 UnityEngine.Mathf::Max(System.Int32,System.Int32)
+IL_0066: stloc.0
+IL_0067: call Logger Log::get_Performance()
+IL_006c: ldstr "[LuckyDrawDialogContent] LoadAndBindDialogScene() Setting DFT IGM scene render texture size: "
+IL_0071: ldloca.s V_0
+IL_0073: call System.String System.Int32::ToString()
+IL_0078: call System.String System.String::Concat(System.String,System.String)
+IL_007d: call !!0[] System.Array::Empty<System.Object>()
+IL_0082: callvirt System.Void Logger::PrintDebug(System.String,System.Object[])
+IL_0087: ldarg.0
+IL_0088: ldloc.0
+IL_0089: ldloc.0
+IL_008a: ldc.i4.s 24
+IL_008c: ldc.i4.0
+IL_008d: newobj System.Void UnityEngine.RenderTexture::.ctor(System.Int32,System.Int32,System.Int32,UnityEngine.RenderTextureFormat)
+IL_0092: dup
+IL_0093: ldc.i4.1
+IL_0094: callvirt System.Void UnityEngine.Texture::set_filterMode(UnityEngine.FilterMode)
+IL_0099: stfld UnityEngine.RenderTexture LuckyDrawIgmBackground::m_backgroundSceneRT
+IL_009e: ldarg.0
+IL_009f: ldfld UnityEngine.RenderTexture LuckyDrawIgmBackground::m_backgroundSceneRT
+IL_00a4: ldarg.0
+IL_00a5: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_00aa: callvirt System.String UnityEngine.Object::get_name()
+IL_00af: callvirt System.Void UnityEngine.Object::set_name(System.String)
+IL_00b4: ldarg.0
+IL_00b5: ldfld UnityEngine.Camera LuckyDrawIgmBackground::m_backgroundSceneCamera
+IL_00ba: ldarg.0
+IL_00bb: ldfld UnityEngine.RenderTexture LuckyDrawIgmBackground::m_backgroundSceneRT
+IL_00c0: callvirt System.Void UnityEngine.Camera::set_targetTexture(UnityEngine.RenderTexture)
+IL_00c5: ret

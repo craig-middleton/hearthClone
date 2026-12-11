@@ -1367,3 +1367,14 @@ row/header/controlmetrics retained unchanged. Reference localJPEG missing; attac
 image/earlierbounds used, no newreferencepixelmeasurement. No productionchange.
 Recorded Mulligan-effects-visual-review.md; cleanEdit14roots,Playoff,autotickoff,
 FullHDrestored,currentConsole0/0. RecommendUltra/pause for sourceviewport/projection.
+
+## 11 December2026 — mulligan projection/layout correction
+
+Source48DLLaudit found no ordinary4:3runtimeoverride; PopupRootpass notboardfit.
+Explicitreference-derived4:3widthframing+2%headeranchoring now fixesgroup size/
+placement usingdisabledprojectioncamera, preservingnormalboard/drawcamera and
+originalassets/effects. Cachedmeshdata fixesnonreadablePlaypreview error; invalid
+cacheinjectionguarded.6layouts/bothstarters,confirm/mulligan/kept/effect regressions
+pass. Actualreferenceaspect capture tracked; cleanEdit14roots/Playoff/autotickoff/
+safeFullHD/currentConsole0/0. HistoricalPipelineerrorsretained. Seeprojection
+integration/sourceaudit. RecommendHighreview/pause; not exactclientcamera recovery.

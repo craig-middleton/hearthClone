@@ -1,47 +1,75 @@
 # HearthClone — rolling handoff
 
-11 December2026: High review of original banner/Confirm effects completed.
-Previous verified/pushed implementation0852451. This checkpoint adds review notes
-ONLY; no production code/art/layout/camera/scene change. Use git log -1 for commit.
+11 December2026: Ultra viewport/projection investigation and mulligan layout fix
+completed. Previous verified/pushed2208a0a; use git log -1 for containing commit.
+This pass changes runtime framing, narrow authoring/verification, scene, source
+metadata evidence and screenshot. Original effects/assets remain in place.
 
 ## User / effort boundary
 
-Craig explicitly switched to HIGH and requested reference review. Source effects
-are a clear improvement; no new user approval of exact parity. No per-Unity-launch
-announcements needed; preserve active user matches. This review began in clean Edit.
-Recommend ULTRA for next source viewport/projection/composition investigation and
-PAUSE for Craig to switch/continue. Agent cannot inspect/change effort itself.
-Do not make guessed camera/position/radiance changes at this review boundary.
+Craig explicitly selected ULTRA to fix layout. Unity initially had a usermatch;
+read-only investigation preserved it. Craig then said “that match has stopped”,
+after which Play was stopped for compilation/testing. No perlaunch announcements
+needed. Recommend HIGH for next corrected-layout visual review and PAUSE for
+Craig to switch/continue. Agent cannot inspect/change actual effort setting.
 
-## Fresh review / next priority
+## Finding / correction / disclosure
 
-Docs/Recovery/Mulligan-effects-visual-review.md records findings/limits. Two fresh
-normal seeded3card frames at ACTUAL1240×700 inspected, no model injection. First
-at BirthAge1.52/caption1/168Confirm+251bannerparticles. Source bluebanner outline,
-clouds/motes and Confirmmotes/gas now present; no obvious opaquequad or oldbillboard
-streaking in samples. These are snapshots, not realtimeanimation recording.
-Reference localJPEG now missing fromDownloads; scoped filename search found no
-replacement. Review used attachedreference already seen inthread plus earlier
-approximate measurements; no new pixel-equality/colour score claimed.
-Currentlocal evidence: chat outputs/Mulligan-effects-High-review-{A,B}.png.
-Existing tracked Mulligan-original-effects.png remains representative; no duplicates.
+Source audit48clientDLLs ruled OUT a proven original4:3camera law. Raw sourcecamera
+verticalFOV34.870445/fullviewport/unitpose matches maincamera. URPoverridepass
+belongs to modernPopupRoot, not ordinarymulligan. Header has no sourceaspectoffset.
+No cardnormalization/Canvasdouble-scale fault found. See
+Docs/Recovery/Mulligan-projection-source-audit.md and source/IL/hash directory.
 
-Biggest remaining discrepancy is composition: row remains narrower/smaller, header
-lower/narrower, Confirmhigher/smaller. Earlier620×350metrics stillapply because layout
-unchanged: rowcentres201/312/423 vsref~172/320/469; rowY165.8 nearref165–168.
-ConfirmY276.6 vs~313,width55.4 vs~70–73; header top41 vsnear5. Neweffects reduce
-missingvisualenergy; reference rim still sharper/bluer and ourshaze softer/purpler.
-Do NOT tune colours/density by guess before spatial context is resolved.
-Next Ultra: trace full source camera projection/aspect/viewport mapping and runtime
-parenttransforms so cardscale/spacing/header/Confirm can be corrected coherently.
-Normal approvedboard/mana and near-correct cardrowY must remain. SourceFOV25 was
-Mercenaries-specific, not proven constructedmulligan zoom. Goldenvariants and full
-intro/deal/replacement/Coin/lights/audio remain unfinished.
+Implemented explicit REFERENCE-DERIVED compatibility framing, not claimedsource
+runtime: designaspect4:3 with originalbaseFOV, separateDISABLEDzero-cull/no-audio
+projection Camera for mulligan visuals. Normal board camera/hand-draw destination
+unchanged. Cards, badges, Confirmbody/caption/collider/effects, bannerFX and source
+parchment/textanchors nowproject coherently and responsively. Whole banner gets
+shared pixeltranslation to2%paper topmargin.4:3and2% are calibrationchoices.
+No sourceworldpose/cardscale/art/shadercolour/particles/timing change.
 
-Final Unity CLEAN14roots,PlaySTOPPED,auto-tickOFF,temporaryviewportremoved/prior
-safeFullHDrestored. CurrentConsole0errors/0warnings (Pipeline4oldwarnings), no
-clearing/filtering. No gameplayregressions/build/audio/performance suite rerun on
-this visual-only review. Historical implementation checks below retain their scope.
+At620×350coordinates cardX201/312/423→165/312/460; spacing111→147(ref~149).
+ConfirmY276.6→310(ref~313),width55.4→73.7(ref~70–73). HeaderpaperTop41→7.
+CardY165.8→162.7(ref165–168). Residual~8pxhorizontal referenceoffset not guessed
+away; golden/normalframes/typography/compositor/era differences remain. Original
+JPEG still absent locally; attachedimage/priorapproximatebounds are reference.
+No exactpixel-equality claim. Docs/Recovery/Mulligan-projection-integration.md.
+
+## Verification / clean state
+
+Initial header-margin preview tried unreadable banner mesh.vertices inPlay,
+causing invalidpositions/errorflood. Fixed by caching originalvertices/textcorners
+in authoring; runtime handlesmissing/nonfinitecache without invalidlayout writes.
+Regressioninjectionpassed. No corrupt runtime fixture saved.
+Final productioncompileclean. VerifyMulliganProjection6layouts passed:1240×700,
+1200×900,1920×1080 × bothstarters; measuredpositions, allbindings, topmargin/text
+visibility, enlargedraycasts, invalidcacheguards, disabledprojector, normalcamera/
+drawroutepreserved, confirmation/menu cleanup. VerifyNativeMulliganConfirm both
+starters passed realcentreinput/hover/keep/replacement/menu/deck/restart/orphan.
+VerifyNativeMulligan, VerifyKeptMulliganTransition and VerifyMulliganEffects passed;
+enlargedopeningcorners/counts/clock/cancel/stalecallback, nativeFXtiming/pause/
+resourcecleanup retained. No unnecessary unchangedshader reruns.
+Actual1240×700normal3card screen capture after1.5s inspected, no modelinjection;
+Docs/Previews/Mulligan-projection-corrected.png. Not a realtimevideo/parityapproval.
+Final cleanHearthstoneTable14roots,PlaySTOPPED,auto-tickOFF,temporaryviewport
+removed/prior safeFullHD restored. CurrentConsole0errors/0warnings. Pipeline
+historicalerrors retain failedpreview; no manualclear/filter. No build/fullmatch/
+audio/performance claim. Userunrelated4files remainexcludedbelow.
+
+## Runtime / authoring / next
+
+NativeMulliganProjection onmulliganPanel owns responsivecamera/groupbindings.
+NativeMulliganConfirmSurface.presentationOffset iszero normally; banner uses it
+for matchedpaper/text/FXtranslation. Tools/InstallMulliganProjection.cs MUST RUN
+LAST after existingnarrowConfirm/ambient/originaleffects installers (they replace
+banner references). Caches read-only originalMeshdata inEdit; no liveMeshreads.
+Tools/VerifyMulliganProjection.cs verifies framing. PrepareMulliganProjectionEvidence
+reproduces source audit. Keep normalboard/mana/handcamera untouched. FOV25 was
+Mercenaries-specific; referencefit isn't proof that camera switched there.
+Next Highreview: inspect correctedcomposition and residualdifferences. Later broad
+sourcework stilloriginalgoldenvariants/portraitanimation/audio/fullopening/Coin/
+lighting. Do not reintroduce guesses or overwrite improvedeffects.
 
 ## Installed source effects
 
@@ -111,7 +139,7 @@ Canonical prep PrepareNativeMulliganBannerEffects.py (normalbanner; --confirm fo
 particle-onlyroot), shader/timingEvidence scripts. Preparation resetscopiedmaterials;
 do NOT blindly rerun overcompatibilitybindings. CleanEdit authoring order:
 InstallNativeMulliganConfirm, InstallMulliganAmbientAdapter, THEN
-InstallOriginalMulliganEffects. LastinstallsFX and rebindsoriginalcurves. Do NOT
+InstallOriginalMulliganEffects, then InstallMulliganProjection LAST. Effects installer rebindsoriginalcurves; projection installer rebindscurrentbanner and cachesgeometry. Do NOT
 rerun oldbroadInstallNativeMulligan; it resetsapprovedcontrols/shade/layout.
 
 Remaining: measuredcard/header/controlproportions, goldenvariants/portraitanimation,

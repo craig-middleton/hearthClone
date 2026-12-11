@@ -1,0 +1,33 @@
+TYPE CameraOverridePass
+ FIELD UnityEngine.Rendering.ShaderTagId[] s_PassNames
+ FIELD System.String passName
+ FIELD UnityEngine.LayerMask layerMask
+ FIELD UnityEngine.Rendering.RenderStateBlock depthStencilState
+ FIELD CameraOverridePass/OverrideFlags <toOverride>k__BackingField
+ FIELD System.UInt32 <renderLayerMaskOverride>k__BackingField
+ FIELD UnityEngine.Matrix4x4 <projectionOverride>k__BackingField
+ FIELD UnityEngine.Matrix4x4 <viewMatrixOverride>k__BackingField
+ FIELD UnityEngine.Rect <scissorOverride>k__BackingField
+ FIELD UnityEngine.Rendering.ProfilingSampler m_ProfilingSampler
+ METHOD System.Void CameraOverridePass::OverrideProjectionMatrix(UnityEngine.Matrix4x4)
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: call System.Void CameraOverridePass::set_projectionOverride(UnityEngine.Matrix4x4)
+  IL_0007: ldarg.0
+  IL_0008: ldarg.0
+  IL_0009: call CameraOverridePass/OverrideFlags CameraOverridePass::get_toOverride()
+  IL_000e: ldc.i4.2
+  IL_000f: or
+  IL_0010: call System.Void CameraOverridePass::set_toOverride(CameraOverridePass/OverrideFlags)
+  IL_0015: ret
+ METHOD System.Void CameraOverridePass::OverrideViewMatrix(UnityEngine.Matrix4x4)
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: call System.Void CameraOverridePass::set_viewMatrixOverride(UnityEngine.Matrix4x4)
+  IL_0007: ldarg.0
+  IL_0008: ldarg.0
+  IL_0009: call CameraOverridePass/OverrideFlags CameraOverridePass::get_toOverride()
+  IL_000e: ldc.i4.8
+  IL_000f: or
+  IL_0010: call System.Void CameraOverridePass::set_toOverride(CameraOverridePass/OverrideFlags)
+  IL_0015: ret

@@ -1,0 +1,149 @@
+TYPE AspectRatioDependentPosition
+ FIELD UnityEngine.Vector3 m_minLocalPosition
+ FIELD UnityEngine.Vector3 m_wideLocalPosition
+ FIELD UnityEngine.Vector3 m_extraWideLocalPosition
+ METHOD System.Void AspectRatioDependentPosition::Awake()
+  IL_0000: ldarg.0
+  IL_0001: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0006: ldarg.0
+  IL_0007: ldfld UnityEngine.Vector3 AspectRatioDependentPosition::m_minLocalPosition
+  IL_000c: ldarg.0
+  IL_000d: ldfld UnityEngine.Vector3 AspectRatioDependentPosition::m_wideLocalPosition
+  IL_0012: ldarg.0
+  IL_0013: ldfld UnityEngine.Vector3 AspectRatioDependentPosition::m_extraWideLocalPosition
+  IL_0018: call UnityEngine.Vector3 TransformUtil::GetAspectRatioDependentPosition(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3)
+  IL_001d: callvirt System.Void UnityEngine.Transform::set_localPosition(UnityEngine.Vector3)
+  IL_0022: ret
+TYPE TransformUtil
+ METHOD UnityEngine.Vector3 TransformUtil::GetAspectRatioDependentPosition(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3)
+  IL_0000: ldnull
+  IL_0001: ldftn UnityEngine.Vector3 UnityEngine.Vector3::Lerp(UnityEngine.Vector3,UnityEngine.Vector3,System.Single)
+  IL_0007: newobj System.Void System.Func`4<UnityEngine.Vector3,UnityEngine.Vector3,System.Single,UnityEngine.Vector3>::.ctor(System.Object,System.IntPtr)
+  IL_000c: ldarg.0
+  IL_000d: ldarg.1
+  IL_000e: ldarg.2
+  IL_000f: call T TransformUtil::GetAspectRatioDependentValue<UnityEngine.Vector3>(System.Func`4<T,T,System.Single,T>,T,T,T)
+  IL_0014: ret
+ METHOD System.Single TransformUtil::GetAspectRatioDependentValue(System.Single,System.Single,System.Single)
+  IL_0000: ldnull
+  IL_0001: ldftn System.Single UnityEngine.Mathf::Lerp(System.Single,System.Single,System.Single)
+  IL_0007: newobj System.Void System.Func`4<System.Single,System.Single,System.Single,System.Single>::.ctor(System.Object,System.IntPtr)
+  IL_000c: ldarg.0
+  IL_000d: ldarg.1
+  IL_000e: ldarg.2
+  IL_000f: call T TransformUtil::GetAspectRatioDependentValue<System.Single>(System.Func`4<T,T,System.Single,T>,T,T,T)
+  IL_0014: ret
+ METHOD T TransformUtil::GetAspectRatioDependentValue(System.Func`4<T,T,System.Single,T>,T,T,T)
+  LOCAL 0 TransformUtil/PhoneAspectRatio
+  LOCAL 1 TransformUtil/PhoneAspectRatio
+  LOCAL 2 System.Collections.Generic.Dictionary`2<TransformUtil/PhoneAspectRatio,T>
+  LOCAL 3 System.Single
+  IL_0000: newobj System.Void System.Collections.Generic.Dictionary`2<TransformUtil/PhoneAspectRatio,T>::.ctor()
+  IL_0005: dup
+  IL_0006: ldc.i4.0
+  IL_0007: ldarg.1
+  IL_0008: callvirt System.Void System.Collections.Generic.Dictionary`2<TransformUtil/PhoneAspectRatio,T>::Add(!0,!1)
+  IL_000d: dup
+  IL_000e: ldc.i4.1
+  IL_000f: ldarg.2
+  IL_0010: callvirt System.Void System.Collections.Generic.Dictionary`2<TransformUtil/PhoneAspectRatio,T>::Add(!0,!1)
+  IL_0015: dup
+  IL_0016: ldc.i4.2
+  IL_0017: ldarg.3
+  IL_0018: callvirt System.Void System.Collections.Generic.Dictionary`2<TransformUtil/PhoneAspectRatio,T>::Add(!0,!1)
+  IL_001d: stloc.2
+  IL_001e: ldloca.s V_0
+  IL_0020: ldloca.s V_1
+  IL_0022: call System.Single TransformUtil::PhoneAspectRatioScale(TransformUtil/PhoneAspectRatio&,TransformUtil/PhoneAspectRatio&)
+  IL_0027: stloc.3
+  IL_0028: ldarg.0
+  IL_0029: ldloc.2
+  IL_002a: ldloc.0
+  IL_002b: callvirt !1 System.Collections.Generic.Dictionary`2<TransformUtil/PhoneAspectRatio,T>::get_Item(!0)
+  IL_0030: ldloc.2
+  IL_0031: ldloc.1
+  IL_0032: callvirt !1 System.Collections.Generic.Dictionary`2<TransformUtil/PhoneAspectRatio,T>::get_Item(!0)
+  IL_0037: ldloc.3
+  IL_0038: callvirt !3 System.Func`4<T,T,System.Single,T>::Invoke(!0,!1,!2)
+  IL_003d: ret
+ METHOD System.Single TransformUtil::PhoneAspectRatioScale(TransformUtil/PhoneAspectRatio&,TransformUtil/PhoneAspectRatio&)
+  LOCAL 0 System.Single
+  LOCAL 1 System.Int32
+  LOCAL 2 System.Single
+  LOCAL 3 System.Single
+  LOCAL 4 System.Single
+  LOCAL 5 System.Int32
+  LOCAL 6 TransformUtil/PhoneAspectRatio
+  IL_0000: call System.Int32 UnityEngine.Screen::get_width()
+  IL_0005: conv.r4
+  IL_0006: call System.Int32 UnityEngine.Screen::get_height()
+  IL_000b: conv.r4
+  IL_000c: div
+  IL_000d: stloc.0
+  IL_000e: ldarg.0
+  IL_000f: ldc.i4.0
+  IL_0010: stind.i4
+  IL_0011: ldarg.1
+  IL_0012: ldc.i4.2
+  IL_0013: stind.i4
+  IL_0014: call System.Int32 Blizzard.T5.Core.Utils.EnumUtils::Length<TransformUtil/PhoneAspectRatio>()
+  IL_0019: stloc.1
+  IL_001a: ldc.i4.0
+  IL_001b: stloc.s V_5
+  IL_001d: br.s IL_0051
+  IL_001f: ldloc.s V_5
+  IL_0021: stloc.s V_6
+  IL_0023: ldloc.s V_6
+  IL_0025: call System.Single TransformUtil::GetAspectRatioValue(TransformUtil/PhoneAspectRatio)
+  IL_002a: ldloc.0
+  IL_002b: ble.un.s IL_004b
+  IL_002d: ldarg.0
+  IL_002e: ldloc.s V_5
+  IL_0030: ldc.i4.0
+  IL_0031: bgt.s IL_0036
+  IL_0033: ldc.i4.0
+  IL_0034: br.s IL_003a
+  IL_0036: ldloc.s V_5
+  IL_0038: ldc.i4.1
+  IL_0039: sub
+  IL_003a: stind.i4
+  IL_003b: ldarg.1
+  IL_003c: ldloc.s V_5
+  IL_003e: brfalse.s IL_0044
+  IL_0040: ldloc.s V_6
+  IL_0042: br.s IL_0048
+  IL_0044: ldloc.s V_5
+  IL_0046: ldc.i4.1
+  IL_0047: add
+  IL_0048: stind.i4
+  IL_0049: br.s IL_0056
+  IL_004b: ldloc.s V_5
+  IL_004d: ldc.i4.1
+  IL_004e: add
+  IL_004f: stloc.s V_5
+  IL_0051: ldloc.s V_5
+  IL_0053: ldloc.1
+  IL_0054: blt.s IL_001f
+  IL_0056: ldarg.0
+  IL_0057: ldind.i4
+  IL_0058: call System.Single TransformUtil::GetAspectRatioValue(TransformUtil/PhoneAspectRatio)
+  IL_005d: stloc.2
+  IL_005e: ldarg.1
+  IL_005f: ldind.i4
+  IL_0060: call System.Single TransformUtil::GetAspectRatioValue(TransformUtil/PhoneAspectRatio)
+  IL_0065: stloc.3
+  IL_0066: ldloc.3
+  IL_0067: ldloc.2
+  IL_0068: sub
+  IL_0069: stloc.s V_4
+  IL_006b: ldloc.0
+  IL_006c: ldloc.2
+  IL_006d: ldloc.3
+  IL_006e: call System.Single UnityEngine.Mathf::Clamp(System.Single,System.Single,System.Single)
+  IL_0073: stloc.0
+  IL_0074: ldloc.0
+  IL_0075: ldloc.2
+  IL_0076: sub
+  IL_0077: ldloc.s V_4
+  IL_0079: div
+  IL_007a: ret

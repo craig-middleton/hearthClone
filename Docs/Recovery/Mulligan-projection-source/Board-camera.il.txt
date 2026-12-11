@@ -1,0 +1,38 @@
+TYPE BoardCameras
+ FIELD UnityEngine.AudioListener m_AudioListener
+ FIELD System.Single m_FieldOfViewDefault
+ FIELD System.Single m_FieldOfViewZoomed
+ FIELD UnityEngine.AnimationCurve m_ZoomCurve
+ FIELD BoardCameras s_instance
+ METHOD System.Void BoardCameras::Awake()
+  IL_0000: ldarg.0
+  IL_0001: stsfld BoardCameras BoardCameras::s_instance
+  IL_0006: call LoadingScreen LoadingScreen::Get()
+  IL_000b: ldnull
+  IL_000c: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_0011: brfalse.s IL_0023
+  IL_0013: call LoadingScreen LoadingScreen::Get()
+  IL_0018: ldarg.0
+  IL_0019: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_001e: callvirt System.Void LoadingScreen::NotifyMainSceneObjectAwoke(UnityEngine.GameObject)
+  IL_0023: ret
+ METHOD UnityEngine.Camera BoardCameras::GetCamera()
+  IL_0000: ldarg.0
+  IL_0001: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0006: callvirt !!0 UnityEngine.Component::GetComponentInChildren<UnityEngine.Camera>()
+  IL_000b: ret
+ METHOD UnityEngine.Camera[] BoardCameras::GetCameras()
+  IL_0000: ldarg.0
+  IL_0001: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0006: callvirt !!0[] UnityEngine.Component::GetComponentsInChildren<UnityEngine.Camera>()
+  IL_000b: ret
+ METHOD System.Void BoardCameras::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: ldc.r4 34.87045
+  IL_0006: stfld System.Single BoardCameras::m_FieldOfViewDefault
+  IL_000b: ldarg.0
+  IL_000c: ldc.r4 25
+  IL_0011: stfld System.Single BoardCameras::m_FieldOfViewZoomed
+  IL_0016: ldarg.0
+  IL_0017: call System.Void UnityEngine.MonoBehaviour::.ctor()
+  IL_001c: ret

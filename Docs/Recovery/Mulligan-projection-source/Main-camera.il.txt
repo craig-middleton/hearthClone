@@ -1,0 +1,48 @@
+TYPE MainCamera
+ FIELD UnityEngine.Camera m_camera
+ METHOD System.Void MainCamera::Awake()
+  LOCAL 0 UnityEngine.Camera
+  LOCAL 1 UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  IL_0000: ldarg.0
+  IL_0001: ldfld UnityEngine.Camera MainCamera::m_camera
+  IL_0006: ldnull
+  IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_000c: brfalse.s IL_000f
+  IL_000e: ret
+  IL_000f: ldc.i4.s 18
+  IL_0011: call UnityEngine.Camera CameraUtils::FindFirstByLayer(GameLayer)
+  IL_0016: stloc.0
+  IL_0017: ldloc.0
+  IL_0018: ldnull
+  IL_0019: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_001e: brfalse.s IL_0046
+  IL_0020: ldarg.0
+  IL_0021: ldfld UnityEngine.Camera MainCamera::m_camera
+  IL_0026: call UnityEngine.Rendering.Universal.UniversalAdditionalCameraData UnityEngine.Rendering.Universal.CameraExtensions::GetUniversalAdditionalCameraData(UnityEngine.Camera)
+  IL_002b: stloc.1
+  IL_002c: ldloc.1
+  IL_002d: callvirt System.Collections.Generic.List`1<UnityEngine.Camera> UnityEngine.Rendering.Universal.UniversalAdditionalCameraData::get_cameraStack()
+  IL_0032: ldloc.0
+  IL_0033: callvirt System.Boolean System.Collections.Generic.List`1<UnityEngine.Camera>::Contains(!0)
+  IL_0038: brtrue.s IL_0046
+  IL_003a: ldloc.1
+  IL_003b: callvirt System.Collections.Generic.List`1<UnityEngine.Camera> UnityEngine.Rendering.Universal.UniversalAdditionalCameraData::get_cameraStack()
+  IL_0040: ldloc.0
+  IL_0041: callvirt System.Void System.Collections.Generic.List`1<UnityEngine.Camera>::Add(!0)
+  IL_0046: ldarg.0
+  IL_0047: ldfld UnityEngine.Camera MainCamera::m_camera
+  IL_004c: call !!0 Blizzard.T5.Services.ServiceManager::Get<IGraphicsManager>()
+  IL_0051: callvirt System.Boolean IGraphicsManager::AllowMSAA()
+  IL_0056: callvirt System.Void UnityEngine.Camera::set_allowMSAA(System.Boolean)
+  IL_005b: call CameraManager CameraManager::Get()
+  IL_0060: ldarg.0
+  IL_0061: ldfld UnityEngine.Camera MainCamera::m_camera
+  IL_0066: callvirt System.Void CameraManager::set_BaseCamera(UnityEngine.Camera)
+  IL_006b: ret
+ METHOD System.Void MainCamera::OnDestroy()
+  IL_0000: call System.Boolean CameraManager::IsInitialized()
+  IL_0005: brfalse.s IL_0012
+  IL_0007: call CameraManager CameraManager::Get()
+  IL_000c: ldnull
+  IL_000d: callvirt System.Void CameraManager::set_BaseCamera(UnityEngine.Camera)
+  IL_0012: ret

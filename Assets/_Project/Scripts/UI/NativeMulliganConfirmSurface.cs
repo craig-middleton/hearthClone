@@ -17,6 +17,7 @@ namespace HearthstoneClone.UI
         public Color glowTint = new Color(.053825453f, .11775625f, .27450982f, .7019608f);
         public RenderTexture Target => target;
         public Rect ScreenBounds => screenBounds;
+        public Vector2 presentationOffset; // Pixel-space group framing; normally zero.
         public override Texture mainTexture => target != null ? target : Texture2D.blackTexture;
 
         RenderTexture target;
@@ -50,7 +51,7 @@ namespace HearthstoneClone.UI
             EnsureTarget(width, height);
             var canvasCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
             var parent = (RectTransform)rectTransform.parent;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenBounds.center, canvasCamera, out var center);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenBounds.center+presentationOffset, canvasCamera, out var center);
             rectTransform.anchorMin = rectTransform.anchorMax = parent.pivot;
             rectTransform.pivot = Vector2.one * .5f;
             rectTransform.anchoredPosition = center;

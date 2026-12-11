@@ -1,0 +1,41 @@
+System.Void RenderToTextureUtils/LightWeightCamera::.ctor(RenderToTextureUtils/LightWeightCamera)
+IL_0000: ldarg.0
+IL_0001: ldarga.s rhs
+IL_0003: call UnityEngine.Matrix4x4 RenderToTextureUtils/LightWeightCamera::get_worldToCameraMatrix()
+IL_0008: call System.Void RenderToTextureUtils/LightWeightCamera::set_worldToCameraMatrix(UnityEngine.Matrix4x4)
+IL_000d: ldarg.0
+IL_000e: ldarga.s rhs
+IL_0010: call UnityEngine.Matrix4x4 RenderToTextureUtils/LightWeightCamera::get_projectionMatrix()
+IL_0015: call System.Void RenderToTextureUtils/LightWeightCamera::set_projectionMatrix(UnityEngine.Matrix4x4)
+IL_001a: ldarg.0
+IL_001b: ldarg.1
+IL_001c: ldfld UnityEngine.Color RenderToTextureUtils/LightWeightCamera::backgroundColor
+IL_0021: stfld UnityEngine.Color RenderToTextureUtils/LightWeightCamera::backgroundColor
+IL_0026: ldarg.0
+IL_0027: ldarg.1
+IL_0028: ldfld UnityEngine.LayerMask RenderToTextureUtils/LightWeightCamera::cullingMask
+IL_002d: stfld UnityEngine.LayerMask RenderToTextureUtils/LightWeightCamera::cullingMask
+IL_0032: ldarg.0
+IL_0033: ldarg.1
+IL_0034: ldfld System.Single RenderToTextureUtils/LightWeightCamera::aspectRatio
+IL_0039: stfld System.Single RenderToTextureUtils/LightWeightCamera::aspectRatio
+IL_003e: ret
+System.Void RenderToTextureUtils/LightWeightCamera::SetOrthoProjectionMatrix(System.Single,System.Single,System.Single)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: neg
+IL_0003: ldarg.0
+IL_0004: ldfld System.Single RenderToTextureUtils/LightWeightCamera::aspectRatio
+IL_0009: mul
+IL_000a: ldarg.1
+IL_000b: ldarg.0
+IL_000c: ldfld System.Single RenderToTextureUtils/LightWeightCamera::aspectRatio
+IL_0011: mul
+IL_0012: ldarg.1
+IL_0013: neg
+IL_0014: ldarg.1
+IL_0015: ldarg.2
+IL_0016: ldarg.3
+IL_0017: call UnityEngine.Matrix4x4 UnityEngine.Matrix4x4::Ortho(System.Single,System.Single,System.Single,System.Single,System.Single,System.Single)
+IL_001c: call System.Void RenderToTextureUtils/LightWeightCamera::set_projectionMatrix(UnityEngine.Matrix4x4)
+IL_0021: ret

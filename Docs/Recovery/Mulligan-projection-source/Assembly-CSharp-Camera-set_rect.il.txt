@@ -1,0 +1,58 @@
+System.Void OffScreenRenderFX::SetupCamera()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.Camera OffScreenRenderFX::offscreenFXCamera
+IL_0006: ldc.i4.1
+IL_0007: callvirt System.Void UnityEngine.Camera::set_orthographic(System.Boolean)
+IL_000c: ldarg.0
+IL_000d: call System.Void OffScreenRenderFX::UpdateOffScreenCamera()
+IL_0012: ldarg.0
+IL_0013: ldfld UnityEngine.Camera OffScreenRenderFX::offscreenFXCamera
+IL_0018: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_001d: ldarg.0
+IL_001e: call UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_0023: callvirt System.Void UnityEngine.Transform::set_parent(UnityEngine.Transform)
+IL_0028: ldarg.0
+IL_0029: ldfld UnityEngine.Camera OffScreenRenderFX::offscreenFXCamera
+IL_002e: ldarg.0
+IL_002f: ldfld System.Single OffScreenRenderFX::AboveClip
+IL_0034: neg
+IL_0035: callvirt System.Void UnityEngine.Camera::set_nearClipPlane(System.Single)
+IL_003a: ldarg.0
+IL_003b: ldfld UnityEngine.Camera OffScreenRenderFX::offscreenFXCamera
+IL_0040: ldarg.0
+IL_0041: ldfld System.Single OffScreenRenderFX::BelowClip
+IL_0046: callvirt System.Void UnityEngine.Camera::set_farClipPlane(System.Single)
+IL_004b: ldarg.0
+IL_004c: ldfld UnityEngine.Camera OffScreenRenderFX::offscreenFXCamera
+IL_0051: ldarg.0
+IL_0052: ldfld UnityEngine.RenderTexture OffScreenRenderFX::tempRenderBuffer
+IL_0057: callvirt System.Void UnityEngine.Camera::set_targetTexture(UnityEngine.RenderTexture)
+IL_005c: ldarg.0
+IL_005d: ldfld UnityEngine.Camera OffScreenRenderFX::offscreenFXCamera
+IL_0062: call UnityEngine.Camera UnityEngine.Camera::get_main()
+IL_0067: callvirt System.Single UnityEngine.Camera::get_depth()
+IL_006c: ldc.r4 1
+IL_0071: sub
+IL_0072: callvirt System.Void UnityEngine.Camera::set_depth(System.Single)
+IL_0077: ldarg.0
+IL_0078: ldfld UnityEngine.Camera OffScreenRenderFX::offscreenFXCamera
+IL_007d: call UnityEngine.Color UnityEngine.Color::get_black()
+IL_0082: callvirt System.Void UnityEngine.Camera::set_backgroundColor(UnityEngine.Color)
+IL_0087: ldarg.0
+IL_0088: ldfld UnityEngine.Camera OffScreenRenderFX::offscreenFXCamera
+IL_008d: ldc.i4.2
+IL_008e: callvirt System.Void UnityEngine.Camera::set_clearFlags(UnityEngine.CameraClearFlags)
+IL_0093: ldarg.0
+IL_0094: ldfld UnityEngine.Camera OffScreenRenderFX::offscreenFXCamera
+IL_0099: ldarg.0
+IL_009a: ldfld UnityEngine.Rect OffScreenRenderFX::CameraRect
+IL_009f: callvirt System.Void UnityEngine.Camera::set_rect(UnityEngine.Rect)
+IL_00a4: ldarg.0
+IL_00a5: ldfld UnityEngine.Camera OffScreenRenderFX::offscreenFXCamera
+IL_00aa: ldc.i4.1
+IL_00ab: callvirt System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_00b0: ldarg.0
+IL_00b1: ldfld UnityEngine.Camera OffScreenRenderFX::offscreenFXCamera
+IL_00b6: ldc.i4.0
+IL_00b7: callvirt System.Void UnityEngine.Camera::set_allowHDR(System.Boolean)
+IL_00bc: ret

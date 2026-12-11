@@ -1,0 +1,112 @@
+System.Void Hearthstone.UI.PopupRoot::SetMatrixProjection(CameraOverridePass)
+IL_0000: call UnityEngine.Camera CameraUtils::GetMainCamera()
+IL_0005: stloc.0
+IL_0006: ldc.i4.5
+IL_0007: call UnityEngine.Camera CameraUtils::FindFirstByLayer(GameLayer)
+IL_000c: stloc.1
+IL_000d: ldloc.0
+IL_000e: ldnull
+IL_000f: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0014: brtrue.s IL_001f
+IL_0016: ldloc.1
+IL_0017: ldnull
+IL_0018: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_001d: brfalse.s IL_0020
+IL_001f: ret
+IL_0020: ldarg.0
+IL_0021: ldnull
+IL_0022: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0027: brfalse.s IL_002a
+IL_0029: ret
+IL_002a: ldarg.0
+IL_002b: call UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_0030: call OverlayUI OverlayUI::Get()
+IL_0035: ldfld CanvasAnchors OverlayUI::m_widthScale
+IL_003a: ldfld UnityEngine.Transform CanvasAnchors::m_Center
+IL_003f: callvirt UnityEngine.Transform UnityEngine.Transform::get_parent()
+IL_0044: callvirt System.Boolean UnityEngine.Transform::IsChildOf(UnityEngine.Transform)
+IL_0049: brtrue.s IL_0066
+IL_004b: call OverlayUI OverlayUI::Get()
+IL_0050: ldfld CanvasAnchors OverlayUI::m_heightScale
+IL_0055: ldfld UnityEngine.Transform CanvasAnchors::m_Center
+IL_005a: callvirt UnityEngine.Transform UnityEngine.Transform::get_parent()
+IL_005f: castclass UnityEngine.RectTransform
+IL_0064: br.s IL_007f
+IL_0066: call OverlayUI OverlayUI::Get()
+IL_006b: ldfld CanvasAnchors OverlayUI::m_widthScale
+IL_0070: ldfld UnityEngine.Transform CanvasAnchors::m_Center
+IL_0075: callvirt UnityEngine.Transform UnityEngine.Transform::get_parent()
+IL_007a: castclass UnityEngine.RectTransform
+IL_007f: stloc.2
+IL_0080: ldloc.1
+IL_0081: callvirt System.Single UnityEngine.Camera::get_orthographicSize()
+IL_0086: ldloc.2
+IL_0087: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_localScale()
+IL_008c: ldfld System.Single UnityEngine.Vector3::y
+IL_0091: mul
+IL_0092: ldc.r4 0.5
+IL_0097: mul
+IL_0098: ldloc.0
+IL_0099: callvirt System.Single UnityEngine.Camera::get_fieldOfView()
+IL_009e: ldc.r4 0.5
+IL_00a3: mul
+IL_00a4: ldc.r4 0.01745329
+IL_00a9: mul
+IL_00aa: call System.Single UnityEngine.Mathf::Tan(System.Single)
+IL_00af: div
+IL_00b0: stloc.3
+IL_00b1: ldarg.0
+IL_00b2: call UnityEngine.Transform Hearthstone.UI.PopupRoot::get_PopupBone()
+IL_00b7: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_00bc: call UnityEngine.Vector3 UnityEngine.Vector3::get_one()
+IL_00c1: ldloc.3
+IL_00c2: ldc.r4 100
+IL_00c7: add
+IL_00c8: call UnityEngine.Vector3 UnityEngine.Vector3::op_Multiply(UnityEngine.Vector3,System.Single)
+IL_00cd: call UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_00d2: stloc.s V_4
+IL_00d4: ldloc.1
+IL_00d5: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_00da: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_00df: ldfld System.Single UnityEngine.Vector3::x
+IL_00e4: ldloc.s V_4
+IL_00e6: ldfld System.Single UnityEngine.Vector3::y
+IL_00eb: ldloc.1
+IL_00ec: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_00f1: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_00f6: ldfld System.Single UnityEngine.Vector3::z
+IL_00fb: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+IL_0100: ldloc.1
+IL_0101: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_0106: callvirt UnityEngine.Quaternion UnityEngine.Transform::get_rotation()
+IL_010b: ldc.r4 1
+IL_0110: ldc.r4 1
+IL_0115: ldc.r4 -1
+IL_011a: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+IL_011f: call UnityEngine.Matrix4x4 UnityEngine.Matrix4x4::TRS(UnityEngine.Vector3,UnityEngine.Quaternion,UnityEngine.Vector3)
+IL_0124: call UnityEngine.Matrix4x4 UnityEngine.Matrix4x4::Inverse(UnityEngine.Matrix4x4)
+IL_0129: stloc.s V_5
+IL_012b: ldarg.1
+IL_012c: ldloc.s V_5
+IL_012e: callvirt System.Void CameraOverridePass::OverrideViewMatrix(UnityEngine.Matrix4x4)
+IL_0133: ldarg.0
+IL_0134: ldloc.0
+IL_0135: callvirt System.Single UnityEngine.Camera::get_fieldOfView()
+IL_013a: ldloc.0
+IL_013b: callvirt System.Single UnityEngine.Camera::get_aspect()
+IL_0140: ldloc.3
+IL_0141: ldc.r4 100
+IL_0146: sub
+IL_0147: ldloc.3
+IL_0148: ldc.r4 100
+IL_014d: add
+IL_014e: ldarg.0
+IL_014f: ldfld System.Single Hearthstone.UI.PopupRoot::m_perspectiveOverrideZNearLimit
+IL_0154: ldarg.0
+IL_0155: ldfld System.Single Hearthstone.UI.PopupRoot::m_perspectiveOverrideZFarLimit
+IL_015a: call UnityEngine.Matrix4x4 Hearthstone.UI.PopupRoot::PerspectiveMtxZRange(System.Single,System.Single,System.Single,System.Single,System.Single,System.Single)
+IL_015f: stloc.s V_6
+IL_0161: ldarg.1
+IL_0162: ldloc.s V_6
+IL_0164: callvirt System.Void CameraOverridePass::OverrideProjectionMatrix(UnityEngine.Matrix4x4)
+IL_0169: ret

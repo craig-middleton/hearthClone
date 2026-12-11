@@ -1,0 +1,503 @@
+{
+  "camera": {
+    "m_projectionMatrixMode": "1",
+    "m_GateFitMode": "2",
+    "m_FOVAxisMode": "0",
+    "m_SensorSize": {
+      "x": "36",
+      "y": "24"
+    },
+    "m_NormalizedViewPortRect": {
+      "serializedVersion": "2",
+      "x": "0",
+      "y": "0",
+      "width": "1",
+      "height": "1"
+    },
+    "field of view": "34.870445",
+    "orthographic": "0",
+    "near clip plane": "1",
+    "far clip plane": "30"
+  },
+  "headerAspectCheck": {
+    "boardSource": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets/AssetBundles/essential_base_global-prefab-0.unity3d/BoardStandardGame.prefab",
+    "boardSha256": "d71af68f3e93967d885a1bf2f60525579b16a79e712bb3d74559d7dfd5f7c4e9",
+    "bannerSource": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets/AssetBundles/essential_base_global-prefab-0.unity3d/Mulligan_Banner_Choose.prefab",
+    "bannerSha256": "5344a6e14cfb192135ec9c13b29bde7904b95f4bfced7000016b16b77f5143e6",
+    "bannerHasAspectDependentPosition": false,
+    "boardAspectComponents": [
+      {
+        "gameObject": "ManaTrayHiddenBone",
+        "data": {
+          "m_ObjectHideFlags": "0",
+          "m_CorrespondingSourceObject": {
+            "fileID": "0"
+          },
+          "m_PrefabInstance": {
+            "fileID": "0"
+          },
+          "m_PrefabAsset": {
+            "fileID": "0"
+          },
+          "m_GameObject": {
+            "fileID": "1151117949762783"
+          },
+          "m_Enabled": "1",
+          "m_EditorHideFlags": "0",
+          "m_Script": {
+            "fileID": "11500000",
+            "guid": "f9aa3a079167e4378ba7215e1003cf79",
+            "type": "3"
+          },
+          "m_Name": "",
+          "m_EditorClassIdentifier": "",
+          "m_minLocalPosition": {
+            "x": "-1.76",
+            "y": "5.870627",
+            "z": "-4.340528"
+          },
+          "m_wideLocalPosition": {
+            "x": "-1.2",
+            "y": "5.870627",
+            "z": "-4.340528"
+          },
+          "m_extraWideLocalPosition": {
+            "x": "1.1",
+            "y": "5.870627",
+            "z": "-4.740528"
+          }
+        }
+      },
+      {
+        "gameObject": "ManaTrayShownBone",
+        "data": {
+          "m_ObjectHideFlags": "0",
+          "m_CorrespondingSourceObject": {
+            "fileID": "0"
+          },
+          "m_PrefabInstance": {
+            "fileID": "0"
+          },
+          "m_PrefabAsset": {
+            "fileID": "0"
+          },
+          "m_GameObject": {
+            "fileID": "1147706149845817"
+          },
+          "m_Enabled": "1",
+          "m_EditorHideFlags": "0",
+          "m_Script": {
+            "fileID": "11500000",
+            "guid": "f9aa3a079167e4378ba7215e1003cf79",
+            "type": "3"
+          },
+          "m_Name": "",
+          "m_EditorClassIdentifier": "",
+          "m_minLocalPosition": {
+            "x": "-2.52",
+            "y": "5.870627",
+            "z": "-4.340528"
+          },
+          "m_wideLocalPosition": {
+            "x": "-2.98",
+            "y": "5.870627",
+            "z": "-4.340528"
+          },
+          "m_extraWideLocalPosition": {
+            "x": "-2.19",
+            "y": "5.870627",
+            "z": "-4.740528"
+          }
+        }
+      }
+    ]
+  },
+  "cameraTransforms": [
+    {
+      "m_GameObject": {
+        "fileID": "1709254077376921"
+      },
+      "m_Father": {
+        "fileID": "0"
+      },
+      "m_LocalPosition": {
+        "x": "0",
+        "y": "0",
+        "z": "0"
+      },
+      "m_LocalRotation": {
+        "x": "0",
+        "y": "0",
+        "z": "0",
+        "w": "1"
+      },
+      "m_LocalScale": {
+        "x": "1",
+        "y": "1",
+        "z": "1"
+      }
+    },
+    {
+      "m_GameObject": {
+        "fileID": "1730242686860875"
+      },
+      "m_Father": {
+        "fileID": "4618682377417806"
+      },
+      "m_LocalPosition": {
+        "x": "-7.8011866",
+        "y": "1",
+        "z": "-4.937725"
+      },
+      "m_LocalRotation": {
+        "x": "0",
+        "y": "0",
+        "z": "0",
+        "w": "1"
+      },
+      "m_LocalScale": {
+        "x": "1",
+        "y": "1",
+        "z": "1"
+      }
+    },
+    {
+      "m_GameObject": {
+        "fileID": "1724804207875695"
+      },
+      "m_Father": {
+        "fileID": "4618682377417806"
+      },
+      "m_LocalPosition": {
+        "x": "-7.795346",
+        "y": "19.597504",
+        "z": "-5.965445"
+      },
+      "m_LocalRotation": {
+        "x": "0.68707883",
+        "y": "0",
+        "z": "0",
+        "w": "0.7265829"
+      },
+      "m_LocalScale": {
+        "x": "1",
+        "y": "1",
+        "z": "1"
+      }
+    }
+  ],
+  "method": "Own Mono.Cecil inspection programs read source DLLs and native camera YAML only; no source code loaded/invoked.",
+  "cameraSource": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets/AssetBundles/essential_base_qualityhigh_global-content-0.unity3d/BoardCameras.prefab",
+  "cameraSha256": "2a224fef3e56cb1f4d379f8a889cbe8d4582fbb658e59eba238f9544e77e5923",
+  "managedSource": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+  "managedSha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+  "readerSha256": "211dd41b9394166557614471f145d12b7c2381be3ea6190493fb3304a3487ec4",
+  "callReaderSha256": "ee045f53f163a6fd72505ca0bbb66c923a8dd649d25c1047015fd3de0d5e2109",
+  "queries": {
+    "Board-camera": [
+      "^BoardCameras$",
+      "^(Awake|GetCamera|GetCameras|\\.ctor)$"
+    ],
+    "Main-camera": [
+      "^MainCamera$",
+      "^(Awake|OnDestroy)$"
+    ],
+    "Camera-manager": [
+      "^CameraManager$",
+      "^set_BaseCamera$"
+    ],
+    "Popup-projection": [
+      "^Hearthstone.UI.PopupRoot$",
+      "^(SetMatrixProjection|PerspectiveMtxZRange)$"
+    ],
+    "Camera-override-dispatch": [
+      "^CameraOverridePass$",
+      "^(OverrideProjectionMatrix|OverrideViewMatrix)$"
+    ],
+    "Aspect-position": [
+      "^AspectRatioDependentPosition$|^TransformUtil$",
+      "^(Awake|GetAspectRatioDependentPosition|GetAspectRatioDependentValue|PhoneAspectRatioScale)$"
+    ],
+    "Screen-resize": [
+      "^ScreenResizeDetector$",
+      "^(BeginContextRendering|SaveScreenSize|GetNextBestAspectRatio)$"
+    ]
+  },
+  "scannedAssemblies": [
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/AppsFlyer.dll",
+      "sha256": "a8e5afc6ad3b76c085998fb019c69594806986f71153fa7bd4ea5b7696d9901e"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp-firstpass.dll",
+      "sha256": "2a1a35f46d3a6c64dec68729de459ede235cd4b34d2886cb9079d01aab71a68d"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+      "sha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.Commerce.Bindings.dll",
+      "sha256": "18c00f0d69f198d70ad6d53c7fdcc6e9642a4a502c50ac6cacca21842cba67ff"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.Commerce.Model.CSharp.dll",
+      "sha256": "b5894f7b788cc3a21347a459cb1353ddf55c8347fe3d5ab97f194b781d576d03"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.Commerce.Wrapper.dll",
+      "sha256": "ca2f1a0970e7f20bc0d191ae30e4ff37479e3f83ab064b343fd65831334441fc"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.AssetLoader.dll",
+      "sha256": "5d084bcad5e02f929e922feabd56b55ba71c0715bc1a07d7437bddd30348ac9f"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.AssetManager.dll",
+      "sha256": "375db14d3414eba906ee7559debc21727193bb609911c3c333b89e528f981749"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.Configuration.dll",
+      "sha256": "3eddf4d3793ad9cd9328f1c58401072bf05909855e2f87e2b7f972e4d59f81e2"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.Core.dll",
+      "sha256": "e80e8d96dfb67012b12f7dac4b245fd32476689ecb5db3a50dcf16635a00b8b8"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.ErrorInterface.dll",
+      "sha256": "7105ee7266c6614d7a0c46b15c0d0c59de29a1f6adef17b1b8e825fd5837bf0a"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.FXBuilder.dll",
+      "sha256": "dbe59e1ef76bd17fcc2260aab74125571b1a008e92d34fd115d85cb916798e26"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.FontService.dll",
+      "sha256": "b8570b005fc34f26b05846870c62858db72dcef357ebca4959972d5ffa17eb57"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.Game.dll",
+      "sha256": "ef016f552918c101ae36d8a58c10b9729d76eb2ab53df8d27e9596c6ba69ded5"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.GameStringsInterface.dll",
+      "sha256": "760835daa7fe9714f52dfa6732f9c4ae2bdc6cabbebc954004843a80731bfa06"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.GraphicsManagerInterface.dll",
+      "sha256": "13bdbcd5493fd54df0039e023e36327581af3d4b6abe849d0f691df47577e3f0"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.JobQueue.dll",
+      "sha256": "5ac7b646c4260908e2bbf16817e44403ff8257c208318c76cbc5ca6321778809"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.Json.dll",
+      "sha256": "c7324dfca3439caff5bda606a57c1764df2b30b386bcb6f2d90eb3facd240077"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.Localization.dll",
+      "sha256": "c8da5958a30d0d645cd5a21ed53978fc35749a770d840a68dce8e1bfe9e00b3a"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.Logging.dll",
+      "sha256": "0346702868251bef5bd898b950bf2888c3c7b2940263b188ab801321dab2c42f"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.MaterialService.dll",
+      "sha256": "39fe8c32be5462064a9b06b0c055b3cff28e9a5e13fc3995a614b513caf30507"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.MiniJSON.dll",
+      "sha256": "31e05896caf2b8757f721411c3a8d0a09a2bcb1dbc5f00c65e25ddc1097a1109"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.NativeApis.dll",
+      "sha256": "2abcac617e4b8c7678f4f35eaa3da7707639fdaa580ab13fe9536d34cf5a6cca"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.Network-Core.dll",
+      "sha256": "4cf6d5a1a1f911fc2fd7d0eb3185e0a2fc5deab7b38b4c3950d7eaed905d2c10"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.PerformanceMonitoring.dll",
+      "sha256": "4fe35e76481a9c253f208ab97506d8a164d9319432a199fec5535ad212d6b52f"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.PlayMaker.Runtime.dll",
+      "sha256": "6737a12cc53a30ae028474dd9acb5c8b8c21856e9b14958ea38e5ec75ca02bb9"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.PlayMakerCustomActions.Runtime.dll",
+      "sha256": "e995499480cf27061ed94d5a2a1876ada522fff7fe60b2f46d441eeb461a90fe"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.ServiceLocator.dll",
+      "sha256": "0c863df352c4091c856ad2b1da44c25526be3a6c02ea0ec68e047ae4724573be"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.Tact3.Runtime.dll",
+      "sha256": "62e593a0f07b85dc1b2b9685b4f1be9cb09501d8a39454e1225ad6e756fb5c1b"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.UI.Core.dll",
+      "sha256": "03f3fbe5059a4ab07561844489aaed7c1210b532a2b50192207f7ed6972a9b57"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.UberText.Runtime.dll",
+      "sha256": "09fb757690d86a436eafd02d8846f760c3592bf18021388172eb046957bccb7c"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.VFXManager.dll",
+      "sha256": "971e7b10e62a6069f2978a3c33d30800f5b25839989d51e1fe7a0a7d8de78421"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.iTween.dll",
+      "sha256": "04f0721435ac1cd14e68ffebd373db46205818cdbd4408d39ad72ee20021e1b3"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.Telemetry.Identity.dll",
+      "sha256": "2154086d1d3e6d7c8c11e4d3d56c5d0fde02901788a298a8e8c6efdd28b99231"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.Telemetry.Sdk.dll",
+      "sha256": "73be2d1f26f4a4d9d53a9b66e5122faf31214fe7f616dc38bdf8c782f8e4355c"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.Telemetry.StandardProtos.BlizzPbc.dll",
+      "sha256": "0198fdbf5bfffdcc99b7cdf07ef97bd5190b9b39d5c8ff3e067508ffcd1cabbb"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/ConditionalExpression.dll",
+      "sha256": "6145f7e37f91f5fd5cdba1d309fc0f54bdfc2abe4084a95383c94d0e6194c097"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Google.Protobuf.dll",
+      "sha256": "d99ca85b3ac91cc787147688961a9381f383e819e006e41524071621ba4ef4f6"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Hearthstone.AssetManifest.dll",
+      "sha256": "a4d19b29d51508a4f3c5e15b542b87bcaa177e298d187a2f5ed93365b2235d5c"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Mono.Security.dll",
+      "sha256": "148b323cc07d798f4654c59ea0e53a2e6dfe66daab247cb26606994fecc1d86d"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Newtonsoft.Json.dll",
+      "sha256": "a7967c072bccbd272c7160b7d6b15b40898c7bc40780715857730ba72e6c8183"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/PlayMaker.dll",
+      "sha256": "dcec5049cffe9fc937237294002ab646739159b24c8e6a27c42769bf14decef8"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Polly.dll",
+      "sha256": "a8559648649d6a7f29460530d61a21de9f0a1927213ed12a24df009af559fcee"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/UniSDK.NgWebView.Runtime.dll",
+      "sha256": "f84bf8c76b8dc74eea4d697023f35aec87dc9399373c73f6f2ba6001d913a6d7"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/UniTask.dll",
+      "sha256": "c9e10855534738cfdd16433dbdd1ba150300df7e94d93a793b3a524f51430927"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/blizzard.bgsclient.dll",
+      "sha256": "457ba351f6373c9b9e2f14accdd87360832ad82a1278a9914025ab9ac7afc67d"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/blizzard.bgssdk.dll",
+      "sha256": "06f361c6e4536e990037971f48abbfc896a755d862116972916eb5b695035779"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/com.blizzard.mobile-unity-auth-sdk.dll",
+      "sha256": "683b0ff4850a2d4b3d81242500d574e0f9a04464530cb3378089bff19ad84e37"
+    }
+  ],
+  "hits": [
+    {
+      "assembly": "Blizzard.T5.PlayMaker.Runtime.dll",
+      "needle": "Camera::set_aspect",
+      "callers": [
+        "System.Void HutongGames.PlayMaker.Actions.TweenCamera::DoTween()"
+      ],
+      "evidence": "Blizzard.T5.PlayMaker.Runtime-Camera-set_aspect.il.txt"
+    },
+    {
+      "assembly": "Blizzard.T5.PlayMaker.Runtime.dll",
+      "needle": "Camera::set_rect",
+      "callers": [
+        "System.Void HutongGames.PlayMaker.Actions.TweenCamera::DoTween()"
+      ],
+      "evidence": "Blizzard.T5.PlayMaker.Runtime-Camera-set_rect.il.txt"
+    },
+    {
+      "assembly": "Blizzard.T5.PlayMaker.Runtime.dll",
+      "needle": "Camera::set_pixelRect",
+      "callers": [
+        "System.Void HutongGames.PlayMaker.Actions.TweenCamera::DoTween()"
+      ],
+      "evidence": "Blizzard.T5.PlayMaker.Runtime-Camera-set_pixelRect.il.txt"
+    },
+    {
+      "assembly": "Blizzard.T5.PlayMaker.Runtime.dll",
+      "needle": "Camera::set_fieldOfView",
+      "callers": [
+        "System.Void HutongGames.PlayMaker.Actions.SetCameraFOV::DoSetCameraFOV()",
+        "System.Void HutongGames.PlayMaker.Actions.TweenCamera::DoTween()"
+      ],
+      "evidence": "Blizzard.T5.PlayMaker.Runtime-Camera-set_fieldOfView.il.txt"
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "needle": "Camera::set_projectionMatrix",
+      "callers": [
+        "System.Void RenderToTextureUtils/LightWeightCamera::.ctor(RenderToTextureUtils/LightWeightCamera)",
+        "System.Void RenderToTextureUtils/LightWeightCamera::SetOrthoProjectionMatrix(System.Single,System.Single,System.Single)"
+      ],
+      "evidence": "Assembly-CSharp-Camera-set_projectionMatrix.il.txt"
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "needle": "Camera::set_aspect",
+      "callers": [
+        "System.Void LegendarySkin::Awake()",
+        "System.Void LuckyDrawIgmBackground::Awake()"
+      ],
+      "evidence": "Assembly-CSharp-Camera-set_aspect.il.txt"
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "needle": "Camera::set_rect",
+      "callers": [
+        "System.Void OffScreenRenderFX::SetupCamera()"
+      ],
+      "evidence": "Assembly-CSharp-Camera-set_rect.il.txt"
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "needle": "Camera::set_fieldOfView",
+      "callers": [
+        "System.Boolean BoardCameras/<TweenCameraFieldOfView>d__10::MoveNext()"
+      ],
+      "evidence": "Assembly-CSharp-Camera-set_fieldOfView.il.txt"
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "needle": "CameraOverridePass::OverrideProjectionMatrix",
+      "callers": [
+        "System.Void Hearthstone.UI.PopupRoot::SetMatrixProjection(CameraOverridePass)"
+      ],
+      "evidence": "Assembly-CSharp-CameraOverridePass-OverrideProjectionMatrix.il.txt"
+    }
+  ],
+  "limits": [
+    "Scan covers48 non-Unity/non-framework assemblies; generic Unity camera internals are not fully audited.",
+    "Separately inspected URP library setters and stock Perspective callers; no4:3 camera correction was established.",
+    "Only PopupRoot uses CameraOverridePass projection override in these client binaries; its math derives current main-camera FOV/aspect, not an authored4:3 board fit.",
+    "A4:3-based match to the supplied image is compatibility/reference framing, not recovered ordinary current-client camera behavior."
+  ]
+}
