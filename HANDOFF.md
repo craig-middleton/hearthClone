@@ -1,17 +1,41 @@
 # HearthClone — rolling handoff
 
-11 December2026: Ultra viewport/projection investigation and mulligan layout fix
-completed. Previous verified/pushed2208a0a; use git log -1 for containing commit.
-This pass changes runtime framing, narrow authoring/verification, scene, source
-metadata evidence and screenshot. Original effects/assets remain in place.
+11 December2026: High visual review of corrected mulligan composition completed.
+Verified/pushed implementationaee26b2. This checkpoint records review ONLY; no
+production code/art/layout/camera/scene changed. Use git log -1 for containingcommit.
 
 ## User / effort boundary
 
-Craig explicitly selected ULTRA to fix layout. Unity initially had a usermatch;
-read-only investigation preserved it. Craig then said “that match has stopped”,
-after which Play was stopped for compilation/testing. No perlaunch announcements
-needed. Recommend HIGH for next corrected-layout visual review and PAUSE for
-Craig to switch/continue. Agent cannot inspect/change actual effort setting.
+Craig explicitly selected HIGH and requested reference comparison. Agent review
+finds substantially closer composition, not exact parity or new user approval.
+Keep current layout/effects as workingcheckpoint. No perUnitylaunch announcements
+needed; preserve userplay sessions. Currentreview began cleanEdit/no active match.
+Recommend ULTRA for original opening/deal/replacement/Coin/boardlighting sequence
+work and PAUSE for Craig's switch/continue. Source Coin exactSummonbinding remains
+unproven; don't add guessed postconfirmCoinDrop. Agent cannot change/read effort.
+
+## Fresh visual review
+
+Docs/Recovery/Mulligan-layout-visual-review.md records result/limits. Fresh actual
+1240×700normal3card screen capture inspected aftersettled1.50s, caption1,
+164Confirm/255bannerparticles, no modelinjection. Localchat evidence
+outputs/Mulligan-layout-High-review.png; tracked projection-corrected image remains
+representative. An earlier capture caughtmenu duringcleanup and was discarded;
+recapture visiblyconfirmed the mulligan before cleanup. Reference attachedimage/
+priorapproximatebounds used, localJPEG stillmissing. No newreferencepixel score.
+
+Major layout gap largelyresolved: spacing111→147(ref~149), ConfirmY276.6→310
+(ref~313), width55.4→73.7(ref~70–73), headerpaper top41→7. RowY162.7(ref165–168).
+These checkpointmeasurements retain scope; not newly remeasured referenceJPEG.
+Remaining:~7–9pxhorizontaloffset, typography/frame/portraitfinish, softerpurple-grey
+haze vsrefcoolrim, goldenvariants andopening-stateUI. Don't guessper-itemnudges or
+hue/density changes. OriginalcameraRuntime wasn't recovered; framing stays
+explicitreferencecompatibility. Currenteffects/nativegeometry preserved.
+
+Final cleanHearthstoneTable14roots,PlaySTOPPED,auto-tickOFF,temporaryviewportremoved,
+prior safeFullHD restored; currentConsole0errors/0warnings. Pipeline historical
+implementationerrors retained, no clear/filter. No extra gameplay/GPU/build/audio/
+performance suite rerun for visual-only review. Fourunrelated files excludedbelow.
 
 ## Finding / correction / disclosure
 

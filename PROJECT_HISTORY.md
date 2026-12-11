@@ -1378,3 +1378,13 @@ cacheinjectionguarded.6layouts/bothstarters,confirm/mulligan/kept/effect regress
 pass. Actualreferenceaspect capture tracked; cleanEdit14roots/Playoff/autotickoff/
 safeFullHD/currentConsole0/0. HistoricalPipelineerrorsretained. Seeprojection
 integration/sourceaudit. RecommendHighreview/pause; not exactclientcamera recovery.
+
+## 11 December2026 — High corrected-layout review
+
+Fresh1240×700normal3card capture confirms substantially closercomposition with
+header at top, wider/larger row and lower/largerConfirm. Sourceeffects retained.
+Earlier spacing/Confirm/header measurements document improvement; residual~8pxX,
+finish/haze/goldenvariant differences not guessedaway. Reference attachment/prior
+bounds used (localJPEGmissing). Menucapture discarded andrecapturedcorrectly.
+No productionchange; reviewdoc saved, cleanEdit14roots/Playoff/autotickoff/FullHD/
+currentConsole0/0. RecommendUltra/pause fororiginalopening/deal/Coin sequence.
