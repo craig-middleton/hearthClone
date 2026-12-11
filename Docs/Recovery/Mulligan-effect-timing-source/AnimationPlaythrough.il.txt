@@ -1,0 +1,53 @@
+TYPE HutongGames.PlayMaker.Actions.AnimationPlaythroughAction
+ FIELD HutongGames.PlayMaker.FsmOwnerDefault m_GameObject
+ FIELD HutongGames.PlayMaker.FsmString m_AnimName
+ FIELD HutongGames.PlayMaker.FsmString m_PhoneAnimName
+ FIELD UnityEngine.PlayMode m_PlayMode
+ FIELD HutongGames.PlayMaker.FsmFloat m_CrossFadeSec
+ METHOD System.Void HutongGames.PlayMaker.Actions.AnimationPlaythroughAction::OnEnter()
+  LOCAL 0 UnityEngine.GameObject
+  LOCAL 1 System.String
+  IL_0000: ldarg.0
+  IL_0001: call HutongGames.PlayMaker.Fsm HutongGames.PlayMaker.FsmStateAction::get_Fsm()
+  IL_0006: ldarg.0
+  IL_0007: ldfld HutongGames.PlayMaker.FsmOwnerDefault HutongGames.PlayMaker.Actions.AnimationPlaythroughAction::m_GameObject
+  IL_000c: callvirt UnityEngine.GameObject HutongGames.PlayMaker.Fsm::GetOwnerDefaultTarget(HutongGames.PlayMaker.FsmOwnerDefault)
+  IL_0011: stloc.0
+  IL_0012: ldloc.0
+  IL_0013: ldnull
+  IL_0014: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0019: brfalse.s IL_002c
+  IL_001b: ldstr "AnimationPlaythroughAction GameObject is null!"
+  IL_0020: call System.Void UnityEngine.Debug::LogWarning(System.Object)
+  IL_0025: ldarg.0
+  IL_0026: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_002b: ret
+  IL_002c: ldarg.0
+  IL_002d: ldfld HutongGames.PlayMaker.FsmString HutongGames.PlayMaker.Actions.AnimationPlaythroughAction::m_AnimName
+  IL_0032: callvirt System.String HutongGames.PlayMaker.FsmString::get_Value()
+  IL_0037: stloc.1
+  IL_0038: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+  IL_003d: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_0042: brfalse.s IL_0062
+  IL_0044: ldarg.0
+  IL_0045: ldfld HutongGames.PlayMaker.FsmString HutongGames.PlayMaker.Actions.AnimationPlaythroughAction::m_PhoneAnimName
+  IL_004a: callvirt System.String HutongGames.PlayMaker.FsmString::get_Value()
+  IL_004f: call System.Boolean System.String::IsNullOrEmpty(System.String)
+  IL_0054: brtrue.s IL_0062
+  IL_0056: ldarg.0
+  IL_0057: ldfld HutongGames.PlayMaker.FsmString HutongGames.PlayMaker.Actions.AnimationPlaythroughAction::m_PhoneAnimName
+  IL_005c: callvirt System.String HutongGames.PlayMaker.FsmString::get_Value()
+  IL_0061: stloc.1
+  IL_0062: ldloc.1
+  IL_0063: call System.Boolean System.String::IsNullOrEmpty(System.String)
+  IL_0068: brfalse.s IL_0071
+  IL_006a: ldarg.0
+  IL_006b: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_0070: ret
+  IL_0071: ldarg.0
+  IL_0072: ldloc.0
+  IL_0073: ldloc.1
+  IL_0074: call System.Void HutongGames.PlayMaker.Actions.AnimationPlaythroughAction::StartAnimation(UnityEngine.GameObject,System.String)
+  IL_0079: ldarg.0
+  IL_007a: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_007f: ret

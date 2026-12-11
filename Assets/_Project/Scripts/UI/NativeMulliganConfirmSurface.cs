@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
@@ -27,15 +28,23 @@ namespace HearthstoneClone.UI
         {
             if (!isActiveAndEnabled || camera == null || body == null || glow == null ||
                 bodyMesh == null || glowMesh == null || paint == null || sourceMaterial == null) return;
-            var min = new Vector2(float.MaxValue, float.MaxValue);
-            var max = new Vector2(float.MinValue, float.MinValue);
-            Include(camera, body, bodyMesh.bounds, ref min, ref max);
-            Include(camera, glow, glowMesh.bounds, ref min, ref max);
+            var block=new MaterialPropertyBlock();block.SetTexture("_MainTex",paint);block.SetVector("_BodyTextureST",bodyTextureST);block.SetColor("_TintColor",glowTint);
+            var list=new List<NativeMulliganParticleSet.Draw>{new NativeMulliganParticleSet.Draw{mesh=bodyMesh,pose=body.localToWorldMatrix,material=sourceMaterial,properties=block},new NativeMulliganParticleSet.Draw{mesh=glowMesh,pose=glow.localToWorldMatrix,material=sourceMaterial,properties=block,pass=1}};
+            RenderDraws(camera,list);
+        }
+        public void RenderDraws(Camera camera,List<NativeMulliganParticleSet.Draw> list)
+        {
+            if(!isActiveAndEnabled||camera==null||list.Count==0)return;
+            var min = new Vector2(float.MaxValue,float.MaxValue);var max=new Vector2(float.MinValue,float.MinValue);
+            foreach(var draw in list)Include(camera,draw.pose,draw.mesh.bounds,ref min,ref max);
             // Whole pixels retain a one-to-one screen sampling grid and avoid edge crop.
             min = new Vector2(Mathf.Floor(min.x) - 2, Mathf.Floor(min.y) - 2);
             max = new Vector2(Mathf.Ceil(max.x) + 2, Mathf.Ceil(max.y) + 2);
-            int width = Mathf.Max(1, Mathf.RoundToInt(max.x - min.x));
-            int height = Mathf.Max(1, Mathf.RoundToInt(max.y - min.y));
+            int width = Mathf.CeilToInt(Mathf.Max(1,max.x-min.x)/32)*32;
+            int height = Mathf.CeilToInt(Mathf.Max(1,max.y-min.y)/32)*32;
+            // Particle bounds vary each frame. Grow in buckets; release on disable.
+            if(target!=null){width=Mathf.Max(width,target.width);height=Mathf.Max(height,target.height);}
+            max=min+new Vector2(width,height);
             if (width > SystemInfo.maxTextureSize || height > SystemInfo.maxTextureSize) return;
             screenBounds = new Rect(min, max - min);
             EnsureTarget(width, height);
@@ -70,12 +79,7 @@ namespace HearthstoneClone.UI
                 commands.ClearRenderTarget(true, true, Color.clear);
                 commands.SetViewProjectionMatrices(view, projection);
                 commands.SetGlobalMatrix("unity_MatrixVP", projection * view);
-                properties.Clear(); properties.SetTexture("_MainTex", paint);
-                properties.SetVector("_BodyTextureST", bodyTextureST);
-                // Match the original Color property path; no manual gamma/tint conversion.
-                properties.SetColor("_TintColor", glowTint);
-                commands.DrawMesh(bodyMesh, body.localToWorldMatrix, sourceMaterial, 0, 0, properties);
-                commands.DrawMesh(glowMesh, glow.localToWorldMatrix, sourceMaterial, 0, 1, properties);
+                foreach(var draw in list)commands.DrawMesh(draw.mesh,draw.pose,draw.material,0,draw.pass,draw.properties);
                 commands.SetViewProjectionMatrices(oldView, oldProjection);
                 commands.SetGlobalMatrix("unity_MatrixVP", oldVP);
                 Graphics.ExecuteCommandBuffer(commands);
@@ -90,12 +94,12 @@ namespace HearthstoneClone.UI
             SetMaterialDirty(); SetVerticesDirty();
         }
 
-        static void Include(Camera camera, Transform owner, Bounds bounds, ref Vector2 min, ref Vector2 max)
+        static void Include(Camera camera, Matrix4x4 pose, Bounds bounds, ref Vector2 min, ref Vector2 max)
         {
             for (int i = 0; i < 8; i++)
             {
                 var sign = new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1);
-                var point = camera.WorldToScreenPoint(owner.TransformPoint(bounds.center + Vector3.Scale(bounds.extents, sign)));
+                var point = camera.WorldToScreenPoint(pose.MultiplyPoint3x4(bounds.center + Vector3.Scale(bounds.extents, sign)));
                 min = Vector2.Min(min, point); max = Vector2.Max(max, point);
             }
         }

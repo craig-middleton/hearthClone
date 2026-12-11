@@ -1,0 +1,251 @@
+{
+  "sourceRoot": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets",
+  "source": "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganButton.prefab",
+  "sourceSha256": "fb11db5268545dca58e39bd1935cf15ee96e9448747699f9b7af4e4ef957faa1",
+  "files": [
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_DustE.png",
+      "sha256": "25329c58f9478bd4b6214a3460abb38d06726c0d13f84ac63e4f8b4f9358a7aa",
+      "sourceGuid": "168338fd3212677458417210ae7843b4",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirmEffects/Source/GenFX_DustE.png",
+      "guid": "bdf5d7ae20294270d82af8775a7a95e1"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_DustE_add.png",
+      "sha256": "19de164787655a28e58bb725467aea1070c0abeecc20e57635e0ef6ac449097a",
+      "sourceGuid": "45372ed4949b9a146b06bd57f4bc890c",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirmEffects/Source/GenFX_DustE_add.png",
+      "guid": "cd4ba164191fe9fc3970c564207fbe19"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_SmokeFattyAdd.mat",
+      "sha256": "c7e39aa30488fa894e492c923f20a392c19d7bb13139b3641c9be6e98b77485a",
+      "sourceGuid": "7c56f9d5fd504dd498487b791aa64afc",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirmEffects/Source/GenFX_SmokeFattyAdd.mat",
+      "guid": "a200eceb2d65beb2e5cff2ea4a924180"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_SmokeFatty.mat",
+      "sha256": "d49844ecd24299ddf8695b34b94656b773ac4d4958d3cddc84bb827f7499448b",
+      "sourceGuid": "7cab5c2aec72f28439d593d1833e15a7",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirmEffects/Source/GenFX_SmokeFatty.mat",
+      "guid": "e33916f957fe54d207b5ea69a56acfc7"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_LightMotes1.mat",
+      "sha256": "6a9fba73727d40fa94da41c48147a12db9408651da1803da055b5edda1d0e16b",
+      "sourceGuid": "ce73794d0f607fb40ac0c68666a8e1e9",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirmEffects/Source/GenFX_LightMotes1.mat",
+      "guid": "4a6591e9a964cde7c1823c604682caaf"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_moteE.png",
+      "sha256": "1dfe5ef33fa619c920e13d6c4f511cdc16a2b606e66675eeaa6acc5c7e8c1253",
+      "sourceGuid": "f91edfa37b7d3e84897bd54ea965b7d5",
+      "asset": "Assets/_Project/Art/NativeMulliganConfirmEffects/Source/GenFX_moteE.png",
+      "guid": "62b08fc696042e1825c2aedbda736c58"
+    }
+  ],
+  "materials": [
+    {
+      "asset": "Assets/_Project/Art/NativeMulliganConfirmEffects/Source/GenFX_SmokeFattyAdd.mat",
+      "name": "GenFX_SmokeFattyAdd",
+      "shader": "Hero/Additive/Additive",
+      "savedProperties": {
+        "serializedVersion": "3",
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "45372ed4949b9a146b06bd57f4bc890c",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_GlowAddMul": "0",
+          "_GlowIntensity": "0",
+          "_InvFade": "1",
+          "_LightingBlend": "0"
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": "1",
+            "g": "1",
+            "b": "1",
+            "a": "1"
+          },
+          "_GlowColor": {
+            "r": "1",
+            "g": "1",
+            "b": "1",
+            "a": "1"
+          },
+          "_TintColor": {
+            "r": "0.5",
+            "g": "0.5",
+            "b": "0.5",
+            "a": "0.5"
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeMulliganConfirmEffects/Source/GenFX_SmokeFatty.mat",
+      "name": "GenFX_SmokeFatty",
+      "shader": "Hero/Particle/Particles_Transparent",
+      "savedProperties": {
+        "serializedVersion": "3",
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "168338fd3212677458417210ae7843b4",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_Alpha": "1",
+          "_AlphaDstBlend": "10",
+          "_AlphaSrcBlend": "5",
+          "_GlowAddMul": "0",
+          "_GlowIntensity": "0",
+          "_Intensity": "1",
+          "_InvFade": "1",
+          "_LightingBlend": "0",
+          "_RgbDstBlend": "10",
+          "_RgbSrcBlend": "5"
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": "1",
+            "g": "1",
+            "b": "1",
+            "a": "1"
+          },
+          "_GlowColor": {
+            "r": "1",
+            "g": "1",
+            "b": "1",
+            "a": "1"
+          },
+          "_TintColor": {
+            "r": "0.5",
+            "g": "0.5",
+            "b": "0.5",
+            "a": "0.5"
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeMulliganConfirmEffects/Source/GenFX_LightMotes1.mat",
+      "name": "GenFX_LightMotes1",
+      "shader": "Hero/Particle/Particle Additive + 1",
+      "savedProperties": {
+        "serializedVersion": "3",
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "f91edfa37b7d3e84897bd54ea965b7d5",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_ColorMul": "2",
+          "_GlowAddMul": "0",
+          "_GlowIntensity": "0",
+          "_InvFade": "1",
+          "_LightingBlend": "0"
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": "1",
+            "g": "1",
+            "b": "1",
+            "a": "1"
+          },
+          "_GlowColor": {
+            "r": "1",
+            "g": "1",
+            "b": "1",
+            "a": "1"
+          },
+          "_TintColor": {
+            "r": "0.8980392",
+            "g": "0.8980392",
+            "b": "0.8980392",
+            "a": "1"
+          }
+        }
+      }
+    }
+  ],
+  "safeHierarchy": [
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/FX_FloatyMotes1",
+      "active": "1"
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/FX_FloatyMotes1/FX_GasyMotes2",
+      "active": "1"
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/FX_FloatyMotes1/FX_GasyMotes1",
+      "active": "1"
+    }
+  ],
+  "particleSystems": [
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/FX_FloatyMotes1",
+      "fileId": 198089843903986396,
+      "serializedModuleSha256": "3cadd85f7c9ac2bee6debe52d0567eafba100c2eadbcb4fa4c3298d43a6bd99d"
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/FX_FloatyMotes1/FX_GasyMotes1",
+      "fileId": 198060945828524476,
+      "serializedModuleSha256": "3f07328aea0c8d13b9099a162dfdd4eb26f5563f7d9c9302b9543eb783b271ea"
+    },
+    {
+      "path": "MulliganButton/Button_FloatyButton/GameObjectContainer/FX_FloatyMotes1/FX_GasyMotes2",
+      "fileId": 198518489005915545,
+      "serializedModuleSha256": "cad0c042e3c0c4d367fbb70ae5608d57a4181cf37c7c62af448a8211b5bf4273"
+    }
+  ],
+  "adaptations": [
+    "Only original GO/Transform/Mesh/ParticleSystem/Renderer retained; no MonoBehaviours/Animation players.",
+    "Particle playOnAwake off and all renderer.enabled off; owned runtime starts simulation and captures meshes offscreen.",
+    "Original serialized native particle modules, transforms, seeds, emission, colour/size/velocity curves preserved.",
+    "Copied material shaders detached until narrow installer binds tested Ubuntu compatibility shader."
+  ]
+}

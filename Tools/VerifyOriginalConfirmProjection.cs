@@ -20,7 +20,7 @@ public static class VerifyOriginalConfirmProjection
  {
   Check(EditorApplication.isPlaying,"Play required");
   var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();e.frontEnd.ShowMenu();e.frontEnd.Play();await Frame();await Frame();
-  var n=e.confirmMulliganButton.GetComponent<NativeMulliganConfirmPresentation>();var surface=n.paint;var camera=n.boardCamera;
+  var n=e.confirmMulliganButton.GetComponent<NativeMulliganConfirmPresentation>();var surface=n.paint;var camera=n.boardCamera;bool effects=n.sourceEffects;n.sourceEffects=false;await Frame();await Frame();
   RenderTexture whole=null;CommandBuffer cmd=null;var old=RenderTexture.active;
   var oldV=Shader.GetGlobalMatrix("unity_MatrixV");var oldP=Shader.GetGlobalMatrix("glstate_matrix_projection");var oldVP=Shader.GetGlobalMatrix("unity_MatrixVP");
   try
@@ -57,7 +57,7 @@ public static class VerifyOriginalConfirmProjection
   finally
   {
    RenderTexture.active=old;Shader.SetGlobalMatrix("unity_MatrixV",oldV);Shader.SetGlobalMatrix("glstate_matrix_projection",oldP);Shader.SetGlobalMatrix("unity_MatrixVP",oldVP);
-   cmd?.Release();if(whole!=null){whole.Release();UnityEngine.Object.DestroyImmediate(whole);}surface.enabled=true;e.frontEnd.ShowMenu();
+   cmd?.Release();if(whole!=null){whole.Release();UnityEngine.Object.DestroyImmediate(whole);}surface.enabled=true;n.sourceEffects=effects;e.frontEnd.ShowMenu();
   }
  }
 }

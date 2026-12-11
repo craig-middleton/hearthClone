@@ -1,0 +1,261 @@
+{
+  "method": "Read serialized original shader program blobs; LZ4 decode and DXBC token inspection only; no original shader/client execution.",
+  "sourceBundleRoot": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win",
+  "shaders": [
+    {
+      "name": "Hero/Additive/Additive",
+      "bundle": "essential_base_global-material-0.unity3d",
+      "bundleSha256": "1c6d1785bdcb892b79c19526a5a45353ac961b4f9c00aa0d2f224478edb36010",
+      "cab": "CAB-3563ba8b89db13ca6eb196aa111591f1",
+      "pathId": "-666151408197827071",
+      "sourceObjectSha256": "737cd5dc448dba3fc14c1549fdfb14914b812cc8cf2e89fce29949de963474bf",
+      "compressedBlobSha256": "d3b49b0649c4a02396c2e3e8c5fbb859cdad35cb72c592b850b6956725959968",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 270,
+          "bytes": 1220,
+          "sha256": "4625c1656f1a974c73ab2692e47d0a0689bb9d981f8da3fab3ecbcf50588686b",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1646,
+          "bytes": 396,
+          "sha256": "7ab4ee2f668aadc37876d817a20e16097b7d697e22d149fae5c0a547e9e7eec5",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program1_ps.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 2122,
+          "bytes": 784,
+          "sha256": "5ae4bd8ae98aa398aadfc1fcc65ddcb3fd675c41856fee9f4188500a4ec8bc05",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program2.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program2_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 3094,
+          "bytes": 704,
+          "sha256": "e1addd20c276a8a296164e5e4c7edf82ffc5377c0961b39ab7db243d1170ec19",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program3.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program3_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Hero/AddMultiply/AddMultiplyFXScrolling",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "-8682043857861559096",
+      "sourceObjectSha256": "89e90603f0679c66aaaee2650a4a5906730cd3b27e8d40ae6efc247fe7232535",
+      "compressedBlobSha256": "5f6b1378cc9b3f815658409100c396404784d07c26c77912bb9c41eb112a01a5",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 258,
+          "bytes": 1396,
+          "sha256": "029f98825c10b98517cac9453e6a68131d79d550d60fc8cffce3533ba3982a9e",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_AddMultiply_AddMultiplyFXScrolling/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_AddMultiply_AddMultiplyFXScrolling/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1842,
+          "bytes": 648,
+          "sha256": "747e239e79a7077cd4e55d1ba360f9bbccc22dc072e5436030a8c990d769c4af",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_AddMultiply_AddMultiplyFXScrolling/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_AddMultiply_AddMultiplyFXScrolling/platform4_segment0_program1_ps.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 2570,
+          "bytes": 784,
+          "sha256": "5be97d05fb03de0061efca5aa223513c87cd10f2a0e296110fc68528b776af5f",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_AddMultiply_AddMultiplyFXScrolling/platform4_segment0_program2.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_AddMultiply_AddMultiplyFXScrolling/platform4_segment0_program2_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 3458,
+          "bytes": 704,
+          "sha256": "2b5cab31fcad4126a5453085fd07ade93c2a45c7b8fe380c2751fa91977b0189",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_AddMultiply_AddMultiplyFXScrolling/platform4_segment0_program3.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_AddMultiply_AddMultiplyFXScrolling/platform4_segment0_program3_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Hero/Particle/Particle Additive + 1",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "-230275896195282385",
+      "sourceObjectSha256": "43a5979e2c1d3a86d02f6ff932e1ae66d355de3f16ebe6d91c0f214eef79b362",
+      "compressedBlobSha256": "3fc8445c1b808643de2345c4d8c4fabf19e1a851d62bfbc541044a6d8fce0f13",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 270,
+          "bytes": 1168,
+          "sha256": "b6bd6c5d7662e7fb356a18e62d9a394a61b5aa7ffb8fd44db57f2eddd56c0aa8",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1594,
+          "bytes": 396,
+          "sha256": "7ab4ee2f668aadc37876d817a20e16097b7d697e22d149fae5c0a547e9e7eec5",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program1_ps.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 2070,
+          "bytes": 784,
+          "sha256": "5ae4bd8ae98aa398aadfc1fcc65ddcb3fd675c41856fee9f4188500a4ec8bc05",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program2.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program2_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 3042,
+          "bytes": 704,
+          "sha256": "eb54d1dbe4c561b6ce2e18a684ed82eb2b67fa246b1b0c02559704f5ac8eebaa",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program3.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program3_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Hero/Particle/Particles_Transparent",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "1610204260223125505",
+      "sourceObjectSha256": "be27ba505e7c47a9d2a28af31226d0e9af155d8a2164afa3512198e9de655e08",
+      "compressedBlobSha256": "fc68a0a525d9947d59ba7b897f3047b7e31d37b1c59db99466473f4ba1a19a8f",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 258,
+          "bytes": 1188,
+          "sha256": "e9db917e4295b5e3a39316cdc1a83da6eb985c9e498ce2dcaeecf41d46bdee87",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particles_Transparent/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particles_Transparent/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1634,
+          "bytes": 444,
+          "sha256": "bdf8494fce61c9a36ec6e494e7e70b69ccbca17e413cf62ae45a371f004a04f8",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particles_Transparent/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particles_Transparent/platform4_segment0_program1_ps.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 2158,
+          "bytes": 784,
+          "sha256": "5ae4bd8ae98aa398aadfc1fcc65ddcb3fd675c41856fee9f4188500a4ec8bc05",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particles_Transparent/platform4_segment0_program2.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particles_Transparent/platform4_segment0_program2_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 3046,
+          "bytes": 704,
+          "sha256": "ff97ad015971fd194305f11827442fd24fbd6c76b4d4bafc49ac5f5274c56444",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particles_Transparent/platform4_segment0_program3.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Particle_Particles_Transparent/platform4_segment0_program3_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Hero/Additive/Additive",
+      "bundle": "essential_base_global-prefab-0.unity3d",
+      "bundleSha256": "564d2f936d5298d302123050a253a75c998b96f1a34fa90731f7245e779d0324",
+      "cab": "CAB-69c88b234dfa427e02d1fcee9337ae34",
+      "pathId": "-666151408197827071",
+      "sourceObjectSha256": "737cd5dc448dba3fc14c1549fdfb14914b812cc8cf2e89fce29949de963474bf",
+      "compressedBlobSha256": "d3b49b0649c4a02396c2e3e8c5fbb859cdad35cb72c592b850b6956725959968",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 270,
+          "bytes": 1220,
+          "sha256": "4625c1656f1a974c73ab2692e47d0a0689bb9d981f8da3fab3ecbcf50588686b",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1646,
+          "bytes": 396,
+          "sha256": "7ab4ee2f668aadc37876d817a20e16097b7d697e22d149fae5c0a547e9e7eec5",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program1_ps.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 2122,
+          "bytes": 784,
+          "sha256": "5ae4bd8ae98aa398aadfc1fcc65ddcb3fd675c41856fee9f4188500a4ec8bc05",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program2.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program2_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 3094,
+          "bytes": 704,
+          "sha256": "e1addd20c276a8a296164e5e4c7edf82ffc5377c0961b39ab7db243d1170ec19",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program3.dxbc",
+          "disassembly": "Docs/Recovery/Mulligan-effect-shader-source/Hero_Additive_Additive/platform4_segment0_program3_ps.txt"
+        }
+      ]
+    }
+  ]
+}

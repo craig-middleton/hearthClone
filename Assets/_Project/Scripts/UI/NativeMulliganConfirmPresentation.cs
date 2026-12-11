@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -15,10 +16,33 @@ namespace HearthstoneClone.UI
         public NativeMulliganConfirmSurface paint;
         public NativeDamageSplatGraphic caption;
         public Transform textAnchor;
+        public GameObject particlePrefab;
+        public Transform echo;
+        public Mesh echoMesh;
+        public AnimationCurve echoAlpha,echoEnabled;
+        public bool sourceEffects=true;
+        public float BirthAge=>birthAge;
+        public int ParticleCount=>particles!=null?particles.ParticleCount:0;
+        float birthAge;int birthFrame;bool particlesStarted;
+        GameObject particleRoot;NativeMulliganParticleSet particles;
+        readonly List<NativeMulliganParticleSet.Draw> draws=new List<NativeMulliganParticleSet.Draw>();
+        MaterialPropertyBlock bodyProperties,echoProperties;
         Vector3 restingBody;
         bool hovered;
         void Awake(){if(buttonBody!=null)restingBody=buttonBody.localPosition;}
-        void OnDisable(){hovered=false;if(actor!=null)actor.gameObject.SetActive(false);}
+        void OnEnable()
+        {
+            birthAge=0;birthFrame=Time.frameCount;particlesStarted=false;
+            bodyProperties=new MaterialPropertyBlock();echoProperties=new MaterialPropertyBlock();
+            if(Application.isPlaying&&particlePrefab!=null&&buttonBody!=null)
+            {particleRoot=Instantiate(particlePrefab,buttonBody.Find("GameObjectContainer"),false);particleRoot.name="Owned original Confirm particles";particles=new NativeMulliganParticleSet(particleRoot);}
+        }
+        void OnDisable()
+        {
+            hovered=false;particles?.Dispose();particles=null;
+            if(particleRoot!=null){particleRoot.SetActive(false);Destroy(particleRoot);particleRoot=null;}
+            if(actor!=null)actor.gameObject.SetActive(false);
+        }
         public void OnPointerEnter(PointerEventData e){if(input!=null&&input.IsInteractable())hovered=true;}
         public void OnPointerExit(PointerEventData e){hovered=false;}
         void LateUpdate()
@@ -41,8 +65,24 @@ namespace HearthstoneClone.UI
             rect.position=(min+max)*.5f;rect.sizeDelta=(max-min)/canvas.scaleFactor;
             // Existing heroes/shade are overlay UI. Project the full source mesh
             // and glyph geometry into that same composition, retaining 3D pose.
-            paint.Render(boardCamera,body.transform,glow);
-            caption.Project(boardCamera,textAnchor.localToWorldMatrix,1,true);
+            if(!sourceEffects){paint.Render(boardCamera,body.transform,glow);caption.Project(boardCamera,textAnchor.localToWorldMatrix,1,true);return;}
+            if(Time.frameCount>birthFrame)birthAge+=Time.deltaTime;
+            if(birthAge>=.2f&&!particlesStarted){particles?.Play();particlesStarted=true;}
+            draws.Clear();
+            bodyProperties.Clear();bodyProperties.SetTexture("_MainTex",paint.paint);bodyProperties.SetVector("_BodyTextureST",paint.bodyTextureST);bodyProperties.SetColor("_TintColor",paint.glowTint);
+            if(birthAge>=.2f)
+            {
+                draws.Add(new NativeMulliganParticleSet.Draw{mesh=paint.bodyMesh,pose=body.transform.localToWorldMatrix,material=paint.sourceMaterial,properties=bodyProperties});
+                draws.Add(new NativeMulliganParticleSet.Draw{mesh=paint.glowMesh,pose=glow.localToWorldMatrix,material=paint.sourceMaterial,properties=bodyProperties,pass=1});
+            }
+            if(echo!=null&&echoMesh!=null&&echoEnabled!=null&&echoEnabled.Evaluate(birthAge*1.5f)>.5f)
+            {
+                echoProperties.Clear();echoProperties.SetTexture("_MainTex",paint.paint);
+                echoProperties.SetColor("_TintColor",new Color(.16761245f,.3155933f,.6784314f,echoAlpha.Evaluate(birthAge*1.5f)));
+                draws.Add(new NativeMulliganParticleSet.Draw{mesh=echoMesh,pose=echo.localToWorldMatrix,material=paint.sourceMaterial,properties=echoProperties,pass=1});
+            }
+            particles?.Append(boardCamera,draws);paint.RenderDraws(boardCamera,draws);
+            caption.Project(boardCamera,textAnchor.localToWorldMatrix,Mathf.Clamp01((birthAge-.2f)/.4f),true);
         }
     }
 }

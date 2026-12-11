@@ -1346,3 +1346,15 @@ in Mulligan-high-visual-review.md. No runtime/asset/scene change. Play stopped,
 viewport restored, auto-tickoff, clean14roots/Console0errors0warnings. Craig doesnot
 need individualUnitylaunchannouncements. RecommendUltra/pause for banner/Confirm
 sourceeffects. Prior implementation tests were not unnecessarily rerun.
+
+## 11 December2026 — original mulligan banner/Confirm effects
+
+Ultra authorized. Original scrolling banner glow+3nativePS, ConfirmEcho1.5speed/
+State4.2wait/captionlinear.4fade+3nativePS integrated without layout/rules changes.
+Recovered original DXBC and AnimationPlaythrough IL proves immediate Finish rather
+than clipblocking. Corrected billboard double-transform found in firstpreview;
+explicit world bake now guarded. CroppedHDR/coverage/depth adapter retains original
+paint/curves/modules; ownedresources cleared.12GPUmath,depth,2starters/2viewports
+lifecycle and existingmulligan/keptflow checks pass with limits in integrationdoc.
+Final cleanEdit14roots,Playoff,autotickoff,safeFullHD,currentConsole0/0. Original
+SoundDef hookup/fullopening/proportions remain. RecommendHigh/pause forreview.

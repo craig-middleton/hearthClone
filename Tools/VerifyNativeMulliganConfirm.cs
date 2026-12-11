@@ -36,6 +36,7 @@ public static class VerifyNativeMulliganConfirm
    {
     e.frontEnd.ShowMenu();e.startingPlayer=starter;e.manualControlMode=true;e.frontEnd.Play();await Frame();await Frame();
     var n=e.confirmMulliganButton.GetComponent<NativeMulliganConfirmPresentation>();
+    var ready=System.Diagnostics.Stopwatch.StartNew();while(n.BirthAge<.95f){if(ready.Elapsed.TotalSeconds>20)throw new Exception("Confirm birth did not finish");await Frame();}
     Check(n!=null&&n.actor.gameObject.activeInHierarchy,"Original button is hidden");
     CheckLayers(n);
     Check(Vector3.Distance(n.actor.position,new Vector3(-7.740872f,2.87161303f,-8.0540152f))<.0001f,"Wrong source runtime position");
@@ -44,7 +45,7 @@ public static class VerifyNativeMulliganConfirm
     Check(n.caption.sourcePoints.Length==28&&n.caption.sourceGlyphUV0.Length==28&&n.caption.sourceGlyphUV0.Any(v=>v.w!=0),"Source Confirm caption has missing glyph data");
     Check(n.paint.Target!=null&&n.paint.Target.IsCreated()&&n.paint.canvasRenderer.GetMesh().vertexCount==4&&n.caption.canvasRenderer.GetMesh().vertexCount==28,"Overlay did not render owned body/glow surface and source glyphs");
     Check(!n.paint.raycastTarget&&!n.caption.raycastTarget,"Source visuals intercept input");
-    Check(n.actor.GetComponentsInChildren<Component>(true).All(c=>c is Transform||c is MeshFilter||c is MeshRenderer),"Unsafe source behavior in actor");
+    Check(n.actor.GetComponentsInChildren<Component>(true).All(c=>c is Transform||c is MeshFilter||c is MeshRenderer||c is ParticleSystem||c is ParticleSystemRenderer),"Unsafe source behavior in actor");
     var pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,position=n.boardCamera.WorldToScreenPoint(n.body.bounds.center)};
     var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(pointer,hits);
     Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<Button>()==e.confirmMulliganButton,"Visible button centre does not hit Confirm");
@@ -80,7 +81,7 @@ public static class VerifyNativeMulliganConfirm
     Check(!n.gameObject.activeInHierarchy&&!n.actor.gameObject.activeInHierarchy,"Deck screen left the button visible");NoPreviewCanvas();
     e.frontEnd.ShowMenu();await Frame();
    }
-   return "PASS both starters: canonical body/glow/glyphs/source pose, owned perspective/depth target cleanup, transparent input background/no extra tint or graphics/world renderers, real card and Confirm centre raycasts, exact hover/restore, keep-all and replacement confirmation, menu/deck/restart cleanup and global editor-preview leak checks. Source particles/intro and exact visual parity remain separate.";
+   return "PASS both starters: canonical body/glow/glyphs/source pose, owned perspective/depth target cleanup, transparent input background/no extra tint or graphics/world renderers, real card and Confirm centre raycasts, exact hover/restore, keep-all and replacement confirmation, menu/deck/restart cleanup and global editor-preview leak checks. Source effects have their own lifecycle fixture; full intro and exact visual parity remain separate.";
   }
   finally{e.frontEnd.ShowMenu();e.startingPlayer=old;e.manualControlMode=manual;UnityEngine.Random.state=random;}
  }
