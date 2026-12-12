@@ -27,6 +27,7 @@ namespace HearthstoneClone.UI
   readonly List<NativeMulliganParticleSet.Draw> draws=new List<NativeMulliganParticleSet.Draw>();
   NativeOpeningActor coin,summon;
   NativeOpeningCardVisual coinCard;
+  public NativeMovingCardStage CardStage {get;private set;}
   CardInstance coinInstance;
   CardView[] sourceCards;
   float flipStarted,birthStarted=-1,summonStarted=-1,reflowStarted=-1;
@@ -42,7 +43,9 @@ namespace HearthstoneClone.UI
    Cancel();friendlyFirst=first;choiceShown=false;Deal.layout=layout;Deal.Begin(first);
    if(ambientShade!=null){originalShade=ambientShade.material;ownedShade=new Material(originalShade){hideFlags=HideFlags.HideAndDontSave};ambientShade.material=ownedShade;ambientShade.gameObject.SetActive(true);}
    sourceCards=match.mulliganPanel.GetComponentsInChildren<CardView>();
-   foreach(var view in sourceCards){if(view.button!=null)view.button.interactable=false;dealt.Add(new NativeOpeningCardVisual(view,boardCamera));}
+   CardStage=new NativeMovingCardStage(match.mulliganPanel.parent,layout.boardCamera,2);
+   CardStage.Display.transform.SetSiblingIndex(match.mulliganPanel.GetSiblingIndex()+1);
+   foreach(var view in sourceCards){if(view.button!=null)view.button.interactable=false;dealt.Add(new NativeOpeningCardVisual(view,CardStage));}
    match.confirmMulliganButton.gameObject.SetActive(false);surface.gameObject.SetActive(true);
   }
   void LateUpdate()
@@ -73,7 +76,9 @@ namespace HearthstoneClone.UI
     coin.Sample(Time.time);
     if(birthStarted>=0&&Time.time-birthStarted>=.1f){coin.Particles("GameObject/FX_Motes",false);coin.Particles("GameObject/FX_Motes2",false);birthStarted=-1;}
    }
-   UpdateSummon();draws.Clear();var camera=layout.boardCamera;
+   UpdateSummon();
+   if(dealt.Count==0&&coinCard==null){CardStage?.Dispose();CardStage=null;}
+   draws.Clear();var camera=layout.boardCamera;
    coin?.Append(camera,draws);summon?.Append(camera,draws);
    if(draws.Count>0)surface.RenderDraws(camera,draws);else surface.gameObject.SetActive(false);
   }
@@ -114,7 +119,8 @@ namespace HearthstoneClone.UI
   void StartSummon()
   {
    var target=match.handDisplay.handPanel.GetComponentsInChildren<CardView>().LastOrDefault(v=>v.Card.Data==match.coinCard);if(target==null)return;
-   coinInstance=target.Card;coinCard=new NativeOpeningCardVisual(target,boardCamera);
+   if(CardStage==null){CardStage=new NativeMovingCardStage(match.mulliganPanel.parent,layout.boardCamera,2);CardStage.Display.transform.SetSiblingIndex(match.mulliganPanel.GetSiblingIndex()+1);}
+   coinInstance=target.Card;coinCard=new NativeOpeningCardVisual(target,CardStage);
    float depth=boardCamera.WorldToScreenPoint(new Vector3(-8.1490879f,2.87161303f,-9.713717f)).z;
    coinCard.TargetPose(target,layout.boardCamera,depth,out _,out coinSpawnRotation,out _);
    summon=new NativeOpeningActor(library,library.summonPrefab);summon.Root.transform.SetPositionAndRotation(new Vector3(-5.152034f,7.417501f,-6.066995f),Quaternion.identity);summon.Root.transform.localScale=Vector3.one*1.1f;
@@ -150,7 +156,7 @@ namespace HearthstoneClone.UI
   {
    if(finish!=null)StopCoroutine(finish);finish=null;IsFinishing=false;Deal?.Cancel();
    foreach(var v in dealt)v.Dispose();dealt.Clear();sourceCards=null;
-   coinCard?.Dispose();coinCard=null;coinInstance=null;coin?.Dispose();coin=null;summon?.Dispose();summon=null;
+   coinCard?.Dispose();coinCard=null;coinInstance=null;CardStage?.Dispose();CardStage=null;coin?.Dispose();coin=null;summon?.Dispose();summon=null;
    birthStarted=summonStarted=reflowStarted=-1;
    lightsStarted=-1;ReleaseShade();
    if(audio!=null){audio.Stop();Destroy(audio);audio=null;}if(surface!=null)surface.gameObject.SetActive(false);

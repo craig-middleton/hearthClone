@@ -1405,3 +1405,23 @@ capture exposed moving-card world Canvases BELOW the ambient overlay, making
 cards too dark. This remains an unfinished visual checkpoint, not exact parity.
 Craig requested save/commit/stop for credits before this repair. Original settled
 mulligan framing remains. Read Opening-sequence-integration.md and HANDOFF.md.
+
+
+## 12 December2026 — moving-card ambient layering repaired
+
+World-space card Canvases previously rendered before the overlay ambient graphic.
+NativeMovingCardStage isolates moving cards into an HDR/stencil capture and paints
+only that pass above dimming, preserving native TMP/masks, perspective UVs, source
+poses/curves and settled framing. Friendly/opponent draws, kept exit and Coin card
+use owned stages; no board image/geometry captured. Ambient sibling moved below
+both persistent hands to prevent a darkening jump at snapshot handoff.
+
+9 numeric cases across3viewports compare15,945 original layer/TMP/back vertices
+against independent source projection. Bothstarter opening/kept/draw/Confirm and
+6layout/effects suites pass; after final siblingchange the numeric and bothstarter
+kept suites reran/pass. Threecard interiorRGB regions remain exactly unchanged
+when ambient toggled; board changes. Fresh normal1240x700flip/kept/Coinreflow
+captures inspected. Console0errors0warnings, clean14roots, Playoff/autotickoff,
+safeFullHD restored. No build/fullmatch/audio/performance/clientparity claim.
+Offscreen straight-alpha edge coverage remains explicit compatibility limitation.
+Recommend High review/pause. See Moving-card-layering.md and rollingHANDOFF.

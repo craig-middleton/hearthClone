@@ -67,14 +67,14 @@ public static class VerifyKeptMulliganTransition
             var front=(GameObject)type.GetField("front").GetValue(f);var target=(CardView)type.GetField("target").GetValue(f);
             var origin=origins.Single(v=>v.Card==target.Card);
             var sample=typeof(NativeCardDrawPresentation).GetMethod("Sample",Private);
-            sample.Invoke(draw,new object[]{f,0f});Corners(front,origin,draw.boardCamera);
-            var start=root.transform.position;
+            sample.Invoke(draw,new object[]{f,0f});Corners(front,origin,draw.Stage.Camera);
+            var start=root.transform.localPosition;
             var args=new object[]{f,null,null,null};typeof(NativeCardDrawPresentation).GetMethod("TargetPose",Private).Invoke(draw,args);
             var end=(Vector3)args[1];sample.Invoke(draw,new object[]{f,.125f});
             // Independent source easeOutExpo at one quarter of the .5s move.
             var expected=start+(end-start)*(float)(1-System.Math.Pow(2,-2.5));
-            Check(Vector3.Distance(root.transform.position,expected)<.0001f,"Source .5s outExpo position changed");
-            sample.Invoke(draw,new object[]{f,.5f});Corners(front,target,draw.boardCamera);
+            Check(Vector3.Distance(root.transform.localPosition,expected)<.0001f,"Source .5s outExpo position changed");
+            sample.Invoke(draw,new object[]{f,.5f});Corners(front,target,draw.Stage.Camera);
             sample.Invoke(draw,new object[]{f,0f});
         }
     }

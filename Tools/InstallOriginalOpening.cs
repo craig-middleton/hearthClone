@@ -63,7 +63,7 @@ public static class InstallOriginalOpening
   sequence.surface=go.GetComponent<NativeMulliganConfirmSurface>();sequence.surface.raycastTarget=false;sequence.surface.material=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/NativeMulliganConfirm/SurfaceComposite_Compatibility.mat");go.SetActive(false);
   match.openingSequence=sequence;presentation.openingSequence=sequence;
   sequence.ambientShade=presentation.mulliganShade.GetComponent<Image>();
-  presentation.mulliganShade.SetParent(match.mulliganPanel.parent,false);presentation.mulliganShade.SetSiblingIndex(match.mulliganPanel.GetSiblingIndex());
+  presentation.mulliganShade.SetParent(match.mulliganPanel.parent,false);presentation.mulliganShade.SetSiblingIndex(Math.Min(match.handDisplay.handPanel.GetSiblingIndex(),match.opponentHandDisplay.handPanel.GetSiblingIndex()));
   EditorSceneManager.MarkSceneDirty(match.gameObject.scene);EditorSceneManager.SaveScene(match.gameObject.scene);
   return "Original Coin shader bindings and "+lib.clips.Length+" explicit curve sets prepared: "+string.Join(", ",lib.clips.Select(c=>c.name+"="+c.duration));
  }

@@ -1,6 +1,8 @@
 # Original opening sequence: integration checkpoint
 
-12 December2026. Functional checkpoint saved at Craig's explicit credit stop.
+12 December2026. Initial functional checkpoint saved at Craig's explicit credit stop.
+Its moving-card dimming defect is now repaired; see Moving-card-layering.md.
+The original checkpoint measurements below remain historical evidence.
 Original laptop assets only; no original client behaviours execute.
 
 NativeMulliganOpeningDeal provides original scaled poses/timing: initial1s wait,
@@ -52,13 +54,13 @@ independently; they have NOT been run live after this integration.
 Actual1240x700 normal secondplayer flip capture at age3.333 inspected:
 Docs/Previews/Opening-Coin-flip-second.png. Surface704x704. No model injection.
 Cards visibly too dark: world-space opening card Canvases draw below ambient
-overlay. Coin remains bright. This is a known material visual regression requiring
-next repair. It invalidates any exact visual parity/completion claim. Keep-card
+overlay. Coin remains bright. This was the visual regression at ad52ad2, now repaired in
+Moving-card-layering.md. It invalidates any exact visual parity/completion claim. Keep-card
 flights may share this ordering issue while lights rise.
 
 ## Next repair and limits
 
-ULTRA: render/project every moving card vertex into a layer above ambient while
+Completed subsequent Ultra repair: render moving cards above ambient while
 preserving original source pose and current settled framing. A scoped overlay
 mesh-projection adapter or isolated card-only offscreen surface is appropriate;
 never full-board bitmap overlays. Preserve native shader/stencil/text channels,

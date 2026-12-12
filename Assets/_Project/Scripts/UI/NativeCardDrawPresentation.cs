@@ -7,8 +7,8 @@ using UnityEngine.UI;
 
 namespace HearthstoneClone.UI
 {
-    // Source motion is evaluated in its original world coordinates. A world-space Canvas
-    // lets the recovered board camera project every card vertex, including the flip.
+    // Source motion is evaluated in original coordinates. An isolated world-space
+    // Canvas pass retains perspective and composites cards above ambient UI.
     // See Docs/Recovery/ORIGINAL_CARD_MOTION.md for provenance and retargeting limits.
     public class NativeCardDrawPresentation : MonoBehaviour
     {
@@ -20,6 +20,7 @@ namespace HearthstoneClone.UI
         Action openingCompleted;
         float openingStarted;
         public int ActiveCount => flights.Count;
+        public NativeMovingCardStage Stage {get;private set;}
         const float Units = 180f / 2.17f;
         static readonly Quaternion Plane = Quaternion.Euler(90, 0, 0);
         static readonly Vector3 Center = new Vector3(-.055f, 0, .041f);
@@ -103,14 +104,13 @@ namespace HearthstoneClone.UI
         Flight Create(CardView view, int remaining)
         {
             var root = new GameObject("Original card draw — " + (opponent ? "opponent" : view.Card.Data.cardName), typeof(RectTransform), typeof(Canvas));
-            root.layer = boardCamera.gameObject.layer;
-            var canvas = root.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.WorldSpace; canvas.worldCamera = boardCamera;
             var rect = (RectTransform)root.transform; rect.sizeDelta = new Vector2(180, 270);
             var f = new Flight { card = view.Card, root = root, started = Time.unscaledTime };
             f.front = Snapshot(view, root.transform, false);
             f.back = Snapshot(view, root.transform, true);
             f.back.transform.localRotation = Quaternion.Euler(0, 180, 0);
+            if(Stage==null)Stage=new NativeMovingCardStage(view.transform.parent.parent,boardCamera,opponent?1:0);
+            Stage.Attach(root);
             Vector3 deck = opponent ? NativeCardMotionMath.OpponentDeckTop(remaining + 1) : NativeCardMotionMath.FriendlyDeckTop(remaining + 1);
             f.nodes = opponent ? new[] { deck, deck + new Vector3(-.3f, 3.6f, 0), OpponentReveal, Vector3.zero } :
                 new[] { deck, deck + new Vector3(-.3f, 3.6f, 0), FriendlyReveal };
@@ -153,6 +153,7 @@ namespace HearthstoneClone.UI
         void LateUpdate()
         {
             if (boardCamera == null) { ResetDraws(); return; }
+            if(Stage!=null)Stage.Sync(boardCamera);
             bool wasBusy = IsBusy;
             foreach (var pair in flights.ToArray())
             {
@@ -163,8 +164,8 @@ namespace HearthstoneClone.UI
                 if (elapsed >= (f.opening ? .5f : opponent ? 1.75f : 2f)) Finish(pair.Key);
             }
             // This callback completes only the recovered .5s kept-card phase.
-            // Original subsequent Coin/board choreography remains unported;
-            // applying its1.5s wait at Confirm would be wrong for the second player.
+            // The separate opening coordinator runs Coin/board choreography
+            // concurrently; this callback must not complete those phases early.
             if(openingCompleted!=null && Time.time-openingStarted>=.5f)
             {
                 var done=openingCompleted;openingCompleted=null;done();
@@ -203,7 +204,7 @@ namespace HearthstoneClone.UI
                 var position=Vector3.LerpUnclamped(f.openingPosition,target,move);
                 var rotation=NativeCardMotionMath.Euler(f.openingRotation.eulerAngles,targetRotation.eulerAngles,pose);
                 float scale=Mathf.LerpUnclamped(f.openingScale,targetScale,pose);
-                f.root.transform.SetPositionAndRotation(position,rotation*Plane);
+                f.root.transform.SetLocalPositionAndRotation(position,rotation*Plane);
                 f.root.transform.localScale=Vector3.one*(scale/Units);
                 f.front.SetActive(true);f.back.SetActive(false);return;
             }
@@ -234,7 +235,7 @@ namespace HearthstoneClone.UI
                 q = NativeCardMotionMath.Euler(new Vector3(0, 0, 357), targetRotation.eulerAngles, t);
                 s = Mathf.LerpUnclamped(1, targetScale, t);
             }
-            f.root.transform.SetPositionAndRotation(p, q * Plane);
+            f.root.transform.SetLocalPositionAndRotation(p, q * Plane);
             f.root.transform.localScale = Vector3.one * (s / Units);
             bool front = !opponent && Vector3.Dot(q * Vector3.up, boardCamera.transform.position - p) >= 0;
             f.front.SetActive(front); f.back.SetActive(!front);
@@ -244,13 +245,14 @@ namespace HearthstoneClone.UI
         {
             if (!flights.TryGetValue(card, out var f)) return;
             Restore(f); f.root.SetActive(false); Destroy(f.root); flights.Remove(card);
+            if(flights.Count==0){Stage?.Dispose();Stage=null;}
         }
         public void ResetDraws()
         {
             openingCompleted=null;
             pending.Clear();
             foreach (var f in flights.Values) { Restore(f); if (f.root != null) { f.root.SetActive(false); Destroy(f.root); } }
-            flights.Clear();
+            flights.Clear();Stage?.Dispose();Stage=null;
         }
         void OnDisable() => ResetDraws();
         void OnDestroy() => ResetDraws();

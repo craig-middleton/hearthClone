@@ -4,30 +4,29 @@ using UnityEngine;
 using UnityEngine.UI;
 namespace HearthstoneClone.UI
 {
- // The same recovered layered card used by normal draws. A camera-space affine
- // bridge projects every vertex through the scoped mulligan projector without
- // enabling a second camera or changing the normal board camera.
+ // The recovered layered card renders in a card-only stage using the scoped
+ // source projection. It composites above the ambient UI without changing art,
+ // source motion, text/masks or the normal board camera.
  public sealed class NativeOpeningCardVisual : IDisposable
  {
   const float Units=180f/2.17f;
   static readonly Vector3 Center=new Vector3(-.055f,0,.041f);
   static readonly Quaternion Plane=Quaternion.Euler(90,0,0);
-  readonly GameObject bridge,root,front,back;
-  readonly Camera renderCamera;
+  readonly GameObject root,front,back;
+  public NativeMovingCardStage Stage {get;}
+  public GameObject Front=>front;public GameObject Back=>back;
+
   CanvasGroup hidden;float oldAlpha;bool oldBlocks,oldInteractable;
   CardView target;
   public CardInstance Card {get;}
   public GameObject Root=>root;
-  public NativeOpeningCardVisual(CardView view,Camera camera)
+  public NativeOpeningCardVisual(CardView view,NativeMovingCardStage stage)
   {
-   Card=view.Card;renderCamera=camera;
-   bridge=new GameObject("Owned opening projection bridge");
-   root=new GameObject("Original opening card",typeof(RectTransform),typeof(Canvas));root.transform.SetParent(bridge.transform,false);root.layer=camera.gameObject.layer;
-   var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;canvas.worldCamera=camera;
-   canvas.additionalShaderChannels=AdditionalCanvasShaderChannels.TexCoord1|AdditionalCanvasShaderChannels.Normal;
+   Card=view.Card;Stage=stage;
+   root=new GameObject("Original opening card",typeof(RectTransform),typeof(Canvas));
    ((RectTransform)root.transform).sizeDelta=new Vector2(180,270);
    front=Snapshot(view,false);back=Snapshot(view,true);back.transform.localRotation=Quaternion.Euler(0,180,0);
-   Hide(view);
+   stage.Attach(root);Hide(view);
   }
   GameObject Snapshot(CardView view,bool rear)
   {
@@ -45,12 +44,8 @@ namespace HearthstoneClone.UI
   }
   public void Pose(Camera projection,Vector3 position,Quaternion rotation,Vector3 scale,bool visible,bool selectable=false)
   {
-   bridge.transform.SetPositionAndRotation(renderCamera.transform.position,renderCamera.transform.rotation);
-   float ratio=Mathf.Tan(renderCamera.fieldOfView*Mathf.Deg2Rad*.5f)/Mathf.Tan(projection.fieldOfView*Mathf.Deg2Rad*.5f);
-   bridge.transform.localScale=new Vector3(ratio,ratio,1);
-   root.transform.localPosition=Quaternion.Inverse(projection.transform.rotation)*(position-projection.transform.position);
-   root.transform.localRotation=Quaternion.Inverse(projection.transform.rotation)*rotation*Plane;
-   // The original card's Y thickness is irrelevant to the existing layered plane.
+   Stage.Sync(projection);
+   root.transform.SetLocalPositionAndRotation(position,rotation*Plane);
    root.transform.localScale=new Vector3(scale.x,scale.z,scale.y)/Units;
    root.SetActive(visible);bool face=Vector3.Dot(rotation*Vector3.up,projection.transform.position-position)>=0;
    front.SetActive(face);back.SetActive(!face);
@@ -72,6 +67,6 @@ namespace HearthstoneClone.UI
    scale=Vector3.one*s;position=projection.ScreenToWorldPoint(new Vector3(screen.x,screen.y,depth))-rotation*(Center*s);
   }
   void Restore(){if(hidden!=null){hidden.alpha=oldAlpha;hidden.blocksRaycasts=oldBlocks;hidden.interactable=oldInteractable;}hidden=null;target=null;}
-  public void Dispose(){Restore();if(bridge!=null){bridge.SetActive(false);UnityEngine.Object.Destroy(bridge);}}
+  public void Dispose(){Restore();if(root!=null){root.SetActive(false);UnityEngine.Object.Destroy(root);}}
  }
 }
