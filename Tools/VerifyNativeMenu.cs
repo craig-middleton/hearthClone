@@ -17,16 +17,36 @@ public static class VerifyNativeMenu
         var timer=System.Diagnostics.Stopwatch.StartNew();
         while(!condition()){if(timer.ElapsedMilliseconds>milliseconds)throw new Exception(message);await Task.Delay(25);}
     }
+    static async Task Frame()
+    {
+        int frame=Time.frameCount;
+        await Until(()=>Time.frameCount!=frame,3000,"Editor did not supply a game frame");
+    }
+    static Task Ready(NativeMenuPresentation menu)=>Until(()=>menu.InputReady&&!menu.IntroPlaying&&!menu.TransitionPlaying,12000,"Original hub never became ready");
     static void FirstHit(Button button)
     {
         var hits=new List<RaycastResult>();
         EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=button.transform.position},hits);
         Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<Button>()==button,"Original menu button covered: "+button.name);
     }
+    static void CheckSlots(NativeMenuPresentation menu)
+    {
+        menu.RefreshLayout();
+        foreach(var slot in menu.slots)
+        {
+            var points=slot.sourcePoints.Select(p=>menu.menuCamera.WorldToScreenPoint(slot.source.transform.TransformPoint(p))).ToArray();
+            var lo=new Vector2(points.Min(p=>p.x),points.Min(p=>p.y));
+            var hi=new Vector2(points.Max(p=>p.x),points.Max(p=>p.y));
+            Check(Vector2.Distance((lo+hi)*.5f,slot.hitbox.position)<1,"Original source slot/input projection failed: "+slot.source.name);
+            FirstHit(slot.hitbox.GetComponent<Button>());
+        }
+    }
     public static async Task<string> Main()
     {
         Check(EditorApplication.isPlaying,"Play mode required");
+        float previousTimeScale=Time.timeScale;
         var runtimeMeshErrors=new List<string>();
+        EffectTester game=null;
         Application.LogCallback observer=(message,trace,type)=>
         {
             if(type==LogType.Error||type==LogType.Exception)
@@ -36,44 +56,93 @@ public static class VerifyNativeMenu
         Application.logMessageReceived+=observer;
         try
         {
-        await Task.Delay(150);
-        var game=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var front=game.frontEnd;
-        front.ShowMenu();var menu=front.mainMenu.GetComponent<NativeMenuPresentation>();
-        Check(menu!=null&&menu.menuRoot!=null&&menu.menuCamera!=null,"Native menu not installed");
-        Check(menu.slots!=null&&menu.slots.Length==2&&menu.slots.All(slot=>slot.sourcePoints!=null&&slot.sourcePoints.Length>0&&slot.sourcePoints.Length==slot.source.GetComponent<MeshFilter>().sharedMesh.vertexCount),"Original menu slot points were not saved by the Edit-mode installer");
-        Check(menu.originalCameraClip!=null&&menu.cameraChannels.Length==7,"Complete original camera clip channels missing");
-        Check(menu.menuCamera.cullingMask==(1<<30)&&menu.menuRoot.GetComponentsInChildren<AudioListener>(true).Length==0,"Native menu camera/audio isolation failed");
-        Check(menu.menuRoot.GetComponentsInChildren<Transform>(true).Length>=242,"Original TheBox transform hierarchy incomplete");
-        Check(menu.menuRoot.GetComponentsInChildren<MonoBehaviour>(true).All(b=>b is UnityEngine.Rendering.Universal.UniversalAdditionalCameraData),"Original client behaviour imported into menu root");
-        await Until(()=>menu.IntroStarted,1500,"Original intro startup callback did not run");
-        if(menu.IntroPlaying&&menu.IntroTime<menu.originalCameraClip.length-.2f)
+            Time.timeScale=1;
+            game=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var front=game.frontEnd;
+            // Do not reset a freshly running startup: its real scaled clock and
+            // source camera movement are part of this verifier's observation.
+            if(!front.mainMenu.activeInHierarchy)front.ShowMenu();
+            var menu=front.mainMenu.GetComponent<NativeMenuPresentation>();
+            Check(menu!=null&&menu.menuRoot!=null&&menu.menuCamera!=null&&menu.library!=null,"Native menu/source library not installed");
+            Check(menu.slots!=null&&menu.slots.Length==2&&menu.slots.All(slot=>slot.source!=null&&slot.sourcePoints!=null&&slot.sourcePoints.Length>0&&slot.sourcePoints.Length==slot.source.GetComponent<MeshFilter>().sharedMesh.vertexCount),"Original menu slot points were not saved by the Edit-mode installer");
+            Check(menu.originalCameraClip!=null&&menu.cameraChannels.Length==7,"Complete original camera clip channels missing");
+            Check(menu.menuCamera.cullingMask==(1<<30)&&menu.menuRoot.GetComponentsInChildren<AudioListener>(true).Length==0,"Native menu camera/audio isolation failed");
+            Check(menu.menuRoot.GetComponentsInChildren<Transform>(true).Length>=242,"Original TheBox transform hierarchy incomplete");
+            Check(menu.menuRoot.GetComponentsInChildren<MonoBehaviour>(true).All(b=>b!=null&&(b is UnityEngine.Rendering.Universal.UniversalAdditionalCameraData||b.GetType().Namespace=="HearthstoneClone.UI")),"Original client behaviour imported into menu root");
+            await Until(()=>menu.IntroStarted,1500,"Original intro startup callback did not run");
+            bool startupSampled=menu.IntroPlaying;
+            bool startupCameraMoved=false;
+            if(startupSampled)
+            {
+                Check(!menu.InputReady&&!front.playButton.interactable&&!front.chooseDeckButton.interactable,"Startup enabled hub controls early");
+                // Direct calls must be inert just like actual disabled Buttons.
+                front.Play();front.ChooseDeck();
+                Check(!front.tableSurface.activeSelf&&!front.deckScreen.activeSelf,"Direct action bypassed startup gate");
+                float age=menu.IntroTime;
+                await Until(()=>menu.IntroTime>age+.05f||!menu.IntroPlaying,3000,"Startup source clock did not advance");
+                Check(menu.IntroTime>age,"Startup source clock remained stationary");
+                if(menu.IntroPlaying)
+                {
+                    Time.timeScale=0;await Frame();
+                    float pausedAge=menu.IntroTime;var pausedPose=menu.menuCamera.transform.localPosition;
+                    await Frame();await Frame();
+                    Check(Mathf.Abs(menu.IntroTime-pausedAge)<.00001f&&Vector3.Distance(pausedPose,menu.menuCamera.transform.localPosition)<.00001f,"Paused startup advanced source time/camera");
+                    Time.timeScale=1;
+                }
+                var before=menu.menuCamera.transform.localPosition;
+                await Until(()=>
+                {
+                    startupCameraMoved|=Vector3.Distance(before,menu.menuCamera.transform.localPosition)>.001f;
+                    return !menu.IntroPlaying;
+                },12000,"Original startup sequence did not complete");
+                Check(startupCameraMoved,"Observed startup never moved its source camera");
+            }
+            await Ready(menu);await Frame();
+            Check(Vector3.Distance(menu.menuCamera.transform.localPosition,menu.restingCameraPosition)<.001f,"Source resting camera pose not restored");
+            Check(menu.menuRoot.GetComponentsInChildren<Renderer>().Where(r=>r.enabled).All(r=>r.sharedMaterials.All(m=>m!=null&&m.shader.isSupported)),"Unsupported original menu material still visible");
+            var disk=menu.menuRoot.GetComponentsInChildren<MeshRenderer>(true).Single(r=>r.name=="TheBox_CenterDisk_mesh");
+            Check(disk.enabled&&disk.sharedMaterials.Any(m=>m.HasProperty("_Color")&&m.GetColor("_Color").a>.9f),"Opaque original centre disk was disabled with its glow submesh");
+            CheckSlots(menu);float finishedIntroAge=menu.IntroTime;
+
+            // Pause before dispatch so the destination cannot complete before we
+            // inspect its gate. Source movement resumes only after scaled time.
+            Time.timeScale=0;await Frame();Click(front.chooseDeckButton);
+            Check(menu.TransitionPlaying&&!menu.InputReady&&front.mainMenu.activeInHierarchy&&!front.deckScreen.activeSelf,"Choose Deck skipped its source leave phase");
+            front.Play();front.ChooseDeck();
+            float transitionAge=menu.TransitionTime;await Frame();await Frame();
+            Check(Mathf.Abs(menu.TransitionTime-transitionAge)<.00001f&&!front.deckScreen.activeSelf&&!front.tableSurface.activeSelf,"Paused leave advanced or conflicting calls bypassed it");
+            var cameraBefore=menu.menuCamera.transform.localPosition;
+            var transforms=menu.menuRoot.GetComponentsInChildren<Transform>(true).Where(t=>t!=menu.menuCamera.transform).ToArray();
+            var poses=transforms.Select(t=>t.localPosition).ToArray();var rotations=transforms.Select(t=>t.localRotation).ToArray();
+            bool cameraMoved=false,geometryMoved=false;
+            Time.timeScale=1;
+            await Until(()=>
+            {
+                cameraMoved|=Vector3.Distance(cameraBefore,menu.menuCamera.transform.localPosition)>.001f;
+                for(int i=0;i<transforms.Length;i++)geometryMoved|=Vector3.Distance(poses[i],transforms[i].localPosition)>.001f||Quaternion.Angle(rotations[i],transforms[i].localRotation)>.01f;
+                return front.deckScreen.activeInHierarchy;
+            },3000,"Choose Deck source leave never completed");
+            Check(cameraMoved&&geometryMoved,"Source leave did not move both the camera and original menu geometry");
+            Check(!front.tableSurface.activeSelf&&!menu.menuRoot.activeInHierarchy&&!menu.menuCamera.isActiveAndEnabled,"Collection retained menu root/camera or conflicting match");
+            Click(front.backButton);await Ready(menu);await Frame();
+            Check(front.mainMenu.activeInHierarchy&&menu.menuRoot.activeInHierarchy&&!menu.IntroPlaying&&Mathf.Abs(menu.IntroTime-finishedIntroAge)<.00001f,"Menu return replayed startup");
+            CheckSlots(menu);
+
+            Click(front.playButton);Check(menu.TransitionPlaying,"Play skipped source leave transition");
+            front.ShowMenu();await Ready(menu);await Task.Delay(1100);
+            Check(front.mainMenu.activeInHierarchy&&!front.tableSurface.activeSelf&&!front.deckScreen.activeSelf,"Canceled leave dispatched a stale destination");
+            Click(front.playButton);
+            await Until(()=>front.tableSurface.activeInHierarchy&&!front.gameObject.activeSelf,3000,"Play source transition did not enter the match");
+            Check(game.mulliganPanel.gameObject.activeInHierarchy&&!menu.menuRoot.activeInHierarchy&&!menu.menuCamera.isActiveAndEnabled,"Fresh match did not hide source menu/camera");
+            front.ShowMenu();await Ready(menu);await Frame();CheckSlots(menu);
+            Check(!menu.IntroPlaying&&!menu.TransitionPlaying,"Returned hub retained a source sequence");
+            Check(runtimeMeshErrors.Count==0,"Native menu accessed non-readable runtime mesh data: "+string.Join("; ",runtimeMeshErrors));
+            return "Original hierarchy/library, source slot projection/raycasts, camera/audio isolation, scaled leave/pause, direct/conflicting action gates, source camera/geometry transition, collection/back, cancellation and repeated match/menu lifecycle passed. Startup movement/pause "+(startupSampled?"observed in this run.":"was not sampled because startup had already completed; run from fresh Play for that coverage.")+" Visual shader/audio parity is separate.";
+        }
+        finally
         {
-            var before=menu.menuCamera.transform.localPosition;float beforeTime=menu.IntroTime;await Task.Delay(150);
-            Check(menu.IntroTime>beforeTime&&Vector3.Distance(before,menu.menuCamera.transform.localPosition)>.001f,"Original intro camera did not advance in real frames");
+            Time.timeScale=previousTimeScale;
+            if(game!=null&&game.frontEnd!=null)game.frontEnd.ShowMenu();
+            Application.logMessageReceived-=observer;
         }
-        await Until(()=>!menu.IntroPlaying,7000,"Original menu camera intro did not complete");await Task.Delay(50);
-        Check(Vector3.Distance(menu.menuCamera.transform.localPosition,menu.restingCameraPosition)<.001f,"Source resting camera pose not restored");
-        Check(menu.menuRoot.GetComponentsInChildren<Renderer>().Where(r=>r.enabled).All(r=>r.sharedMaterials.All(m=>m!=null&&m.shader.isSupported)),"Unsupported original menu material still visible");
-        var disk=menu.menuRoot.GetComponentsInChildren<MeshRenderer>(true).Single(r=>r.name=="TheBox_CenterDisk_mesh");
-        Check(disk.enabled&&disk.sharedMaterials.Any(m=>m.HasProperty("_Color")&&m.GetColor("_Color").a>.9f),"Opaque original centre disk was disabled with its glow submesh");
-        FirstHit(front.playButton);FirstHit(front.chooseDeckButton);
-        foreach(var slot in menu.slots)
-        {
-            var screen=menu.menuCamera.WorldToScreenPoint(slot.source.bounds.center);
-            Check(Vector2.Distance(screen,slot.hitbox.position)<12,"Original source slot/input alignment failed");
-        }
-        Click(front.chooseDeckButton);await Task.Delay(50);
-        Check(front.deckScreen.activeInHierarchy&&!menu.menuRoot.activeInHierarchy,"Choose Deck did not hide source menu model/camera");
-        Check(!menu.menuCamera.isActiveAndEnabled,"Deck builder retained an active menu camera");
-        Click(front.backButton);await Task.Delay(50);
-        Check(front.mainMenu.activeInHierarchy&&menu.menuRoot.activeInHierarchy&&!menu.IntroPlaying,"Menu return replayed intro or failed to show source model");
-        Click(front.playButton);await Task.Delay(50);
-        Check(front.tableSurface.activeInHierarchy&&game.mulliganPanel.gameObject.activeInHierarchy&&!menu.menuRoot.activeInHierarchy,"Play did not start real fresh match and hide source menu");
-        Check(!menu.menuCamera.isActiveAndEnabled,"Match retained active menu camera");
-        front.ShowMenu();await Task.Delay(50);FirstHit(front.playButton);
-        Check(runtimeMeshErrors.Count==0,"Native menu accessed non-readable runtime mesh data: "+string.Join("; ",runtimeMeshErrors));
-        return "Original TheBox geometry/camera clip, isolated rendering/audio, source resting pose, source button projection/raycast, Choose Deck/back, fresh-match mulligan and repeated menu lifecycle passed. Shader bloom/gloss and unsupported scrolling FX remain compatibility gaps.";
-        }
-        finally{Application.logMessageReceived-=observer;}
     }
 }

@@ -1436,3 +1436,41 @@ snap. Paused phase samples are not real-time video or client parity certificatio
 No production changes; implementation73363c7 retained. Next Ultra comparison of
 translucent edge coverage recommended. Clean stopped Editor/14roots/Console0/0,
 auto-tick off, TimeScale1 and safeFullHD restored. See Moving-card-High-review.md.
+
+
+## 12 December 2026 — source startup, hub and collection rebuild
+
+Craig replaced the translucent card-edge investigation with a complete intro/menu
+presentation rebuild. Read-only audit found the old camera-only hub and Mercenaries
+collection background. Original Box states/FSMs/IL establish closed startup,
+HUB_WITH_DRAWER and OPEN as distinct sequences; login/download readiness is replaced
+by a disclosed local ready callback after the source startup spell. No source
+client code or AnimationClip event execution was enabled.
+
+Recovered the missing *_cm_* bundle family plus its complete260-bundle CAB closure.
+A217-file visual-only closure now supplies the actual collection manager/book/page,
+tray, row, arrow and button geometry. Source desktop4x2 layout, card-slot math,
+current-page offset and scroll/text/arrow anchors are projected into existing UI.
+Source unlit/multiply compatibility retains original art but does not certify
+original shader/lighting/compositor equivalence. Dynamic cover and captured page-turn
+dependencies remain unbound; no substitute art or motion was added. See Menu-rebuild.
+
+FrontEndController gates direct as well as UI requests and generation-invalidates
+canceled leave callbacks. Source OPEN finishes before entering a match/collection.
+Save key/JSON/card identity/validation remain unchanged. Only collection entry/row
+prefabs changed; shared TableCard, core/gameplay, native board/mulligan/moving-card
+production code stayed untouched. Original source button hover/press/audio is wired;
+source material swaps/highlight rendering remains incomplete.
+
+An initial fixture adaptation waited for a scaled menu return while frozen; its
+cleanup now resumes time before that wait. A new MaterialPropertyBlock field
+initializer was caught by Console review and moved into runtime playback. Fresh
+startup/frontend/collection reruns after that fix had no new warnings/errors and
+actual Console0errors0warnings. Nine moving-card projection cases/three viewports
+(15,945 source vertices) and complete both-role opening/cleanup/cancellation checks
+passed in this session. These are preservation checks, not exact client visual
+approval. Full final verification/stopping state is in the containing HANDOFF.
+
+Craig continued after the Ultra recommendation; actual UI effort is uninspectable.
+High is recommended for the new visual checkpoint. Keep the rolling handoff in the
+same main commit. Four pre-existing unrelated files remain preserved and excluded.

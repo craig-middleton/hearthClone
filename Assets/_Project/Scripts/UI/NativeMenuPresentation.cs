@@ -1,30 +1,25 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace HearthstoneClone.UI
 {
-    // Original TheBox world hierarchy; the existing frontend retains all actions.
     public sealed class NativeMenuPresentation : MonoBehaviour
     {
-        [Serializable] public sealed class Channel
-        {
-            public string property;
-            public AnimationCurve curve;
-        }
+        [Serializable] public sealed class Channel { public string property; public AnimationCurve curve; }
         [Serializable] public sealed class Slot
         {
             public Renderer source;
-            // Original mesh points baked by the Edit-mode installer. The source
-            // GPU mesh can remain non-readable in Play and standalone builds.
             public Vector3[] sourcePoints;
             public RectTransform hitbox;
             public TMP_Text label;
+            public Transform labelSource;
+            public Vector2 labelSourceSize;
         }
         public GameObject menuRoot;
-        public Camera menuCamera;
-        public Camera gameplayCamera;
+        public Camera menuCamera,gameplayCamera;
         public AnimationClip originalCameraClip;
         public Channel[] cameraChannels;
         public Slot[] slots;
@@ -34,47 +29,77 @@ namespace HearthstoneClone.UI
         public float sourceFieldOfView=20.7f;
         public Vector3 restingCameraPosition=new Vector3(0,31.171715f,-.9112549f);
         public Quaternion restingCameraRotation=new Quaternion(.7071068f,0,0,.7071068f);
-        bool introPlayed;
-        float introTime;
-        bool runningIntro;
+        public NativeMenuLibrary library;
+        bool introPlayed,runningIntro,transitionPlaying,leaving;
+        float introTime,transitionTime;
+        Action completed;
+        AudioSource audioSource;
+        readonly List<Move> moves=new List<Move>();
+        MaterialPropertyBlock properties;
+        sealed class Move
+        {
+            public Transform target;
+            public Vector3 from,to;
+            public Quaternion rotation;
+            public bool angular;
+            public NativeMenuLibrary.Transition timing;
+        }
         public bool IntroPlaying=>runningIntro;
         public bool IntroStarted=>introPlayed;
         public float IntroTime=>introTime;
+        public bool TransitionPlaying=>transitionPlaying;
+        public float TransitionTime=>transitionTime;
+        public bool InputReady=>isActiveAndEnabled&&introPlayed&&!runningIntro&&!transitionPlaying;
+        Transform At(string path)=>string.IsNullOrEmpty(path)?menuRoot.transform:menuRoot.transform.Find(path);
 
-        void Start()
-        {
-            // Also cover fast-enter-play configurations where an edit-time
-            // enabled object does not receive another enable notification.
-            if(!introPlayed)BeginIntro();
-        }
+        void Start(){if(!introPlayed)BeginIntro();}
         void OnEnable()
         {
-            if(menuRoot!=null)menuRoot.SetActive(true);
-            if(menuCamera!=null)menuCamera.enabled=true;
-            if(Application.isPlaying&&!introPlayed)BeginIntro();
+            if(menuRoot==null||menuCamera==null)return;
+            menuRoot.SetActive(true);menuCamera.enabled=true;
+            if(!Application.isPlaying){RestCamera();return;}
+            if(!introPlayed)BeginIntro();
+            else if(library!=null)BeginState(false);
             else RestCamera();
-        }
-        void BeginIntro()
-        {
-            if(!Application.isPlaying||originalCameraClip==null)return;
-            introPlayed=true;introTime=0;runningIntro=true;SampleCamera(0);
         }
         void OnDisable()
         {
-            runningIntro=false;
+            completed=null;moves.Clear();runningIntro=false;transitionPlaying=false;
+            if(audioSource!=null)audioSource.Stop();
             if(menuRoot!=null)menuRoot.SetActive(false);
+        }
+        void BeginIntro()
+        {
+            if(!Application.isPlaying||originalCameraClip==null||menuRoot==null)return;
+            introPlayed=true;introTime=0;runningIntro=true;transitionPlaying=false;completed=null;
+            if(library!=null)
+            {
+                SetClosedStartup();
+                var motes=At(library.rig.motes);
+                if(motes!=null)foreach(var p in motes.GetComponentsInChildren<ParticleSystem>(true))
+                {var main=p.main;main.simulationSpeed=library.startup.particleSpeed;p.Play(false);}
+                SampleSource(library.Find("StartOfGame_BoxLightHaze"),At(library.rig.haze),0);
+            }
+            SampleCamera(0);RefreshLayout();
+        }
+        void SetClosedStartup()
+        {
+            var r=library.rig;
+            At(r.leftDoor).localRotation=Quaternion.identity;At(r.rightDoor).localRotation=Quaternion.identity;
+            At(r.disk).localRotation=Quaternion.identity;
+            At(r.drawer).position=At(r.closedDrawer).position;
+            var logo=At(r.logo);if(logo!=null)logo.gameObject.SetActive(false);
+            SetLight(0);
         }
         void RestCamera()
         {
             if(menuCamera==null)return;
-            menuCamera.transform.localPosition=restingCameraPosition;
-            menuCamera.transform.localRotation=restingCameraRotation;
+            menuCamera.transform.localPosition=restingCameraPosition;menuCamera.transform.localRotation=restingCameraRotation;
         }
         void SampleCamera(float time)
         {
             if(menuCamera==null||cameraChannels==null)return;
-            var p=menuCamera.transform.localPosition;
-            var q=menuCamera.transform.localRotation;
+            var p=menuCamera.transform.localPosition;var q=menuCamera.transform.localRotation;
             foreach(var c in cameraChannels)
             {
                 int axis=c.property.EndsWith("x",StringComparison.Ordinal)?0:c.property.EndsWith("y",StringComparison.Ordinal)?1:c.property.EndsWith("w",StringComparison.Ordinal)?3:2;
@@ -83,71 +108,173 @@ namespace HearthstoneClone.UI
             }
             menuCamera.transform.localPosition=p;menuCamera.transform.localRotation=q.normalized;
         }
+        void SampleSource(NativeOpeningLibrary.Clip clip,Transform root,float age)
+        {
+            if(clip==null||root==null)return;
+            NativeTurnTimerLibrary.Apply(clip.transforms,root,age);
+            foreach(var scalar in clip.scalars)
+            {
+                var target=string.IsNullOrEmpty(scalar.path)?root:root.Find(scalar.path);if(target==null)continue;
+                float value=scalar.curve.Evaluate(age);
+                if(scalar.property=="m_IsActive")target.gameObject.SetActive(value>.5f);
+                else if(scalar.property=="m_Enabled")
+                {var renderer=target.GetComponent<Renderer>();if(renderer!=null)renderer.enabled=value>.5f;}
+                // Preserve source material channels without mutating shared source assets.
+                else if(scalar.property.StartsWith("material._Color.",StringComparison.Ordinal))
+                {
+                    var renderer=target.GetComponent<Renderer>();if(renderer==null)continue;
+                    if(properties==null)properties=new MaterialPropertyBlock();
+                    renderer.GetPropertyBlock(properties);
+                    var color=properties.HasColor("_Color")?properties.GetColor("_Color"):renderer.sharedMaterial.GetColor("_Color");
+                    char component=scalar.property[scalar.property.Length-1];int index=component=='r'?0:component=='g'?1:component=='b'?2:3;
+                    color[index]=value;properties.SetColor("_Color",color);renderer.SetPropertyBlock(properties);properties.Clear();
+                }
+            }
+        }
+        void SetLight(float age)
+        {
+            if(library==null)return;var target=At(library.rig.backLight);var light=target!=null?target.GetComponent<Light>():null;
+            var a=library.startup.lightFrom;var b=library.startup.lightTo;
+            if(light!=null&&a?.Length==4&&b?.Length==4)light.color=Color.Lerp(new Color(a[0],a[1],a[2],a[3]),new Color(b[0],b[1],b[2],b[3]),Mathf.Clamp01(age/library.startup.lightFadeSeconds));
+        }
+        // Actions complete only after the source OPEN state has reached its poses.
+        public bool TryLeave(Action onCompleted)
+        {
+            if(!InputReady)return false;
+            if(library==null){onCompleted?.Invoke();return true;}
+            completed=onCompleted;BeginState(true);return true;
+        }
+        public void CancelTransition()
+        {
+            completed=null;
+            if(runningIntro||!introPlayed||library==null||!gameObject.activeInHierarchy)return;
+            moves.Clear();transitionPlaying=false;leaving=false;
+            var r=library.rig;
+            At(r.leftDoor).localRotation=Quaternion.identity;At(r.rightDoor).localRotation=Quaternion.identity;
+            At(r.disk).localRotation=Quaternion.Euler(0,0,180);
+            At(r.drawer).position=At(r.openDrawer).position;
+            menuCamera.transform.SetPositionAndRotation(At(r.hubCamera).position,At(r.hubCamera).rotation);
+            RefreshLayout();
+        }
+        void MoveTo(Transform target,Transform bone,NativeMenuLibrary.Transition timing)
+        {moves.Add(new Move{target=target,from=target.position,to=bone.position,rotation=bone.rotation,timing=timing});}
+        void RotateTo(Transform target,float z,NativeMenuLibrary.Transition timing)
+        {
+            var angles=target.localEulerAngles;
+            for(int i=0;i<3;i++)if(angles[i]>180)angles[i]-=360;
+            moves.Add(new Move{target=target,from=angles,to=new Vector3(0,0,z),angular=true,timing=timing});
+        }
+        void BeginState(bool open)
+        {
+            moves.Clear();transitionTime=0;transitionPlaying=true;leaving=open;
+            var r=library.rig;var t=library.transitions;
+            MoveTo(menuCamera.transform,At(open?r.openCamera:r.hubCamera),t.camera);
+            RotateTo(At(r.leftDoor),open?-180:0,t.doors);RotateTo(At(r.rightDoor),open?180:0,t.doors);
+            RotateTo(At(r.disk),open?0:180,t.disk);
+            MoveTo(At(r.drawer),At(open?r.openBoxDrawer:r.openDrawer),open?t.drawerClose:t.drawerOpen);
+            PlaySound(open?"DoorsOpen":"DoorsClose");PlaySound(open?"DrawerClose":"DrawerOpen");PlaySound(open?"DiskLoading":"DiskMainMenu");
+            RefreshLayout();
+        }
+        public void PlaySound(string name)
+        {
+            var sound=Array.Find(library?.sounds??Array.Empty<NativeMenuLibrary.Sound>(),s=>s.name==name||s.name.StartsWith(name+"/",StringComparison.Ordinal));
+            if(sound?.clip==null)return;
+            if(audioSource==null){audioSource=gameObject.AddComponent<AudioSource>();audioSource.playOnAwake=false;audioSource.spatialBlend=0;}
+            // All installed source event sounds have zero delay; delayed source events are not approximated.
+            if(sound.delay==0)audioSource.PlayOneShot(sound.clip,sound.volume);
+        }
+        static float Ease(float t,int ease)
+        {
+            t=Mathf.Clamp01(t);
+            switch(ease)
+            {
+                case 0:return t*t;
+                case 4:return 1-Mathf.Pow(1-t,3);
+                case 21:return t;
+                case 24:
+                    if(t<1/2.75f)return 7.5625f*t*t;
+                    if(t<2/2.75f){t-=1.5f/2.75f;return 7.5625f*t*t+.75f;}
+                    if(t<2.5f/2.75f){t-=2.25f/2.75f;return 7.5625f*t*t+.9375f;}
+                    t-=2.625f/2.75f;return 7.5625f*t*t+.984375f;
+                default:throw new InvalidOperationException("Unrecovered menu easing "+ease);
+            }
+        }
         void LateUpdate()
         {
             if(menuRoot==null||menuCamera==null)return;
-            menuRoot.SetActive(true);
             if(runningIntro)
             {
-                introTime=Mathf.Min(originalCameraClip.length,introTime+Time.deltaTime);
-                SampleCamera(introTime);
-                if(introTime>=originalCameraClip.length){runningIntro=false;RestCamera();}
+                introTime+=Time.deltaTime;SampleCamera(Mathf.Min(originalCameraClip.length,introTime));
+                if(library!=null){SampleSource(library.Find("StartOfGame_BoxLightHaze"),At(library.rig.haze),introTime);SetLight(introTime);}
+                float duration=library!=null?library.startup.hubSpellSeconds:originalCameraClip.length;
+                if(introTime>=duration)
+                {
+                    runningIntro=false;
+                    // Local readiness replaces the real client's login/download callback.
+                    if(library!=null)BeginState(false);else RestCamera();
+                }
             }
-            else RestCamera();
+            else if(transitionPlaying)
+            {
+                transitionTime+=Time.deltaTime;bool done=true;
+                foreach(var move in moves)
+                {
+                    var timing=move.timing;float age=transitionTime-timing.delay;
+                    if(age<timing.seconds)done=false;
+                    float t=Ease(age/Mathf.Max(.0001f,timing.seconds),timing.ease);
+                    if(move.angular)move.target.localRotation=Quaternion.Euler(Vector3.LerpUnclamped(move.from,move.to,t));
+                    else {move.target.position=Vector3.LerpUnclamped(move.from,move.to,t);move.target.rotation=move.rotation;}
+                }
+                if(done)
+                {
+                    moves.Clear();transitionPlaying=false;
+                    var action=completed;completed=null;
+                    if(leaving){leaving=false;action?.Invoke();}
+                }
+            }
             RefreshLayout();
         }
         public void RefreshLayout()
         {
             if(menuRoot==null||menuCamera==null)return;
             menuCamera.ResetAspect();
-            float fit=1.08f*Mathf.Max(1,(16f/9f)/menuCamera.aspect);
+            // Source camera FOV, retaining the existing wide-window fit policy.
+            float fit=Mathf.Max(1,(16f/9f)/menuCamera.aspect);
             menuCamera.fieldOfView=2*Mathf.Atan(Mathf.Tan(sourceFieldOfView*Mathf.Deg2Rad*.5f)*fit)*Mathf.Rad2Deg;
             foreach(var slot in slots??Array.Empty<Slot>())Place(slot);
-            if(deckLabel!=null)
-            {
-                // Status belongs to this project's deck chooser; anchor to the
-                // original bottom drawer, rather than a separate side panel.
-                var world=drawer!=null?drawer.position:menuRoot.transform.position;
-                var screen=menuCamera.WorldToScreenPoint(world);
-                deckLabel.position=new Vector3(screen.x,screen.y-32,deckLabel.position.z);
-            }
+            if(deckLabel!=null)deckLabel.gameObject.SetActive(false);
         }
         void Place(Slot slot)
         {
-            if(slot.source==null||slot.hitbox==null)return;
-            var points=slot.sourcePoints;
-            if(points==null||points.Length==0)return;
-            var lo=new Vector2(float.PositiveInfinity,float.PositiveInfinity);
-            var hi=new Vector2(float.NegativeInfinity,float.NegativeInfinity);
-            foreach(var point in points)
+            if(slot.source==null||slot.hitbox==null||slot.sourcePoints==null||slot.sourcePoints.Length==0)return;
+            var lo=new Vector2(float.PositiveInfinity,float.PositiveInfinity);var hi=new Vector2(float.NegativeInfinity,float.NegativeInfinity);
+            foreach(var point in slot.sourcePoints)
             {
                 var screen=menuCamera.WorldToScreenPoint(slot.source.transform.TransformPoint(point));
-                lo.x=Mathf.Min(lo.x,screen.x);lo.y=Mathf.Min(lo.y,screen.y);
-                hi.x=Mathf.Max(hi.x,screen.x);hi.y=Mathf.Max(hi.y,screen.y);
+                lo=Vector2.Min(lo,screen);hi=Vector2.Max(hi,screen);
             }
-            // Flat source buttons are separate models; retain their exact screen
-            // bounds while input stays in the established UI Button system.
             slot.hitbox.position=(lo+hi)*.5f;
             var canvas=slot.hitbox.GetComponentInParent<Canvas>()?.rootCanvas;
-            float scale=canvas!=null?canvas.scaleFactor:1;
-            slot.hitbox.sizeDelta=(hi-lo)/Mathf.Max(.001f,scale);
-            var button=slot.hitbox.GetComponent<Button>();
-            if(button!=null)button.interactable=!runningIntro;
+            slot.hitbox.sizeDelta=(hi-lo)/Mathf.Max(.001f,canvas!=null?canvas.scaleFactor:1);
+            var button=slot.hitbox.GetComponent<Button>();if(button!=null)button.interactable=InputReady;
             if(slot.label!=null)
             {
-                slot.label.rectTransform.anchorMin=Vector2.zero;
-                slot.label.rectTransform.anchorMax=Vector2.one;
-                slot.label.rectTransform.offsetMin=Vector2.zero;
-                slot.label.rectTransform.offsetMax=Vector2.zero;
-                // Match the source button's projected baseline during the original
-                // camera movement, rather than leaving overlay text horizontal.
+                slot.label.enabled=InputReady;
+                slot.label.rectTransform.anchorMin=Vector2.zero;slot.label.rectTransform.anchorMax=Vector2.one;
+                slot.label.rectTransform.offsetMin=Vector2.zero;slot.label.rectTransform.offsetMax=Vector2.zero;
                 var origin=menuCamera.WorldToScreenPoint(slot.source.transform.position);
-                var right=menuCamera.WorldToScreenPoint(slot.source.transform.TransformPoint(Vector3.right));
-                var direction=right-origin;
-                float angle=Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg;
-                if(angle>90)angle-=180;if(angle< -90)angle+=180;
+                var direction=menuCamera.WorldToScreenPoint(slot.source.transform.TransformPoint(Vector3.right))-origin;
+                float angle=Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg;if(angle>90)angle-=180;if(angle< -90)angle+=180;
                 slot.label.rectTransform.localRotation=Quaternion.Euler(0,0,angle);
-                slot.label.rectTransform.sizeDelta=Vector2.zero;
+                if(slot.labelSource!=null)
+                {
+                    var source=slot.labelSource;var size=slot.labelSourceSize;
+                    slot.label.rectTransform.anchorMin=slot.label.rectTransform.anchorMax=new Vector2(.5f,.5f);
+                    var p0=(Vector2)menuCamera.WorldToScreenPoint(source.TransformPoint(new Vector3(-size.x*.5f,-size.y*.5f,0)));
+                    var p1=(Vector2)menuCamera.WorldToScreenPoint(source.TransformPoint(new Vector3(size.x*.5f,size.y*.5f,0)));
+                    slot.label.rectTransform.position=(p0+p1)*.5f;
+                    slot.label.rectTransform.sizeDelta=new Vector2(Mathf.Abs(p1.x-p0.x),Mathf.Abs(p1.y-p0.y))/Mathf.Max(.001f,canvas!=null?canvas.scaleFactor:1);
+                }
             }
         }
     }

@@ -160,18 +160,28 @@
   },
   "materials": [
     {
-      "guid": "709042c355a878b4e9438c09e621b94c",
-      "name": "TheBox_FakeLidShadow",
-      "sourceShader": "Hero/Multiply/Multiply"
+      "guid": "9d1e629c53bd5964fa5afa91940f90e8",
+      "name": "BlackColorOnly",
+      "sourceShader": "Utility/Black"
     },
     {
-      "guid": "cba9bb291042b6e4585eabbfb27a8e50",
-      "name": "HighlightGreenHubButton3",
-      "sourceShader": "Custom/Selection/Highlight"
+      "guid": "542109856f1fdd4479b92d9c68af5a46",
+      "name": "TheBox_ButtonGlows",
+      "sourceShader": "Hero/Additive/Additive"
     },
     {
-      "guid": "0cc0d80fe76634b4187f5816c3229b76",
-      "name": "FrontScreen_TableTop",
+      "guid": "7cab5c2aec72f28439d593d1833e15a7",
+      "name": "GenFX_SmokeFatty",
+      "sourceShader": "Hero/Particle/Particles_Transparent"
+    },
+    {
+      "guid": "9d6883b329752f1488a042b194d8f5fc",
+      "name": "TavernBrawl_PopupShadow",
+      "sourceShader": "Hero/Particle/Particle Multiply"
+    },
+    {
+      "guid": "9e308f8c33c312d4da3bb349441c9aec",
+      "name": "StoreClosed",
       "sourceShader": "Hero/Self-Illumin_Diffuse"
     },
     {
@@ -180,148 +190,28 @@
       "sourceShader": "Hero/Self-Illumin_Diffuse"
     },
     {
-      "guid": "fda254723f04f0941810d1528722f894",
-      "name": "BoxGlowInside1",
-      "sourceShader": "Hero/AddMultiply/AddMultiply"
-    },
-    {
-      "guid": "49f2ea8edac7bc84c8274b086c6a6a7a",
-      "name": "TheBox_ButtonShadowsDark",
-      "sourceShader": "Hero/Multiply/Multiply"
-    },
-    {
-      "guid": "d99d1102fb63a5f46858c756747ab1fd",
-      "name": "TheBox_Top",
-      "sourceShader": "Hero/Self-Illumin_Diffuse"
-    },
-    {
-      "guid": "6b5644809cc92d348aea8d21a3c07941",
-      "name": "BoxGlowEdge",
-      "sourceShader": "Effects/FX_AdditiveVertColor"
-    },
-    {
-      "guid": "1b0e6fc2ed1fc9340846b2bd893d3a88",
-      "name": "HighlightGreenHubPackButton",
+      "guid": "76f647724bf5c5f4f9ac9599be9adc0a",
+      "name": "HighlightGreenHubButton1",
       "sourceShader": "Custom/Selection/Highlight"
     },
     {
-      "guid": "f0ec76cbeced8c745a72895dd4c2978c",
-      "name": "TheBox_FrameOuter",
-      "sourceShader": "Hero/Self-Illumin_Diffuse"
+      "guid": "ce73794d0f607fb40ac0c68666a8e1e9",
+      "name": "GenFX_LightMotes1",
+      "sourceShader": "Hero/Particle/Particle Additive + 1"
     },
     {
-      "guid": "9e308f8c33c312d4da3bb349441c9aec",
-      "name": "StoreClosed",
-      "sourceShader": "Hero/Self-Illumin_Diffuse"
+      "guid": "6629f01c327678548a661ad5999f995f",
+      "name": "GenFX_LightMotes2",
+      "sourceShader": "Hero/Additive/Additive"
     },
     {
-      "guid": "9d6883b329752f1488a042b194d8f5fc",
-      "name": "TavernBrawl_PopupShadow",
-      "sourceShader": "Hero/Particle/Particle Multiply"
-    },
-    {
-      "guid": "c5a768f0a25002342b42f8eaed3ab9a8",
-      "name": "TheBox_Frame",
-      "sourceShader": "Hero/Unlit/Unlit_Texture"
-    },
-    {
-      "guid": "9bf64d374fa6ec14fbf9d57e16db75dd",
-      "name": "Mulligan_Banner_Glow",
-      "sourceShader": "Hero/AddMultiply/AddMultiplyFXScrolling"
-    },
-    {
-      "guid": "234fea0099722f34c995565877a7a571",
-      "name": "CometFillBar",
-      "sourceShader": "Hero/MaskUV2PanUV1Alpha"
-    },
-    {
-      "guid": "35b337fc30c4ae74abeb439029031bb3",
-      "name": "Title_Logo",
-      "sourceShader": "Hero/Unlit/Unlit_TransparentColor"
-    },
-    {
-      "guid": "814cb6660ea66ea42aff1f003df0fbb8",
-      "name": "BoxGlowRing1",
-      "sourceShader": "Hero/AddMultiply/AddMultiplyFXRotation"
+      "guid": "95340fe2ee0c625458fd0e493fc5f278",
+      "name": "GenFX_FlareStarBlue1",
+      "sourceShader": "Hero/Additive/Additive"
     },
     {
       "guid": "55ce46be9c7189a47a84cedd46addd0b",
       "name": "Mulligan_Banner",
-      "sourceShader": "Hero/Unlit/Unlit_Texture"
-    },
-    {
-      "guid": "2ab3433f7124b274cb15a00d3efb252b",
-      "name": "TracerComet",
-      "sourceShader": "Hero/Particle/Particle Additive + 1"
-    },
-    {
-      "guid": "93ea49a565ba3e24b8b2c99ab3a90382",
-      "name": "BoxGodray1",
-      "sourceShader": "Hero/AddMultiply/AddMultiply"
-    },
-    {
-      "guid": "069f069ecef1b1a40a31d837315a3f87",
-      "name": "QuestLogButton",
-      "sourceShader": "Hero/Unlit/Unlit_TextureColor"
-    },
-    {
-      "guid": "9d1e629c53bd5964fa5afa91940f90e8",
-      "name": "BlackColorOnly",
-      "sourceShader": "Utility/Black"
-    },
-    {
-      "guid": "e63f3a14716d1c04093549fc0f92bbfe",
-      "name": "HighlightGreenHubButton4",
-      "sourceShader": "Custom/Selection/Highlight"
-    },
-    {
-      "guid": "cbbdef8264a912a47a29bd51908fd2e9",
-      "name": "StoreCoin",
-      "sourceShader": "Hero/Self-Illumin_Diffuse"
-    },
-    {
-      "guid": "542109856f1fdd4479b92d9c68af5a46",
-      "name": "TheBox_ButtonGlows",
-      "sourceShader": "Hero/Additive/Additive"
-    },
-    {
-      "guid": "d13323a635c2e894585ecb6b722d7f6a",
-      "name": "StoreCoin_Shadow",
-      "sourceShader": "Hero/Multiply/Multiply"
-    },
-    {
-      "guid": "76a7b09bc1a69fa4abda7514461f5eef",
-      "name": "TheBox_TurnRing",
-      "sourceShader": "Custom/BoxRing"
-    },
-    {
-      "guid": "124e39e8103d4d740b036032aabba267",
-      "name": "QuestLogShadow",
-      "sourceShader": "Hero/Diffuse/Diffuse_Transparent"
-    },
-    {
-      "guid": "6fdc23a548a85ee4abf930e6bc2f3f8e",
-      "name": "SpotLightHaze",
-      "sourceShader": "Hero/Additive/Additive"
-    },
-    {
-      "guid": "0c5c503407bee7b49ab8bdddf53855cb",
-      "name": "HighlightGreenHubButton2",
-      "sourceShader": "Custom/Selection/Highlight"
-    },
-    {
-      "guid": "d7dc0eb14254d7348ad3b7e16a72eaa2",
-      "name": "TavernBrawl_Popup",
-      "sourceShader": "Hero/Unlit_Transparent"
-    },
-    {
-      "guid": "c8fed76fb4ff23a4f931b6463d36a50e",
-      "name": "TheBox_Top_HearthGlow",
-      "sourceShader": "Hero/AddMultiply/AddMultiplyFXScrolling"
-    },
-    {
-      "guid": "743f1097acf6f994db3b47027bc6dfa7",
-      "name": "BnetBarBg",
       "sourceShader": "Hero/Unlit/Unlit_Texture"
     },
     {
@@ -330,14 +220,154 @@
       "sourceShader": "Hero/Particle/Particle Multiply"
     },
     {
+      "guid": "cbbdef8264a912a47a29bd51908fd2e9",
+      "name": "StoreCoin",
+      "sourceShader": "Hero/Self-Illumin_Diffuse"
+    },
+    {
+      "guid": "124e39e8103d4d740b036032aabba267",
+      "name": "QuestLogShadow",
+      "sourceShader": "Hero/Diffuse/Diffuse_Transparent"
+    },
+    {
+      "guid": "9bf64d374fa6ec14fbf9d57e16db75dd",
+      "name": "Mulligan_Banner_Glow",
+      "sourceShader": "Hero/AddMultiply/AddMultiplyFXScrolling"
+    },
+    {
+      "guid": "49f2ea8edac7bc84c8274b086c6a6a7a",
+      "name": "TheBox_ButtonShadowsDark",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "35b337fc30c4ae74abeb439029031bb3",
+      "name": "Title_Logo",
+      "sourceShader": "Hero/Unlit/Unlit_TransparentColor"
+    },
+    {
+      "guid": "76a7b09bc1a69fa4abda7514461f5eef",
+      "name": "TheBox_TurnRing",
+      "sourceShader": "Custom/BoxRing"
+    },
+    {
+      "guid": "0cc0d80fe76634b4187f5816c3229b76",
+      "name": "FrontScreen_TableTop",
+      "sourceShader": "Hero/Self-Illumin_Diffuse"
+    },
+    {
+      "guid": "d13323a635c2e894585ecb6b722d7f6a",
+      "name": "StoreCoin_Shadow",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "c5a768f0a25002342b42f8eaed3ab9a8",
+      "name": "TheBox_Frame",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "814cb6660ea66ea42aff1f003df0fbb8",
+      "name": "BoxGlowRing1",
+      "sourceShader": "Hero/AddMultiply/AddMultiplyFXRotation"
+    },
+    {
+      "guid": "c8fed76fb4ff23a4f931b6463d36a50e",
+      "name": "TheBox_Top_HearthGlow",
+      "sourceShader": "Hero/AddMultiply/AddMultiplyFXScrolling"
+    },
+    {
+      "guid": "d99d1102fb63a5f46858c756747ab1fd",
+      "name": "TheBox_Top",
+      "sourceShader": "Hero/Self-Illumin_Diffuse"
+    },
+    {
+      "guid": "6fdc23a548a85ee4abf930e6bc2f3f8e",
+      "name": "SpotLightHaze",
+      "sourceShader": "Hero/Additive/Additive"
+    },
+    {
+      "guid": "709042c355a878b4e9438c09e621b94c",
+      "name": "TheBox_FakeLidShadow",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "93ea49a565ba3e24b8b2c99ab3a90382",
+      "name": "BoxGodray1",
+      "sourceShader": "Hero/AddMultiply/AddMultiply"
+    },
+    {
+      "guid": "aec38f3c57246224e90d3178f2c2df99",
+      "name": "GenFX_DustB_Gold",
+      "sourceShader": "Hero/Particle/Particles_Transparent"
+    },
+    {
+      "guid": "234fea0099722f34c995565877a7a571",
+      "name": "CometFillBar",
+      "sourceShader": "Hero/MaskUV2PanUV1Alpha"
+    },
+    {
+      "guid": "cba9bb291042b6e4585eabbfb27a8e50",
+      "name": "HighlightGreenHubButton3",
+      "sourceShader": "Custom/Selection/Highlight"
+    },
+    {
       "guid": "cba049e4b6b45a542a53f9f7ae36e99e",
       "name": "HighlightGreenForLargeObjects",
       "sourceShader": "Custom/Selection/Highlight"
     },
     {
-      "guid": "76f647724bf5c5f4f9ac9599be9adc0a",
-      "name": "HighlightGreenHubButton1",
+      "guid": "e63f3a14716d1c04093549fc0f92bbfe",
+      "name": "HighlightGreenHubButton4",
       "sourceShader": "Custom/Selection/Highlight"
+    },
+    {
+      "guid": "f0ec76cbeced8c745a72895dd4c2978c",
+      "name": "TheBox_FrameOuter",
+      "sourceShader": "Hero/Self-Illumin_Diffuse"
+    },
+    {
+      "guid": "6b5644809cc92d348aea8d21a3c07941",
+      "name": "BoxGlowEdge",
+      "sourceShader": "Effects/FX_AdditiveVertColor"
+    },
+    {
+      "guid": "7c56f9d5fd504dd498487b791aa64afc",
+      "name": "GenFX_SmokeFattyAdd",
+      "sourceShader": "Hero/Additive/Additive"
+    },
+    {
+      "guid": "1b0e6fc2ed1fc9340846b2bd893d3a88",
+      "name": "HighlightGreenHubPackButton",
+      "sourceShader": "Custom/Selection/Highlight"
+    },
+    {
+      "guid": "069f069ecef1b1a40a31d837315a3f87",
+      "name": "QuestLogButton",
+      "sourceShader": "Hero/Unlit/Unlit_TextureColor"
+    },
+    {
+      "guid": "2ab3433f7124b274cb15a00d3efb252b",
+      "name": "TracerComet",
+      "sourceShader": "Hero/Particle/Particle Additive + 1"
+    },
+    {
+      "guid": "0c5c503407bee7b49ab8bdddf53855cb",
+      "name": "HighlightGreenHubButton2",
+      "sourceShader": "Custom/Selection/Highlight"
+    },
+    {
+      "guid": "fda254723f04f0941810d1528722f894",
+      "name": "BoxGlowInside1",
+      "sourceShader": "Hero/AddMultiply/AddMultiply"
+    },
+    {
+      "guid": "d7dc0eb14254d7348ad3b7e16a72eaa2",
+      "name": "TavernBrawl_Popup",
+      "sourceShader": "Hero/Unlit_Transparent"
+    },
+    {
+      "guid": "743f1097acf6f994db3b47027bc6dfa7",
+      "name": "BnetBarBg",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
     }
   ],
   "sourceEnabledButtonColor": {
@@ -353,5 +383,307 @@
     "a": "1"
   },
   "cameraIntroSeconds": 4.983333,
-  "note": "All positions, rotations, source material values and camera motion come from TheBox original export. Compatibility surface response and UI-to-world hitbox projection are custom integration."
+  "rig": {
+    "rootObject": "RootObject",
+    "leftDoor": "RootObject/TheBox_Outer/TheBox_CoverLeft_mesh",
+    "rightDoor": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh",
+    "disk": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk",
+    "drawer": "RootObject/TheBox_Drawer",
+    "camera": "TheBoxCamera",
+    "logo": "RootObject/Logo",
+    "closedCamera": "Bones/CameraClosed",
+    "hubCamera": "Bones/CameraClosedWithDrawer",
+    "openCamera": "Bones/CameraOpened",
+    "closedDrawer": "Bones/DrawerClosed",
+    "openDrawer": "Bones/DrawerOpened",
+    "openBoxDrawer": "Bones/DrawerClosedBoxOpened",
+    "haze": "RootObject/TheBox_SpotLightHaze",
+    "backLight": "RootObject/Light_SpotBacklight",
+    "motes": "RootObject/FX_LightMotes1",
+    "glowRing": "RootObject/TheBox_Outer/GlowRingQuad1"
+  },
+  "startup": {
+    "sourceCameraClip": "Source/StartOfGame_BoxCameraPerspective.anim",
+    "sourceHazeClip": "Source/StartOfGame_BoxLightHaze.anim",
+    "hubSpellSeconds": 5.5,
+    "cameraSeconds": 4.983333,
+    "lightFadeSeconds": 0.5,
+    "lightFrom": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "lightTo": [
+      1,
+      0.4915069043636322,
+      0.2549019455909729,
+      1
+    ],
+    "particleSpeed": 0.35
+  },
+  "transitions": {
+    "camera": {
+      "seconds": 0.7,
+      "delay": 0.0,
+      "ease": 4
+    },
+    "doors": {
+      "seconds": 0.35,
+      "delay": 0.0,
+      "ease": 0
+    },
+    "disk": {
+      "seconds": 0.17,
+      "delay": 0.1,
+      "ease": 0
+    },
+    "drawerOpen": {
+      "seconds": 1.0,
+      "delay": 0.0,
+      "ease": 24
+    },
+    "drawerClose": {
+      "seconds": 1.0,
+      "delay": 0.0,
+      "ease": 21
+    }
+  },
+  "sounds": [
+    {
+      "name": "DrawerClose/Birth State",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/box_tray_moves_in.ogg",
+      "volume": 0.6000000238418579,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_box_global-prefab-0.unity3d/box_tray_moves_in.prefab",
+      "weakSource": "box_tray_moves_in.wav",
+      "clipPath": "Source/box_tray_moves_in.ogg"
+    },
+    {
+      "name": "DiskLoading/Birth State",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/box_center_disk_flip.ogg",
+      "volume": 0.8999999761581421,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_box_global-prefab-0.unity3d/box_center_disk_flip.prefab",
+      "weakSource": "box_center_disk_flip.wav",
+      "clipPath": "Source/box_center_disk_flip.ogg"
+    },
+    {
+      "name": "DiskMainMenu/Birth State",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/box_center_disk_flip.ogg",
+      "volume": 0.8999999761581421,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_box_global-prefab-0.unity3d/box_center_disk_flip.prefab",
+      "weakSource": "box_center_disk_flip.wav",
+      "clipPath": "Source/box_center_disk_flip.ogg"
+    },
+    {
+      "name": "DoorsClose/Birth State",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/box_close_return_to_hub.ogg",
+      "volume": 1.0,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_box_global-prefab-0.unity3d/box_close_return_to_hub.prefab",
+      "weakSource": "box_close_return_to_hub.wav",
+      "clipPath": "Source/box_close_return_to_hub.ogg"
+    },
+    {
+      "name": "DrawerOpen/Birth State",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/box_tray_moves_out.ogg",
+      "volume": 0.6000000238418579,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_box_global-prefab-0.unity3d/box_tray_moves_out.prefab",
+      "weakSource": "box_tray_moves_out.wav",
+      "clipPath": "Source/box_tray_moves_out.ogg"
+    },
+    {
+      "name": "DoorsOpen/Birth State",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/box_open_leave_hub.ogg",
+      "volume": 0.8999999761581421,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_box_global-prefab-0.unity3d/box_open_leave_hub.prefab",
+      "weakSource": "box_open_leave_hub.wav",
+      "clipPath": "Source/box_open_leave_hub.ogg"
+    },
+    {
+      "name": "ButtonCollection/Press State",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/Small_Click.wav",
+      "volume": 0.8999999761581421,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_global-prefab-0.unity3d/Small_Click.prefab",
+      "weakSource": "Small_Click.wav",
+      "clipPath": "Source/Small_Click.wav"
+    },
+    {
+      "name": "ButtonCollection/Hover State 1",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/box_large_button_mouse_over.ogg",
+      "volume": 0.20000000298023224,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_box_global-prefab-0.unity3d/box_large_button_mouse_over.prefab",
+      "weakSource": "box_large_button_mouse_over.wav",
+      "clipPath": "Source/box_large_button_mouse_over.ogg"
+    },
+    {
+      "name": "FirstButton/Press State",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/box_hub_button_press_2.wav",
+      "volume": 0.800000011920929,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_box_global-prefab-0.unity3d/box_hub_button_press_2.prefab",
+      "weakSource": "box_hub_button_press_2.wav",
+      "clipPath": "Source/box_hub_button_press_2.wav"
+    },
+    {
+      "name": "FirstButton/Hover State 1",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/box_large_button_mouse_over.ogg",
+      "volume": 0.15000000596046448,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_box_global-prefab-0.unity3d/box_large_button_mouse_over.prefab",
+      "weakSource": "box_large_button_mouse_over.wav",
+      "clipPath": "Source/box_large_button_mouse_over.ogg"
+    },
+    {
+      "name": "SecondButton/Press State",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/box_hub_button_press_2.wav",
+      "volume": 0.800000011920929,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_box_global-prefab-0.unity3d/box_hub_button_press_2.prefab",
+      "weakSource": "box_hub_button_press_2.wav",
+      "clipPath": "Source/box_hub_button_press_2.wav"
+    },
+    {
+      "name": "SecondButton/Hover State 1",
+      "clipSource": "AssetBundles/essential_base_box_global-audio-0.unity3d/box_large_button_mouse_over.ogg",
+      "volume": 0.15000000596046448,
+      "delay": 0,
+      "soundDef": "AssetBundles/essential_base_box_global-prefab-0.unity3d/box_large_button_mouse_over.prefab",
+      "weakSource": "box_large_button_mouse_over.wav",
+      "clipPath": "Source/box_large_button_mouse_over.ogg"
+    }
+  ],
+  "buttonActions": [
+    {
+      "path": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/FirstButton",
+      "state": "Off State 1",
+      "action": "SetRotation",
+      "values": {
+        "xAngle": 0.0,
+        "yAngle": 0.0,
+        "zAngle": 0.0,
+        "space": 1,
+        "everyFrame": false,
+        "lateUpdate": false
+      }
+    },
+    {
+      "path": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/FirstButton",
+      "state": "Off State 1",
+      "action": "SetPosition",
+      "values": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "space": 1,
+        "everyFrame": false,
+        "lateUpdate": false
+      }
+    },
+    {
+      "path": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/FirstButton",
+      "state": "Press State",
+      "action": "SetPosition",
+      "values": {
+        "x": 0.0,
+        "y": 0.23999999463558197,
+        "z": 0.0,
+        "space": 1,
+        "everyFrame": false,
+        "lateUpdate": false
+      }
+    },
+    {
+      "path": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/FirstButton",
+      "state": "Hover State 1",
+      "action": "AnimatorPlayAction",
+      "values": {
+        "m_StateName": "TavernBrawl_ButtonRollover",
+        "m_LayerName": "",
+        "m_StartTimePercent": 0.0
+      }
+    },
+    {
+      "path": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/FirstButton",
+      "state": "Release State",
+      "action": "SetPosition",
+      "values": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "space": 1,
+        "everyFrame": false,
+        "lateUpdate": false
+      }
+    },
+    {
+      "path": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/SecondButton",
+      "state": "Off State 1",
+      "action": "SetPosition",
+      "values": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "space": 1,
+        "everyFrame": false,
+        "lateUpdate": false
+      }
+    },
+    {
+      "path": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/SecondButton",
+      "state": "Off State 1",
+      "action": "SetRotation",
+      "values": {
+        "xAngle": 0.0,
+        "yAngle": 0.0,
+        "zAngle": 0.0,
+        "space": 1,
+        "everyFrame": true,
+        "lateUpdate": false
+      }
+    },
+    {
+      "path": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/SecondButton",
+      "state": "Press State",
+      "action": "SetPosition",
+      "values": {
+        "x": 0.0,
+        "y": 0.23999999463558197,
+        "z": 0.0,
+        "space": 1,
+        "everyFrame": false,
+        "lateUpdate": false
+      }
+    },
+    {
+      "path": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/SecondButton",
+      "state": "Hover State 1",
+      "action": "AnimatorPlayAction",
+      "values": {
+        "m_StateName": "TavernBrawl_ButtonRollover",
+        "m_LayerName": "",
+        "m_StartTimePercent": 0.0
+      }
+    },
+    {
+      "path": "RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/SecondButton",
+      "state": "Release State",
+      "action": "SetPosition",
+      "values": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "space": 1,
+        "everyFrame": false,
+        "lateUpdate": false
+      }
+    }
+  ],
+  "note": "Original source hierarchy, poses, clips, state durations/ease IDs and enabled FSM sounds. Startup_Hub source light fade .5 + wait5 = nominal5.5 seconds; camera clip runs concurrently. Original login/download readiness triggers HUB_WITH_DRAWER independently; local readiness is an explicit integration adapter. Doors open only when leaving hub, not during Startup_Hub. Compiled shaders/lighting/audio mixer remain compatibility limits. SoundDef-selected clips take precedence over dormant legacy clip fields."
 }

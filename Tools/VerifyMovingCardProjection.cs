@@ -107,7 +107,7 @@ public static class VerifyMovingCardProjection
   NativeOpeningCardVisual visual=null;NativeMovingCardStage stage=null;GameObject owner=null;int runs=0,vertices=0;
   try
   {
-   Time.timeScale=1;e.frontEnd.ShowMenu();e.startingPlayer=StartingPlayerSelection.PlayerOne;UnityEngine.Random.InitState(4739918);e.frontEnd.Play();
+   Time.timeScale=1;e.frontEnd.ShowMenu();await Until(()=>e.frontEnd.mainMenu.GetComponent<NativeMenuPresentation>().InputReady,"Hub return did not settle");e.startingPlayer=StartingPlayerSelection.PlayerOne;UnityEngine.Random.InitState(4739918);e.frontEnd.Play();
    await Until(()=>opening.SelectionReady&&opening.Deal.VisualComplete,"Opening did not settle");Time.timeScale=0;await Frame();
    var views=e.mulliganPanel.GetComponentsInChildren<CardView>();var view=views[0];
    var projector=e.mulliganPanel.GetComponent<NativeMulliganPresentation>().boardCamera;
@@ -156,7 +156,7 @@ public static class VerifyMovingCardProjection
   }
   finally
   {
-   visual?.Dispose();stage?.Dispose();if(owner!=null)Object.Destroy(owner);e.frontEnd.ShowMenu();e.startingPlayer=originalStarter;UnityEngine.Random.state=originalRandom;Time.timeScale=oldTime;
+   visual?.Dispose();stage?.Dispose();if(owner!=null)Object.Destroy(owner);Time.timeScale=1;e.frontEnd.ShowMenu();await Until(()=>e.frontEnd.mainMenu.GetComponent<NativeMenuPresentation>().InputReady,"Hub return did not settle");e.startingPlayer=originalStarter;UnityEngine.Random.state=originalRandom;Time.timeScale=oldTime;
    selected.SetValue(window,oldSize);foreach(int i in added.OrderByDescending(x=>x))g.GetMethod("RemoveCustomSize",B).Invoke(group,new object[]{i});window.Repaint();
   }
  }

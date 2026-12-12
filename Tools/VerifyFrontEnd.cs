@@ -12,6 +12,14 @@ public static class VerifyFrontEnd
 {
     static void Check(bool value,string message){if(!value)throw new InvalidOperationException(message);}
     static async Task Frame(){int n=Time.frameCount;var timer=System.Diagnostics.Stopwatch.StartNew();while(n==Time.frameCount){if(timer.Elapsed.TotalSeconds>10)throw new Exception("No game frame");await Task.Delay(30);}}
+        static async Task Until(Func<bool> condition,string message)
+        {
+            var timer=System.Diagnostics.Stopwatch.StartNew();
+            while(!condition()){if(timer.Elapsed.TotalSeconds>20)throw new Exception(message);await Frame();}
+        }
+        static Task MenuReady(FrontEndController ui)=>Until(()=>ui.mainMenu.activeInHierarchy&&
+            (ui.mainMenu.GetComponent<NativeMenuPresentation>()?.InputReady??true)&&
+            ui.playButton.interactable&&ui.chooseDeckButton.interactable,"Source hub never became ready");
     static void Click(UnityEngine.UI.Button button)=>ExecuteEvents.Execute(button.gameObject,new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left},ExecuteEvents.pointerClickHandler);
     public static async Task<string[]> Main()
     {
@@ -26,9 +34,23 @@ public static class VerifyFrontEnd
             e.startingPlayer=StartingPlayerSelection.PlayerOne;e.manualControlMode=true;
             Check(ui.mainMenu.activeInHierarchy&&!ui.tableSurface.activeSelf,"Project must start at its menu");
             // Original TheBox intro intentionally disables its buttons while opening.
-            var intro=System.Diagnostics.Stopwatch.StartNew();
-            while(!ui.chooseDeckButton.interactable){if(intro.Elapsed.TotalSeconds>10)throw new Exception("Original menu intro never enabled buttons");await Frame();}
-            Click(ui.chooseDeckButton);ui.clearButton.onClick.Invoke();await Frame();
+            await MenuReady(ui);
+            var menu=ui.mainMenu.GetComponent<NativeMenuPresentation>();
+            if(menu!=null)
+            {
+                // Public action calls must obey the same source transition lock
+                // as actual pointer clicks, including conflicting destinations.
+                ui.ChooseDeck();ui.Play();ui.ChooseDeck();
+                await Until(()=>ui.deckScreen.activeInHierarchy,"Choose Deck transition never completed");
+                Check(!ui.tableSurface.activeSelf,"A conflicting direct Play call started a match");
+                ui.ShowMenu();await MenuReady(ui);
+                ui.Play();ui.ShowMenu();await MenuReady(ui);await Frame();
+                Check(ui.mainMenu.activeInHierarchy&&!ui.deckScreen.activeSelf&&!ui.tableSurface.activeSelf,
+                    "Canceled source transition changed screens or started a stale match");
+            }
+            Click(ui.chooseDeckButton);
+            await Until(()=>ui.deckScreen.activeInHierarchy,"Collection screen did not follow source leave transition");
+            ui.clearButton.onClick.Invoke();await Frame();
             Check(ui.deckScreen.activeInHierarchy&&!ui.saveButton.interactable,"Empty deck can be saved");
             var card=ui.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First().view.Card.Data;
             for(int n=0;n<2;n++){var view=ui.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First(v=>v.view.Card.Data==card);Click(view.view.button);await Frame();}
@@ -38,21 +60,29 @@ public static class VerifyFrontEnd
             Check(ui.Draft.Count==30&&ui.saveButton.interactable,"Valid 30-card deck is not saveable");
             ui.AddCard(e.cardPool.Last());Check(ui.Draft.Count==30,"31st card accepted");
             var chosen=ui.Draft.Copy();Click(ui.saveButton);Check(ui.mainMenu.activeInHierarchy&&ui.HasCustomDeck,"Save did not return to menu");
+            await MenuReady(ui);
+            string persisted=PlayerPrefs.GetString(key);
             var privateFields=BindingFlags.Instance|BindingFlags.NonPublic;
             typeof(FrontEndController).GetField("savedDeck",privateFields).SetValue(ui,null);
             typeof(FrontEndController).GetMethod("LoadDeck",privateFields).Invoke(ui,null);
             Check(ui.SavedDeck!=null&&ui.SavedDeck.Count==30&&chosen.All(c=>ui.SavedDeck.Count(x=>x==c)==chosen.Count(x=>x==c)),"Saved deck did not reload with its exact composition");
+            Check(PlayerPrefs.GetString(key)==persisted,"Loading a chosen deck rewrote saved bytes");
             Check(!e.StartNewGame(chosen.Take(29).ToList()),"Match accepts 29-card custom deck");
-            Click(ui.playButton);await Frame();
+            Click(ui.playButton);
+            await Until(()=>!ui.gameObject.activeSelf&&ui.tableSurface.activeSelf,"Source Play transition never entered the match");
             Check(!ui.gameObject.activeSelf&&ui.tableSurface.activeSelf&&e.mulliganPanel.gameObject.activeInHierarchy,"Play does not open a fresh mulligan");
-            e.confirmMulliganButton.onClick.Invoke();await Frame();
+            await Until(()=>e.openingSequence==null||e.openingSequence.SelectionReady,"Opening selection never became ready");
+            e.confirmMulliganButton.onClick.Invoke();
             var flags=BindingFlags.Instance|BindingFlags.NonPublic;
             var hand=(PlayerHand)typeof(EffectTester).GetField("playerOneHand",flags).GetValue(e);
+            await Until(()=>hand.Hand.Count==4&&!e.ActionEffectsBusy,"Kept cards and first turn did not complete");
             var actual=hand.Deck.Concat(hand.Hand).Select(c=>c.Data).ToArray();
             Check(actual.Length==30&&chosen.All(c=>actual.Count(x=>x==c)==chosen.Count(x=>x==c)),"Chosen composition was not used in the real match");
             Check(hand.Hand.Count==4&&e.faceView.Player.Health==30,"New match did not start normally");
-            ui.ShowMenu();Click(ui.playButton);await Frame();Check(e.faceView.Player.Health==30&&e.mulliganPanel.gameObject.activeSelf,"Play from menu reused a stale match");
-            return new[]{"Menu opens first; empty/29-card decks rejected", "Real collection clicks add copies; third copies/31st card blocked; deck rows remove one", "Save persists 30 selected IDs; Play uses the exact selected composition and normal opening draws", "Returning to menu then Play creates a new game"};
+            ui.ShowMenu();await MenuReady(ui);Click(ui.playButton);
+            await Until(()=>!ui.gameObject.activeSelf&&ui.tableSurface.activeSelf,"Repeated Play transition never completed");
+            Check(e.faceView.Player.Health==30&&e.mulliganPanel.gameObject.activeSelf,"Play from menu reused a stale match");
+            return new[]{"Menu opens first; source transition gates direct/conflicting actions and reset cancels stale destinations", "Empty/29-card decks rejected; collection clicks add copies; third copies/31st card blocked; deck rows remove one", "Save persists 30 selected IDs without load rewriting; Play uses exact composition and completes the normal opening", "Returning to menu then Play creates a new game; fixture restores exact original preference presence/bytes"};
         }
         finally
         {
@@ -63,6 +93,8 @@ public static class VerifyFrontEnd
             typeof(FrontEndController).GetField("savedDeck",flags).SetValue(ui,null);
             typeof(FrontEndController).GetMethod("LoadDeck",flags).Invoke(ui,null);
             ui.ShowMenu();e.startingPlayer=oldFirst;e.manualControlMode=oldManual;
+            Check(PlayerPrefs.HasKey(key)==had&&(!had||PlayerPrefs.GetString(key)==previous),
+                "Frontend fixture did not restore the exact original saved deck preference");
         }
     }
 }

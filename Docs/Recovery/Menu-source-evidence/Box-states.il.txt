@@ -1,0 +1,908 @@
+ METHOD System.Void Box::ChangeState_Startup()
+  IL_0000: ldarg.0
+  IL_0001: ldc.i4.1
+  IL_0002: stfld Box/State Box::m_state
+  IL_0007: ldarg.0
+  IL_0008: call System.Void Box::ChangeStateUsingConfig()
+  IL_000d: ret
+ METHOD System.Void Box::ChangeState_Hub()
+  IL_0000: ldarg.0
+  IL_0001: ldc.i4.5
+  IL_0002: stfld Box/State Box::m_state
+  IL_0007: call !!0 Blizzard.T5.Services.ServiceManager::Get<Blizzard.T5.ContextManager.IContextManager>()
+  IL_000c: ldc.i4.3
+  IL_000d: ldtoken Box
+  IL_0012: call System.Type System.Type::GetTypeFromHandle(System.RuntimeTypeHandle)
+  IL_0017: callvirt System.Void Blizzard.T5.ContextManager.IContextManager::Set(Blizzard.T5.ContextManager.UISubArea,System.Type)
+  IL_001c: ldarg.0
+  IL_001d: call System.Void Box::UpdateUI()
+  IL_0022: ldarg.0
+  IL_0023: call System.Void Box::ChangeStateUsingConfig()
+  IL_0028: ldarg.0
+  IL_0029: call System.Void Box::InitializeTutorialPreviewController()
+  IL_002e: ret
+ METHOD System.Void Box::ChangeState_HubWithDrawer()
+  IL_0000: ldarg.0
+  IL_0001: ldc.i4.6
+  IL_0002: stfld Box/State Box::m_state
+  IL_0007: call !!0 Blizzard.T5.Services.ServiceManager::Get<Blizzard.T5.ContextManager.IContextManager>()
+  IL_000c: ldc.i4.3
+  IL_000d: ldtoken Box
+  IL_0012: call System.Type System.Type::GetTypeFromHandle(System.RuntimeTypeHandle)
+  IL_0017: callvirt System.Void Blizzard.T5.ContextManager.IContextManager::Set(Blizzard.T5.ContextManager.UISubArea,System.Type)
+  IL_001c: ldarg.0
+  IL_001d: call System.Void Box::UpdateUI()
+  IL_0022: ldarg.0
+  IL_0023: ldfld BoxCamera Box::m_Camera
+  IL_0028: callvirt System.Void BoxCamera::EnableAccelerometer()
+  IL_002d: ldarg.0
+  IL_002e: call System.Void Box::ChangeStateUsingConfig()
+  IL_0033: ldarg.0
+  IL_0034: call System.Void Box::InitializeTutorialPreviewController()
+  IL_0039: ret
+ METHOD System.Void Box::ChangeState_Open()
+  IL_0000: ldarg.0
+  IL_0001: ldc.i4.7
+  IL_0002: stfld Box/State Box::m_state
+  IL_0007: ldarg.0
+  IL_0008: call System.Void Box::ChangeStateUsingConfig()
+  IL_000d: ret
+ METHOD System.Void Box::ChangeStateUsingConfig()
+  LOCAL 0 Box/BoxStateConfig
+  LOCAL 1 BoxDrawer/State
+  IL_0000: ldarg.0
+  IL_0001: ldfld Box/BoxStateConfig[] Box::m_stateConfigs
+  IL_0006: ldarg.0
+  IL_0007: ldfld Box/State Box::m_state
+  IL_000c: ldelem.ref
+  IL_000d: stloc.0
+  IL_000e: ldloc.0
+  IL_000f: ldfld Box/BoxStateConfig/Part`1<BoxLogo/State> Box/BoxStateConfig::m_logoState
+  IL_0014: ldfld System.Boolean Box/BoxStateConfig/Part`1<BoxLogo/State>::m_ignore
+  IL_0019: brtrue.s IL_0032
+  IL_001b: ldarg.0
+  IL_001c: ldfld BoxLogo Box::m_Logo
+  IL_0021: ldloc.0
+  IL_0022: ldfld Box/BoxStateConfig/Part`1<BoxLogo/State> Box/BoxStateConfig::m_logoState
+  IL_0027: ldfld T Box/BoxStateConfig/Part`1<BoxLogo/State>::m_state
+  IL_002c: callvirt System.Boolean BoxLogo::ChangeState(BoxLogo/State)
+  IL_0031: pop
+  IL_0032: ldloc.0
+  IL_0033: ldfld Box/BoxStateConfig/Part`1<BoxDoor/State> Box/BoxStateConfig::m_doorState
+  IL_0038: ldfld System.Boolean Box/BoxStateConfig/Part`1<BoxDoor/State>::m_ignore
+  IL_003d: brtrue.s IL_006d
+  IL_003f: ldarg.0
+  IL_0040: ldfld BoxDoor Box::m_LeftDoor
+  IL_0045: ldloc.0
+  IL_0046: ldfld Box/BoxStateConfig/Part`1<BoxDoor/State> Box/BoxStateConfig::m_doorState
+  IL_004b: ldfld T Box/BoxStateConfig/Part`1<BoxDoor/State>::m_state
+  IL_0050: callvirt System.Boolean BoxDoor::ChangeState(BoxDoor/State)
+  IL_0055: pop
+  IL_0056: ldarg.0
+  IL_0057: ldfld BoxDoor Box::m_RightDoor
+  IL_005c: ldloc.0
+  IL_005d: ldfld Box/BoxStateConfig/Part`1<BoxDoor/State> Box/BoxStateConfig::m_doorState
+  IL_0062: ldfld T Box/BoxStateConfig/Part`1<BoxDoor/State>::m_state
+  IL_0067: callvirt System.Boolean BoxDoor::ChangeState(BoxDoor/State)
+  IL_006c: pop
+  IL_006d: ldloc.0
+  IL_006e: ldfld Box/BoxStateConfig/Part`1<BoxDisk/State> Box/BoxStateConfig::m_diskState
+  IL_0073: ldfld System.Boolean Box/BoxStateConfig/Part`1<BoxDisk/State>::m_ignore
+  IL_0078: brtrue.s IL_0091
+  IL_007a: ldarg.0
+  IL_007b: ldfld BoxDisk Box::m_Disk
+  IL_0080: ldloc.0
+  IL_0081: ldfld Box/BoxStateConfig/Part`1<BoxDisk/State> Box/BoxStateConfig::m_diskState
+  IL_0086: ldfld T Box/BoxStateConfig/Part`1<BoxDisk/State>::m_state
+  IL_008b: callvirt System.Boolean BoxDisk::ChangeState(BoxDisk/State)
+  IL_0090: pop
+  IL_0091: ldloc.0
+  IL_0092: ldfld Box/BoxStateConfig/Part`1<BoxDrawer/State> Box/BoxStateConfig::m_drawerState
+  IL_0097: ldfld System.Boolean Box/BoxStateConfig/Part`1<BoxDrawer/State>::m_ignore
+  IL_009c: brtrue.s IL_00e4
+  IL_009e: ldarg.0
+  IL_009f: ldfld BoxRailroadManager Box::m_railroadManager
+  IL_00a4: ldarg.0
+  IL_00a5: ldfld Box/State Box::m_state
+  IL_00aa: ldloc.0
+  IL_00ab: ldfld Box/BoxStateConfig/Part`1<BoxDrawer/State> Box/BoxStateConfig::m_drawerState
+  IL_00b0: ldfld T Box/BoxStateConfig/Part`1<BoxDrawer/State>::m_state
+  IL_00b5: callvirt BoxDrawer/State BoxRailroadManager::GetDrawerStateOverride(Box/State,BoxDrawer/State)
+  IL_00ba: stloc.1
+  IL_00bb: ldarg.0
+  IL_00bc: ldfld BoxDrawer Box::m_Drawer
+  IL_00c1: ldloc.1
+  IL_00c2: callvirt System.Boolean BoxDrawer::ChangeState(BoxDrawer/State)
+  IL_00c7: pop
+  IL_00c8: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+  IL_00cd: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_00d2: brfalse.s IL_00e4
+  IL_00d4: ldarg.0
+  IL_00d5: ldc.i4.6
+  IL_00d6: call System.Boolean Box::ShouldBeShowingState(Box/State)
+  IL_00db: brtrue.s IL_00e4
+  IL_00dd: ldarg.0
+  IL_00de: ldc.i4.0
+  IL_00df: call System.Void Box::ToggleRibbonUI(System.Boolean)
+  IL_00e4: ldloc.0
+  IL_00e5: ldfld Box/BoxStateConfig/Part`1<BoxCamera/State> Box/BoxStateConfig::m_camState
+  IL_00ea: ldfld System.Boolean Box/BoxStateConfig/Part`1<BoxCamera/State>::m_ignore
+  IL_00ef: brtrue.s IL_0109
+  IL_00f1: ldarg.0
+  IL_00f2: ldfld BoxCamera Box::m_Camera
+  IL_00f7: ldloc.0
+  IL_00f8: ldfld Box/BoxStateConfig/Part`1<BoxCamera/State> Box/BoxStateConfig::m_camState
+  IL_00fd: ldfld T Box/BoxStateConfig/Part`1<BoxCamera/State>::m_state
+  IL_0102: ldc.i4.0
+  IL_0103: callvirt System.Boolean BoxCamera::ChangeState(BoxCamera/State,System.Boolean)
+  IL_0108: pop
+  IL_0109: ldarg.0
+  IL_010a: call System.Void Box::UpdateEventBoxDressingWithConfig()
+  IL_010f: ret
+ METHOD System.Void Box::SetupButtonText()
+  IL_0000: ldarg.0
+  IL_0001: ldfld BoxScrollButton Box::m_PlayButton
+  IL_0006: ldstr "GLUE_TRADITIONAL"
+  IL_000b: call System.String GameStrings::Get(System.String)
+  IL_0010: callvirt System.Void BoxMenuButton::SetText(System.String)
+  IL_0015: ldarg.0
+  IL_0016: ldfld BoxScrollButton Box::m_BattleGroundsButton
+  IL_001b: ldstr "GLUE_BACON"
+  IL_0020: call System.String GameStrings::Get(System.String)
+  IL_0025: callvirt System.Void BoxMenuButton::SetText(System.String)
+  IL_002a: ldarg.0
+  IL_002b: ldfld BoxMenuButton Box::m_ArenaButton
+  IL_0030: ldstr "GLOBAL_ARENA"
+  IL_0035: call System.String GameStrings::Get(System.String)
+  IL_003a: callvirt System.Void BoxMenuButton::SetText(System.String)
+  IL_003f: ldarg.0
+  IL_0040: ldfld BoxMenuButton Box::m_GameModesButton
+  IL_0045: ldstr "GLUE_GAME_MODES"
+  IL_004a: call System.String GameStrings::Get(System.String)
+  IL_004f: callvirt System.Void BoxMenuButton::SetText(System.String)
+  IL_0054: ret
+ METHOD System.Boolean BoxCamera::ChangeState(BoxCamera/State,System.Boolean)
+  LOCAL 0 UnityEngine.Vector3
+  LOCAL 1 System.Collections.Hashtable
+  IL_0000: ldarg.2
+  IL_0001: brtrue.s IL_000e
+  IL_0003: ldarg.0
+  IL_0004: ldfld BoxCamera/State BoxCamera::m_state
+  IL_0009: ldarg.1
+  IL_000a: bne.un.s IL_000e
+  IL_000c: ldc.i4.0
+  IL_000d: ret
+  IL_000e: ldarg.0
+  IL_000f: ldarg.1
+  IL_0010: call UnityEngine.Vector3 BoxCamera::GetCameraPosition(BoxCamera/State)
+  IL_0015: stloc.0
+  IL_0016: ldarg.0
+  IL_0017: ldfld Box BoxCamera::m_parent
+  IL_001c: callvirt System.Void Box::OnAnimStarted()
+  IL_0021: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+  IL_0026: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_002b: brfalse.s IL_0098
+  IL_002d: ldarg.0
+  IL_002e: ldc.i4.0
+  IL_002f: stfld System.Boolean BoxCamera::m_applyAccelerometer
+  IL_0034: ldarg.0
+  IL_0035: ldarg.0
+  IL_0036: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_003b: callvirt UnityEngine.Transform UnityEngine.Transform::get_parent()
+  IL_0040: ldloc.0
+  IL_0041: callvirt UnityEngine.Vector3 UnityEngine.Transform::InverseTransformPoint(UnityEngine.Vector3)
+  IL_0046: stfld UnityEngine.Vector3 BoxCamera::m_basePosition
+  IL_004b: ldarg.0
+  IL_004c: ldarg.0
+  IL_004d: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0052: callvirt UnityEngine.Transform UnityEngine.Transform::get_parent()
+  IL_0057: ldloc.0
+  IL_0058: ldfld System.Single UnityEngine.Vector3::x
+  IL_005d: ldc.r4 1.5
+  IL_0062: ldloc.0
+  IL_0063: ldfld System.Single UnityEngine.Vector3::z
+  IL_0068: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_006d: callvirt UnityEngine.Vector3 UnityEngine.Transform::InverseTransformPoint(UnityEngine.Vector3)
+  IL_0072: stfld UnityEngine.Vector3 BoxCamera::m_lookAtPoint
+  IL_0077: ldloc.0
+  IL_0078: ldarg.0
+  IL_0079: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_007e: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0083: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0088: call System.Boolean UnityEngine.Vector3::op_Equality(UnityEngine.Vector3,UnityEngine.Vector3)
+  IL_008d: brfalse.s IL_0098
+  IL_008f: ldarg.0
+  IL_0090: ldarg.1
+  IL_0091: call System.Void BoxCamera::OnAnimFinished(BoxCamera/State)
+  IL_0096: ldc.i4.1
+  IL_0097: ret
+  IL_0098: call iTweenManager iTweenManager::Get()
+  IL_009d: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_00a2: stloc.1
+  IL_00a3: ldarg.1
+  IL_00a4: brfalse.s IL_00b1
+  IL_00a6: ldarg.1
+  IL_00a7: ldc.i4.1
+  IL_00a8: beq.s IL_00b1
+  IL_00aa: ldarg.1
+  IL_00ab: ldc.i4.2
+  IL_00ac: bne.un IL_014a
+  IL_00b1: ldloc.1
+  IL_00b2: ldstr "position"
+  IL_00b7: ldloc.0
+  IL_00b8: box UnityEngine.Vector3
+  IL_00bd: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00c2: ldloc.1
+  IL_00c3: ldstr "delay"
+  IL_00c8: ldarg.0
+  IL_00c9: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_00ce: ldfld System.Single BoxCameraStateInfo::m_ClosedDelaySec
+  IL_00d3: box System.Single
+  IL_00d8: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00dd: ldloc.1
+  IL_00de: ldstr "time"
+  IL_00e3: ldarg.0
+  IL_00e4: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_00e9: ldfld System.Single BoxCameraStateInfo::m_ClosedMoveSec
+  IL_00ee: box System.Single
+  IL_00f3: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00f8: ldloc.1
+  IL_00f9: ldstr "easetype"
+  IL_00fe: ldarg.0
+  IL_00ff: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_0104: ldfld iTween/EaseType BoxCameraStateInfo::m_ClosedMoveEaseType
+  IL_0109: box iTween/EaseType
+  IL_010e: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0113: ldloc.1
+  IL_0114: ldstr "oncomplete"
+  IL_0119: ldstr "OnAnimFinished"
+  IL_011e: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0123: ldloc.1
+  IL_0124: ldstr "oncompleteparams"
+  IL_0129: ldarg.1
+  IL_012a: box BoxCamera/State
+  IL_012f: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0134: ldloc.1
+  IL_0135: ldstr "oncompletetarget"
+  IL_013a: ldarg.0
+  IL_013b: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0140: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0145: br IL_031f
+  IL_014a: ldarg.1
+  IL_014b: ldc.i4.3
+  IL_014c: bne.un IL_01ea
+  IL_0151: ldloc.1
+  IL_0152: ldstr "position"
+  IL_0157: ldloc.0
+  IL_0158: box UnityEngine.Vector3
+  IL_015d: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0162: ldloc.1
+  IL_0163: ldstr "delay"
+  IL_0168: ldarg.0
+  IL_0169: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_016e: ldfld System.Single BoxCameraStateInfo::m_ClosedWithDrawerDelaySec
+  IL_0173: box System.Single
+  IL_0178: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_017d: ldloc.1
+  IL_017e: ldstr "time"
+  IL_0183: ldarg.0
+  IL_0184: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_0189: ldfld System.Single BoxCameraStateInfo::m_ClosedWithDrawerMoveSec
+  IL_018e: box System.Single
+  IL_0193: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0198: ldloc.1
+  IL_0199: ldstr "easetype"
+  IL_019e: ldarg.0
+  IL_019f: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_01a4: ldfld iTween/EaseType BoxCameraStateInfo::m_ClosedWithDrawerMoveEaseType
+  IL_01a9: box iTween/EaseType
+  IL_01ae: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_01b3: ldloc.1
+  IL_01b4: ldstr "oncomplete"
+  IL_01b9: ldstr "OnAnimFinished"
+  IL_01be: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_01c3: ldloc.1
+  IL_01c4: ldstr "oncompleteparams"
+  IL_01c9: ldarg.1
+  IL_01ca: box BoxCamera/State
+  IL_01cf: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_01d4: ldloc.1
+  IL_01d5: ldstr "oncompletetarget"
+  IL_01da: ldarg.0
+  IL_01db: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_01e0: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_01e5: br IL_031f
+  IL_01ea: ldarg.1
+  IL_01eb: ldc.i4.4
+  IL_01ec: bne.un IL_028a
+  IL_01f1: ldloc.1
+  IL_01f2: ldstr "position"
+  IL_01f7: ldloc.0
+  IL_01f8: box UnityEngine.Vector3
+  IL_01fd: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0202: ldloc.1
+  IL_0203: ldstr "delay"
+  IL_0208: ldarg.0
+  IL_0209: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_020e: ldfld System.Single BoxCameraStateInfo::m_OpenedDelaySec
+  IL_0213: box System.Single
+  IL_0218: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_021d: ldloc.1
+  IL_021e: ldstr "time"
+  IL_0223: ldarg.0
+  IL_0224: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_0229: ldfld System.Single BoxCameraStateInfo::m_OpenedMoveSec
+  IL_022e: box System.Single
+  IL_0233: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0238: ldloc.1
+  IL_0239: ldstr "easetype"
+  IL_023e: ldarg.0
+  IL_023f: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_0244: ldfld iTween/EaseType BoxCameraStateInfo::m_OpenedMoveEaseType
+  IL_0249: box iTween/EaseType
+  IL_024e: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0253: ldloc.1
+  IL_0254: ldstr "oncomplete"
+  IL_0259: ldstr "OnAnimFinished"
+  IL_025e: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0263: ldloc.1
+  IL_0264: ldstr "oncompleteparams"
+  IL_0269: ldarg.1
+  IL_026a: box BoxCamera/State
+  IL_026f: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0274: ldloc.1
+  IL_0275: ldstr "oncompletetarget"
+  IL_027a: ldarg.0
+  IL_027b: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0280: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0285: br IL_031f
+  IL_028a: ldarg.1
+  IL_028b: ldc.i4.5
+  IL_028c: bne.un IL_031f
+  IL_0291: ldloc.1
+  IL_0292: ldstr "position"
+  IL_0297: ldloc.0
+  IL_0298: box UnityEngine.Vector3
+  IL_029d: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_02a2: ldloc.1
+  IL_02a3: ldstr "delay"
+  IL_02a8: ldarg.0
+  IL_02a9: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_02ae: ldfld System.Single BoxCameraStateInfo::m_OpenedDelaySec
+  IL_02b3: box System.Single
+  IL_02b8: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_02bd: ldloc.1
+  IL_02be: ldstr "time"
+  IL_02c3: ldc.r4 1.5
+  IL_02c8: box System.Single
+  IL_02cd: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_02d2: ldloc.1
+  IL_02d3: ldstr "easetype"
+  IL_02d8: ldarg.0
+  IL_02d9: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_02de: ldfld iTween/EaseType BoxCameraStateInfo::m_OpenedMoveEaseType
+  IL_02e3: box iTween/EaseType
+  IL_02e8: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_02ed: ldloc.1
+  IL_02ee: ldstr "oncomplete"
+  IL_02f3: ldstr "OnAnimFinished"
+  IL_02f8: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_02fd: ldloc.1
+  IL_02fe: ldstr "oncompleteparams"
+  IL_0303: ldarg.1
+  IL_0304: box BoxCamera/State
+  IL_0309: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_030e: ldloc.1
+  IL_030f: ldstr "oncompletetarget"
+  IL_0314: ldarg.0
+  IL_0315: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_031a: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_031f: ldarg.0
+  IL_0320: ldfld UnityEngine.Camera BoxCamera::m_camera
+  IL_0325: call System.Boolean CameraShakeMgr::IsShaking(UnityEngine.Camera)
+  IL_032a: brfalse.s IL_033c
+  IL_032c: ldarg.0
+  IL_032d: ldfld UnityEngine.Camera BoxCamera::m_camera
+  IL_0332: ldc.r4 0
+  IL_0337: call System.Void CameraShakeMgr::Stop(UnityEngine.Camera,System.Single)
+  IL_033c: ldarg.0
+  IL_033d: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0342: ldloc.1
+  IL_0343: call System.Void iTween::MoveTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_0348: ldc.i4.1
+  IL_0349: ret
+ METHOD System.Boolean BoxDoor::ChangeState(BoxDoor/State)
+  LOCAL 0 UnityEngine.Vector3
+  LOCAL 1 System.Collections.Hashtable
+  LOCAL 2 System.Collections.Hashtable
+  LOCAL 3 UnityEngine.Vector3
+  LOCAL 4 System.Collections.Hashtable
+  LOCAL 5 UnityEngine.Vector3
+  LOCAL 6 System.Collections.Hashtable
+  IL_0000: ldarg.0
+  IL_0001: ldfld Box BoxDoor::m_parent
+  IL_0006: ldnull
+  IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_000c: brfalse.s IL_003c
+  IL_000e: ldstr "BoxDoor.ChangeState: m_parent is null/destroyed on "
+  IL_0013: ldarg.0
+  IL_0014: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0019: callvirt System.String UnityEngine.Object::get_name()
+  IL_001e: ldstr ", ignoring state change to "
+  IL_0023: ldarga.s state
+  IL_0025: constrained. BoxDoor/State
+  IL_002b: callvirt System.String System.Object::ToString()
+  IL_0030: call System.String System.String::Concat(System.String,System.String,System.String,System.String)
+  IL_0035: call System.Void UnityEngine.Debug::LogWarning(System.Object)
+  IL_003a: ldc.i4.0
+  IL_003b: ret
+  IL_003c: ldarg.0
+  IL_003d: ldfld BoxDoor/State BoxDoor::m_state
+  IL_0042: ldarg.1
+  IL_0043: bne.un.s IL_0047
+  IL_0045: ldc.i4.0
+  IL_0046: ret
+  IL_0047: ldarg.0
+  IL_0048: ldarg.1
+  IL_0049: stfld BoxDoor/State BoxDoor::m_state
+  IL_004e: ldarg.1
+  IL_004f: brtrue IL_01fd
+  IL_0054: ldarg.0
+  IL_0055: ldfld Box BoxDoor::m_parent
+  IL_005a: callvirt System.Void Box::OnAnimStarted()
+  IL_005f: ldarg.0
+  IL_0060: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_0065: ldfld UnityEngine.Vector3 BoxDoorStateInfo::m_ClosedRotation
+  IL_006a: ldarg.0
+  IL_006b: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_0070: ldfld UnityEngine.Vector3 BoxDoorStateInfo::m_OpenedRotation
+  IL_0075: call UnityEngine.Vector3 UnityEngine.Vector3::op_Subtraction(UnityEngine.Vector3,UnityEngine.Vector3)
+  IL_007a: stloc.0
+  IL_007b: call iTweenManager iTweenManager::Get()
+  IL_0080: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0085: stloc.1
+  IL_0086: ldloc.1
+  IL_0087: ldstr "amount"
+  IL_008c: ldloc.0
+  IL_008d: box UnityEngine.Vector3
+  IL_0092: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0097: ldloc.1
+  IL_0098: ldstr "delay"
+  IL_009d: ldarg.0
+  IL_009e: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_00a3: ldfld System.Single BoxDoorStateInfo::m_ClosedDelaySec
+  IL_00a8: box System.Single
+  IL_00ad: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00b2: ldloc.1
+  IL_00b3: ldstr "time"
+  IL_00b8: ldarg.0
+  IL_00b9: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_00be: ldfld System.Single BoxDoorStateInfo::m_ClosedRotateSec
+  IL_00c3: box System.Single
+  IL_00c8: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00cd: ldloc.1
+  IL_00ce: ldstr "easetype"
+  IL_00d3: ldarg.0
+  IL_00d4: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_00d9: ldfld iTween/EaseType BoxDoorStateInfo::m_ClosedRotateEaseType
+  IL_00de: box iTween/EaseType
+  IL_00e3: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00e8: ldloc.1
+  IL_00e9: ldstr "space"
+  IL_00ee: ldc.i4.1
+  IL_00ef: box UnityEngine.Space
+  IL_00f4: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00f9: ldloc.1
+  IL_00fa: ldstr "oncomplete"
+  IL_00ff: ldstr "OnAnimFinished"
+  IL_0104: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0109: ldloc.1
+  IL_010a: ldstr "oncompletetarget"
+  IL_010f: ldarg.0
+  IL_0110: ldfld Box BoxDoor::m_parent
+  IL_0115: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_011a: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_011f: ldarg.0
+  IL_0120: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0125: ldloc.1
+  IL_0126: call System.Void iTween::RotateAdd(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_012b: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+  IL_0130: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_0135: brfalse IL_01c9
+  IL_013a: call iTweenManager iTweenManager::Get()
+  IL_013f: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0144: stloc.2
+  IL_0145: ldloc.2
+  IL_0146: ldstr "position"
+  IL_014b: ldarg.0
+  IL_014c: ldfld UnityEngine.Vector3 BoxDoor::m_startingPosition
+  IL_0151: box UnityEngine.Vector3
+  IL_0156: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_015b: ldloc.2
+  IL_015c: ldstr "islocal"
+  IL_0161: ldc.i4.1
+  IL_0162: box System.Boolean
+  IL_0167: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_016c: ldloc.2
+  IL_016d: ldstr "delay"
+  IL_0172: ldarg.0
+  IL_0173: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_0178: ldfld System.Single BoxDoorStateInfo::m_ClosedDelaySec
+  IL_017d: box System.Single
+  IL_0182: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0187: ldloc.2
+  IL_0188: ldstr "time"
+  IL_018d: ldarg.0
+  IL_018e: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_0193: ldfld System.Single BoxDoorStateInfo::m_ClosedRotateSec
+  IL_0198: box System.Single
+  IL_019d: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_01a2: ldloc.2
+  IL_01a3: ldstr "easetype"
+  IL_01a8: ldarg.0
+  IL_01a9: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_01ae: ldfld iTween/EaseType BoxDoorStateInfo::m_ClosedRotateEaseType
+  IL_01b3: box iTween/EaseType
+  IL_01b8: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_01bd: ldarg.0
+  IL_01be: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_01c3: ldloc.2
+  IL_01c4: call System.Void iTween::MoveTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_01c9: ldarg.0
+  IL_01ca: call System.Boolean BoxDoor::IsMain()
+  IL_01cf: brfalse IL_03c9
+  IL_01d4: ldarg.0
+  IL_01d5: ldfld Box BoxDoor::m_parent
+  IL_01da: ldc.i4.6
+  IL_01db: callvirt Spell Box::GetEventSpell(BoxEventType)
+  IL_01e0: callvirt System.Void Blizzard.T5.Game.Spells.SpellBase::Activate()
+  IL_01e5: ldarg.0
+  IL_01e6: ldfld Box BoxDoor::m_parent
+  IL_01eb: ldc.i4.s 10
+  IL_01ed: callvirt Spell Box::GetEventSpell(BoxEventType)
+  IL_01f2: ldc.i4.1
+  IL_01f3: callvirt System.Void Blizzard.T5.Game.Spells.SpellBase::ActivateState(SpellStateType)
+  IL_01f8: br IL_03c9
+  IL_01fd: ldarg.1
+  IL_01fe: ldc.i4.1
+  IL_01ff: bne.un IL_03c9
+  IL_0204: ldarg.0
+  IL_0205: ldfld Box BoxDoor::m_parent
+  IL_020a: callvirt System.Void Box::OnAnimStarted()
+  IL_020f: ldarg.0
+  IL_0210: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_0215: ldfld UnityEngine.Vector3 BoxDoorStateInfo::m_OpenedRotation
+  IL_021a: ldarg.0
+  IL_021b: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_0220: ldfld UnityEngine.Vector3 BoxDoorStateInfo::m_ClosedRotation
+  IL_0225: call UnityEngine.Vector3 UnityEngine.Vector3::op_Subtraction(UnityEngine.Vector3,UnityEngine.Vector3)
+  IL_022a: stloc.3
+  IL_022b: call iTweenManager iTweenManager::Get()
+  IL_0230: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0235: stloc.s V_4
+  IL_0237: ldloc.s V_4
+  IL_0239: ldstr "amount"
+  IL_023e: ldloc.3
+  IL_023f: box UnityEngine.Vector3
+  IL_0244: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0249: ldloc.s V_4
+  IL_024b: ldstr "delay"
+  IL_0250: ldarg.0
+  IL_0251: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_0256: ldfld System.Single BoxDoorStateInfo::m_OpenedDelaySec
+  IL_025b: box System.Single
+  IL_0260: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0265: ldloc.s V_4
+  IL_0267: ldstr "time"
+  IL_026c: ldarg.0
+  IL_026d: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_0272: ldfld System.Single BoxDoorStateInfo::m_OpenedRotateSec
+  IL_0277: box System.Single
+  IL_027c: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0281: ldloc.s V_4
+  IL_0283: ldstr "easetype"
+  IL_0288: ldarg.0
+  IL_0289: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_028e: ldfld iTween/EaseType BoxDoorStateInfo::m_OpenedRotateEaseType
+  IL_0293: box iTween/EaseType
+  IL_0298: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_029d: ldloc.s V_4
+  IL_029f: ldstr "space"
+  IL_02a4: ldc.i4.1
+  IL_02a5: box UnityEngine.Space
+  IL_02aa: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_02af: ldloc.s V_4
+  IL_02b1: ldstr "oncomplete"
+  IL_02b6: ldstr "OnAnimFinished"
+  IL_02bb: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_02c0: ldloc.s V_4
+  IL_02c2: ldstr "oncompletetarget"
+  IL_02c7: ldarg.0
+  IL_02c8: ldfld Box BoxDoor::m_parent
+  IL_02cd: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_02d2: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_02d7: ldarg.0
+  IL_02d8: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_02dd: ldloc.s V_4
+  IL_02df: call System.Void iTween::RotateAdd(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_02e4: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+  IL_02e9: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_02ee: brfalse IL_039d
+  IL_02f3: ldarg.0
+  IL_02f4: ldfld UnityEngine.Vector3 BoxDoor::m_startingPosition
+  IL_02f9: stloc.s V_5
+  IL_02fb: ldloca.s V_5
+  IL_02fd: ldflda System.Single UnityEngine.Vector3::x
+  IL_0302: dup
+  IL_0303: ldind.r4
+  IL_0304: ldc.r4 1.038
+  IL_0309: mul
+  IL_030a: stind.r4
+  IL_030b: call iTweenManager iTweenManager::Get()
+  IL_0310: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0315: stloc.s V_6
+  IL_0317: ldloc.s V_6
+  IL_0319: ldstr "position"
+  IL_031e: ldloc.s V_5
+  IL_0320: box UnityEngine.Vector3
+  IL_0325: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_032a: ldloc.s V_6
+  IL_032c: ldstr "islocal"
+  IL_0331: ldc.i4.1
+  IL_0332: box System.Boolean
+  IL_0337: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_033c: ldloc.s V_6
+  IL_033e: ldstr "delay"
+  IL_0343: ldarg.0
+  IL_0344: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_0349: ldfld System.Single BoxDoorStateInfo::m_ClosedDelaySec
+  IL_034e: box System.Single
+  IL_0353: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0358: ldloc.s V_6
+  IL_035a: ldstr "time"
+  IL_035f: ldarg.0
+  IL_0360: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_0365: ldfld System.Single BoxDoorStateInfo::m_ClosedRotateSec
+  IL_036a: box System.Single
+  IL_036f: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0374: ldloc.s V_6
+  IL_0376: ldstr "easetype"
+  IL_037b: ldarg.0
+  IL_037c: ldfld BoxDoorStateInfo BoxDoor::m_info
+  IL_0381: ldfld iTween/EaseType BoxDoorStateInfo::m_ClosedRotateEaseType
+  IL_0386: box iTween/EaseType
+  IL_038b: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0390: ldarg.0
+  IL_0391: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0396: ldloc.s V_6
+  IL_0398: call System.Void iTween::MoveTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_039d: ldarg.0
+  IL_039e: call System.Boolean BoxDoor::IsMain()
+  IL_03a3: brfalse.s IL_03c9
+  IL_03a5: ldarg.0
+  IL_03a6: ldfld Box BoxDoor::m_parent
+  IL_03ab: ldc.i4.7
+  IL_03ac: callvirt Spell Box::GetEventSpell(BoxEventType)
+  IL_03b1: callvirt System.Void Blizzard.T5.Game.Spells.SpellBase::Activate()
+  IL_03b6: ldarg.0
+  IL_03b7: ldfld Box BoxDoor::m_parent
+  IL_03bc: ldc.i4.s 11
+  IL_03be: callvirt Spell Box::GetEventSpell(BoxEventType)
+  IL_03c3: ldc.i4.1
+  IL_03c4: callvirt System.Void Blizzard.T5.Game.Spells.SpellBase::ActivateState(SpellStateType)
+  IL_03c9: ldc.i4.1
+  IL_03ca: ret
+ METHOD System.Boolean BoxDrawer::ChangeState(BoxDrawer/State)
+  LOCAL 0 BoxDrawer/State
+  LOCAL 1 BoxDrawerStateInfo
+  LOCAL 2 System.Collections.Hashtable
+  LOCAL 3 System.Collections.Hashtable
+  LOCAL 4 System.Collections.Hashtable
+  IL_0000: call DemoMgr DemoMgr::Get()
+  IL_0005: callvirt DemoMode DemoMgr::GetMode()
+  IL_000a: ldc.i4.1
+  IL_000b: bne.un.s IL_000f
+  IL_000d: ldc.i4.1
+  IL_000e: ret
+  IL_000f: call DemoMgr DemoMgr::Get()
+  IL_0014: callvirt DemoMode DemoMgr::GetMode()
+  IL_0019: ldc.i4.3
+  IL_001a: bne.un.s IL_001e
+  IL_001c: ldc.i4.1
+  IL_001d: ret
+  IL_001e: ldarg.0
+  IL_001f: ldfld BoxDrawer/State BoxDrawer::m_state
+  IL_0024: ldarg.1
+  IL_0025: bne.un.s IL_0029
+  IL_0027: ldc.i4.0
+  IL_0028: ret
+  IL_0029: ldarg.0
+  IL_002a: ldfld BoxDrawer/State BoxDrawer::m_state
+  IL_002f: stloc.0
+  IL_0030: ldarg.0
+  IL_0031: ldarg.1
+  IL_0032: stfld BoxDrawer/State BoxDrawer::m_state
+  IL_0037: ldarg.0
+  IL_0038: ldloc.0
+  IL_0039: call System.Boolean BoxDrawer::IsInactiveState(BoxDrawer/State)
+  IL_003e: brfalse.s IL_0050
+  IL_0040: ldarg.0
+  IL_0041: ldarg.0
+  IL_0042: ldfld BoxDrawer/State BoxDrawer::m_state
+  IL_0047: call System.Boolean BoxDrawer::IsInactiveState(BoxDrawer/State)
+  IL_004c: brfalse.s IL_0050
+  IL_004e: ldc.i4.1
+  IL_004f: ret
+  IL_0050: ldarg.0
+  IL_0051: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0056: ldc.i4.1
+  IL_0057: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_005c: ldarg.0
+  IL_005d: call BoxDrawerStateInfo BoxDrawer::GetInfo()
+  IL_0062: stloc.1
+  IL_0063: ldloc.1
+  IL_0064: brtrue.s IL_0068
+  IL_0066: ldc.i4.0
+  IL_0067: ret
+  IL_0068: ldarg.1
+  IL_0069: brtrue IL_012a
+  IL_006e: ldarg.0
+  IL_006f: ldfld Box BoxDrawer::m_parent
+  IL_0074: callvirt System.Void Box::OnAnimStarted()
+  IL_0079: call iTweenManager iTweenManager::Get()
+  IL_007e: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0083: stloc.2
+  IL_0084: ldloc.2
+  IL_0085: ldstr "position"
+  IL_008a: ldloc.1
+  IL_008b: ldfld UnityEngine.GameObject BoxDrawerStateInfo::m_ClosedBone
+  IL_0090: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0095: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_009a: box UnityEngine.Vector3
+  IL_009f: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00a4: ldloc.2
+  IL_00a5: ldstr "delay"
+  IL_00aa: ldloc.1
+  IL_00ab: ldfld System.Single BoxDrawerStateInfo::m_ClosedDelaySec
+  IL_00b0: box System.Single
+  IL_00b5: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00ba: ldloc.2
+  IL_00bb: ldstr "time"
+  IL_00c0: ldloc.1
+  IL_00c1: ldfld System.Single BoxDrawerStateInfo::m_ClosedMoveSec
+  IL_00c6: box System.Single
+  IL_00cb: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00d0: ldloc.2
+  IL_00d1: ldstr "easetype"
+  IL_00d6: ldloc.1
+  IL_00d7: ldfld iTween/EaseType BoxDrawerStateInfo::m_ClosedMoveEaseType
+  IL_00dc: box iTween/EaseType
+  IL_00e1: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00e6: ldloc.2
+  IL_00e7: ldstr "oncomplete"
+  IL_00ec: ldstr "OnClosedAnimFinished"
+  IL_00f1: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_00f6: ldloc.2
+  IL_00f7: ldstr "oncompletetarget"
+  IL_00fc: ldarg.0
+  IL_00fd: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0102: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0107: ldarg.0
+  IL_0108: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_010d: ldloc.2
+  IL_010e: call System.Void iTween::MoveTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_0113: ldarg.0
+  IL_0114: ldfld Box BoxDrawer::m_parent
+  IL_0119: ldc.i4.s 9
+  IL_011b: callvirt Spell Box::GetEventSpell(BoxEventType)
+  IL_0120: callvirt System.Void Blizzard.T5.Game.Spells.SpellBase::Activate()
+  IL_0125: br IL_02b2
+  IL_012a: ldarg.1
+  IL_012b: ldc.i4.1
+  IL_012c: bne.un IL_01ed
+  IL_0131: ldarg.0
+  IL_0132: ldfld Box BoxDrawer::m_parent
+  IL_0137: callvirt System.Void Box::OnAnimStarted()
+  IL_013c: call iTweenManager iTweenManager::Get()
+  IL_0141: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0146: stloc.3
+  IL_0147: ldloc.3
+  IL_0148: ldstr "position"
+  IL_014d: ldloc.1
+  IL_014e: ldfld UnityEngine.GameObject BoxDrawerStateInfo::m_ClosedBoxOpenedBone
+  IL_0153: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0158: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_015d: box UnityEngine.Vector3
+  IL_0162: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0167: ldloc.3
+  IL_0168: ldstr "delay"
+  IL_016d: ldloc.1
+  IL_016e: ldfld System.Single BoxDrawerStateInfo::m_ClosedBoxOpenedDelaySec
+  IL_0173: box System.Single
+  IL_0178: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_017d: ldloc.3
+  IL_017e: ldstr "time"
+  IL_0183: ldloc.1
+  IL_0184: ldfld System.Single BoxDrawerStateInfo::m_ClosedBoxOpenedMoveSec
+  IL_0189: box System.Single
+  IL_018e: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0193: ldloc.3
+  IL_0194: ldstr "easetype"
+  IL_0199: ldloc.1
+  IL_019a: ldfld iTween/EaseType BoxDrawerStateInfo::m_ClosedBoxOpenedMoveEaseType
+  IL_019f: box iTween/EaseType
+  IL_01a4: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_01a9: ldloc.3
+  IL_01aa: ldstr "oncomplete"
+  IL_01af: ldstr "OnClosedBoxOpenedAnimFinished"
+  IL_01b4: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_01b9: ldloc.3
+  IL_01ba: ldstr "oncompletetarget"
+  IL_01bf: ldarg.0
+  IL_01c0: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_01c5: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_01ca: ldarg.0
+  IL_01cb: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_01d0: ldloc.3
+  IL_01d1: call System.Void iTween::MoveTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_01d6: ldarg.0
+  IL_01d7: ldfld Box BoxDrawer::m_parent
+  IL_01dc: ldc.i4.s 9
+  IL_01de: callvirt Spell Box::GetEventSpell(BoxEventType)
+  IL_01e3: callvirt System.Void Blizzard.T5.Game.Spells.SpellBase::Activate()
+  IL_01e8: br IL_02b2
+  IL_01ed: ldarg.1
+  IL_01ee: ldc.i4.2
+  IL_01ef: bne.un IL_02b2
+  IL_01f4: ldarg.0
+  IL_01f5: ldfld Box BoxDrawer::m_parent
+  IL_01fa: callvirt System.Void Box::OnAnimStarted()
+  IL_01ff: call iTweenManager iTweenManager::Get()
+  IL_0204: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0209: stloc.s V_4
+  IL_020b: ldloc.s V_4
+  IL_020d: ldstr "position"
+  IL_0212: ldloc.1
+  IL_0213: ldfld UnityEngine.GameObject BoxDrawerStateInfo::m_OpenedBone
+  IL_0218: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_021d: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0222: box UnityEngine.Vector3
+  IL_0227: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_022c: ldloc.s V_4
+  IL_022e: ldstr "delay"
+  IL_0233: ldloc.1
+  IL_0234: ldfld System.Single BoxDrawerStateInfo::m_OpenedDelaySec
+  IL_0239: box System.Single
+  IL_023e: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0243: ldloc.s V_4
+  IL_0245: ldstr "time"
+  IL_024a: ldloc.1
+  IL_024b: ldfld System.Single BoxDrawerStateInfo::m_OpenedMoveSec
+  IL_0250: box System.Single
+  IL_0255: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_025a: ldloc.s V_4
+  IL_025c: ldstr "easetype"
+  IL_0261: ldloc.1
+  IL_0262: ldfld iTween/EaseType BoxDrawerStateInfo::m_OpenedMoveEaseType
+  IL_0267: box iTween/EaseType
+  IL_026c: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0271: ldloc.s V_4
+  IL_0273: ldstr "oncomplete"
+  IL_0278: ldstr "OnOpenedAnimFinished"
+  IL_027d: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0282: ldloc.s V_4
+  IL_0284: ldstr "oncompletetarget"
+  IL_0289: ldarg.0
+  IL_028a: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_028f: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0294: ldarg.0
+  IL_0295: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_029a: ldloc.s V_4
+  IL_029c: call System.Void iTween::MoveTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_02a1: ldarg.0
+  IL_02a2: ldfld Box BoxDrawer::m_parent
+  IL_02a7: ldc.i4.8
+  IL_02a8: callvirt Spell Box::GetEventSpell(BoxEventType)
+  IL_02ad: callvirt System.Void Blizzard.T5.Game.Spells.SpellBase::Activate()
+  IL_02b2: ldc.i4.1
+  IL_02b3: ret

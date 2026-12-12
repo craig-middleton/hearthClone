@@ -25,6 +25,8 @@ namespace HearthstoneClone.UI
         List<CardData> collection;
         int page;
         bool initialized;
+        bool leavingMenu;
+        int transitionVersion;
         public bool HasCustomDeck => savedDeck != null;
         public IReadOnlyList<CardData> SavedDeck => savedDeck?.AsReadOnly();
         public DeckSelection Draft => draft;
@@ -48,21 +50,46 @@ namespace HearthstoneClone.UI
         }
         public void ShowMenu()
         {
+            // A reset also invalidates a callback already queued by a previous
+            // source transition. Presentation cancellation alone is not authority
+            // to start a match or change the selected screen.
+            transitionVersion++;leavingMenu=false;
+            mainMenu.GetComponent<NativeMenuPresentation>()?.CancelTransition();
             tableSurface.SetActive(false); game.CancelPendingInput();game.ResetPresentation();
             gameObject.SetActive(true);mainMenu.SetActive(true);deckScreen.SetActive(false);
             menuDeckLabel.text=savedDeck==null?"Random deck - 30 cards":"Your chosen deck - 30 cards";
         }
         public void Play()
         {
-            tableSurface.SetActive(true);
-            if(game.StartNewGame(savedDeck)){gameObject.SetActive(false);}
-            else{tableSurface.SetActive(false);ShowMenu();}
+            LeaveMenu(()=>
+            {
+                tableSurface.SetActive(true);
+                if(game.StartNewGame(savedDeck)){gameObject.SetActive(false);}
+                else{tableSurface.SetActive(false);ShowMenu();}
+            });
         }
         public void ChooseDeck()
         {
-            mainMenu.SetActive(false);deckScreen.SetActive(true);page=0;draft.Clear();
-            if(savedDeck!=null)foreach(var card in savedDeck)draft.Add(card);
-            selectedScroll.verticalNormalizedPosition=1;Render();
+            LeaveMenu(()=>
+            {
+                mainMenu.SetActive(false);deckScreen.SetActive(true);page=0;draft.Clear();
+                if(savedDeck!=null)foreach(var card in savedDeck)draft.Add(card);
+                selectedScroll.verticalNormalizedPosition=1;Render();
+            });
+        }
+        void LeaveMenu(Action completed)
+        {
+            if(!initialized||leavingMenu||!mainMenu.activeInHierarchy)return;
+            var presentation=mainMenu.GetComponent<NativeMenuPresentation>();
+            if(presentation!=null&&!presentation.InputReady)return;
+            int version=++transitionVersion;leavingMenu=true;
+            Action finish=()=>
+            {
+                if(!leavingMenu||version!=transitionVersion||!mainMenu.activeInHierarchy)return;
+                leavingMenu=false;completed();
+            };
+            if(presentation==null)finish();
+            else if(!presentation.TryLeave(finish)&&version==transitionVersion)leavingMenu=false;
         }
         public void AddCard(CardData card){if(draft.Add(card))Render();}
         public void RemoveCard(CardData card){if(draft.Remove(card))Render();}

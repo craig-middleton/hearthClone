@@ -1,0 +1,7 @@
+{
+  "method": "Own Mono.Cecil metadata reader inspected original managed IL as data. No original client method executed or imported. AssetRipper Level0 export; only visual component classes copied into Unity.",
+  "sourceAssembly": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+  "sha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+  "collectionExport": "/home/craig-middleton/Documents/Codex/2026-12-12/continue-hearthclone-in-home-craig-middleton/work/Collection-source/complete/ExportedProject/Assets",
+  "assetLimits": "Selected visual GUID closure is resolved. String AssetReferences, scene readiness, shader/mixer/captured-page-turn dependencies are a separate scope."
+}

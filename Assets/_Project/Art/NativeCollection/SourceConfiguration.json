@@ -1,0 +1,398 @@
+{
+  "scrollBounds": {
+    "path": "CollectionDeckTray/DeckTrayArea/Scroller/ScrollBounds",
+    "center": {
+      "x": 10.1,
+      "y": 0.0,
+      "z": 5.4
+    },
+    "size": {
+      "x": 14.84,
+      "y": 0.1,
+      "z": 52.21
+    }
+  },
+  "materials": [
+    {
+      "guid": "61dec136be3999c428069e87d1285d5a",
+      "name": "DeckTray_CardBars",
+      "sourceShader": "Hero/Unlit/Unlit_TransparentColor"
+    },
+    {
+      "guid": "6cb158c61725a7847825bc580ab72538",
+      "name": "lambert2",
+      "sourceShader": "unresolved"
+    },
+    {
+      "guid": "7ed856f28f22b49488adb152f80b274c",
+      "name": "ArrowsCardCounts",
+      "sourceShader": "Hero/Unlit_Transparent"
+    },
+    {
+      "guid": "a316b4f2be90ba74287997f50eece93d",
+      "name": "Page_Stamp_Arrow",
+      "sourceShader": "Hero/Multiply/MultiplyPS"
+    },
+    {
+      "guid": "5fbb6d04e59dee748b77a26798363e55",
+      "name": "Page_Stamp",
+      "sourceShader": "Hero/Multiply/MultiplyPS"
+    },
+    {
+      "guid": "b58666fd4b17466489d5418dbc665efe",
+      "name": "PageClassHeader",
+      "sourceShader": "Hero/Particle/Particles_Transparent"
+    },
+    {
+      "guid": "0a0e7505070a6db4aa6270230da1499d",
+      "name": "HeroSkinOutline",
+      "sourceShader": "Hero/Unlit_Transparent"
+    },
+    {
+      "guid": "ecdb233c722efe54499918ec8d930c5a",
+      "name": "PageA",
+      "sourceShader": "Custom/BasePage"
+    },
+    {
+      "guid": "1606650a0b2666742a12ccfc3bfc79f6",
+      "name": "noMatchFound",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "5a0985eb07b1fa74eb653db2560239d6",
+      "name": "noMatchFound_shadow",
+      "sourceShader": "Hero/Multiply/Multiply_AlphaFade"
+    },
+    {
+      "guid": "ea46f5bcfadb5de42a2b2c245feba5bb",
+      "name": "TabShadow_Hero_Background",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "d797077b982c86144a2dcf757e4228b7",
+      "name": "Rune_Blood_Scrylines_Mat",
+      "sourceShader": "Hero/AddMultiply/AddMultiply"
+    },
+    {
+      "guid": "006e25a5633dd2e4780b1ec14b190912",
+      "name": "Decks_BoxTop_shadow",
+      "sourceShader": "Hero/Particle/Particle Multiply"
+    },
+    {
+      "guid": "7f16f9fe07bd57548b1295058f247181",
+      "name": "PageBack",
+      "sourceShader": "Custom/PageTurn"
+    },
+    {
+      "guid": "4b61dafcf38997e4ea8db3103b3a63a0",
+      "name": "DustJarIcon",
+      "sourceShader": "Hero/Unlit/Unlit_TransparentColor"
+    },
+    {
+      "guid": "ff712d25e478aaf4fbe916f404466418",
+      "name": "Rune_Frost_Selector",
+      "sourceShader": "Custom/Selection/Highlight"
+    },
+    {
+      "guid": "87c72c52662338f4988375c390b6850c",
+      "name": "TabShadow_CardBack_Background",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "5a941db24d4bf6848b729aac234c7283",
+      "name": "HighlightBlueClassTab",
+      "sourceShader": "Custom/Selection/Highlight"
+    },
+    {
+      "guid": "87ada87d7b1e8ce4eae1baceb8f5c4a0",
+      "name": "PageEdge1",
+      "sourceShader": "Hero/Self-Illumin_Diffuse"
+    },
+    {
+      "guid": "15847272a5a99c74e94a6f274822eb17",
+      "name": "CardlistRuneIndicator",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "5cb7fbca879be6c41a7b929af3c0e52b",
+      "name": "Rune_CardList_Empty_Glow",
+      "sourceShader": "Custom/Selection/Highlight"
+    },
+    {
+      "guid": "01de122bb83ff4846b4681b29472e579",
+      "name": "UIElements_Alt_Wild",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "9546563d7e589244cbeaf67f306dd05c",
+      "name": "Card_Count_ClassTab",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "292c37eb4a6ea0b4488a2030164747d9",
+      "name": "Decks_BoxTopV2",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "fc83a9559e344c94593edbba6fc0d24a",
+      "name": "CustomTabs_glow2",
+      "sourceShader": "Hero/Additive/Additive"
+    },
+    {
+      "guid": "105ca6b904a456c4b9083bbb313a21ae",
+      "name": "TabShadow_Background",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "ce397890679e48944aa3e653d4be25c9",
+      "name": "CraftButtonGlowFX2",
+      "sourceShader": "Hero/AddMultiply/AddMultiplyFXScrolling"
+    },
+    {
+      "guid": "b11f03c93765ce54691e34ce4cdf4380",
+      "name": "UI_Search_X",
+      "sourceShader": "Hero/Unlit_Transparent"
+    },
+    {
+      "guid": "7cbf541ab6b496e45aa5a20a5a5694d3",
+      "name": "HighlightGreenForLargeObjects",
+      "sourceShader": "Custom/Selection/Highlight"
+    },
+    {
+      "guid": "c27bf39110de7c245b7c8e6e3dd29365",
+      "name": "UIElements_shadow",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "f058e7f48417a2b4da2cd297ea9b07d1",
+      "name": "DeckTemplateTabIcon",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "bef8711470c3240468e8ebacc0067b7f",
+      "name": "DeckTray",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "cfda14deb4bd73f488fc907713aa0472",
+      "name": "DeckTray_InnerShadow",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "295e6c313d730b74d8f0258b1e4cf28c",
+      "name": "TabShadow_Coin_Background",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "d8f75c3c5df334d49b71410ac5f012af",
+      "name": "Zilliax_BlueprintsTab",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "9d1bed7bb8aced545984d4192926a220",
+      "name": "Rune_Hover_Highlight_Mat",
+      "sourceShader": "Custom/Selection/Highlight"
+    },
+    {
+      "guid": "bcc80bc2ef7f01f4dadd666dbe539793",
+      "name": "Rune_Frost_Scrylines_Mat",
+      "sourceShader": "Hero/AddMultiply/AddMultiply"
+    },
+    {
+      "guid": "1b21cd3a6419da74c8fe58806fbc28e0",
+      "name": "DeckGlowAll",
+      "sourceShader": "Hero/AddMultiply/AddMultiplyFXScrolling"
+    },
+    {
+      "guid": "e376864a7c210c54aaf64aaedf7a256d",
+      "name": "HighlightBlueForLargeObjects",
+      "sourceShader": "Custom/Selection/Highlight"
+    },
+    {
+      "guid": "80cfbc1b673865c41a2cd9ae0323c6b1",
+      "name": "UI_Mulligan_X",
+      "sourceShader": "Hero/Unlit_Transparent"
+    },
+    {
+      "guid": "2d733e02e47454c4ea197e5e1cb0265d",
+      "name": "DK_RuneFilter_Banner_Mat",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "66a849e943c9c224aabd7fcfd9402ebb",
+      "name": "Search_TavernBrawl",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "f3c8e9ef665d1134eb5a1adbfea27bfe",
+      "name": "CustomTabs_glow",
+      "sourceShader": "Hero/Additive/Additive"
+    },
+    {
+      "guid": "f27389e37b576ed4c80a55305a670d3c",
+      "name": "PetTabs_glow",
+      "sourceShader": "Hero/Additive/Additive"
+    },
+    {
+      "guid": "e6d5cd55588050c439dbef1196621071",
+      "name": "BookBack",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "3211636428825a7429d476f259f75785",
+      "name": "CustomTabs",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "f945cbe94ba54b148bc95bac39cc5a72",
+      "name": "OptionsWidgets",
+      "sourceShader": "Hero/Unlit/Unlit_TransparentColor"
+    },
+    {
+      "guid": "8b3b1c3913044d94e8db49170c8dd84d",
+      "name": "PetTab_Shadow_Mat",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "66159b0662bcbda4e95a18cc5c2ae5a9",
+      "name": "Rune_Deathknight_Gems_Mat",
+      "sourceShader": "Uber/UberCardBack"
+    },
+    {
+      "guid": "de3ca296cbcedbb4b8a06a88d21f6dc2",
+      "name": "Button_Back_V3",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "136c1a30b14b6684592c09a8ca6e5727",
+      "name": "CustomTabs2",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "b5a4146e068c30a45aa3fc015cb5fb9e",
+      "name": "Rune_Unholy_Scrylines_Mat",
+      "sourceShader": "Hero/AddMultiply/AddMultiply"
+    },
+    {
+      "guid": "af09d43f5324b74429a609f0bf54669a",
+      "name": "PetTabs",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "f65978cb12e61ca4ba841690d07c46b0",
+      "name": "Rune_Deathknight_Gems_Shadow_Mat",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "1f99c276eaae0644bb49aa16b3cb2a81",
+      "name": "ClassIconsGlows",
+      "sourceShader": "Hero/Additive/Additive"
+    },
+    {
+      "guid": "a3e072011ee3adb46a6093a7e6e45dc3",
+      "name": "PageEdge3",
+      "sourceShader": "Hero/Self-Illumin_Diffuse"
+    },
+    {
+      "guid": "98d970fbcd7bf73459734fa1756afb00",
+      "name": "ClassIconTabShadow",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "3e1e043a6d670a64aa82d95f4b761487",
+      "name": "DK_RuneFilter_Banner_Shadow_Mat",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "5835282af171b074fa2354ab15ae61e3",
+      "name": "AVFX_Hero_Trigger_Echo",
+      "sourceShader": "FX/CommonFX"
+    },
+    {
+      "guid": "0dfadd2ab600a8c4aa6c2a96728eca36",
+      "name": "Zilliax_ComponentTab",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "cb588ebc5f47fa447a79e37f3942295b",
+      "name": "Button_Back_V3_Glow",
+      "sourceShader": "Hero/Additive/Additive"
+    },
+    {
+      "guid": "57c820c35ee3e3d4fb372cd1235ae3da",
+      "name": "AVFX_Hero_Trigger_Glow",
+      "sourceShader": "FX/CommonFX"
+    },
+    {
+      "guid": "d6f13bf0feef6ad419741ea55e797487",
+      "name": "CraftButtonGlowFX",
+      "sourceShader": "Hero/Unlit/Unlit_Transparent2uvScrollMaskScroll"
+    },
+    {
+      "guid": "ac13fca8598af0345a8c9cd141e53cf5",
+      "name": "DeckTray_Bg",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "f3d4c49bd8e3c4b489fc4cb5555da0a5",
+      "name": "UIElements",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "55329a073f602274a84bc1fe28ed8961",
+      "name": "DeckAreaHighlight",
+      "sourceShader": "Hero/Additive/Additive"
+    },
+    {
+      "guid": "714d683c3bd7a05409fb0772f399a0ff",
+      "name": "PageA",
+      "sourceShader": "Custom/PageTurn"
+    },
+    {
+      "guid": "8bede60034ca7ff42bd1aaa8094bda98",
+      "name": "Rune_Deathknight_Gleam_Mat",
+      "sourceShader": "Hero/Additive/Additive"
+    },
+    {
+      "guid": "ddd08725becd7424faa2c47a812b273c",
+      "name": "Rune_Empty",
+      "sourceShader": "Hero/Unlit_Transparent"
+    },
+    {
+      "guid": "ba493387dfd38c94c9bb47cced12b50b",
+      "name": "UIElements_Alt",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "b185e31e22107984e94238290b21430d",
+      "name": "PageEdge2",
+      "sourceShader": "Hero/Self-Illumin_Diffuse"
+    },
+    {
+      "guid": "b19749927a621504ebdd07e34a271489",
+      "name": "ClassTabs",
+      "sourceShader": "Hero/Unlit/Unlit_Texture"
+    },
+    {
+      "guid": "9b475d9a6fd24574ab22ef7c5bb3dd45",
+      "name": "CardlistRuneIndicator_Shadow_Mat",
+      "sourceShader": "Hero/Multiply/Multiply"
+    },
+    {
+      "guid": "8ace43a58bac4644d97758846b154c02",
+      "name": "DeckNameBackground",
+      "sourceShader": "Hero/Unlit/Unlit_TransparentColor"
+    }
+  ],
+  "columns": 4,
+  "rows": 2,
+  "cardScale": 0.73,
+  "columnSpacing": 1.65,
+  "rowSpacing": 2.6,
+  "pagePosition": [
+    0,
+    0.25,
+    0
+  ],
+  "note": "Layout variables from CollectionManagerDisplay desktop view0, card-slot math from CollectiblePageDisplay.GetCollectionCardVisual and current-page pose from BookPageManager static initializer. Source manager root and all child transforms preserved."
+}

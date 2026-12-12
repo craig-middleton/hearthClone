@@ -1,107 +1,142 @@
 # HearthClone — rolling handoff
 
-12 December2026: HIGH visual review completed. This checkpoint records review
-only; production implementation73363c7 remains unchanged. Use git log -1 for the
-containing review commit. Craig asked whether to start a new conversation because
-of context length; answer yes, after this checkpoint is saved/pushed.
+12 December2026: source startup/hub/collection rebuild checkpoint. Use git log -1
+for the containing commit. Earlier verified baseline48fd1a6 remains the match
+presentation baseline. This is a functional/source-supported rebuild, not complete
+original-client visual parity. The user requested step-by-step work and honest gaps.
 
-## Next task and effort boundary
+## Priority and effort boundary
 
-Current confirmed setting HIGH. Recommend ULTRA for targeted translucent card-edge
-coverage comparison/correction, and pause for Craig's switch/continue. Agent cannot
-inspect or change effort. No exact-parity signoff inferred. Read
-Docs/Recovery/Moving-card-High-review.md and Moving-card-layering.md first.
+Craig's startup/menu/collection/buttons/transitions priority REPLACES the planned
+translucent card-edge investigation. Do not resume the solved moving-card dimming
+issue or the deferred edge study. Read Docs/Recovery/Menu-rebuild.md first.
 
-Do not resume the solved dimming issue from scratch. Review found moving and
-returned cards bright, with no obvious sampled brightness/scale/position snap.
-Next issue is a known technical limitation: straight-alpha shaders can accumulate
-squared edge alpha in a transparent target. Compare direct and captured edges
-with source-supported GPU evidence before changing anything; visual review did
-not establish a new visible defect. No guessed tints, offsets or replacement art.
+Last explicitly confirmed setting HIGH. Craig said continue after the ULTRA
+recommendation for this reconstruction; actual UI effort cannot be inspected or
+changed by the agent. Recommend HIGH now for actual visual review and pause for
+Craig's switch/continue. Recommend ULTRA again before complex source shader,
+dynamic book-cover or captured page-turn reconstruction. Do not silently drop this
+boundary after compaction. Current source/compatibility gaps are not visual signoff.
 
-## Actual review / evidence
+## What is installed
 
-Seven fresh actual1240x700 normal seeded openings, no gameplay model injection.
-Source motion ran to samples, then TimeScale0 froze capture. First deal1.50859s;
-first kept .47247/.55737s after Confirm; second kept .47884/.55746s; second Coin
-3.03484/3.28331s. All inspected. Not a realtime video or matching-client speed test.
-Last Coin sample includes ordinary opponent activity after opening completion;
-changed board/health/mana is not a handoff failure. Board lights also rise normally.
+NativeMenuLibrary/NativeMenuPresentation distinguish closed Startup_Hub,
+HUB_WITH_DRAWER and OPEN leave/return, with original source bone poses, curve
+evaluation, durations/ease IDs and SoundDef-selected event audio. The source startup
+spell is nominal5.5s; camera4.983333s. Real login/download readiness is replaced by a
+disclosed local-ready callback after that spell. Do NOT open the lid during startup;
+source doors open when leaving hub. Original large-button hover clip/press pose and
+pointer sounds are wired through NativeMenuButton; material/highlight swaps remain
+incomplete. Extra mode slots have no new routes. Collection is on the source drawer.
 
-Four tracked review images under Docs/Previews: High-review-first-kept-end.png,
-High-review-first-kept-hand.png, High-review-second-coin-end.png,
-High-review-second-coin-hand.png. All seven in local chat outputs. No code/art/
-scene/layout/material change; older numeric suites not unnecessarily rerun.
-Current Console0errors0warnings, HearthstoneTable clean14roots, PlaySTOPPED,
-auto-tickOFF, TimeScale1, temporary1240viewport removed/prior safeFullHD restored.
-No fixture saved or diagnostic clearing; no build/fullmatch/audio/performance claim.
+FrontEndController gates direct/public as well as Button requests, completes the
+source OPEN state before changing destination, and generation-invalidates stale
+callbacks on reset. Saved key HearthClone.SelectedDeck.v1, JSON cards array of stable
+CardData.name, validation, load behavior and chosen thirty-card composition remain
+unchanged. ShowMenu still calls CancelPendingInput/ResetPresentation.
 
-## Installed rendering repair (73363c7)
+Recovered installed *_cm_* bundle family and complete260-bundle CAB closure. A217-
+file visual closure (zero unresolved SELECTED visual GUIDs) supplies the original
+CollectionManager/book/page/tray/row/arrow/button hierarchy. NativeCollectionPresentation
+projects source4x2/.73scale/1.65column/2.6row slots, current-page(.0,.25,.0), scroll,
+text and arrow anchors. NativeCollectionBar retains original mesh/UV/vertex colors
+and source portrait geometry with existing card art. Collection-only entry/list
+prefabs changed; shared TableCard and match production code remain untouched.
+Separate collection world root/source open-box camera has explicit visibility.
 
-NativeMovingCardStage owns isolated moving-card-only HDR/depth-stencil capture
-and premult overlay above ambient. No board/hero/background captured, no newart.
-World Canvas retains TMP/submeshes, stencil/pop masks and perspective-correct UVs.
-NativeOpeningCardVisual uses shared stage for deal/Coin-card;
-NativeCardDrawPresentation uses it for kept/friendly/opposing draws. Source poses
-remain local under translated stage; capturecamera copies source plus translation.
-Layer29 and offsets(2000+slot*2000,2000,2000) isolate cameras. Larger offsets caused
-~.4px precision error; reduced instead of weakening the test. Targets follow view,
-cap2,236,962pixels per stage, release on resize/lastflight/menu/reset. FullHD colour
-~16.6MB/stage plus depth; not an aggregate GPU budget or performance certification.
-Ambient scene graphic is below both persistent hands, above board/hero HUD.
-Tools/InstallMovingCardLayers narrow sibling installer; InstallOriginalOpening
-reproduces order. Source camera/framing/curves/input/counts/rules unchanged.
+## Actual verification and fixes
 
-Prior verified checks: VerifyMovingCardProjection9cases/3viewports/15,945 original
-layer/TMP/back vertices; UV/UV1/normals/colours/triangles/materials/textures and
-source cameras unchanged; visibility/input/resize/GPU/root/material cleanup.
-OriginalOpening both starters/cancel/pause/counts/clock; KeptTransition both
-starters/easing/endpoint corners; OriginalDrawAndDecks; NativeMulligan/Confirm;
-MulliganProjection6layouts; MulliganEffects all passed. After final sibling change,
-MovingProjection and KeptTransition reran/pass. Prior pixelproof: toggling ambient
-changed no interiorRGB across three card regions while boardRGB changed.
+Final production compilation passed. Fresh final NativeMenu, NativeCollection and
+FrontEnd runs passed after the MaterialPropertyBlock constructor fix (allocation
+now occurs in playback). Final NativeCollection reran after row draw-order/legacy
+geometry cleanup and passed at actual1240x700 and1200x900. Prior FullHD run passed.
+Actual card/row/arrow/back/clear raycasts, page navigation, source row aspect,
+source geometry, source camera/root/listener/client-script exclusion and saved
+preference byte preservation are checked. FrontEnd verifies limits, removal, exact
+reload/composition and fresh match; fixtures restore original preference bytes/
+presence even on failure. NativeMenu observes fresh startup motion/pause, source
+leave/pause, duplicate/conflicting/direct-action rejection, cancellation and return.
 
-## Broader source limits / preserve
+Preservation: VerifyMovingCardProjection passed9cases/3viewports/15,945 original
+mesh vertices, front/back/UV/UV1/normals/colors/triangles/material/texture, overlay
+above ambient, input and GPU/root cleanup. Its fixture cleanup initially waited on
+a frozen menu-return clock; it now resumes scaled time before waiting. No moving
+production code change. VerifyOriginalOpening passed both starting roles, source
+poses/cadence/early-input/scaledpause/Coin/deferred turn/counts plus both-role
+mid-deal and post-Confirm cancellation, actor/material/GPU cleanup, old callbacks
+and restart guards. These runs preceded the final menu property-block/label/row
+changes, which do not alter the match renderer; do not imply every old verifier ran.
 
-Original laptop assets/curves/transforms/sounds only. Compatibility rendering
-authorized; do not claim original textures on adapted geometry equal full source
-effects. No full-board image overlays or invented motion. Broad first TWO PLAYER
-turns including intervening opponent turns remain scope. Preserve approved board,
-mana recess, normal camera and settled mulligan framing. Current faces/hand fan
-remain layered UI adapters; exact source hand geometry not certified.
+11 match/opening/hand/board serialized component blocks match48fd1a6 except Unity's
+empty-field whitespace. Match/card/core/AI/shared TableCard source diffs are empty.
+44menu+52collection copied media hashes match original source SHA256s. The four
+excluded files were checked byte-for-byte unchanged.
 
-Opening baseline ad52ad2 has source initial deal, physical Coin, distinct proven
-GAME_005 Card_Hand_Ability_SummonIn, scaled motion and concurrent kept/Coin waits.
-Source hooks/intro/result-text layout, replacement return/redeal, some audio and
-legacy emitter bindings remain incomplete. Initial flip WAV proof/assets recovered
-but not runtime-bound. Drop TargetAnimUtils nulltarget disables sound receiver;
-do not activate dormant or unproven events. FX_SparksSuckin legacy path and invalid
-TheCoinManaCap slot1 remain skipped. Imported EchoOut .666667/Fade .35 measured;
-original MuscleStop1 legacy timing remains a limit. Ambient fade is an unlit
-multiplier rather than original litboard. Original camera4:3 law remains unproven;
-reference-derived mulligan projector preserved. See Opening-sequence-integration.
+Inspected actual1920x1080 menu/collection screen captures. Collection preview uses
+five temporary UNSAVED draft cards; fixture is discarded on stop. No saved preview
+or diagnostic clearing. Final stopped/clean scene, Console and viewport are recorded
+below. No standalone build, full manual match, physical audio listening, performance,
+realtime source-client speed comparison or exact visual parity claim.
 
-## Workspace / reproducibility
+## Known source dependencies / next work
 
-Project /home/craig-middleton/Documents/Codex/2026-11-12/if-x20/outputs/HearthClone
-Chat /home/craig-middleton/Documents/Codex/2026-11-28/continue-hearthclone-in-home-craig-middleton
-Unity6000.6.9f1. Tools/editor_api.py reads private ignored credentials; never print.
-Network may need renewal. Serialize API commands, await entire sessions before
-next API, preserve user live matches. Never edit Assets during running tests.
-Never mixed AnimationClip.SampleAnimation or execute original client assemblies.
-Hub-only Editor launch, no 4K GameView; FullHD fits reported budget.
+1. HIGH visual review of hub/collection/title/button/row/framing and startup/return.
+   Empty disabled mode slots, source texture/material response and TMP typography
+   are known visual limits. Keep gameplay/mulligan/moving layers/saved deck intact.
+2. Dynamic CollectionBookCover string AssetReference is absent from current export;
+   locate its installed bundle, not guess a cover animation. This does not prove
+   the asset is absent from the installation.
+3. PageTurnLeft/Right original rig/clips are recovered; front/back offscreen page
+   capture, skinning/material kernels and runtime orchestration remain unbound.
+   Current page changes are immediate, with no invented flip motion.
+4. Exported shader sources are placeholders. Unlit/multiply compatibility retains
+   original paint but omits lit/gloss/bloom/highlight/scroll/mask response. Unsupported
+   haze/particle/FX layers remain disabled/transparent despite retained source
+   channels/settings. Row portrait gradient/mask, original UberText raster/anchor
+   metrics, audio mixer/ducking and source aspect-bone interpolation remain gaps.
+5. Source class/search/crafting/other modes, multi-deck collection and streaming
+   are not implemented. Source geometry does not certify complete client behavior.
+   For complex recovery recommend ULTRA and pause after the High review boundary.
 
-Local work/PreviewOriginalOpening.cs now has kept-end/kept-hand/coin-end/coin-hand
-phases and reports actual exitAge/busy flags. It restores starter/Random, not time;
-CleanupOpeningReview restores TimeScale1/menu. RestoreMulliganReferenceSize removes
-actual temporary viewport. Do not repeatedly add sizes without restoring.
-Source art preparation tools reset copied shader bindings: never blindly rerun.
-Canonical mulligan installer order Confirm/ambient/originalFX/ProjectionLAST.
-External originals/Editor are not available through GitHub alone.
+## Files / external reproducibility
 
-Main commits authorized; overwrite this single handoff in SAME commit. Stage only
-intended paths, verify push. Preserve/exclude unrelated:
+Tools/PrepareNativeMenu.py uses ../../recovery/Box-complete-source/ExportedProject;
+it now retains source particles with playOnAwake off, haze/hover clips and exact
+active sounds, while preserving existing material bindings. Do not blindly rerun
+other art preparation tools. Tools/PrepareNativeCollection.py --source requires a
+complete source export. Install in clean stopped Edit: InstallNativeMenu THEN
+InstallNativeCollection (collection keeps a separate source-background snapshot).
+
+Current complete collection source/copies/evidence are external to Git:
+/home/craig-middleton/Documents/Codex/2026-12-12/continue-hearthclone-in-home-craig-middleton/work/Collection-source
+Copied source manifests/configs and focused IL/bundle provenance are committed in
+Assets/_Project/Art/NativeMenu, NativeCollection and Docs/Recovery/Menu-source-evidence.
+Original game assemblies were read only through the own Mono.Cecil inspector;
+original client methods/scripts/events were not executed or imported.
+
+Local review images in this chat's outputs: Menu-rebuilt.png, Collection-rebuilt.png;
+tracked equivalents in Docs/Previews. Source audit/limits: Docs/Recovery/Menu-rebuild.md.
+Tests/tools: VerifyNativeMenu, VerifyNativeCollection, VerifyFrontEnd,
+VerifyMovingCardProjection, VerifyOriginalOpening. Older frontend fixtures with
+immediate Play/Confirm assumptions need explicit ready/transition waits before use.
+
+Unity6000.6.9f1 through existing authenticated Tools/editor_api.py. Never print the
+ignored token. Serialize API commands; wait entire sessions. No Assets edits during
+running tests. Hub-only launch, no4K GameView; use source screen captures and safe
+FullHD. External originals/Editor are not available through GitHub alone.
+
+Main commits authorized: overwrite this HANDOFF in the SAME commit; stage intended
+paths only and verify push. Preserve/exclude unrelated files:
 Assets/_Project/RecoveredDecks/Deck_50_mesh.mat
 Assets/_Project/RecoveredDecks/Deck_75_mesh.mat
 Assets/_Recovery.meta
 Docs/Previews/Native-hero-powers-first.png
+
+## Final Editor state
+
+Actual final HearthstoneTable loaded/active, not dirty,15roots. Play STOPPED,
+auto-tick OFF, TimeScale1, safe1920x1080 FullHD restored; temporary collection and
+moving-card view sizes removed by their fixtures. Console ground truth0errors/
+0warnings after final source-row render/raycast verification and captures. No
+manual console clearing. Final screenshot includes the corrected source portrait
+layer above its frame and below text. Texture/gradient/TMP parity remains open.

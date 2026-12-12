@@ -1,0 +1,1317 @@
+{
+  "sourceRoot": "/home/craig-middleton/Documents/Codex/2026-12-12/continue-hearthclone-in-home-craig-middleton/work/Collection-source/complete/ExportedProject/Assets",
+  "seeds": [
+    "AssetBundles/cardasset_base_qualityhigh_cm_global-prefab-0.unity3d/CollectionManager.prefab",
+    "AssetBundles/initial_base_qualityhigh_cm_global-prefab-0.unity3d/CollectionPage.prefab",
+    "AssetBundles/essential_base_global-mesh-0.unity3d/PagingArrow.prefab",
+    "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/DeckCardBarNew.prefab",
+    "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/PageTurnLeft.anim",
+    "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/PageTurnRight.anim"
+  ],
+  "files": [
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/PageTurnRight.anim",
+      "guid": "c07feca0386ec5f45a6d8833bfd657bd",
+      "sha256": "b30071939f60784c60248c87938e8090183c807bf313a75b5df8984dad1ff038",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/PageTurnRight.anim"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/PageTurnLeft.anim",
+      "guid": "d0ce0599b717cea42a8798da0567242a",
+      "sha256": "153668d70e686c3613c6dc0f8b24ce629781873983f4a5e868637ea2cd711e19",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/PageTurnLeft.anim"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/DeckCardBarNew.prefab",
+      "guid": "bcecece8fc9ab6a4591feaba0d5dc741",
+      "sha256": "9af11dc440e9be9994be02d0cf40c22bbe34b11227ddfba721791067f464f5e2",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/DeckCardBarNew.prefab"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/DeckCardBar_ExtraSlider_mesh.asset",
+      "guid": "7ea8224d10d775a4d8439cf0d20cca9c",
+      "sha256": "0f48d2f184d54ec5366ff9a0e15c6026e0c3c93e56094650d7e1872774fe6b22",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/7ea8224d_DeckCardBar_ExtraSlider_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-0.unity3d/DeckTray_CardBars.mat",
+      "guid": "61dec136be3999c428069e87d1285d5a",
+      "sha256": "0b8edc44eb1c15bdbbc655d8e9b5400c68e7798b6823c850193d6012550f699b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/61dec136_DeckTray_CardBars.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-5.unity3d/DeckTray_CardBars.png",
+      "guid": "b517bded74d51644aab6612b991eb7db",
+      "sha256": "973a6eaa1d560444015b56523a5e87dab39a56a751752515965aee08b9aec9ab",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/b517bded_DeckTray_CardBars.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/lambert2.mat",
+      "guid": "6cb158c61725a7847825bc580ab72538",
+      "sha256": "5af95e08673c9a55f8fe78254cf6df96ea129f46717f04f5427370dcbb8fb3a3",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/6cb158c6_lambert2.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/DeckCardBar_mesh.asset",
+      "guid": "0f6b6216196c72d4190a3c19a925d7a4",
+      "sha256": "49a3dcf1dd51d9e97e06d5b19c64e73fd2506480204d57a4f247795b31e19483",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/0f6b6216_DeckCardBar_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/DeckCardBar_Portrait_mesh.asset",
+      "guid": "c594e2a81f4e0b74cac1f8bb78c571d0",
+      "sha256": "540752445193eaafb543293933aea76c208ffcb91b1b95f2b9c9e3678d5b0a22",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c594e2a8_DeckCardBar_Portrait_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/PagingArrow.prefab",
+      "guid": "8a9b694f4f07bb3409590f34e3bdd084",
+      "sha256": "0cd6b66cdd91b89c25ed2e3c7167f264712bf06e443c06a01d90812b3b3ea8af",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/PagingArrow.prefab"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/pPlane67.asset",
+      "guid": "e76b127cd7a46f7428b63382ddba80d0",
+      "sha256": "a5b2741ab1dd3874087ad07a756dd65f373a53f458f699932beb7692ce07bc82",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/e76b127c_pPlane67.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/ArrowsCardCounts.mat",
+      "guid": "7ed856f28f22b49488adb152f80b274c",
+      "sha256": "ef719a3a1f990c89ac74a1033fff1b964a97705532d74593aa700a74ece5633a",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/7ed856f2_ArrowsCardCounts.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/ArrowsCardCounts.png",
+      "guid": "c9975b1b4707faf4b96348b31281974c",
+      "sha256": "8e002fb75ad2ac98441ccd62f5ce21684af7b18650e793a81f6fbc62e1aedb29",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c9975b1b_ArrowsCardCounts.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualityhigh_cm_global-prefab-0.unity3d/CollectionPage.prefab",
+      "guid": "5e102d56ca58e9f4392868b12d972c7b",
+      "sha256": "4d675ec91b90e0f27ee3f0dd15e4b7b7d673be208087a0606f586f2c701fc17e",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/CollectionPage.prefab"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/Page_Stamp_Arrow.mat",
+      "guid": "a316b4f2be90ba74287997f50eece93d",
+      "sha256": "04de245720a7c7139bda05afeaefdd25d32d475ea98927337f38c28aa999bf9c",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/a316b4f2_Page_Stamp_Arrow.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-texture-0.unity3d/Page_Stamp.png",
+      "guid": "c8d69c489f42665439e234ead8953021",
+      "sha256": "b41fd01e110703e387c94b4285b613781da2b7445e3c2443ec5b45a8b84aa6c3",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c8d69c48_Page_Stamp.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/noMatchFound_label_shadow.asset",
+      "guid": "996b69c186cede041a6aebd5f4e7f66c",
+      "sha256": "1b2567367a2ce977dd03cc01abbe4eb7bbcf85b891d6854437fa704742d79429",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/996b69c1_noMatchFound_label_shadow.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/ClassHeaderQuad_mesh.asset",
+      "guid": "62c54fb73a3472c448e55902d7526b37",
+      "sha256": "9c60a654d1c440a8dad34dcc1c62c82e1181cd45641b52c15c245c5ae0ecef30",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/62c54fb7_ClassHeaderQuad_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/downArrow.asset",
+      "guid": "bd77a73981cc12e4f8e056889df6e659",
+      "sha256": "4b1a0defa68aba6719a45a2e6154c61bcbed5b21e77027ec34bd2ec9083d6186",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/bd77a739_downArrow.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/Page_Stamp.mat",
+      "guid": "5fbb6d04e59dee748b77a26798363e55",
+      "sha256": "01c4285bcabd5aed7110292c7dbe01ecc701e3bd699c0feae4cde48cc0c5d1a0",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/5fbb6d04_Page_Stamp.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/noMatchFound_label.asset",
+      "guid": "c64fd2b3e0abdb74c8bacb1547107b48",
+      "sha256": "d964aa2b90ace5654d51652884e2db40890c21b67813b139b2879a95d4d8c534",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c64fd2b3_noMatchFound_label.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-45e37529-mesh-0.unity3d/BasePage.asset",
+      "guid": "39ee6f3dec29f524a84da8f0efba225d",
+      "sha256": "9ad48ce00fab98932b73c939f7645ecff5983df4ee04d7c0b1552ba71c695809",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/39ee6f3d_BasePage.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-03fa71e7-material-0.unity3d/PageClassHeader.mat",
+      "guid": "b58666fd4b17466489d5418dbc665efe",
+      "sha256": "883f0ead9f38a838b2a7a7f3a93dcbad7f0e253d0587e5470297d5aa9f9b7723",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/b58666fd_PageClassHeader.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-5.unity3d/ClassHeaders.png",
+      "guid": "93505b130efbf7b4ca1f205b07c322e3",
+      "sha256": "91699e2efb14fcf9a4a81ffbc10312f58424e2101f2d3440ef493dc564bc5cb6",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/93505b13_ClassHeaders.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/noMatchFound_graphic.asset",
+      "guid": "1f687fd7ab918314aa1e96aea1fa4788",
+      "sha256": "51614d026f7d10f7e6eade39424277d43d4c96eca02e40c380771a0cca095c48",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/1f687fd7_noMatchFound_graphic.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/HeroSkinOutline.mat",
+      "guid": "0a0e7505070a6db4aa6270230da1499d",
+      "sha256": "627a7dea9ded07d1e2279814ffcfd15dfc6d5efd86a14231d835502ece4cd866",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/0a0e7505_HeroSkinOutline.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-texture-0.unity3d/HeroSkinOutline.png",
+      "guid": "5ac8ff3e31285ef4a86f483daf7c2e48",
+      "sha256": "1ec0ea1653008cc79c48f973db97c01066dee90b84076ccc54d8b8bc4f91683b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/5ac8ff3e_HeroSkinOutline.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/PageA.mat",
+      "guid": "ecdb233c722efe54499918ec8d930c5a",
+      "sha256": "669427d83b3fdc5bbca52e9b36a02c2c43e0ef73d1693fadbfd74d1789b7ecd5",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/ecdb233c_PageA.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualityhigh_global-8411aad9-texture-0.unity3d/PageA.png",
+      "guid": "d1879c0adc2dfe841bc8d6627bd4ce84",
+      "sha256": "cf154804f1f8d22e3b675394317a378dd1c85bae72b3275525b296c875ac1054",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/d1879c0a_PageA.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/HeroSkinOutline_mesh.asset",
+      "guid": "55eb2a458c9a54b409bd51d6a9daff5c",
+      "sha256": "df432f76d96aeed2fb02a73a77334e4677777388822ccc6fa7a024dd81a875aa",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/55eb2a45_HeroSkinOutline_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-75c96a85-material-4.unity3d/noMatchFound.mat",
+      "guid": "1606650a0b2666742a12ccfc3bfc79f6",
+      "sha256": "916d1e25856f8c6f0bca6760fd1e125fbfd21226a7ca9748c64a8fd7d6b6c73c",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/1606650a_noMatchFound.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-6.unity3d/noMatchFound.png",
+      "guid": "429c2d964153ade4393c5ebc606a8a94",
+      "sha256": "6197fc5b899b82db70327a60c073c89a39ed8c976432a60fd279997aca49ce36",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/429c2d96_noMatchFound.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/downArrow_shadow.asset",
+      "guid": "5cfd02694e4220c4dba9ba505743ff4c",
+      "sha256": "d8c3997008fab4111365a59f1c442459d33caf75d3e8bd90673a1c3ef5de4475",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/5cfd0269_downArrow_shadow.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-75c96a85-material-4.unity3d/noMatchFound_shadow.mat",
+      "guid": "5a0985eb07b1fa74eb653db2560239d6",
+      "sha256": "a234e7aa1be6096de6c7378f756c4898a513b55a6b2eaf308acd30b79621473b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/5a0985eb_noMatchFound_shadow.mat"
+    },
+    {
+      "source": "AssetBundles/cardasset_base_qualityhigh_cm_global-prefab-0.unity3d/CollectionManager.prefab",
+      "guid": "01b3f436dbec1d04fb342d76d1e611a6",
+      "sha256": "d8b7438c48d7eb62694b10596a781aea92527764b4287bd033aa50f825134bec",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/CollectionManager.prefab"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/GemBackgroundR.asset",
+      "guid": "1dcf20aab24103b4f8620a97cfa8c349",
+      "sha256": "ae715812345b931397e250b6f816f224728279adead954887c07d40a3cc40c1e",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/1dcf20aa_GemBackgroundR.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-1.unity3d/TabShadow_Hero_Background.mat",
+      "guid": "ea46f5bcfadb5de42a2b2c245feba5bb",
+      "sha256": "3dd2b1690015ba8d8f6800b92dfe21efd4000d1372faf52a582ad8130ab10380",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/ea46f5bc_TabShadow_Hero_Background.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-6.unity3d/TabShadows.png",
+      "guid": "3cabf42d6dcd4a34dab6dbe842ffd9d1",
+      "sha256": "da5a63c5d98a1a0ee7b6391370b4f0b5a90634792f6ce1bb6a94b1c85ac1d992",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/3cabf42d_TabShadows.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Blood_Gem_Mesh.asset",
+      "guid": "0b778c521fbeed241a4f963757720a6a",
+      "sha256": "1f9923b472fd4da0a0cfb70e4ae86c8fdff664105991f7694b46adc1be370be3",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/0b778c52_Rune_Blood_Gem_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/Button_NewDeckBase_mesh.asset",
+      "guid": "1b61ef37c7b7d264fbf2a0bdc28dc7e7",
+      "sha256": "e375c8e4edf8984365e6d02b48c7df757a2c683dddb883eb5918181176f73c8e",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/1b61ef37_Button_NewDeckBase_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-material-0.unity3d/Rune_Blood_Scrylines_Mat.mat",
+      "guid": "d797077b982c86144a2dcf757e4228b7",
+      "sha256": "5edd78e7d444b0d299f28033b6338f2e2722f2b22d3a6f296e22de346155a674",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/d797077b_Rune_Blood_Scrylines_Mat.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-18.unity3d/CardRunes_DeathKnight_Scrylines_BW.png",
+      "guid": "e98e7ba06cd0d084586bd9929bd7cb98",
+      "sha256": "16c9875d5ec5429b12d31d381983590052ad50b2b8f92d5cf0f2295afb5e7740",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/e98e7ba0_CardRunes_DeathKnight_Scrylines_BW.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-0.unity3d/Decks_BoxTop_shadow.mat",
+      "guid": "006e25a5633dd2e4780b1ec14b190912",
+      "sha256": "e27e108700e99aabdab6d6b71c7a284b5e254e6e4490794c5109c4cdf63c5bb9",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/006e25a5_Decks_BoxTop_shadow.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-5.unity3d/Button_NewDeck.png",
+      "guid": "88e1e4fd931f73a48bb5e2529fb0f280",
+      "sha256": "7a531cc91f619a9b2124723b7fc7a710f11e6f66de619544ff06fb2a88224bd3",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/88e1e4fd_Button_NewDeck.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/DeckTrayV2_SectionTop_mesh.asset",
+      "guid": "af17c32b999af6e4aa6f28b4cf0d07f3",
+      "sha256": "272d9a84ac004ba3502ff2de21941cbe7f007bb73da0ab3313877dd71be76f46",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/af17c32b_DeckTrayV2_SectionTop_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualityhigh_global-1982ed8a-material-0.unity3d/PageBack.mat",
+      "guid": "7f16f9fe07bd57548b1295058f247181",
+      "sha256": "046f84e50098811ec1ef5d12c068a2acc17ac23f610d3db081eeb7bb68d1ac16",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/7f16f9fe_PageBack.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/pPlane70.asset",
+      "guid": "2258a06efebc22f4bb76e9b7428ee6f5",
+      "sha256": "c7853914a2a9173dd888d21da417034e6288f8940567e22d0c03266195d8d6b2",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/2258a06e_pPlane70.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/DustJarIcon.mat",
+      "guid": "4b61dafcf38997e4ea8db3103b3a63a0",
+      "sha256": "96cf2b230fd66e9cca6638bb66aca15ba73bbe1eb1193fbec8649fe4d8e682b8",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/4b61dafc_DustJarIcon.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/DustJar_Icon.png",
+      "guid": "db693f0d8d80aa440ac084a86a8853dc",
+      "sha256": "8e8b634d937b78ba9029ccf56479c4a431e52625e29db1149e15f1f795a36f52",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/db693f0d_DustJar_Icon.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonBack_Center_mesh.asset",
+      "guid": "ea924d5361de2f54ba3a140afb5910a5",
+      "sha256": "14c37952e49ae8e1fb808c474c0f53d3c22fdecc76e9c6fbde1eb231d3a1dceb",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/ea924d53_ButtonBack_Center_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Frost_Gleam_Mesh.asset",
+      "guid": "b40b8a6768371704c8e8945dec5b3cc6",
+      "sha256": "0c0fcdaecc15f6cc9efe24ff057fd2366f310152bbad17d1709b94c16c36f5a5",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/b40b8a67_Rune_Frost_Gleam_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/Rune_Frost_Selector.mat",
+      "guid": "ff712d25e478aaf4fbe916f404466418",
+      "sha256": "15a1eed5671a667a5ed6090c8f514d8ec593bc8c6df6e27328646f4036f20d1b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/ff712d25_Rune_Frost_Selector.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-1.unity3d/LinesBig.png",
+      "guid": "3f3952d370b7df4418c9c3f5ed0cf711",
+      "sha256": "b1db051b312c0a764a0be7ee4e80b1085b977820874a6db2022b74133c05fb9b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/3f3952d3_LinesBig.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-texture-0.unity3d/DeathKnight_Rune_Selectors.png",
+      "guid": "ff512eb590386504f958ce17f77f5124",
+      "sha256": "43e11a7c1dcbd25161ddca152cb9c8fc871ae03f3f5be9f17449870ce8267df5",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/ff512eb5_DeathKnight_Rune_Selectors.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/ClassTabCustomHero_mesh.asset",
+      "guid": "5cc7ed743d47ca042a7ac330d3dbc1a9",
+      "sha256": "52e689231c1346facc36b6345e196bcef90fb9b3f7abb9ae7834a5bf69cce94c",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/5cc7ed74_ClassTabCustomHero_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/TabShadow_CardBack_Background.mat",
+      "guid": "87c72c52662338f4988375c390b6850c",
+      "sha256": "048036581d2e1fa8fac823517a58011d1c083fd3e20f7d0d2a0b2525c64cb2ca",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/87c72c52_TabShadow_CardBack_Background.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/HighlightBlueClassTab.mat",
+      "guid": "5a941db24d4bf6848b729aac234c7283",
+      "sha256": "c8b6774775acb8222507b66423c2cf5aaecda5df645e8ebc3848fa650325f8c9",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/5a941db2_HighlightBlueClassTab.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_Lines.png",
+      "guid": "db5e307f3aa179949b133a162e530f8e",
+      "sha256": "c2161da516d7297e940f1288d866d1ac820055fe2a9acbb86447d00da52f2460",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/db5e307f_GenFX_Lines.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-texture-0.unity3d/ClassTabSilhouette.png",
+      "guid": "75530fcf561d6a34eb98a42f42e295a5",
+      "sha256": "3c57b2e24caf64955b5dc8978573f02c3458c2ebbf01309d05dab0dd26c8a2b9",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/75530fcf_ClassTabSilhouette.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/CraftingButtonBackground_shadow.asset",
+      "guid": "fea7c4469f64e07419b931fa556aaf9a",
+      "sha256": "b396f420392ad6608b626f635884e163f0fb9d19da2ce9a3807ea0cafab76938",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/fea7c446_CraftingButtonBackground_shadow.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-9b219159-material-0.unity3d/PageEdge1.mat",
+      "guid": "87ada87d7b1e8ce4eae1baceb8f5c4a0",
+      "sha256": "b869861e1db0bf7913075b3ffe12fe6071f35019c937519face3e32343292cac",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/87ada87d_PageEdge1.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-6.unity3d/PageEdges.png",
+      "guid": "d3c1f7c3cf416e74db4598b879ad3f2d",
+      "sha256": "0e7fc80d83a3eb1cd1d9fcb9411754d1877a90fef22b83ec1c4a74e94391a945",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/d3c1f7c3_PageEdges.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/ClassTab_mesh.asset",
+      "guid": "adc3134b61c8f85428cc8091aac1f060",
+      "sha256": "181cc2d12d9668a193d076efa6fce9f3a94336aaa6df670911dee11b24a9aeaa",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/adc3134b_ClassTab_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonBack_Bracket_Right_mesh.asset",
+      "guid": "4663108997fa7a2489e614b2bf0da9f8",
+      "sha256": "79b6eb9553ed9a0525c0e8788bbf9e36655a2a69699d6de26e47c0f7e115215f",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/46631089_ButtonBack_Bracket_Right_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-45e37529-mesh-0.unity3d/BasePageEdge1.asset",
+      "guid": "c382b238a94f582409e22cf09361ebe4",
+      "sha256": "65dbb3434493559005991fb215c4474ebb9cccf96adc15075609bcafba11d3a4",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c382b238_BasePageEdge1.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-0.unity3d/CardlistRuneIndicator.mat",
+      "guid": "15847272a5a99c74e94a6f274822eb17",
+      "sha256": "e96834479d2cace04c8d89f47f7148e7ee6d2d8c38c41f8997af557147a94691",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/15847272_CardlistRuneIndicator.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-5.unity3d/CardlistRuneIndicator.png",
+      "guid": "e49c8e232c071934d95541e3c50b18a7",
+      "sha256": "46467325f5e4d13397fd022d379eb4f5288237513e63d7a78944bce54505af51",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/e49c8e23_CardlistRuneIndicator.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/ClassTabGlow_mesh.asset",
+      "guid": "3cb23b5336bb92b41a28b5e7e1ff45d3",
+      "sha256": "29d566301880c6c8beec617aa1597fae6dd1685b3b5cff6d8f9d475df7b6f0de",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/3cb23b53_ClassTabGlow_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/GemBackgroundCenter.asset",
+      "guid": "cbd99f7a38a596642a3f015284a18cd9",
+      "sha256": "66879994d59a255c7bf26da08bc68327d7979f27046be67404dd9dc6cbe2a9f0",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/cbd99f7a_GemBackgroundCenter.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-c36df290-material-0.unity3d/Rune_CardList_Empty_Glow.mat",
+      "guid": "5cb7fbca879be6c41a7b929af3c0e52b",
+      "sha256": "3fd4bdecab33a95d9d9fef88ecf0c48265b3c60491f8c013669e49d98673e03f",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/5cb7fbca_Rune_CardList_Empty_Glow.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-18.unity3d/DK_Rune_Empty_Glow.png",
+      "guid": "f0c0eb8943cdbe342b67043ff9d8d43f",
+      "sha256": "589ee729cb94fa82f7d80c560cf863e9b9b077c3b1bf23721109356071fb416c",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f0c0eb89_DK_Rune_Empty_Glow.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/ClassTabCustomCoin_mesh.asset",
+      "guid": "508098ff556797343af4b960b652a561",
+      "sha256": "44f158b0559b0f71ec26a3156f6b22921d470481a1b0d8a1480ae7a2eedff980",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/508098ff_ClassTabCustomCoin_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/GemBackgroundL.asset",
+      "guid": "c80e17e42ce2da7419b47bff61f33c49",
+      "sha256": "8ecc25ed373f58c3037ab4ebf5dd8c4c92b4f12cff878e3b23497ec922866752",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c80e17e4_GemBackgroundL.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualityhigh_global-1982ed8a-mesh-0.unity3d/DeckGlowAll_mesh.asset",
+      "guid": "8f7e6e9c4ef53d042a5077d2a0f76870",
+      "sha256": "817cc291d52b5b048943ccefea28531df0e8f500fbbbbfad6fc13f8345b3a348",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/8f7e6e9c_DeckGlowAll_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-1.unity3d/UIElements_Alt_Wild.mat",
+      "guid": "01de122bb83ff4846b4681b29472e579",
+      "sha256": "3eee0bf6d7fd7d64cf8382a28da19ec80b118dae4a888b3c7887a2598d570b59",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/01de122b_UIElements_Alt_Wild.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/UIElements.png",
+      "guid": "c1c893867d171134c8aaf38e8e180357",
+      "sha256": "c391d0d1841efe8c0dabaad963c399293e5a629bd0af05de3e865632f4a53be3",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c1c89386_UIElements.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonBack_Bracket_Left_mesh.asset",
+      "guid": "e5cf48e2f9b638149b68f521cf92dd2a",
+      "sha256": "8093c82228b9f463be0445e7453dc4a00abf7ac99434275f1272efca91d76683",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/e5cf48e2_ButtonBack_Bracket_Left_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Frost_Shadow_Mesh.asset",
+      "guid": "1c69210db537710448f73b5307de96b7",
+      "sha256": "9f704362c42300d3404cd5d48bc2e44fee54b775a3deba03d160186ac66c0d45",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/1c69210d_Rune_Frost_Shadow_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-0.unity3d/Card_Count_ClassTab.mat",
+      "guid": "9546563d7e589244cbeaf67f306dd05c",
+      "sha256": "194b89b0fc0b69951dd1d09a970538997996e43fe9ecd06407c6f3055b70a523",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/9546563d_Card_Count_ClassTab.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-34.unity3d/Card_Count.png",
+      "guid": "6ad04ae657186fb4badabb8462f1a154",
+      "sha256": "98ea0f67f52788f52c5d4e8ed96cff2fbf2f9f0ad8c6697063a8743681f97ca7",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/6ad04ae6_Card_Count.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-0.unity3d/Decks_BoxTopV2.mat",
+      "guid": "292c37eb4a6ea0b4488a2030164747d9",
+      "sha256": "5017cac2e73160b0a252e1047981b3170efb24ebb7d3b284027dcdae689d7d46",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/292c37eb_Decks_BoxTopV2.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/CustomTabs_glow2.mat",
+      "guid": "fc83a9559e344c94593edbba6fc0d24a",
+      "sha256": "1a8f3a9f984803905dd912e2e9ce30fb9b0a97078928e95f07ce298c0e6aefb2",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/fc83a955_CustomTabs_glow2.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-texture-0.unity3d/CustomTabs2.png",
+      "guid": "1f3cbc6fc99ae824d9a0f92dd424a1a5",
+      "sha256": "e4dffe1b0b77f39b665465b6eff3c8d51d75a8d098243d77d4d1158284eea9de",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/1f3cbc6f_CustomTabs2.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/TabShadow_Background.mat",
+      "guid": "105ca6b904a456c4b9083bbb313a21ae",
+      "sha256": "b5dccc611f1f3dc11418a80f402f3e238678b9c22c1c1b8e8356e114e58419da",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/105ca6b9_TabShadow_Background.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-75c96a85-material-0.unity3d/CraftButtonGlowFX2.mat",
+      "guid": "ce397890679e48944aa3e653d4be25c9",
+      "sha256": "8b247f8d2a88c02fcc50a75552c262e7076839d799587d26d3625535be327e91",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/ce397890_CraftButtonGlowFX2.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_Flare02.png",
+      "guid": "a0f8aaa955046ae4daeaa7e410ed0055",
+      "sha256": "d41f9ac5d95b4c86d08d5f6060a9075e0add5576eccec9004a8dd6931d213b2e",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/a0f8aaa9_GenFX_Flare02.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-7.unity3d/CometLinear3.png",
+      "guid": "85409eb3f182d844db3d2cb3d3b7cadf",
+      "sha256": "a306e2861bb46819b8089716cd14c4966830fec1df9bee5f1ddd3eecc012e51c",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/85409eb3_CometLinear3.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/UI_Search_X.mat",
+      "guid": "b11f03c93765ce54691e34ce4cdf4380",
+      "sha256": "bb75e0727bf4b44d6dce78d458d8027259feceac0c43ad310dc3666ad79b29a5",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/b11f03c9_UI_Search_X.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-1.unity3d/Mulligan_X.png",
+      "guid": "32de34c01619edf4ca609f12bff6ee9f",
+      "sha256": "2d484cfae0c52fc848c87653d26efd2c6598cbc504fd8944a4a6701bd6feb2d5",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/32de34c0_Mulligan_X.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/HighlightGreenForLargeObjects.mat",
+      "guid": "7cbf541ab6b496e45aa5a20a5a5694d3",
+      "sha256": "8e12168e68bc89a89eef14ebc9141cfbb293c71abaa5996f4cd3eccc792fe21e",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/7cbf541a_HighlightGreenForLargeObjects.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/UIElements_shadow.mat",
+      "guid": "c27bf39110de7c245b7c8e6e3dd29365",
+      "sha256": "6d2ddefc16ce0520a61f40f5b387620987298c312d50b5234d317296da572cd5",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c27bf391_UIElements_shadow.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/DeckTemplateTabIcon.mat",
+      "guid": "f058e7f48417a2b4da2cd297ea9b07d1",
+      "sha256": "ccc5a0f717f1e614b5dd9728b19bff322080b42b30ff520c51bf942afd790f42",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f058e7f4_DeckTemplateTabIcon.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-texture-0.unity3d/ClassIcons_ForTabs.png",
+      "guid": "558788bf1c3523348b643d3e326d1596",
+      "sha256": "26481f2d4a72e7de0c51361293b12f471a190bb1716cc0f783db52050acf0358",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/558788bf_ClassIcons_ForTabs.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/Checkmark.asset",
+      "guid": "9015384a8a4549349ade9df4fd8f0c05",
+      "sha256": "826ebec8bca7e72602064895d1f7215cbc3042dfc29d669ac72fdfc4db239f78",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/9015384a_Checkmark.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_qualityhigh_global-content-0.unity3d/DeckTray.mat",
+      "guid": "bef8711470c3240468e8ebacc0067b7f",
+      "sha256": "e4b0bb7ddec1251e6f0eb8464fb6e61ecbc83fa3bb33d8c43ab2b370360d65eb",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/bef87114_DeckTray.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/DeckTrayV2.png",
+      "guid": "faca3d922aa474340a14cdcc8d95d901",
+      "sha256": "d202eea1c9a798e5094732619fbf64501e953654b58b38c10be52d0988a2270c",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/faca3d92_DeckTrayV2.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/DeckTray_InnerShadow.mat",
+      "guid": "cfda14deb4bd73f488fc907713aa0472",
+      "sha256": "a586a244869a245724aebf6863fa912665517cd8a286434788f8884e5c9752ac",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/cfda14de_DeckTray_InnerShadow.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/PageTurnBack.asset",
+      "guid": "e0fc9e3c56011b640b38172f63ac3f3c",
+      "sha256": "cc01be5145437586eaf963af650a1a398542d9ae10952f5975ab890abc9760ce",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/e0fc9e3c_PageTurnBack.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/ClassTabCustomCoinGlow_mesh.asset",
+      "guid": "fc709ee746824514ebc37488f39ed44d",
+      "sha256": "3e1257bb31076e063cc6aefe6ec0a46152bd5c848cb41cbf31119276d6da82fb",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/fc709ee7_ClassTabCustomCoinGlow_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/DeckTrayV3_ScrollBar_mesh.asset",
+      "guid": "2d0aa0f047f71cd43a8db967b62c0541",
+      "sha256": "2fb1f5f316ad9231da98308cd3ae795c4d3aa724197718d559cc4a7f2108c6fa",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/2d0aa0f0_DeckTrayV3_ScrollBar_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/TabShadow_Coin_Background.mat",
+      "guid": "295e6c313d730b74d8f0258b1e4cf28c",
+      "sha256": "701bfc536eac80302165e5d1da276c3806b22200e2aca102385edf511c825de7",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/295e6c31_TabShadow_Coin_Background.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualityhigh_cm_global-material-0.unity3d/Zilliax_BlueprintsTab.mat",
+      "guid": "d8f75c3c5df334d49b71410ac5f012af",
+      "sha256": "1fdda3dabf233dd79f97b976d2ef33b3794acb54e47c299db5fe8b499d918806",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/d8f75c3c_Zilliax_BlueprintsTab.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualityhigh_global-8411aad9-texture-0.unity3d/Zilliax_Sideboard_Atlas.png",
+      "guid": "f563177a3220efc42ab13d6e7c6e7b1e",
+      "sha256": "dedaa08060452fe6f1740a0937ace4e3711abe647bde50b7da36014422ce7913",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f563177a_Zilliax_Sideboard_Atlas.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-material-0.unity3d/Rune_Hover_Highlight_Mat.mat",
+      "guid": "9d1bed7bb8aced545984d4192926a220",
+      "sha256": "c9f1000126b2cdd19df50181ba63858563857f755f2bf63cce08806d51fbe392",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/9d1bed7b_Rune_Hover_Highlight_Mat.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-18.unity3d/CardRunes_DeathKnight_Highlight_BW.png",
+      "guid": "f5241748d5a05044eac0d2481c5fef48",
+      "sha256": "4768a17f0b5811c20973d08a2d746d4f7fcb86b02fc1c8b5aaa2ed32d78640ff",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f5241748_CardRunes_DeathKnight_Highlight_BW.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-material-0.unity3d/Rune_Frost_Scrylines_Mat.mat",
+      "guid": "bcc80bc2ef7f01f4dadd666dbe539793",
+      "sha256": "bf1966ccd61905246ff4423c4d7d574defc95aa4d84ecb4a958758dd4d8330d3",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/bcc80bc2_Rune_Frost_Scrylines_Mat.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-75c96a85-material-0.unity3d/DeckGlowAll.mat",
+      "guid": "1b21cd3a6419da74c8fe58806fbc28e0",
+      "sha256": "67099337b61b97a15b01c56c8a84533da19f5e0c9b9538aa92113b27c54279d7",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/1b21cd3a_DeckGlowAll.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualitylow_global-8411aad9-texture-0.unity3d/DeckGlowAll_PC_Phone.png",
+      "guid": "aa6bf6505e4c1d944a483b4f3797e990",
+      "sha256": "9447aaed19fb70b08d350377f3c09891c89f9dbaf2685da0d3ae11b573df156c",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/aa6bf650_DeckGlowAll_PC_Phone.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_clouds2_Alpha.png",
+      "guid": "27b8075dc9e453d4f92e3733da76da26",
+      "sha256": "29d5ec48cca773bb0b5e79f511ccf67077edf0aca7ef3b102ca6d5ae61f70294",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/27b8075d_GenFX_clouds2_Alpha.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/HighlightBlueForLargeObjects.mat",
+      "guid": "e376864a7c210c54aaf64aaedf7a256d",
+      "sha256": "9775416c7c59e2ae03ba9210a9cdf04237efd25b1b339d7764e3b8bf9b13e768",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/e376864a_HighlightBlueForLargeObjects.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/CollectionDeck_Silhouette.png",
+      "guid": "dc12d5bb25fbaeb43b6e201fb16d8425",
+      "sha256": "25d618c26469867844e0dede35a66456738313927e485b33a3bb8dd8e7d58afe",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/dc12d5bb_CollectionDeck_Silhouette.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/UI_Mulligan_X.mat",
+      "guid": "80cfbc1b673865c41a2cd9ae0323c6b1",
+      "sha256": "4b0a7c457291424f3577c9d0eafda364f3beb550a923baf6ed874897f336aaab",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/80cfbc1b_UI_Mulligan_X.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Blood_Shadow_Mesh.asset",
+      "guid": "c0c853d4f1731454495c163108249aa8",
+      "sha256": "d94fd2e30cc7060253674fca27bcaa42a30e715b4aa06c7061397e7b6951368c",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c0c853d4_Rune_Blood_Shadow_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Unholy_Gleam_Mesh.asset",
+      "guid": "2798f0a0592940e459583304b3a0d40e",
+      "sha256": "545c55cdbf46478af726a552c1fdb8a9990116cb85c6ade929c66f2ec391e8a9",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/2798f0a0_Rune_Unholy_Gleam_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/UIQuad.asset",
+      "guid": "5aadf3a81581f2345ac564a74af788db",
+      "sha256": "18f7dff20604f96c8b3e885246bfad65cbadaaea1b93425bbdb3907364fb60aa",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/5aadf3a8_UIQuad.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/SearchBackground_shadow.asset",
+      "guid": "ecc37584ac55ab948bb0c5b5960f3a9a",
+      "sha256": "4ce882aaad13f75df057e76ce28e4d6e6d8fea6ea839e0bf5f2e2ad05e3b13e2",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/ecc37584_SearchBackground_shadow.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/DK_RuneFilter_Banner_Mat.mat",
+      "guid": "2d733e02e47454c4ea197e5e1cb0265d",
+      "sha256": "716a2cf75609247eb37dc00f55a42361981ef70403cbbdb9fe4dbf1d3e921273",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/2d733e02_DK_RuneFilter_Banner_Mat.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-texture-0.unity3d/DK_RuneFilter_Atlas.png",
+      "guid": "f05005f688bd15f4cb3ea70e77eeac53",
+      "sha256": "7dc19c06f14ecd14790317b23e7624a9d9a10aff6a907332dc6278d07a7295b0",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f05005f6_DK_RuneFilter_Atlas.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Blood_Gleam_Mesh.asset",
+      "guid": "4248b57a35899664090c7a9507cd47bc",
+      "sha256": "44a31ca6e6e1e1093b11ccb80319cdedf5a91d2b58f90679d75759c5d4b59db6",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/4248b57a_Rune_Blood_Gleam_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/DeckTrayInnerShadow_mesh.asset",
+      "guid": "cd7362b9cec67d74abf7d2992d39a108",
+      "sha256": "c123ea39ce89e68d5232dfe7f032c503f7310cde14c784f9d24ce894d28bd82b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/cd7362b9_DeckTrayInnerShadow_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/CraftButtonGlowFX_mesh.asset",
+      "guid": "eedc65c0b6ff6dd419d31569a7fe65be",
+      "sha256": "0e163588736d74f093811155647e87db5f4a1df26bcc9bf7ab1752efebf21122",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/eedc65c0_CraftButtonGlowFX_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-1.unity3d/Search_TavernBrawl.mat",
+      "guid": "66a849e943c9c224aabd7fcfd9402ebb",
+      "sha256": "f1d14cfc90313a97cb936404ee867319206bf1dd6b2857fd64f69298ba7472ee",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/66a849e9_Search_TavernBrawl.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Blood_Scrylines_Mesh.asset",
+      "guid": "dfe6f0cacd4215143a14eb5f5effba2a",
+      "sha256": "3cd5f91c8036f8427a040727c266377646f77a8e26fdc0735f5eff685e93c0d0",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/dfe6f0ca_Rune_Blood_Scrylines_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/CustomTabs_glow.mat",
+      "guid": "f3c8e9ef665d1134eb5a1adbfea27bfe",
+      "sha256": "9cd3c2693e4fcc756f2815281aeacccb4432f9cbe77bc9b8cc22d603ac327017",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f3c8e9ef_CustomTabs_glow.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-texture-0.unity3d/CustomTabs.png",
+      "guid": "fa08046598c2d4c4d9e794cced696bba",
+      "sha256": "38b1daeb1c79fcc1d9af21fb210c17e8770b95640399eead559fc868b990fb38",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/fa080465_CustomTabs.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/PetTabCustomShadowQuad_mesh.asset",
+      "guid": "663aac10cc8790b4eb3221f6b714287e",
+      "sha256": "68226593c7f89269be0455d2f2d0407d72eddba3c0619134c02edd24ec9bff77",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/663aac10_PetTabCustomShadowQuad_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/PetTabs_glow.mat",
+      "guid": "f27389e37b576ed4c80a55305a670d3c",
+      "sha256": "9f4607f7b7fa1a18ea3896aafc055de439c30c2ee62ac522e58f3321160d6002",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f27389e3_PetTabs_glow.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-texture-0.unity3d/PetTabs_Diffuse.png",
+      "guid": "7adf4fcfd0d6adb49959a7cc27083e2f",
+      "sha256": "eec0d0014985e6d768088bdae652726854ba92cd32d5b1b85ba407208dca9e44",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/7adf4fcf_PetTabs_Diffuse.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-0.unity3d/BookBack.mat",
+      "guid": "e6d5cd55588050c439dbef1196621071",
+      "sha256": "1257bc2717a1b9850f7ef5a45462454897cd8eb92cd39712d89049a54a8da56a",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/e6d5cd55_BookBack.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-5.unity3d/BookBackV3.png",
+      "guid": "da253b9c254cd314f8537377606e90a8",
+      "sha256": "64f6dff95196a2726a78934afd2f59fc9a316d41497d9b371ca55bfcec7dd15b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/da253b9c_BookBackV3.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/CustomTabs.mat",
+      "guid": "3211636428825a7429d476f259f75785",
+      "sha256": "1a27a378395570b35508f73b9611c5a17c82b538358e06e8218123dbc4ec650d",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/32116364_CustomTabs.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/pPlane77.asset",
+      "guid": "7d82a74bd3299224699a93ccc2e6639e",
+      "sha256": "9d532404bb4ae5a89dce8c166400397c7f65a5538f79f89b736e66ba52d3a6da",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/7d82a74b_pPlane77.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/DeckTrayV2_ScrollBarSlider_mesh.asset",
+      "guid": "32f040ad6d904d741a1d07398879c2e5",
+      "sha256": "9967df975ea18c279af627350fb4089da978a425179bf3d055be692c50057c28",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/32f040ad_DeckTrayV2_ScrollBarSlider_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/PetTab_mesh.asset",
+      "guid": "9d0921d9369d0854d879427f3adbf292",
+      "sha256": "c5fffbc401494e01f7208bc44df4e3ad5394f85a67ed65a7b969b849e0831f56",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/9d0921d9_PetTab_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/OptionsWidgets.mat",
+      "guid": "f945cbe94ba54b148bc95bac39cc5a72",
+      "sha256": "8acf5a370ed09175903e87d9311e69ecc0efb6cdb99f7d6cbefe91008aa20d7e",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f945cbe9_OptionsWidgets.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-1.unity3d/OptionsWidgets.png",
+      "guid": "160086313a031304bab9965d25c51c8c",
+      "sha256": "00c8706949a694c35b0d1f07ce7030baf3af8223960cda262bea2fa905b0de19",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/16008631_OptionsWidgets.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/PetTab_Shadow_Mat.mat",
+      "guid": "8b3b1c3913044d94e8db49170c8dd84d",
+      "sha256": "97cbc71e08237329183d1f8ab1cfd876a0fdc6d14676108b8843be5127bbbcf7",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/8b3b1c39_PetTab_Shadow_Mat.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/ClassTabShadowQuad_mesh.asset",
+      "guid": "66d70015c9437474ca1240d70206751f",
+      "sha256": "597337e7828bf43e7df007fa0499cd5f6aa556d0b5fbacc1ebbc84835d30dbc7",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/66d70015_ClassTabShadowQuad_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/PetTabGlow_mesh.asset",
+      "guid": "c99e05140355f504cba40e679c707d96",
+      "sha256": "b7549f05fb3c69ed84632d5f52c912a83ac2a19f912fa09f78842889ab34d58a",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c99e0514_PetTabGlow_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/DK_RuneFilter_PC_Mesh.asset",
+      "guid": "0b8d61be71ea5c24ba24c0e5ed870e15",
+      "sha256": "d0a6894be886c407a89c3d0c36f2bd621f8d2d5dfcacd60cec0a7a3ee254ade4",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/0b8d61be_DK_RuneFilter_PC_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Unholy_Gem_Mesh.asset",
+      "guid": "7ada9b0fb036ef84fafd7c6934c002f3",
+      "sha256": "3b9079aa7f4e3cbc0b20f3c0bcf11ac0cc91d6b01bd9994be4e0f2ecef069c0c",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/7ada9b0f_Rune_Unholy_Gem_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/SearchBackground.asset",
+      "guid": "14ba47ec85378de4bb1eaa3af0cbaf66",
+      "sha256": "59b0851eaea31326f98535a7508ab812a9eb5857e5fca23eb532b8614fd81891",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/14ba47ec_SearchBackground.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonBack_Glow_Center_mesh.asset",
+      "guid": "cc67d93e0fb8b5a419ad5689742deec5",
+      "sha256": "d441b4c240af09e050c9737ed206ac27465205470bd1671a6e9cadbdda3bc585",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/cc67d93e_ButtonBack_Glow_Center_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-material-0.unity3d/Rune_Deathknight_Gems_Mat.mat",
+      "guid": "66159b0662bcbda4e95a18cc5c2ae5a9",
+      "sha256": "9ba614bbec7c269b86f656b5be92f0a25391e1d169b07987cca00f96c9ef8d4c",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/66159b06_Rune_Deathknight_Gems_Mat.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-3.unity3d/GenFX_Gradient01.png",
+      "guid": "a26d3b3931b018e4bb3eeb7b699bab88",
+      "sha256": "4adad7426e48b6252d985837ca92a01bfba34d086aa1344313d6f0e85ba08f49",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/a26d3b39_GenFX_Gradient01.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_clouds1_Alpha.png",
+      "guid": "ad29c5bf2fa1a864680d8a8f28ac7d78",
+      "sha256": "4757e9c39094a4e3919338dce19de2c4edbc055f02e3da6a5ce93f3474e21156",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/ad29c5bf_GenFX_clouds1_Alpha.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-1.unity3d/CardRunes_DeathKnight.png",
+      "guid": "dbb8ce815c058a04481b855bba585f82",
+      "sha256": "b05851e3f62ef686ac6d2561a33afed2665a4ea95ad84ad193b70f2169a8db03",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/dbb8ce81_CardRunes_DeathKnight.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-18.unity3d/CardRunes_DeathKnight_RGB_Mask.png",
+      "guid": "b626c3224e234914e92546ac74e5a925",
+      "sha256": "2e0d7ddbccb5e1da4405cf69b1f03da15766e90c654d7f45c764ce2ae3f7335a",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/b626c322_CardRunes_DeathKnight_RGB_Mask.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_clouds7.png",
+      "guid": "2af6abfa16a57e040b37a2ea0637ddf2",
+      "sha256": "b019a308d959a263a2dc62ffbab3f111ec874ab325e2953e14826dd7b260b27e",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/2af6abfa_GenFX_clouds7.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-45e37529-mesh-0.unity3d/Quad_mini.asset",
+      "guid": "38a3c280c0e8df749a21969f0def5af4",
+      "sha256": "c31ce1168c31ef85a113abb0a865af8830a1503c02d650fac6022c46e241018e",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/38a3c280_Quad_mini.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/Button_Back_V3.mat",
+      "guid": "de3ca296cbcedbb4b8a06a88d21f6dc2",
+      "sha256": "ec6b8b4159cf9549b86d94f6b164f49e3bba5e0cbcf445afa727cb912c94c4c9",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/de3ca296_Button_Back_V3.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/Button_Back_V3.png",
+      "guid": "dbde50d191a4e1f4591ab67d05b8fab1",
+      "sha256": "ee30864afce1827195b0c58db490268fb8c8f8c71d182101a0c0616bce90d3ca",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/dbde50d1_Button_Back_V3.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/CustomTabs2.mat",
+      "guid": "136c1a30b14b6684592c09a8ca6e5727",
+      "sha256": "d008640311c2f4dd4a683e94582c9cb32e174c6ee397bf973b5393126f19a8b6",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/136c1a30_CustomTabs2.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/WeldSparkQuad.asset",
+      "guid": "6ac7b848b5bdad04fbbfb4ef02f20852",
+      "sha256": "c2ab4a8a466315d9e56bcde4a63e30c4ac89836117b8fd631dd4ef48051b3964",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/6ac7b848_WeldSparkQuad.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/ClassTabCustomCardBackGlow_mesh.asset",
+      "guid": "c1e587252fc134f4d8ef31aceaf3c1ab",
+      "sha256": "4eec74bb3dd622869860d793a209b13b6350c5dd30d605f97a43f2d6c5e68c25",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c1e58725_ClassTabCustomCardBackGlow_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-material-0.unity3d/Rune_Unholy_Scrylines_Mat.mat",
+      "guid": "b5a4146e068c30a45aa3fc015cb5fb9e",
+      "sha256": "dbf06cf22b58621f216918955d9ab289f6c1338cd5c89269eab8972c473c01cb",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/b5a4146e_Rune_Unholy_Scrylines_Mat.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/PetTabs.mat",
+      "guid": "af09d43f5324b74429a609f0bf54669a",
+      "sha256": "d4aa194d3a21130622f826379292720240f6da463d629a461a35de9ae5faff54",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/af09d43f_PetTabs.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/HighlightRenderPlane360.asset",
+      "guid": "c135600d70eb79a44ba81d24cdecb7a6",
+      "sha256": "d12bec342170cdd720da68ea995e4b8999f3cd188752d19b9103d633adac9cf6",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c135600d_HighlightRenderPlane360.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-material-0.unity3d/Rune_Deathknight_Gems_Shadow_Mat.mat",
+      "guid": "f65978cb12e61ca4ba841690d07c46b0",
+      "sha256": "fd07e9cc0c0b9e8c73c01da23692fc0b67576cccb1f9b320fbd67a95454206d9",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f65978cb_Rune_Deathknight_Gems_Shadow_Mat.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonBack_Glow_Right_mesh.asset",
+      "guid": "2994a347d71179143813c9f2f6b4ee4f",
+      "sha256": "933be8f5f99f7a31439e0b454019eae8a86a59fed1f2c6f8ff6f80347b14d89f",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/2994a347_ButtonBack_Glow_Right_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/ClassTabCustomCardBack_mesh.asset",
+      "guid": "835bcc19de7cfab459c82830617f7351",
+      "sha256": "3f25124140b9bcca22658fb3b5b8113dde7c7d0c75f67ffb35ae65baf8a7019a",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/835bcc19_ClassTabCustomCardBack_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-0.unity3d/ClassIconsGlows.mat",
+      "guid": "1f99c276eaae0644bb49aa16b3cb2a81",
+      "sha256": "c9219e121c71c1def47138cee9a0a781fceab58cec2365b6dfc8fac83d61b1a1",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/1f99c276_ClassIconsGlows.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-5.unity3d/ClassIconsGlows.png",
+      "guid": "34eebe7c0e205cf478fce360c2b69b7d",
+      "sha256": "1913445bdd61a201186b9c8bc91efd2a732fe80f2c24a494498fad36da2e6d3a",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/34eebe7c_ClassIconsGlows.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/PageTurnFront.asset",
+      "guid": "27bdfe2a37f70854bb0fd11478db88f0",
+      "sha256": "669e734b331cafed73390b1ed9237f6f960c1ededb6ae26b790d2826573c2bb3",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/27bdfe2a_PageTurnFront.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-9b219159-material-0.unity3d/PageEdge3.mat",
+      "guid": "a3e072011ee3adb46a6093a7e6e45dc3",
+      "sha256": "ce9e0ea151624cb9cd81e734630961dc32773d8482f13eada3fb642b3689800d",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/a3e07201_PageEdge3.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-0.unity3d/ClassIconTabShadow.mat",
+      "guid": "98d970fbcd7bf73459734fa1756afb00",
+      "sha256": "3b4eb895b09c00032cd6db54912f090fe579a465fcdda82bf02127105d8d14ca",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/98d970fb_ClassIconTabShadow.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-5.unity3d/ClassTabs.png",
+      "guid": "aa341b3bcf990c542ba6c3c7f58844d0",
+      "sha256": "3a1cddea6d116a8a8d72585117471b9ca151450cd4156024f9161c556297a530",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/aa341b3b_ClassTabs.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-material-0.unity3d/DK_RuneFilter_Banner_Shadow_Mat.mat",
+      "guid": "3e1e043a6d670a64aa82d95f4b761487",
+      "sha256": "31453f09e8ceb7d6c1c8d33a6976fe59e571d0c2d8ee24e000fd51ffcdee3f73",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/3e1e043a_DK_RuneFilter_Banner_Shadow_Mat.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/shadowQuad_mesh.asset",
+      "guid": "7b60082f0b33e7443b5a7f8cc238d296",
+      "sha256": "410940726e7714afd4d3b0e59985d823485a3654568438385a9005fc423650fe",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/7b60082f_shadowQuad_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/DeckNameBg.asset",
+      "guid": "9df33559ebfd3fe4c973125e8f19d8a0",
+      "sha256": "ab9793509702eab4683f32530d9cd8fba3a0e8384d6b7229bf0c2acdefff7b15",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/9df33559_DeckNameBg.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualityhigh_global-1982ed8a-mesh-0.unity3d/BookBack_mesh.asset",
+      "guid": "fab8da6388535064d83a2822e43aa83a",
+      "sha256": "291681368150eff84fd01076d57b52ee35cac9404491104157cfd5824f10ed9a",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/fab8da63_BookBack_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/CheckboxBg.asset",
+      "guid": "4e5fbc3ffa621d04b9fbbe64b24de11f",
+      "sha256": "bf3545ecca8cf072a468438da574f4a5f949788080825151cc4a725344fce74d",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/4e5fbc3f_CheckboxBg.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-29470a27-material-0.unity3d/AVFX_Hero_Trigger_Echo.mat",
+      "guid": "5835282af171b074fa2354ab15ae61e3",
+      "sha256": "a3456a78f0d4a8da7bdc0c8b5d22bb93e1b20df36860fade12a22333f46b2c06",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/5835282a_AVFX_Hero_Trigger_Echo.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-29470a27-texture-0.unity3d/BARFX_Sigil_DemonHunter_Echo.png",
+      "guid": "fcc1b959f767b45468394b98e97c05f1",
+      "sha256": "70a63b47dea8628eb9e5825f35b2f31b8e6b23d9bcf58b45ba68ce3f9ce7014e",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/fcc1b959_BARFX_Sigil_DemonHunter_Echo.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_ColorRamps.png",
+      "guid": "a06c5f9cd1748fe43bf33980f1c490a6",
+      "sha256": "16df23b244dd4ff7e1c5ae128b90b36f5b28a65a91c4515e2a3f6aa9f832992b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/a06c5f9c_GenFX_ColorRamps.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualityhigh_cm_global-material-0.unity3d/Zilliax_ComponentTab.mat",
+      "guid": "0dfadd2ab600a8c4aa6c2a96728eca36",
+      "sha256": "b0574358eb6fbee1dae3bd9fdd4d886a41b107143874587545310a63bccfafa2",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/0dfadd2a_Zilliax_ComponentTab.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/Button_Back_V3_Glow.mat",
+      "guid": "cb588ebc5f47fa447a79e37f3942295b",
+      "sha256": "4f8f147a7e7a54cffaded2dc408fdaaff922c93817639916682348ff34b8bd64",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/cb588ebc_Button_Back_V3_Glow.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-29470a27-material-0.unity3d/AVFX_Hero_Trigger_Glow.mat",
+      "guid": "57c820c35ee3e3d4fb372cd1235ae3da",
+      "sha256": "c881728a3bf7c0030888cdfb114f630c0498bc2064b8e584ae2e6e0a1d039dfd",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/57c820c3_AVFX_Hero_Trigger_Glow.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-29470a27-texture-0.unity3d/BARFX_Sigil_DemonHunter_Glow.png",
+      "guid": "aa60c116a2e593f40a775ba2ff46e536",
+      "sha256": "8659e749a70a51742d450702d1b471574af4d1b2afe1fbd23631c413c4145055",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/aa60c116_BARFX_Sigil_DemonHunter_Glow.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Unholy_Scrylines_Mesh.asset",
+      "guid": "68290dc8526ada54f9bfb3d50fc2e2ef",
+      "sha256": "d28c651775aee6cf52349e94b40286acc0399c8e6851cc46978636fe4d1db4a0",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/68290dc8_Rune_Unholy_Scrylines_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/DeckTrayV3_mesh.asset",
+      "guid": "fbd7f2a90e575784788d44c5596656de",
+      "sha256": "c8274e805d4aae9af7b83b3a44a42ccbd6b304d8b50fabf4b95844d87f162546",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/fbd7f2a9_DeckTrayV3_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-75c96a85-material-0.unity3d/CraftButtonGlowFX.mat",
+      "guid": "d6f13bf0feef6ad419741ea55e797487",
+      "sha256": "532cc0bd0705ee1515010e2c25748a5afa6160b018981beb8c1dfecf5867fdf8",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/d6f13bf0_CraftButtonGlowFX.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-3.unity3d/GenFX_MagicCloud02.png",
+      "guid": "8a713728105d3634f9064b470249e18a",
+      "sha256": "7378da920af61ea3233785a5594c6a1be7fe0bb6ddc6041c7a6cd5713dd56d1a",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/8a713728_GenFX_MagicCloud02.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-7.unity3d/CometLinear2.png",
+      "guid": "03f7bfab1abc5fb43a7e4263af4f5ae2",
+      "sha256": "0acc697ec895924fd7675a949b77ec83629910fb141574aa6f81ade600dd670b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/03f7bfab_CometLinear2.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualityhigh_global-1982ed8a-material-0.unity3d/DeckTray_Bg.mat",
+      "guid": "ac13fca8598af0345a8c9cd141e53cf5",
+      "sha256": "118c03f63dccb21551bbf1c5eed69d7671a0a95a4e45a293c9cafbdd117bdee7",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/ac13fca8_DeckTray_Bg.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Deathknight_Rune_Indicator_Container_Mesh.asset",
+      "guid": "a56d87e4184e86c4bbf2bde3f23ebfb7",
+      "sha256": "1cc1b7392b681b31f549fd3c3523893076ed7d93e870805fbddc00d080a3356a",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/a56d87e4_Deathknight_Rune_Indicator_Container_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonBack_Glow_Left_mesh.asset",
+      "guid": "6e60432c99d9d0c4e959be3de1b70765",
+      "sha256": "6eda8cab55e473dbaa5ca1d38c6781cbc36ab96885d7746b73c47c7809d67b44",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/6e60432c_ButtonBack_Glow_Left_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/Button_Suggest_mesh_0.asset",
+      "guid": "1c14c5c34e0065c4a9eacbb3201a5b53",
+      "sha256": "3380498aa6043022d5f770c9db14645dd9234fd210a4e7d7ab11939f7247aab6",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/1c14c5c3_Button_Suggest_mesh_0.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-45e37529-mesh-0.unity3d/BasePageEdge3.asset",
+      "guid": "6daaad4a629f889438ffa76bbc64c445",
+      "sha256": "02fe7b24a071d7fbe805adaaf1ed7a37032d69c05b6568b0efde6168291bb171",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/6daaad4a_BasePageEdge3.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/Button_SuggestBase_mesh.asset",
+      "guid": "d73762b5677676d45ac52980897696ad",
+      "sha256": "a42e87cc15b353957cb695b2dc0f545a076eed03bca60b9a1d9c37e62bc78523",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/d73762b5_Button_SuggestBase_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/UIElements.mat",
+      "guid": "f3d4c49bd8e3c4b489fc4cb5555da0a5",
+      "sha256": "f40f565bb2f7105fa01a9e75fd57b44ae2a605c1db9ed35bac7422f78221422d",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f3d4c49b_UIElements.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualityhigh_global-1982ed8a-mesh-0.unity3d/DeckTrayV3_CompleteGlow_mesh.asset",
+      "guid": "e00cd80ef22e9464bb544c72351f941f",
+      "sha256": "a8070234148a70e97709e8a8bb1636ff7098b073448c46fc4674849afd2c6728",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/e00cd80e_DeckTrayV3_CompleteGlow_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Frost_Scrylines_Mesh.asset",
+      "guid": "2240202c1271fd1439afdfa5c90f1519",
+      "sha256": "e41d7d8df55fc6d5922fbe47897c1cddf04da4ac16ae19415b68bf509daae63f",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/2240202c_Rune_Frost_Scrylines_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-03fa71e7-material-0.unity3d/DeckAreaHighlight.mat",
+      "guid": "55329a073f602274a84bc1fe28ed8961",
+      "sha256": "92820a315e8b024bb3e396ecdf51bf4c88263c979a08bea6eaea1874ad4b4453",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/55329a07_DeckAreaHighlight.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-5.unity3d/DeckAreaHighlightV2.png",
+      "guid": "2d2907c1195245f44a03241571b7e28f",
+      "sha256": "755f9864e3d4641662423d206653e321598cdd3ac57df8f54adddc02089fe24d",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/2d2907c1_DeckAreaHighlightV2.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_qualityhigh_global-1982ed8a-material-0.unity3d/PageA.mat",
+      "guid": "714d683c3bd7a05409fb0772f399a0ff",
+      "sha256": "6fd27b3aef07e1022dc64a581f03b5ad76931efd1a4d6229ed6157d1d6c6136b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/714d683c_PageA.mat"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonBack_Left_mesh.asset",
+      "guid": "a8613207636158443b4688a1b08fb176",
+      "sha256": "09ca1c207e3b63459e6cd8148ccf6018269bd468c0d5a04c3afc3e0a9120f8d8",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/a8613207_ButtonBack_Left_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonBack_Bracket_Center_mesh.asset",
+      "guid": "f2676af87b9fe5d438df402d7045f99c",
+      "sha256": "143ee6abc0b7408e680ff98f67c902c5728a8b6aa61011628822d73a90b77df6",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f2676af8_ButtonBack_Bracket_Center_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-material-0.unity3d/Rune_Deathknight_Gleam_Mat.mat",
+      "guid": "8bede60034ca7ff42bd1aaa8094bda98",
+      "sha256": "484f4ef1e5e7eaf3b98ad6bc87998b3acd377dcfdf2847a415f8e2fc1c87bd0f",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/8bede600_Rune_Deathknight_Gleam_Mat.mat"
+    },
+    {
+      "source": "AssetBundles/cardtexture_base_global-8411aad9-texture-0.unity3d/Gradient01_Warm_Small.png",
+      "guid": "39e1a0ce76aa8d3438e2ff1c66ae982f",
+      "sha256": "756677ecd4f8308194ab8027793ec992d6eba3a00825bb3c03229adbcf596adc",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/39e1a0ce_Gradient01_Warm_Small.png"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/Rune_Empty.mat",
+      "guid": "ddd08725becd7424faa2c47a812b273c",
+      "sha256": "98370a142b2624b012df944b343c6770db6a48134c3aafeec8119c12140c4bff",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/ddd08725_Rune_Empty.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Unholy_Shadow_Mesh.asset",
+      "guid": "0bfcf4c2e5f1bc543939448cc9efe4b6",
+      "sha256": "e304411e2247db2b33894c4fd3cca3ce69e7d0e92816587d08992ac8fb071634",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/0bfcf4c2_Rune_Unholy_Shadow_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-45e37529-mesh-0.unity3d/BasePageEdge2.asset",
+      "guid": "4074267289e5eac46972aed964e7be9c",
+      "sha256": "564324e30b10ce8c3250c2358e4fe43cf7f55453935860377dbfdffc084db81c",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/40742672_BasePageEdge2.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-1.unity3d/UIElements_Alt.mat",
+      "guid": "ba493387dfd38c94c9bb47cced12b50b",
+      "sha256": "d147a054e35d958331e628a47c84f1ddbd6a87d2239902b342fa7e1a9a410126",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/ba493387_UIElements_Alt.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/GemBackground_shadow.asset",
+      "guid": "1543a63b6a1565e47babc30af2b155ef",
+      "sha256": "b0005b2e0fc04c54989b55f6fbcda9123ef3f1a80c7d557c3f4ecc17f2b4742b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/1543a63b_GemBackground_shadow.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-mesh-0.unity3d/Button_NewDeck_mesh.asset",
+      "guid": "2fa5ab149bb6a0746bbb0f69a5eba68b",
+      "sha256": "7e3bc8fd8937ae119566325d99c15f7d0fa182e167887e1c6d2b182a4f6c0eb1",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/2fa5ab14_Button_NewDeck_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-9b219159-material-0.unity3d/PageEdge2.mat",
+      "guid": "b185e31e22107984e94238290b21430d",
+      "sha256": "44f804d970a341a5409b4c18c582e274e8245796b29b3b70fa607e2b7649d5bc",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/b185e31e_PageEdge2.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-0.unity3d/ClassTabs.mat",
+      "guid": "b19749927a621504ebdd07e34a271489",
+      "sha256": "717c7ee5d63107f031dd84deb6e8623d0e6a2d5821a675d0bd484c22d802e066",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/b1974992_ClassTabs.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/ClassTabCustomHeroGlow_mesh.asset",
+      "guid": "c1e96373d7960f4418c5f2ce18f5908d",
+      "sha256": "7cf30fdd60477b838d2800b095edcef23d6e10353dc4ba8d150bcfa945dd72b1",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c1e96373_ClassTabCustomHeroGlow_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Rune_Frost_Gem_Mesh.asset",
+      "guid": "b929f6384d6598c439f7b019b9947b09",
+      "sha256": "77c51063161e77d0edc9e8c42076825d671d2fb8b34422c2f6570227cb7f67c6",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/b929f638_Rune_Frost_Gem_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-0.unity3d/CardlistRuneIndicator_Shadow_Mat.mat",
+      "guid": "9b475d9a6fd24574ab22ef7c5bb3dd45",
+      "sha256": "b5aa444c06308552ad15d7a57aa2320c97d9c2f819a0a93dfafb8f9db685e74d",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/9b475d9a_CardlistRuneIndicator_Shadow_Mat.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1982ed8a-material-0.unity3d/DeckNameBackground.mat",
+      "guid": "8ace43a58bac4644d97758846b154c02",
+      "sha256": "8d8b3b0c7e6c9de364fc42f24f5d93c828fba6ed6fe4d4612a9b5e835eac4326",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/8ace43a5_DeckNameBackground.mat"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-8411aad9-texture-5.unity3d/DeckNameBackground.png",
+      "guid": "f25a3704ada4c9e48b5bd8c5ef5aa49d",
+      "sha256": "e8c4e5d2bc6883a98e2c9c491e82e589703857f558df2df54ad771ef40188d78",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/f25a3704_DeckNameBackground.png"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-1a885991-mesh-0.unity3d/Deathknight_Rune_Indicator_Container_Shadow_Mesh.asset",
+      "guid": "b53a968df634dd64c83a3eb205cc098c",
+      "sha256": "3a85b99a452f67d3e8f1a3d2a8da1a91cc5b876c020a97827f243e2a154b9fad",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/b53a968d_Deathknight_Rune_Indicator_Container_Shadow_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ButtonBack_Right_mesh.asset",
+      "guid": "005b5b30d39b845469ccec153cf9657a",
+      "sha256": "0efb323e6c51bf395c2584462e939c7d9b944dfe728906932a0d46363b36196b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/005b5b30_ButtonBack_Right_mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_cm_global-mesh-0.unity3d/DK_RuneFilter_PC_Shadow_Mesh.asset",
+      "guid": "c72eb3ef7f3eaa14d91a99a31b902c36",
+      "sha256": "72e973c988e46d86e8ab1350695fac929cbcac3f5950b90b65232429ab491b7a",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/c72eb3ef_DK_RuneFilter_PC_Shadow_Mesh.asset"
+    },
+    {
+      "source": "AssetBundles/initial_base_global-45e37529-mesh-0.unity3d/HighlightRenderRectPlane360.asset",
+      "guid": "8d10401cffa401549aad3f85f792a8d4",
+      "sha256": "c78b8328be44001fe09f523e260f69cfa4716057012e431d4746a345a1c1846b",
+      "asset": "Assets/_Project/Art/NativeCollection/Source/8d10401c_HighlightRenderRectPlane360.asset"
+    }
+  ],
+  "unresolved": [],
+  "note": "Visual source closure only. Dynamic book cover, original client runtime, offscreen page capture/material kernels and full shader/mixer behavior are separate dependencies."
+}

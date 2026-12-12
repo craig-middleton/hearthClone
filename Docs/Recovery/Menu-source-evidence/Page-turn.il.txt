@@ -1,0 +1,242 @@
+ METHOD System.Void PageTurn::OnBeginContextRendering(UnityEngine.Rendering.ScriptableRenderContext,System.Collections.Generic.List`1<UnityEngine.Camera>)
+  LOCAL 0 UnityEngine.Vector3
+  LOCAL 1 UnityEngine.Vector3
+  LOCAL 2 UnityEngine.Renderer
+  LOCAL 3 System.Boolean
+  LOCAL 4 System.Boolean
+  LOCAL 5 UnityEngine.GameObject
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Boolean PageTurn::m_RenderRequested
+  IL_0006: brfalse IL_0178
+  IL_000b: call UnityEngine.Vector3 UnityEngine.Vector3::get_zero()
+  IL_0010: stloc.0
+  IL_0011: call UnityEngine.Vector3 UnityEngine.Vector3::get_zero()
+  IL_0016: stloc.1
+  IL_0017: ldarg.0
+  IL_0018: ldfld PageTurn/TurnPageData PageTurn::m_LeftTurnRenderData
+  IL_001d: brfalse.s IL_0068
+  IL_001f: ldarg.0
+  IL_0020: ldfld PageTurn/TurnPageData PageTurn::m_LeftTurnRenderData
+  IL_0025: ldfld UnityEngine.GameObject PageTurn/TurnPageData::flippingPage
+  IL_002a: ldarg.0
+  IL_002b: ldfld PageTurn/TurnPageData PageTurn::m_LeftTurnRenderData
+  IL_0030: ldfld UnityEngine.GameObject PageTurn/TurnPageData::otherPage
+  IL_0035: stloc.s V_5
+  IL_0037: dup
+  IL_0038: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_003d: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0042: stloc.0
+  IL_0043: ldloc.s V_5
+  IL_0045: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_004a: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_004f: stloc.1
+  IL_0050: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0055: ldloc.1
+  IL_0056: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_005b: ldloc.s V_5
+  IL_005d: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0062: ldloc.0
+  IL_0063: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_0068: ldarg.0
+  IL_0069: ldc.i4.1
+  IL_006a: call System.Void PageTurn::Show(System.Boolean)
+  IL_006f: ldarg.0
+  IL_0070: ldfld UnityEngine.GameObject PageTurn::m_FrontPageGameObject
+  IL_0075: ldc.i4.1
+  IL_0076: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_007b: ldarg.0
+  IL_007c: ldfld UnityEngine.GameObject PageTurn::m_BackPageGameObject
+  IL_0081: ldc.i4.1
+  IL_0082: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_0087: ldarg.0
+  IL_0088: ldarg.0
+  IL_0089: ldfld UnityEngine.Camera PageTurn::m_OffscreenPageTurnCamera
+  IL_008e: call System.Void PageTurn::SetCameraSize(UnityEngine.Camera)
+  IL_0093: ldarg.0
+  IL_0094: ldfld UnityEngine.GameObject PageTurn::m_OffscreenPageTurnCameraGO
+  IL_0099: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_009e: ldarg.0
+  IL_009f: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_00a4: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_00a9: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_00ae: ldarg.0
+  IL_00af: ldfld UnityEngine.GameObject PageTurn::m_FrontPageGameObject
+  IL_00b4: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.Renderer>()
+  IL_00b9: stloc.2
+  IL_00ba: ldloc.2
+  IL_00bb: callvirt System.Boolean UnityEngine.Renderer::get_enabled()
+  IL_00c0: pop
+  IL_00c1: ldarg.0
+  IL_00c2: ldfld UnityEngine.GameObject PageTurn::m_BackPageGameObject
+  IL_00c7: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.Renderer>()
+  IL_00cc: dup
+  IL_00cd: callvirt System.Boolean UnityEngine.Renderer::get_enabled()
+  IL_00d2: pop
+  IL_00d3: ldloc.2
+  IL_00d4: ldc.i4.0
+  IL_00d5: callvirt System.Void UnityEngine.Renderer::set_enabled(System.Boolean)
+  IL_00da: ldc.i4.0
+  IL_00db: callvirt System.Void UnityEngine.Renderer::set_enabled(System.Boolean)
+  IL_00e0: ldarg.0
+  IL_00e1: ldfld UnityEngine.GameObject PageTurn::m_TheBoxOuterFrame
+  IL_00e6: callvirt System.Boolean UnityEngine.GameObject::get_activeSelf()
+  IL_00eb: stloc.3
+  IL_00ec: ldarg.0
+  IL_00ed: ldfld UnityEngine.GameObject PageTurn::m_TheBoxOuterFrame
+  IL_00f2: ldc.i4.0
+  IL_00f3: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_00f8: ldarg.0
+  IL_00f9: ldfld UnityEngine.GameObject PageTurn::m_TheBoxBNetBar
+  IL_00fe: callvirt System.Boolean UnityEngine.GameObject::get_activeSelf()
+  IL_0103: stloc.s V_4
+  IL_0105: ldarg.0
+  IL_0106: ldfld UnityEngine.GameObject PageTurn::m_TheBoxBNetBar
+  IL_010b: ldc.i4.0
+  IL_010c: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_0111: ldarg.1
+  IL_0112: ldarg.0
+  IL_0113: ldfld UnityEngine.Camera PageTurn::m_OffscreenPageTurnCamera
+  IL_0118: call System.Void UnityEngine.Rendering.Universal.UniversalRenderPipeline::RenderSingleCamera(UnityEngine.Rendering.ScriptableRenderContext,UnityEngine.Camera)
+  IL_011d: ldarg.0
+  IL_011e: ldfld UnityEngine.GameObject PageTurn::m_TheBoxOuterFrame
+  IL_0123: ldloc.3
+  IL_0124: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_0129: ldarg.0
+  IL_012a: ldfld UnityEngine.GameObject PageTurn::m_TheBoxBNetBar
+  IL_012f: ldloc.s V_4
+  IL_0131: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_0136: ldarg.0
+  IL_0137: ldfld PageTurn/TurnPageData PageTurn::m_LeftTurnRenderData
+  IL_013c: brfalse.s IL_016a
+  IL_013e: ldarg.0
+  IL_013f: ldfld PageTurn/TurnPageData PageTurn::m_LeftTurnRenderData
+  IL_0144: ldfld UnityEngine.GameObject PageTurn/TurnPageData::flippingPage
+  IL_0149: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_014e: ldloc.0
+  IL_014f: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_0154: ldarg.0
+  IL_0155: ldfld PageTurn/TurnPageData PageTurn::m_LeftTurnRenderData
+  IL_015a: ldfld UnityEngine.GameObject PageTurn/TurnPageData::otherPage
+  IL_015f: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0164: ldloc.1
+  IL_0165: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_016a: ldarg.0
+  IL_016b: ldc.i4.0
+  IL_016c: stfld System.Boolean PageTurn::m_RenderRequested
+  IL_0171: ldarg.0
+  IL_0172: ldnull
+  IL_0173: stfld PageTurn/TurnPageData PageTurn::m_LeftTurnRenderData
+  IL_0178: ret
+ METHOD System.Void PageTurn::TurnRight(UnityEngine.GameObject,UnityEngine.GameObject,PageTurn/DelOnPageTurnComplete,PageTurn/DelPositionPages,System.Object)
+  LOCAL 0 System.Single
+  LOCAL 1 PageTurn/PageTurningData
+  IL_0000: ldarg.0
+  IL_0001: call System.Void PageTurn::RequestRightTurnRender()
+  IL_0006: ldarg.0
+  IL_0007: ldfld IGraphicsManager PageTurn::m_graphicsManager
+  IL_000c: callvirt GraphicsQuality IGraphicsManager::get_RenderQualityLevel()
+  IL_0011: brtrue.s IL_001c
+  IL_0013: ldc.i4.s 18
+  IL_0015: call System.Void UnityEngine.Time::set_captureFramerate(System.Int32)
+  IL_001a: br.s IL_003a
+  IL_001c: ldarg.0
+  IL_001d: ldfld IGraphicsManager PageTurn::m_graphicsManager
+  IL_0022: callvirt GraphicsQuality IGraphicsManager::get_RenderQualityLevel()
+  IL_0027: ldc.i4.1
+  IL_0028: bne.un.s IL_0033
+  IL_002a: ldc.i4.s 24
+  IL_002c: call System.Void UnityEngine.Time::set_captureFramerate(System.Int32)
+  IL_0031: br.s IL_003a
+  IL_0033: ldc.i4.s 30
+  IL_0035: call System.Void UnityEngine.Time::set_captureFramerate(System.Int32)
+  IL_003a: ldarg.0
+  IL_003b: call !!0 UnityEngine.Component::GetComponent<UnityEngine.Animation>()
+  IL_0040: dup
+  IL_0041: ldarg.0
+  IL_0042: ldfld System.String PageTurn::PAGE_TURN_RIGHT_ANIM
+  IL_0047: callvirt System.Void UnityEngine.Animation::Stop(System.String)
+  IL_004c: ldarg.0
+  IL_004d: ldfld UnityEngine.GameObject PageTurn::m_FrontPageGameObject
+  IL_0052: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.Renderer>()
+  IL_0057: call UnityEngine.Material Blizzard.T5.MaterialService.Extensions.RendererExtension::GetMaterial(UnityEngine.Renderer)
+  IL_005c: ldstr "_Alpha"
+  IL_0061: ldc.r4 1
+  IL_0066: callvirt System.Void UnityEngine.Material::SetFloat(System.String,System.Single)
+  IL_006b: ldarg.0
+  IL_006c: ldfld UnityEngine.GameObject PageTurn::m_BackPageGameObject
+  IL_0071: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.Renderer>()
+  IL_0076: call UnityEngine.Material Blizzard.T5.MaterialService.Extensions.RendererExtension::GetMaterial(UnityEngine.Renderer)
+  IL_007b: ldstr "_Alpha"
+  IL_0080: ldc.r4 1
+  IL_0085: callvirt System.Void UnityEngine.Material::SetFloat(System.String,System.Single)
+  IL_008a: ldarg.0
+  IL_008b: ldfld System.String PageTurn::PAGE_TURN_RIGHT_ANIM
+  IL_0090: callvirt UnityEngine.AnimationState UnityEngine.Animation::get_Item(System.String)
+  IL_0095: callvirt System.Single UnityEngine.AnimationState::get_length()
+  IL_009a: ldarg.0
+  IL_009b: ldfld System.Single PageTurn::m_TurnRightSpeed
+  IL_00a0: div
+  IL_00a1: stloc.0
+  IL_00a2: newobj System.Void PageTurn/PageTurningData::.ctor()
+  IL_00a7: dup
+  IL_00a8: ldloc.0
+  IL_00a9: stfld System.Single PageTurn/PageTurningData::m_secondsToWait
+  IL_00ae: dup
+  IL_00af: ldarg.3
+  IL_00b0: stfld PageTurn/DelOnPageTurnComplete PageTurn/PageTurningData::m_pageTurnCompleteCallback
+  IL_00b5: dup
+  IL_00b6: ldarg.s callbackData
+  IL_00b8: stfld System.Object PageTurn/PageTurningData::m_callbackData
+  IL_00bd: dup
+  IL_00be: ldarg.s positionPagesCallback
+  IL_00c0: stfld PageTurn/DelPositionPages PageTurn/PageTurningData::m_positionPagesCallback
+  IL_00c5: stloc.1
+  IL_00c6: ldarg.0
+  IL_00c7: ldarg.0
+  IL_00c8: ldfld System.String PageTurn::WAIT_THEN_COMPLETE_PAGE_TURN_RIGHT_COROUTINE
+  IL_00cd: call System.Void UnityEngine.MonoBehaviour::StopCoroutine(System.String)
+  IL_00d2: ldarg.0
+  IL_00d3: ldarg.0
+  IL_00d4: ldfld System.String PageTurn::WAIT_THEN_COMPLETE_PAGE_TURN_RIGHT_COROUTINE
+  IL_00d9: ldloc.1
+  IL_00da: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.String,System.Object)
+  IL_00df: pop
+  IL_00e0: ret
+ METHOD System.Void PageTurn::TurnLeft(UnityEngine.GameObject,UnityEngine.GameObject,PageTurn/DelOnPageTurnComplete,PageTurn/DelPositionPages,System.Object)
+  LOCAL 0 PageTurn/TurnPageData
+  IL_0000: newobj System.Void PageTurn/TurnPageData::.ctor()
+  IL_0005: stloc.0
+  IL_0006: ldloc.0
+  IL_0007: ldarg.1
+  IL_0008: stfld UnityEngine.GameObject PageTurn/TurnPageData::flippingPage
+  IL_000d: ldloc.0
+  IL_000e: ldarg.2
+  IL_000f: stfld UnityEngine.GameObject PageTurn/TurnPageData::otherPage
+  IL_0014: ldloc.0
+  IL_0015: ldarg.3
+  IL_0016: stfld PageTurn/DelOnPageTurnComplete PageTurn/TurnPageData::pageTurnCompleteCallback
+  IL_001b: ldloc.0
+  IL_001c: ldarg.s positionPagesCallback
+  IL_001e: stfld PageTurn/DelPositionPages PageTurn/TurnPageData::positionPagesCallback
+  IL_0023: ldloc.0
+  IL_0024: ldarg.s callbackData
+  IL_0026: stfld System.Object PageTurn/TurnPageData::callbackData
+  IL_002b: ldarg.0
+  IL_002c: ldstr "TurnLeftPage"
+  IL_0031: call System.Void UnityEngine.MonoBehaviour::StopCoroutine(System.String)
+  IL_0036: ldarg.0
+  IL_0037: ldstr "TurnLeftPage"
+  IL_003c: ldloc.0
+  IL_003d: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.String,System.Object)
+  IL_0042: pop
+  IL_0043: ret
+ METHOD System.Collections.IEnumerator PageTurn::TurnLeftPage(PageTurn/TurnPageData)
+  IL_0000: ldc.i4.0
+  IL_0001: newobj System.Void PageTurn/<TurnLeftPage>d__36::.ctor(System.Int32)
+  IL_0006: dup
+  IL_0007: ldarg.0
+  IL_0008: stfld PageTurn PageTurn/<TurnLeftPage>d__36::<>4__this
+  IL_000d: dup
+  IL_000e: ldarg.1
+  IL_000f: stfld PageTurn/TurnPageData PageTurn/<TurnLeftPage>d__36::pageData
+  IL_0014: ret

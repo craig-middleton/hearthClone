@@ -70,10 +70,11 @@ public static class VerifyOriginalOpening
         await Until(() => frame != Time.frameCount, "Editor frame", 20);
         Canvas.ForceUpdateCanvases();
     }
-    static void Open(EffectTester match, StartingPlayerSelection starter, bool manual)
+    static async Task Open(EffectTester match, StartingPlayerSelection starter, bool manual)
     {
         match.frontEnd.ShowMenu(); match.startingPlayer = starter;
-        match.manualControlMode = manual; match.frontEnd.Play();
+        match.manualControlMode = manual; await Until(()=>match.frontEnd.mainMenu.GetComponent<NativeMenuPresentation>().InputReady,"Hub ready");match.frontEnd.Play();
+        await Until(()=>!match.frontEnd.gameObject.activeSelf,"Source hub leave");
     }
 
     static void PoseEvidence(NativeMulliganOpeningDeal deal, bool first)
@@ -152,7 +153,7 @@ public static class VerifyOriginalOpening
 
     static async Task Complete(EffectTester match, StartingPlayerSelection starter, List<string> reports)
     {
-        Open(match, starter, true); await Frame();
+        await Open(match, starter, true); await Frame();
         var sequence = Sequence(match); var deal = Deal(sequence); var controller = Controller(match);
         var one = Hand(match); var two = Hand(match, true);
         var accepted = one.Hand.ToArray(); var oneDeck = one.Deck.ToArray(); var twoDeck = two.Deck.ToArray();
@@ -225,7 +226,7 @@ public static class VerifyOriginalOpening
 
     static async Task Cancel(EffectTester match, StartingPlayerSelection starter, bool afterConfirm, List<string> reports)
     {
-        Open(match, starter, false); await Frame();
+        await Open(match, starter, false); await Frame();
         var sequence = Sequence(match); var old = Controller(match); var one = Hand(match); var two = Hand(match, true);
         if (afterConfirm)
         {
@@ -253,7 +254,7 @@ public static class VerifyOriginalOpening
             Coins(one, match) == cancelledCoinsOne && Coins(two, match) == cancelledCoinsTwo &&
             one.CorePlayer.BoardMinions.Count == 0 && two.CorePlayer.BoardMinions.Count == 0,
             "Late cancelled completion advanced rules/AI/Coin");
-        match.frontEnd.Play(); await Frame(); var fresh = Controller(match);
+        await Until(()=>match.frontEnd.mainMenu.GetComponent<NativeMenuPresentation>().InputReady,"Hub return");match.frontEnd.Play();await Until(()=>!match.frontEnd.gameObject.activeSelf,"Source hub leave"); await Frame(); var fresh = Controller(match);
         Check(!ReferenceEquals(old, fresh) && !fresh.MulliganComplete && !fresh.IsConfirming && Dealing(sequence),
             "Restart retained old controller/sequence state");
         OldCompletion(old); await Frame();

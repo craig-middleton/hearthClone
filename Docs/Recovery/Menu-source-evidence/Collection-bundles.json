@@ -1,0 +1,1565 @@
+{
+  "files": [
+    {
+      "bundle": "cardasset_base_global-03fa71e7-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardasset_base_global-03fa71e7-prefab-0.unity3d",
+      "bytes": 72927,
+      "sha256": "a06069aab62db4afaf5118d7ab7078e42ef6391be5bb44d84efa3055a31faff7"
+    },
+    {
+      "bundle": "cardasset_base_global-75c96a85-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardasset_base_global-75c96a85-material-0.unity3d",
+      "bytes": 3587,
+      "sha256": "4bc17ea993b7313c1c7234e025b6e37b1507a86236ce1a29503def76b4e55e04"
+    },
+    {
+      "bundle": "cardasset_base_qualityhigh_cm_global-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardasset_base_qualityhigh_cm_global-prefab-0.unity3d",
+      "bytes": 151475,
+      "sha256": "3ca7509d555981edbe331958f9adf1264f559b36663289143370cb01c261d725"
+    },
+    {
+      "bundle": "cardtexture_base_global-17e09d12-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-17e09d12-texture-3.unity3d",
+      "bytes": 6740810,
+      "sha256": "16251ffec779c42dd32a10207d2f79ef6c4d966b11c8049a6577593f9ec2fdf9"
+    },
+    {
+      "bundle": "cardtexture_base_global-383d0402-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-383d0402-texture-3.unity3d",
+      "bytes": 9238493,
+      "sha256": "092537c6ba9dec01f4b9c8a031975b46372bdd1adec87b30b96fe6a60b61724e"
+    },
+    {
+      "bundle": "cardtexture_base_global-4059ef3d-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-4059ef3d-texture-0.unity3d",
+      "bytes": 15706,
+      "sha256": "f4bb586d6c949aa49467103037ef73a473e367f92c28694cc2f1cf1e5700316f"
+    },
+    {
+      "bundle": "cardtexture_base_global-40cb6b8d-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-40cb6b8d-texture-3.unity3d",
+      "bytes": 7211732,
+      "sha256": "3c54cb01f5d6d3c2aead33d65ec5eadcb2aa955e11e59fe1682c78d1e23bbb56"
+    },
+    {
+      "bundle": "cardtexture_base_global-41caf0cf-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-41caf0cf-texture-0.unity3d",
+      "bytes": 5254956,
+      "sha256": "6b9bebd12ac28f01aca96e214363e6e913b0de184801bdf24a504e584c8670c4"
+    },
+    {
+      "bundle": "cardtexture_base_global-48ae08f3-texture-22.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-48ae08f3-texture-22.unity3d",
+      "bytes": 20690015,
+      "sha256": "c0f6518daa5dd052738384e60a227283fdad20ae54c23e2df91ebc3c604949db"
+    },
+    {
+      "bundle": "cardtexture_base_global-5c47a539-texture-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-5c47a539-texture-2.unity3d",
+      "bytes": 9411593,
+      "sha256": "7a6cf9badca5013113d57119e42870e88af36c993f52c7c2acb88e44843b1ea4"
+    },
+    {
+      "bundle": "cardtexture_base_global-5fc02a26-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-5fc02a26-texture-3.unity3d",
+      "bytes": 6232577,
+      "sha256": "31d4dd60890f1730cd714db5459383e5e5b2cf78564bc9ed78be2db525abdcb4"
+    },
+    {
+      "bundle": "cardtexture_base_global-67d2d0c1-texture-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-67d2d0c1-texture-2.unity3d",
+      "bytes": 7167378,
+      "sha256": "842c10e726930c1c297e2877a085fa3682a09e6813d1da713dad1cf47b5ddb0c"
+    },
+    {
+      "bundle": "cardtexture_base_global-6aa9ba6a-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-6aa9ba6a-texture-0.unity3d",
+      "bytes": 3765868,
+      "sha256": "3a792daf0e80d0e2fe50e58a7f96669f4d608f7b59dabf66843a905ce24567c9"
+    },
+    {
+      "bundle": "cardtexture_base_global-6eb8705c-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-6eb8705c-texture-1.unity3d",
+      "bytes": 12705934,
+      "sha256": "7ee2f34f9bda00b991b6a6f043850a895892f45c86f307e42c87e2a415d0024b"
+    },
+    {
+      "bundle": "cardtexture_base_global-74f91fa9-texture-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-74f91fa9-texture-2.unity3d",
+      "bytes": 2251021,
+      "sha256": "7455c5eb0af04aa1f3ce74dd8563776d72951a4e2e504d8fbc77b92c37287e2b"
+    },
+    {
+      "bundle": "cardtexture_base_global-786af98e-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-786af98e-texture-3.unity3d",
+      "bytes": 6179389,
+      "sha256": "69af6438795f3038a41ada370bf6c3904888d98ff3b54d9bce31cb1d7534e3be"
+    },
+    {
+      "bundle": "cardtexture_base_global-7a441cb3-texture-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-7a441cb3-texture-2.unity3d",
+      "bytes": 11841477,
+      "sha256": "2b5a7c418df06be5b96168ab407b4e74e53a974b68245d614f5b86caa69010d7"
+    },
+    {
+      "bundle": "cardtexture_base_global-817a6cfe-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-817a6cfe-texture-0.unity3d",
+      "bytes": 1633959,
+      "sha256": "cb40f37e0132a785c96f448a519eb9f678062ff0b01c9544cc83d7530bb476e9"
+    },
+    {
+      "bundle": "cardtexture_base_global-8411aad9-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-8411aad9-texture-0.unity3d",
+      "bytes": 4233904,
+      "sha256": "bee93faba7e4c17b5704e729d0ce1f802282c89d85031d51f30d0ba971ef62a3"
+    },
+    {
+      "bundle": "cardtexture_base_global-9f363830-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-9f363830-texture-3.unity3d",
+      "bytes": 8652792,
+      "sha256": "8a49f66a12f33fb307244a7fd48626323f082d69887523b5b07b159eee4b77d6"
+    },
+    {
+      "bundle": "cardtexture_base_global-9f496f52-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-9f496f52-texture-0.unity3d",
+      "bytes": 13259,
+      "sha256": "6fc278229a4d14df6cfe2d5a167e8a69d635c58c9a3c431a3a01a0ce275cb0d7"
+    },
+    {
+      "bundle": "cardtexture_base_global-c9f52d29-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-c9f52d29-texture-1.unity3d",
+      "bytes": 13188140,
+      "sha256": "eb6276ae908d13b9b9c555f96baffb1a082d11874b5d5858d2af7bd1c18a5f6e"
+    },
+    {
+      "bundle": "cardtexture_base_global-c9f52d29-texture-7.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-c9f52d29-texture-7.unity3d",
+      "bytes": 21525012,
+      "sha256": "f30676c84c2b1e02453cb3431b882e4c62d50b8a3ef9488f2817cec2b8bee7fe"
+    },
+    {
+      "bundle": "cardtexture_base_global-d2f4bda7-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-d2f4bda7-texture-3.unity3d",
+      "bytes": 738435,
+      "sha256": "0674996de0e428b20084aeefd8187e31b986d5813e72efa00a54d3833dd32b20"
+    },
+    {
+      "bundle": "cardtexture_base_global-fc6d50fb-texture-13.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-fc6d50fb-texture-13.unity3d",
+      "bytes": 11881192,
+      "sha256": "04d9a000b4a1f0e805545b7f36aa81bdc86b2a3506bf31299f507cb6a1c9051c"
+    },
+    {
+      "bundle": "cardtexture_base_global-fd9efb99-texture-4.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/cardtexture_base_global-fd9efb99-texture-4.unity3d",
+      "bytes": 6273519,
+      "sha256": "16a024f51490bc42bb957862045b5b2b6e26aacb951c7db49c547ebfd3632fcd"
+    },
+    {
+      "bundle": "essential_base_box_global-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_box_global-material-0.unity3d",
+      "bytes": 40964,
+      "sha256": "eea98dff4602c0fa23bc2c155d2666878f556eeb91bd16a7b79236c64c2422ac"
+    },
+    {
+      "bundle": "essential_base_box_global-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_box_global-mesh-0.unity3d",
+      "bytes": 507829,
+      "sha256": "679405f3db3addd4b5de80407b75f977fc401a79c5989227fe1841d230ab445c"
+    },
+    {
+      "bundle": "essential_base_box_global-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_box_global-texture-0.unity3d",
+      "bytes": 999245,
+      "sha256": "1e01070091399e279a72f373d8b332023fb98a0ecdc466cbe0a42ff5b92d5046"
+    },
+    {
+      "bundle": "essential_base_cm_global-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_cm_global-prefab-0.unity3d",
+      "bytes": 4434,
+      "sha256": "6e6d8b7f8fce8f84705f3457744a4d69ff5db3dd5db09482d4d83890483e2733"
+    },
+    {
+      "bundle": "essential_base_global-audio-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_global-audio-0.unity3d",
+      "bytes": 58333018,
+      "sha256": "f32903f3677711da3250a5f3bf2283806b59d54a62489d24f240f080ea5d626d"
+    },
+    {
+      "bundle": "essential_base_global-content-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_global-content-0.unity3d",
+      "bytes": 4786198,
+      "sha256": "2a440b4f00276f30f4b1c1603ac43ad95883b14630970989043c03b72dd1ebe5"
+    },
+    {
+      "bundle": "essential_base_global-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_global-material-0.unity3d",
+      "bytes": 498177,
+      "sha256": "1c6d1785bdcb892b79c19526a5a45353ac961b4f9c00aa0d2f224478edb36010"
+    },
+    {
+      "bundle": "essential_base_global-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_global-mesh-0.unity3d",
+      "bytes": 6793482,
+      "sha256": "ba4cc91d7b18917308178d2ecf3000f8366cb6ef2eaa166a8a20d66bf7df88b9"
+    },
+    {
+      "bundle": "essential_base_global-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_global-prefab-0.unity3d",
+      "bytes": 3914913,
+      "sha256": "564d2f936d5298d302123050a253a75c998b96f1a34fa90731f7245e779d0324"
+    },
+    {
+      "bundle": "essential_base_global-prefab-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_global-prefab-1.unity3d",
+      "bytes": 83617,
+      "sha256": "4c817221e02324001556fe4a444858805f9c083c0e32e5ea6a142290b1b5c525"
+    },
+    {
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_global-shader-0.unity3d",
+      "bytes": 1199727,
+      "sha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e"
+    },
+    {
+      "bundle": "essential_base_global-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_global-texture-0.unity3d",
+      "bytes": 21628787,
+      "sha256": "5be997f0ea4739ea346c8cbef6d5a3696298181846425280772e94a39f492a7e"
+    },
+    {
+      "bundle": "essential_base_global-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_global-texture-1.unity3d",
+      "bytes": 18348993,
+      "sha256": "eee8a813d5683900205137886d382dfb433d3c3d9af616968f308b6dd3a81050"
+    },
+    {
+      "bundle": "essential_base_global-texture-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_global-texture-2.unity3d",
+      "bytes": 26047733,
+      "sha256": "5078390f69f86775e51a2c84d770c0e025c927e55d2c8e077b76d6b892f9f5dc"
+    },
+    {
+      "bundle": "essential_base_global-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_global-texture-3.unity3d",
+      "bytes": 36376439,
+      "sha256": "ffb16640a056e48fa1d6fa0ec9123cde0e52ac88ebb2953acbde30ce6a33e86e"
+    },
+    {
+      "bundle": "essential_base_hero_01bn_global-content-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_hero_01bn_global-content-0.unity3d",
+      "bytes": 488023,
+      "sha256": "aadaebd226a0798c2ff9908e6a89f635e78498311cf2591c1a1989e09719afdc"
+    },
+    {
+      "bundle": "essential_base_kelthuzad_global-content-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_kelthuzad_global-content-0.unity3d",
+      "bytes": 775975,
+      "sha256": "50fcba806bb5223143f80dbd9523498c3bc9c0c0b4130a1d36447ba884cdb304"
+    },
+    {
+      "bundle": "essential_base_qualityhigh_box_global-content-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_qualityhigh_box_global-content-0.unity3d",
+      "bytes": 404557,
+      "sha256": "898e5ec91a201f01657da38c4362fc39dc1df6a3650b3e128ad473e16a02c43b"
+    },
+    {
+      "bundle": "essential_base_qualityhigh_global-content-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_qualityhigh_global-content-0.unity3d",
+      "bytes": 5027429,
+      "sha256": "12bfeb90183780d3292c60587089daeba0f2ccc9e0a67edd31a43a81a6a4191a"
+    },
+    {
+      "bundle": "essential_base_qualitylow_box_global-content-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_qualitylow_box_global-content-0.unity3d",
+      "bytes": 601663,
+      "sha256": "25384945d0e90737a20affa05211f9f22076f00d50e2a6ba1e5a99308cea1768"
+    },
+    {
+      "bundle": "essential_base_qualitylow_cm_global-content-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_qualitylow_cm_global-content-0.unity3d",
+      "bytes": 2418,
+      "sha256": "f73ba5543fd6b9e8e2b3fd3eeea16b51bb80d4a71fcdd7cf865c0bd96c6328bb"
+    },
+    {
+      "bundle": "essential_base_qualitylow_global-content-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/essential_base_qualitylow_global-content-0.unity3d",
+      "bytes": 5534469,
+      "sha256": "80a197b0102b459e129f65455d00bffacf4ec0d235a8636be78ccaeddba03a53"
+    },
+    {
+      "bundle": "initial_base_cm_global-audio-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_cm_global-audio-0.unity3d",
+      "bytes": 671297,
+      "sha256": "251925624a592b998693adc4ae2994e03b75e537789e4be0747f8c65a32d3c6b"
+    },
+    {
+      "bundle": "initial_base_cm_global-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_cm_global-material-0.unity3d",
+      "bytes": 62175,
+      "sha256": "b8cb67603443efeb9a070f3e763b5d097791375a3c8289ee1afdc0a6d1da2f2b"
+    },
+    {
+      "bundle": "initial_base_cm_global-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_cm_global-mesh-0.unity3d",
+      "bytes": 255414,
+      "sha256": "4f2cff8ea0bea28c7adaea03ffd907e0fca2a1da4de2bc1f91a6ee1cc5c0cee4"
+    },
+    {
+      "bundle": "initial_base_cm_global-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_cm_global-prefab-0.unity3d",
+      "bytes": 187489,
+      "sha256": "4ca55e801702a941c103952fa8514dc1c8adc556201d2f07cbc8799302fa02d1"
+    },
+    {
+      "bundle": "initial_base_cm_global-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_cm_global-texture-0.unity3d",
+      "bytes": 3457841,
+      "sha256": "cef97d8493ba14a660bdb902a0c37f28685c80b2977ba8593e547bce1a565f0d"
+    },
+    {
+      "bundle": "initial_base_global-03fa71e7-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-03fa71e7-material-0.unity3d",
+      "bytes": 21444,
+      "sha256": "2265f05829ade681d71ea63e4d8972e1565e325267b0eb5602627cceb43332b9"
+    },
+    {
+      "bundle": "initial_base_global-03fa71e7-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-03fa71e7-prefab-0.unity3d",
+      "bytes": 68550,
+      "sha256": "60c56a65f192db1080a5790cd1820529f5a0da3184690db0b8ee15fd285eb35d"
+    },
+    {
+      "bundle": "initial_base_global-03fa71e7-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-03fa71e7-texture-0.unity3d",
+      "bytes": 1260336,
+      "sha256": "a955fae0baa9567e22b51d4a928dee24eb251aa9977915ec509308a89496395a"
+    },
+    {
+      "bundle": "initial_base_global-0516e06c-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-0516e06c-texture-0.unity3d",
+      "bytes": 7584656,
+      "sha256": "4d70e0a3428138ebc5005e574dfd1902fec76af87ae23a4fbef03519f36ec21f"
+    },
+    {
+      "bundle": "initial_base_global-06d9d3a5-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-06d9d3a5-material-0.unity3d",
+      "bytes": 46143,
+      "sha256": "a62edc6c69313f5645f1b83ad24ccb7e12f26ae1f6edb1606e86f44dcc8c0e5d"
+    },
+    {
+      "bundle": "initial_base_global-0a204109-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-0a204109-texture-0.unity3d",
+      "bytes": 700798,
+      "sha256": "f59ef0c1601cfe85c4204d7e67ffdbc0ea0a55ae9c8260a65df2d66a76892b86"
+    },
+    {
+      "bundle": "initial_base_global-0fde4609-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-0fde4609-texture-0.unity3d",
+      "bytes": 12247678,
+      "sha256": "25ba736acc6e647e3867c2fcea0e792709c3940a4cb5aa89615bca662348efb1"
+    },
+    {
+      "bundle": "initial_base_global-11ad5280-material-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-11ad5280-material-1.unity3d",
+      "bytes": 31568,
+      "sha256": "39e0da4960397a81cbf074566449b1653324842904c3a9df43e5f92197a2a92d"
+    },
+    {
+      "bundle": "initial_base_global-1483ae2c-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1483ae2c-material-0.unity3d",
+      "bytes": 42657,
+      "sha256": "473e9da7b0a911e04fbd9e0c5daf60f1da132f8aea53180c4329b8930a305c3b"
+    },
+    {
+      "bundle": "initial_base_global-1483ae2c-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1483ae2c-mesh-0.unity3d",
+      "bytes": 652553,
+      "sha256": "ab5538718773718a6bface067e0f072b6b3fb351189f299bb1fcc286567b6ebb"
+    },
+    {
+      "bundle": "initial_base_global-17e09d12-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-17e09d12-texture-0.unity3d",
+      "bytes": 4113001,
+      "sha256": "4615607f610cb83dc4a4893d77005df83bc46639397633cb00487ef18221f659"
+    },
+    {
+      "bundle": "initial_base_global-1982ed8a-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1982ed8a-material-0.unity3d",
+      "bytes": 36033,
+      "sha256": "03f1403fdbaf7fd192260af41b48b95cf1d8e818dce13c01d8b135c82e8808d1"
+    },
+    {
+      "bundle": "initial_base_global-1982ed8a-material-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1982ed8a-material-1.unity3d",
+      "bytes": 41014,
+      "sha256": "22823429b19dac8f120e373e9aaf36fe37f0f8c443cb48dbd87dc5a8152400a1"
+    },
+    {
+      "bundle": "initial_base_global-1982ed8a-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1982ed8a-mesh-0.unity3d",
+      "bytes": 642306,
+      "sha256": "8e72ae1a5665ff3d11cb351d477ca983f123370b884d539653d9b74d0c0b7a19"
+    },
+    {
+      "bundle": "initial_base_global-1982ed8a-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1982ed8a-prefab-0.unity3d",
+      "bytes": 7598,
+      "sha256": "80e6b4b9eb573fec3072c86b82fbfb6b18bab048a35ba28f9df923774459058f"
+    },
+    {
+      "bundle": "initial_base_global-1a885991-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1a885991-mesh-0.unity3d",
+      "bytes": 55551,
+      "sha256": "e081ad3d13a06e949751d1ae3691bc99a0550f637838f6a639f88001912586a5"
+    },
+    {
+      "bundle": "initial_base_global-1cf7c953-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1cf7c953-texture-0.unity3d",
+      "bytes": 984193,
+      "sha256": "66b37b5dbd87c6ba4affa5101e651f65b56c99725c2e652a3c1df4750b66a5ea"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-1.unity3d",
+      "bytes": 352151,
+      "sha256": "1ee04e10f6e812f93ccff26ad4aa7ccfa226d88a2f90b291fec536873620cf7c"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-10.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-10.unity3d",
+      "bytes": 228224,
+      "sha256": "abdfd62ff06a4283eee6a2b69071b55708ab12536da019296b161c1871f3b97d"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-11.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-11.unity3d",
+      "bytes": 210260,
+      "sha256": "14d844f3da2d6a0fb6fccc08c490fc356e23fa8922513abb0404d0a1ee41c1f0"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-12.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-12.unity3d",
+      "bytes": 237529,
+      "sha256": "910961fcac0f4ad463080e7f845e3851020738d7c32186aede4c86aeb9496713"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-13.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-13.unity3d",
+      "bytes": 338142,
+      "sha256": "1242fccfcae46351e18751815e462f4e92e00d0501efc65fa5ef2185a35e229c"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-2.unity3d",
+      "bytes": 202210,
+      "sha256": "08a818e15141946ee4155993cad376f5c040818a4a9b1a11513aa3b8128ced74"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-3.unity3d",
+      "bytes": 180361,
+      "sha256": "38f14573888e1cbc54ba33b122eb38078acd40f04f1ecb07ba266b84e09c14d3"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-4.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-4.unity3d",
+      "bytes": 230466,
+      "sha256": "01aa521810d891a747acd71e927d907ae3578a8258e3f095062c950a0da9a2e6"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-5.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-5.unity3d",
+      "bytes": 430613,
+      "sha256": "5895f3e451169b26865b377948a10f2fe84dc721b28f497d5f2acf43be171407"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-6.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-6.unity3d",
+      "bytes": 318951,
+      "sha256": "4885276d60cc94fe823b5fdff4a66fe5c7e719a94b1e5ad7f8e09725b57db5f3"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-7.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-7.unity3d",
+      "bytes": 375345,
+      "sha256": "bd775b748c8f92654579d5f6ab7a9dea6c1f6426a20a0d21381eac160e097039"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-8.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-8.unity3d",
+      "bytes": 188192,
+      "sha256": "148f3dff4489c2f3596c8c55d0e96a74b70e3d2c8577ed916d6d6386c2e1406b"
+    },
+    {
+      "bundle": "initial_base_global-1fbc9c0f-prefab-9.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-1fbc9c0f-prefab-9.unity3d",
+      "bytes": 608398,
+      "sha256": "9213aa54122661afb4689eab6c9a29838faaa1d531f9c2fe271c82bc2f7ebbe0"
+    },
+    {
+      "bundle": "initial_base_global-244154c1-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-244154c1-texture-0.unity3d",
+      "bytes": 2137061,
+      "sha256": "0c8e95e509bd12dd10011f5775c660d3cf3ee480827f80d6af1f48ff5f798f33"
+    },
+    {
+      "bundle": "initial_base_global-29470a27-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-29470a27-material-0.unity3d",
+      "bytes": 42965,
+      "sha256": "4c6dace4d38decea4dfc7eed58fc9732437b1f2a97035b776816c915610bd53a"
+    },
+    {
+      "bundle": "initial_base_global-29470a27-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-29470a27-texture-0.unity3d",
+      "bytes": 4231045,
+      "sha256": "5814d224abc4acba17bfe59b6f59705a4ecb38ed3c94fc464d6cb6402caee4b7"
+    },
+    {
+      "bundle": "initial_base_global-2f546934-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-2f546934-texture-0.unity3d",
+      "bytes": 9581901,
+      "sha256": "e67c70d0b57b8fe7a7394427fdfc46debc0fdb9ba4e33a92516c032f247b0631"
+    },
+    {
+      "bundle": "initial_base_global-2f546934-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-2f546934-texture-1.unity3d",
+      "bytes": 10267148,
+      "sha256": "4734eaf86f4d619bf6c5db950280472847439e3ef24c17eda56e13ea990f6cb2"
+    },
+    {
+      "bundle": "initial_base_global-34be6ac6-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-34be6ac6-texture-0.unity3d",
+      "bytes": 10951151,
+      "sha256": "5efdd75492b05f80f10159f9bb1bbed278540c29d5e96369ae153c38049ee88b"
+    },
+    {
+      "bundle": "initial_base_global-34be6ac6-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-34be6ac6-texture-1.unity3d",
+      "bytes": 11910172,
+      "sha256": "507da06bf476c861bdfbaf6bda3000ef93bd90ca7bb3810ae043b7cf62b7acdf"
+    },
+    {
+      "bundle": "initial_base_global-383d0402-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-383d0402-texture-0.unity3d",
+      "bytes": 14740603,
+      "sha256": "7757a94f511f912cb0c2ef5d3d60589a369ad2a4084ba074eac8303c48ef8017"
+    },
+    {
+      "bundle": "initial_base_global-384202c8-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-384202c8-texture-0.unity3d",
+      "bytes": 2599228,
+      "sha256": "e5a838a52c6cc22c050aceeb476fe8f563fbb68e0d6e1e6fea1f8165f915f5b7"
+    },
+    {
+      "bundle": "initial_base_global-40cb6b8d-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-40cb6b8d-texture-0.unity3d",
+      "bytes": 8963364,
+      "sha256": "84f46ef42ccc8840425f1457d75835f961b0fdf7281adf0549f08a9b3056a2f5"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-material-0.unity3d",
+      "bytes": 48196,
+      "sha256": "acc1fe2f22e68384ec14b16a08fae087c174092756b2d9bf3142f15d1cd15d04"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-material-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-material-1.unity3d",
+      "bytes": 89494,
+      "sha256": "3d37c37412ad73aa2d6588b693267934e8fcaf06c2b4b8912fc3bf81187cb10a"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-material-10.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-material-10.unity3d",
+      "bytes": 67072,
+      "sha256": "9fdacbac719b4bdd5250ccd489ffaebebfedaf9920fb62b773e99d9446df44a1"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-material-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-material-2.unity3d",
+      "bytes": 58429,
+      "sha256": "1a03101f76fe57ee1e45ff904f077c47ff1da5a24d97165ef2458e88f380cf35"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-material-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-material-3.unity3d",
+      "bytes": 46309,
+      "sha256": "bc8da486a1e8cb2fa4163b80bb96c8b30350b8809e5b3fe597bebe05315f4a42"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-material-4.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-material-4.unity3d",
+      "bytes": 61148,
+      "sha256": "8ad8c878c4e8bc97975d05a022d40a0c4ae2ad67acf6ed2ae44ae1c77f28a772"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-material-6.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-material-6.unity3d",
+      "bytes": 87897,
+      "sha256": "ead2efe1ad40364b6a28bbb751e90e8f205b3995d3c299cc79f33c84524700af"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-material-7.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-material-7.unity3d",
+      "bytes": 59282,
+      "sha256": "b79b64ec491047bb4afab5b2cea42e502792244f22aba675efb7c7614e60ade0"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-material-8.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-material-8.unity3d",
+      "bytes": 95177,
+      "sha256": "c1d37657a2c7f2dc03d6f96c2a283424e5cccdd5773125c5608696940f0f298c"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-material-9.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-material-9.unity3d",
+      "bytes": 107364,
+      "sha256": "c37818bae79a82e859b37181a171e2d60e5f118da6106ae9d2223e09993b2dce"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-mesh-0.unity3d",
+      "bytes": 2179707,
+      "sha256": "271cb1b08a74ab6be36f744eb22f0f603ff176f136e725263899bfda7d4d5cae"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-mesh-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-mesh-1.unity3d",
+      "bytes": 1346170,
+      "sha256": "7ddd58f6629481df2d4baac1305dfc6add31735ceabacb66564befbb61444dbb"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-texture-0.unity3d",
+      "bytes": 4773327,
+      "sha256": "389900263825e7431dbb4f55c94e5de03335a75d2839b5316811bc9a21edc9fc"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-texture-1.unity3d",
+      "bytes": 3864340,
+      "sha256": "1c705a533b17a396787e9df923c1f9dc490c808fb1a8417393a26db65890139a"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-texture-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-texture-2.unity3d",
+      "bytes": 3360356,
+      "sha256": "84d9d1b7deeb169a365a401b538f1bf592f4cf97ffd43457b8d04d81be3709b4"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-texture-3.unity3d",
+      "bytes": 5561084,
+      "sha256": "ef2bccec68861a0d4a55ec24a46be50f65b0070953aead509545e04284c395ca"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-texture-4.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-texture-4.unity3d",
+      "bytes": 3232142,
+      "sha256": "e05061828d9ba904180c4694b161584a4109fd0d29abb3f6a1e2853bc19b0999"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-texture-5.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-texture-5.unity3d",
+      "bytes": 5489099,
+      "sha256": "69805bf269d2321a18d9bc6153a6aa41f068f3bfc11293d4c0be86a64514607d"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-texture-6.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-texture-6.unity3d",
+      "bytes": 8294706,
+      "sha256": "b0f10b1da43926a783d3fde81aae2b8656d3c26fb50fc5121d7860b81fd01836"
+    },
+    {
+      "bundle": "initial_base_global-41caf0cf-texture-7.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-41caf0cf-texture-7.unity3d",
+      "bytes": 709228,
+      "sha256": "d54df2cf43c4f153259c9698095afb4d1e76867d9acffbef4b079ccb18dcf286"
+    },
+    {
+      "bundle": "initial_base_global-45e37529-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-45e37529-mesh-0.unity3d",
+      "bytes": 189266,
+      "sha256": "822fcdfcce188d316d775cab7be852e18abd199a8d9af765fddb5215f004c0d7"
+    },
+    {
+      "bundle": "initial_base_global-46708e9b-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-46708e9b-texture-0.unity3d",
+      "bytes": 1018804,
+      "sha256": "a7cf8607d0eeb0a5ae8ae17772596eaee4f6b50a02b83263ce586d2ebef12400"
+    },
+    {
+      "bundle": "initial_base_global-4864763f-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-4864763f-texture-0.unity3d",
+      "bytes": 755957,
+      "sha256": "95f54e05c8c666d3ba3c7f916fd1420963bd7d94043271c27ead7010873bd3f3"
+    },
+    {
+      "bundle": "initial_base_global-48ae08f3-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-48ae08f3-texture-0.unity3d",
+      "bytes": 12115342,
+      "sha256": "ef949cdab5ce0cef281b4270b679f263d69d8a856a94f76f48ab4430de689048"
+    },
+    {
+      "bundle": "initial_base_global-4bbced1c-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-4bbced1c-texture-0.unity3d",
+      "bytes": 15536921,
+      "sha256": "a28448aa883ab1f2e48db2ae41b3bc1e8d9213e0885d546d1e7d8f545b97e733"
+    },
+    {
+      "bundle": "initial_base_global-4bbced1c-texture-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-4bbced1c-texture-2.unity3d",
+      "bytes": 5025262,
+      "sha256": "37e63fcd91d4b3bdcb1de863a6da0f431c0def5fd8bc5927fddfc67444bef4d1"
+    },
+    {
+      "bundle": "initial_base_global-4bbced1c-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-4bbced1c-texture-3.unity3d",
+      "bytes": 20818483,
+      "sha256": "aae36e25eb9605768d9332937b07e22e02cbb60f822ba124dfcd5b09d432db89"
+    },
+    {
+      "bundle": "initial_base_global-4bbced1c-texture-4.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-4bbced1c-texture-4.unity3d",
+      "bytes": 10647778,
+      "sha256": "aefd8b4b8ca4f509378dd1ea4f66efa3dd43803f26cab36c0da6e01884c8799a"
+    },
+    {
+      "bundle": "initial_base_global-4dcff894-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-4dcff894-texture-0.unity3d",
+      "bytes": 1096651,
+      "sha256": "dfa9f92fe3990dbc4ec82b8535ebb6d9f626a12d0a9aeab6a9e52cf7b5df6de5"
+    },
+    {
+      "bundle": "initial_base_global-50c8f3bf-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-50c8f3bf-material-0.unity3d",
+      "bytes": 26662,
+      "sha256": "aefa7e3911f15c6b941a8512f67b485f08286a4d54b018f0239e2f2bfc11496c"
+    },
+    {
+      "bundle": "initial_base_global-50c8f3bf-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-50c8f3bf-mesh-0.unity3d",
+      "bytes": 760758,
+      "sha256": "82d3623d48686ea0eed77070e886f4d57f8720c117beedc515eec5d07f7ab6d7"
+    },
+    {
+      "bundle": "initial_base_global-50dcdbf5-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-50dcdbf5-texture-0.unity3d",
+      "bytes": 8834765,
+      "sha256": "53216e9f8a328b3aa62b72dffddb20a3e3fa36d5ef109c46e155c04533295088"
+    },
+    {
+      "bundle": "initial_base_global-5c47a539-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-5c47a539-texture-0.unity3d",
+      "bytes": 1642423,
+      "sha256": "70ce991be8f28bd994610806d1ee2fbc3df2bfaa8dc3c0fc35c2fe82e8c3275a"
+    },
+    {
+      "bundle": "initial_base_global-5fc02a26-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-5fc02a26-texture-0.unity3d",
+      "bytes": 16798995,
+      "sha256": "22651e440b8fbff9de2288d252f54d72cccea800ac646f9dd61794cc3c14a146"
+    },
+    {
+      "bundle": "initial_base_global-61754518-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-61754518-texture-0.unity3d",
+      "bytes": 604270,
+      "sha256": "26f3b382163cc0232f699dc9f2d5d434458634b72ce39a1f355fc00314accc78"
+    },
+    {
+      "bundle": "initial_base_global-64194cb9-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-64194cb9-texture-0.unity3d",
+      "bytes": 1491454,
+      "sha256": "089eb6dd00035cd00fd83ee83a1be988004a0cb0a9bc33f8be71391a0bd67db9"
+    },
+    {
+      "bundle": "initial_base_global-648343e8-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-648343e8-material-0.unity3d",
+      "bytes": 51130,
+      "sha256": "0f91f256b4dac465ef1fff5a5d38e5b0847676390c4ee167b5be5e996d74d7f7"
+    },
+    {
+      "bundle": "initial_base_global-648343e8-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-648343e8-mesh-0.unity3d",
+      "bytes": 476584,
+      "sha256": "9733699cc5ca1e6073f2fe97b1aec888bc7f3e0029a2c96ab35241cd217eb32d"
+    },
+    {
+      "bundle": "initial_base_global-668c7233-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-668c7233-material-0.unity3d",
+      "bytes": 22419,
+      "sha256": "e242ea543b8dff5444ee12348d194668197444900748cc5f325b4cc631967f21"
+    },
+    {
+      "bundle": "initial_base_global-67d2d0c1-material-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-67d2d0c1-material-2.unity3d",
+      "bytes": 19533,
+      "sha256": "930402ec55cfb204d353e0d47061f6fb9c44d0795a134bcd01ad6b4ebc6e8183"
+    },
+    {
+      "bundle": "initial_base_global-67d2d0c1-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-67d2d0c1-texture-0.unity3d",
+      "bytes": 3465950,
+      "sha256": "7b91f2fde0e6c3f2d3d4a983df1af83b6121dc59e6805a20a6573f41c0657550"
+    },
+    {
+      "bundle": "initial_base_global-684b7290-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-684b7290-texture-0.unity3d",
+      "bytes": 1007439,
+      "sha256": "011d35feae8064fab2d805bfbb64155f580e6c0a9b9e401b7e0ef262599ec99b"
+    },
+    {
+      "bundle": "initial_base_global-6eb8705c-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-6eb8705c-texture-0.unity3d",
+      "bytes": 1782365,
+      "sha256": "a9b92303b0d7b4d0efbf05743a438f3abea0adac1d99360c5e45994b8441cfff"
+    },
+    {
+      "bundle": "initial_base_global-6fa5b9a2-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-6fa5b9a2-material-0.unity3d",
+      "bytes": 70924,
+      "sha256": "773f3f881603454572e3684f1710697cdb53a4c7f8846e4e1ecd635d9b44ff4e"
+    },
+    {
+      "bundle": "initial_base_global-6fa5b9a2-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-6fa5b9a2-prefab-0.unity3d",
+      "bytes": 14666,
+      "sha256": "762ac9206733fced18c8d7bfbe0b75cf7f24dd4993be0cd176050269c695abb8"
+    },
+    {
+      "bundle": "initial_base_global-747887b8-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-747887b8-material-0.unity3d",
+      "bytes": 3152,
+      "sha256": "5f83f095c1133d33b2906865b85a1dd9fcb32701b1078908d8774633a838753e"
+    },
+    {
+      "bundle": "initial_base_global-747887b8-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-747887b8-mesh-0.unity3d",
+      "bytes": 42241,
+      "sha256": "0145c79e9413362743b879b8eaeb8335a2d78834a3db30282b8a7d77e310cfd0"
+    },
+    {
+      "bundle": "initial_base_global-75c96a85-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-75c96a85-material-0.unity3d",
+      "bytes": 47748,
+      "sha256": "bcb87c7e5aee9d61c15f306b06c11d96660a70650b122c9c9b8b1b05ff22d652"
+    },
+    {
+      "bundle": "initial_base_global-75c96a85-material-4.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-75c96a85-material-4.unity3d",
+      "bytes": 50440,
+      "sha256": "b79fe89f8b96602ce2fb9777ebfeaa139de4ac80876d1999bd99213fb355d446"
+    },
+    {
+      "bundle": "initial_base_global-75c96a85-material-5.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-75c96a85-material-5.unity3d",
+      "bytes": 45834,
+      "sha256": "6c6913ee05ca27b5a65ccc7c67b7e21768c4326cca5a74bd04deb99769c89d2c"
+    },
+    {
+      "bundle": "initial_base_global-775a814d-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-775a814d-texture-0.unity3d",
+      "bytes": 1911308,
+      "sha256": "af836bfc7645b409cd061f4ef272c3c6357d9a128a70f870aefd0ad22f5260a0"
+    },
+    {
+      "bundle": "initial_base_global-786af98e-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-786af98e-texture-1.unity3d",
+      "bytes": 5455329,
+      "sha256": "05adf091dea0771e38fb3854b2786814beabd0d1faa14b9fe9297347c4745fa8"
+    },
+    {
+      "bundle": "initial_base_global-7a441cb3-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-7a441cb3-texture-0.unity3d",
+      "bytes": 19002684,
+      "sha256": "1fbae9430dda9a4f9bb5c867886f96d68bac7eca1c0ac24ec6406b34f683c8dc"
+    },
+    {
+      "bundle": "initial_base_global-817a6cfe-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-817a6cfe-texture-0.unity3d",
+      "bytes": 1101396,
+      "sha256": "5d3d92e267bc4e063812ea2279ea1e88f3f81fb7c29c2a90429f6ef37fe3abf1"
+    },
+    {
+      "bundle": "initial_base_global-830ab036-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-830ab036-material-0.unity3d",
+      "bytes": 3016,
+      "sha256": "da97e08dc089504770f1f573ea6174ab6e9bd143ab1c1bd4fb6cf56dc7d2fa87"
+    },
+    {
+      "bundle": "initial_base_global-830ab036-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-830ab036-prefab-0.unity3d",
+      "bytes": 18832,
+      "sha256": "fa9bae9dc4ad4ed9b9a152d65d9356afc4aca361cb5f778965e6bc5fc69ccb1b"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-material-0.unity3d",
+      "bytes": 40422,
+      "sha256": "ea00c39f9513f95aea14b509ff6aadd27f632462b3197414aaea676e88361dcb"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-mesh-0.unity3d",
+      "bytes": 50975,
+      "sha256": "9db2eeb78ef628ab2f2706c8b1f0636047a924951cced3b320b5d4a3618823d6"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-prefab-0.unity3d",
+      "bytes": 251212,
+      "sha256": "e50ebd81db90eff63c088c2dfaa23d9649fdd6d26eed587e8b5e6053d127d1cb"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-0.unity3d",
+      "bytes": 6286918,
+      "sha256": "7753a113220189c94c56642ef8ebc0af962ac41224430ce25cdcdfdc082f534b"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-1.unity3d",
+      "bytes": 1943450,
+      "sha256": "4c95c8bee84a2ae85b6cae681b3da92634c0f570452ca43c2342c398e641af67"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-10.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-10.unity3d",
+      "bytes": 6252946,
+      "sha256": "18e9a4af0b51f9eee73c63c5b08a6f52fdb72fee1db56434a556c52eb4eb1ccb"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-11.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-11.unity3d",
+      "bytes": 9303880,
+      "sha256": "cef17de59087afdbe43bde736bf3fc12d459f7a4e9d5a7dfb6143d2ba6e2d5da"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-12.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-12.unity3d",
+      "bytes": 16629338,
+      "sha256": "260428e81b542ad0363be90c357ae4c3b2e42dec45eb7bf3ab620bec2ffd3a36"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-13.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-13.unity3d",
+      "bytes": 13863799,
+      "sha256": "30a136556f9583e0edc2a66d647be1f27009d83f0c6f81a026ec16275bdd6059"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-14.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-14.unity3d",
+      "bytes": 7963614,
+      "sha256": "8afaf18ad195a41ae81e9913fa0474b869cd622eac59c40e01a005c79df96d9e"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-15.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-15.unity3d",
+      "bytes": 8731675,
+      "sha256": "e0346f05fd6417270abd164a901563db59aa7689e60b1752200dbb2d8a8e8e08"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-17.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-17.unity3d",
+      "bytes": 9674692,
+      "sha256": "266f3796819994b23c0145cf02278f7f3c07497beef0d6991377caeec5e75c03"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-18.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-18.unity3d",
+      "bytes": 8391854,
+      "sha256": "84043703d2109fcbec16d3c2aa3e00dcfe89d63b96fe86d4e1a0937787b8c802"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-19.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-19.unity3d",
+      "bytes": 10494252,
+      "sha256": "f42ad30a121f2c69a2971fa768b8d3d683fafbe1aa00f586ebe15da4d94b8f91"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-2.unity3d",
+      "bytes": 3913201,
+      "sha256": "f2ce1990e7fc77141d4ebc38b25efdfaec62cb9e75ccb109b6b281bb8c3f43f1"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-20.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-20.unity3d",
+      "bytes": 12428918,
+      "sha256": "2775e930d574e08dffef72262b021bbb304840c489f10960a19de29a5cb6092d"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-21.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-21.unity3d",
+      "bytes": 7698728,
+      "sha256": "1569d60055575f39d75bf1edf3ec39b8484db7edee0e8bfee4b472e7c22da9da"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-22.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-22.unity3d",
+      "bytes": 1952661,
+      "sha256": "dae1a45b2e31f62260b46ddbd37865f7cf70e9835e0dd4b732077aa26184dbb2"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-23.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-23.unity3d",
+      "bytes": 5134176,
+      "sha256": "fd6e0227d59dcafa78a49542edbaf018434d7c669f80d630ed55fcfc18f1fcd0"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-24.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-24.unity3d",
+      "bytes": 8871720,
+      "sha256": "0d183e877e8ba083e717eaf9809ca8a338ef41af602e0bc5e6234ffd5aaaff2d"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-25.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-25.unity3d",
+      "bytes": 5126589,
+      "sha256": "e6161a7645a734a2360f50268cbf4e7e6905106e779ecea3730fcc5e09a9af50"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-26.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-26.unity3d",
+      "bytes": 8700471,
+      "sha256": "a615339ddf4746f2c66441bb38003fead9c5c06d1adbc2a7fe92645c5a82cc78"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-27.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-27.unity3d",
+      "bytes": 11198591,
+      "sha256": "f3c6317c20cc12445412143ed85eae647c27284e839fd4d64c567f86ed27422f"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-28.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-28.unity3d",
+      "bytes": 7175107,
+      "sha256": "2e78f062deee6f5dbabc308ad2463a7b4dda94d64729849dbd876c1fe2c2cb76"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-29.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-29.unity3d",
+      "bytes": 1679884,
+      "sha256": "badd096317213e1695d73086d345e578ad32e45d7f749ab2521ef28272443c7a"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-3.unity3d",
+      "bytes": 7009659,
+      "sha256": "e0d7f34d59aaeb33842b82cfe0fee96221b42e74c66585ec3202a091c0b36c66"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-30.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-30.unity3d",
+      "bytes": 4573474,
+      "sha256": "048ecb74f1d25fa1d27ce8e4d4e14a8e94da4ca7e0e210f9807313d5c3b8f958"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-31.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-31.unity3d",
+      "bytes": 14077314,
+      "sha256": "ea6e61afb9b26517fef6e57e615e85675cd865c5e64b91ae221638d8eff8cd88"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-32.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-32.unity3d",
+      "bytes": 8459308,
+      "sha256": "ce42f766bbf7d70740907150e77cd45e1d6ba74ab456b0a469504bb6d2491330"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-33.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-33.unity3d",
+      "bytes": 6640473,
+      "sha256": "2d60bcb781e0fe872b8ad2bada93291d43bf62cf2c473056851deeafc90dd5a9"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-34.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-34.unity3d",
+      "bytes": 9811455,
+      "sha256": "19570f145d110c35b9e1d71d4d173501c50cbb941c9117e90f509296f0e09b50"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-35.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-35.unity3d",
+      "bytes": 11909879,
+      "sha256": "22e81491ef71aa764e975fb13db4f23caf7ebc2b8a98855c0e2d4d4ff9faa86f"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-36.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-36.unity3d",
+      "bytes": 2290166,
+      "sha256": "4888d504643eb8f4bd8daf0f8cc8b45cfa3d895a80185f13cc4367dcdc47f3c3"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-4.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-4.unity3d",
+      "bytes": 9262722,
+      "sha256": "85f1e7e07797a4ec92d0d3bbd92cc38392643bef7a0edff8e6dc8919ff717e3f"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-5.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-5.unity3d",
+      "bytes": 8753223,
+      "sha256": "e65909535a8f14dc450e3a31dfdc46c593afa3303c0541b9640467091c28b961"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-6.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-6.unity3d",
+      "bytes": 5090299,
+      "sha256": "d460a846c205816556bcae9cf19075c22207075d62131363f7ce322acd586774"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-7.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-7.unity3d",
+      "bytes": 4156020,
+      "sha256": "23e6619b94ad0d2021c6054f90966f2a52e92fa85d3301571900dc7459474b4e"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-8.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-8.unity3d",
+      "bytes": 3867221,
+      "sha256": "06b574f980699b7588c4a28cc4f1bf422ce6a43714a496e04612f7b4a07e7bb8"
+    },
+    {
+      "bundle": "initial_base_global-8411aad9-texture-9.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8411aad9-texture-9.unity3d",
+      "bytes": 6242050,
+      "sha256": "3dce56171183a7a619088b34dc4a9d675ecc55eb080d4800192412ecfeb699f6"
+    },
+    {
+      "bundle": "initial_base_global-8e3e520f-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-8e3e520f-texture-0.unity3d",
+      "bytes": 15829714,
+      "sha256": "a04f716f8248f643bd57cf6b089656fabca95eb844e393cd51905a1f73563353"
+    },
+    {
+      "bundle": "initial_base_global-910a3655-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-910a3655-material-0.unity3d",
+      "bytes": 111754,
+      "sha256": "cc6722f6be7a688ea79fa881130351651398d2f3da2abac76c9c6ed472662a33"
+    },
+    {
+      "bundle": "initial_base_global-910a3655-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-910a3655-mesh-0.unity3d",
+      "bytes": 2350877,
+      "sha256": "b3ec39edacebf080db0087cd5d968fbc9a55b6cedaf1192dfaa717c8343dd786"
+    },
+    {
+      "bundle": "initial_base_global-951be0e8-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-951be0e8-material-0.unity3d",
+      "bytes": 61586,
+      "sha256": "d51ea01f5879d9fe369edff6e559bc301b4ed408878cc617a2269f285ac9b229"
+    },
+    {
+      "bundle": "initial_base_global-997577e7-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-997577e7-material-0.unity3d",
+      "bytes": 39712,
+      "sha256": "95aec628719727f237fabb71c0456b56f6853ef51c4e025920cbc72d596dc7d9"
+    },
+    {
+      "bundle": "initial_base_global-9b219159-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-9b219159-material-0.unity3d",
+      "bytes": 2614,
+      "sha256": "6449cdd6e215d02cf7bd8def9cf71d379be6116e463ce4191df53d551ecdd42f"
+    },
+    {
+      "bundle": "initial_base_global-9f363830-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-9f363830-texture-0.unity3d",
+      "bytes": 4880675,
+      "sha256": "4b7515a13a65ed4b29617ab87f6a25982e95f8f3b6123e8baf16999bf391c3d7"
+    },
+    {
+      "bundle": "initial_base_global-9f496f52-material-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-9f496f52-material-3.unity3d",
+      "bytes": 8708,
+      "sha256": "730100c4d97d7fd66954be0d54d57ac6e63e3ced0f26c7a25a14b1ddd2a68e6d"
+    },
+    {
+      "bundle": "initial_base_global-9f496f52-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-9f496f52-mesh-0.unity3d",
+      "bytes": 70745,
+      "sha256": "5fe74307d73212bdf797c7091ac8c59e8d690130614e3ff99991a0b50757685a"
+    },
+    {
+      "bundle": "initial_base_global-9f496f52-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-9f496f52-texture-0.unity3d",
+      "bytes": 455007,
+      "sha256": "2b467bca94c0ece5f76e54c180e80dccf9114191a03cc4052e2853e8af4d3e32"
+    },
+    {
+      "bundle": "initial_base_global-9f496f52-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-9f496f52-texture-3.unity3d",
+      "bytes": 3728919,
+      "sha256": "c7936daf538e871671785a97826c0c826085e4d77156cf2e9a8a67a908d12a04"
+    },
+    {
+      "bundle": "initial_base_global-a9057597-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-a9057597-texture-0.unity3d",
+      "bytes": 960320,
+      "sha256": "22c13f94bf07becec55922b8cd5f29550b55a9c02237bedc0983ae3c1719c7f5"
+    },
+    {
+      "bundle": "initial_base_global-ab51353d-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-ab51353d-material-0.unity3d",
+      "bytes": 6262,
+      "sha256": "bfc9658abce4dc9684abace5e974292a42b68640b8fa7b2b23bb84f5f994366f"
+    },
+    {
+      "bundle": "initial_base_global-ab51353d-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-ab51353d-mesh-0.unity3d",
+      "bytes": 49058,
+      "sha256": "bbb32eea848a603a944952b6652ba5c86714b5244ab4c040f6c34f08a737757f"
+    },
+    {
+      "bundle": "initial_base_global-ab51353d-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-ab51353d-texture-0.unity3d",
+      "bytes": 1336367,
+      "sha256": "09beaf1fc0069e55f452e75f673b483f3a8e6b377b071c9514bc881a8443fbdf"
+    },
+    {
+      "bundle": "initial_base_global-abe88014-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-abe88014-texture-1.unity3d",
+      "bytes": 23399227,
+      "sha256": "3c8dc6051b88e5045e47c2e770aaff79394dee6e340ea3cf2befc0a864de972a"
+    },
+    {
+      "bundle": "initial_base_global-bc0e3c3d-material-4.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-bc0e3c3d-material-4.unity3d",
+      "bytes": 62312,
+      "sha256": "2fabaa403f6012c10748a8a53afb80eeddd93219a3ff769032c7b1a38e453e7d"
+    },
+    {
+      "bundle": "initial_base_global-bc0e3c3d-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-bc0e3c3d-texture-0.unity3d",
+      "bytes": 954110,
+      "sha256": "a639e59bc14f77ef6d206b742dc41e3d642167315ecfb823ed0c12508a3c19ad"
+    },
+    {
+      "bundle": "initial_base_global-bc0e3c3d-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-bc0e3c3d-texture-1.unity3d",
+      "bytes": 1552117,
+      "sha256": "f45adc793989a02e266561fa06aabf79425494d70323f869a1528f5f4825d8a7"
+    },
+    {
+      "bundle": "initial_base_global-bc0e3c3d-texture-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-bc0e3c3d-texture-2.unity3d",
+      "bytes": 1119131,
+      "sha256": "f943c5918c6ddea7e4a1342a951160396c0530ef24afab1858f9d83b9d1a4e74"
+    },
+    {
+      "bundle": "initial_base_global-bc0e3c3d-texture-3.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-bc0e3c3d-texture-3.unity3d",
+      "bytes": 10009162,
+      "sha256": "1a033aaff6bd2025bd35592424254f1a986a6fc80dced3e4296216a433217485"
+    },
+    {
+      "bundle": "initial_base_global-bde75f39-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-bde75f39-texture-0.unity3d",
+      "bytes": 2633710,
+      "sha256": "047761c67d11c713d6d96bd53ab04fc6c6dd466db5c19519748662006db0ef08"
+    },
+    {
+      "bundle": "initial_base_global-c05a2d0e-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c05a2d0e-texture-0.unity3d",
+      "bytes": 842106,
+      "sha256": "79f3902c77438dd88c0788411e166900bfd7c62d1d0ea39f263020efafe8fcb7"
+    },
+    {
+      "bundle": "initial_base_global-c36df290-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c36df290-material-0.unity3d",
+      "bytes": 25064,
+      "sha256": "e1fa043112c2e9d1d13a60697ceacc3844805528277f8cd8990c972ae3887ada"
+    },
+    {
+      "bundle": "initial_base_global-c8eab65e-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c8eab65e-texture-0.unity3d",
+      "bytes": 2057905,
+      "sha256": "8b821b3010113f321c22f02288ce7337cf083fc4514b83644822586e382b243f"
+    },
+    {
+      "bundle": "initial_base_global-c90e873a-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c90e873a-texture-0.unity3d",
+      "bytes": 8811,
+      "sha256": "f2daf61d46fe979e9fee71e60ef8771aa1de3116ba0c30c3ec7e6f5e4375df02"
+    },
+    {
+      "bundle": "initial_base_global-c9f52d29-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c9f52d29-texture-0.unity3d",
+      "bytes": 11554236,
+      "sha256": "de4884f9b2b48c233e780f584f1b33977e7da1b34c2fff04a73061fab6c840a8"
+    },
+    {
+      "bundle": "initial_base_global-c9f52d29-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c9f52d29-texture-1.unity3d",
+      "bytes": 10601797,
+      "sha256": "b5da423ba922924b41990b77f285cc6ea1fc4233d6cabea497bea8e8e28b8104"
+    },
+    {
+      "bundle": "initial_base_global-c9f52d29-texture-11.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c9f52d29-texture-11.unity3d",
+      "bytes": 6579534,
+      "sha256": "ef68c83d90b262da64e7612b2c81dd587db73fb6bd1655b7bd6ba1e380fa31b6"
+    },
+    {
+      "bundle": "initial_base_global-c9f52d29-texture-12.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c9f52d29-texture-12.unity3d",
+      "bytes": 11059192,
+      "sha256": "debecc160d78a6e2c7e594145f625cb1c1683133432d227bbe896e08b16cc01a"
+    },
+    {
+      "bundle": "initial_base_global-c9f52d29-texture-13.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c9f52d29-texture-13.unity3d",
+      "bytes": 7877813,
+      "sha256": "f6f0792bd4d6deb1943ee0ea1ced91a2724d5e3d7ad10c75201b41281f462315"
+    },
+    {
+      "bundle": "initial_base_global-c9f52d29-texture-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c9f52d29-texture-2.unity3d",
+      "bytes": 10135391,
+      "sha256": "6a1aed61400cbc43a6b082ee7be4abe9efea11f7f118f4ecae2eb68793951329"
+    },
+    {
+      "bundle": "initial_base_global-c9f52d29-texture-6.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c9f52d29-texture-6.unity3d",
+      "bytes": 12622051,
+      "sha256": "6a7ddeb7dd1a6d675399a5625b8dce1f776dd8a2c09b3ffbc3b60d3b103268a7"
+    },
+    {
+      "bundle": "initial_base_global-c9f52d29-texture-7.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c9f52d29-texture-7.unity3d",
+      "bytes": 10301841,
+      "sha256": "99ae6523847adde3dd073a5a86f883216d4c4fe1959cb71e1503eb94744938fd"
+    },
+    {
+      "bundle": "initial_base_global-c9f52d29-texture-9.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-c9f52d29-texture-9.unity3d",
+      "bytes": 10665987,
+      "sha256": "238fe65a65431fd9e246115b5193b1874ec8acde18c701a9b9895c253e990284"
+    },
+    {
+      "bundle": "initial_base_global-d67a4adc-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-d67a4adc-texture-0.unity3d",
+      "bytes": 20939089,
+      "sha256": "ce974c131b33de351327817c6aeb07dca94e5c580347f3dcbe95cd8d26df4c0c"
+    },
+    {
+      "bundle": "initial_base_global-e2228e67-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-e2228e67-material-0.unity3d",
+      "bytes": 61467,
+      "sha256": "9df21710e23df83c5e73c183853f64981c2e8e99e03bab22125bf34485660932"
+    },
+    {
+      "bundle": "initial_base_global-e70f171c-audio-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-e70f171c-audio-1.unity3d",
+      "bytes": 10269554,
+      "sha256": "4c23fcd223b0f3f3604a0d7f5300150dbc94242bfa8558968a10b8d9509327d9"
+    },
+    {
+      "bundle": "initial_base_global-e70f171c-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-e70f171c-prefab-0.unity3d",
+      "bytes": 25180,
+      "sha256": "7172486c382f94f8655cbfb2d308cbd276fb32b275b5e3c3f2375a68fe88bae8"
+    },
+    {
+      "bundle": "initial_base_global-e70f171c-prefab-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-e70f171c-prefab-1.unity3d",
+      "bytes": 28459,
+      "sha256": "7ec97da4af373e4f6efdf8a34249f070f581ea987d5484c2a943526d14d85bf4"
+    },
+    {
+      "bundle": "initial_base_global-e70f171c-prefab-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-e70f171c-prefab-2.unity3d",
+      "bytes": 26950,
+      "sha256": "39fbff0340666731fd7800baa7720c87276dce2f6387305876d7524a0772552f"
+    },
+    {
+      "bundle": "initial_base_global-e8e32a07-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-e8e32a07-texture-0.unity3d",
+      "bytes": 272564,
+      "sha256": "3aef81f311be574244dcfacd83c974dd821e969a5c636656ee6ff13e37f1b4c7"
+    },
+    {
+      "bundle": "initial_base_global-eba3a536-material-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-eba3a536-material-2.unity3d",
+      "bytes": 25118,
+      "sha256": "5d0f8e1c97f3a5504d474e292ae47a45c2d0f44e097536296f23252dd4e6835f"
+    },
+    {
+      "bundle": "initial_base_global-eba3a536-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-eba3a536-texture-0.unity3d",
+      "bytes": 2717324,
+      "sha256": "cbc7244ef4a99be98c594340aed8c5a39e1f46ec096b055672718ff97abca406"
+    },
+    {
+      "bundle": "initial_base_global-fa591552-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-fa591552-material-0.unity3d",
+      "bytes": 5266,
+      "sha256": "4d2a928125b115995d30865bdae7862a8e2b68cb6b172aefc9b4c6aa44da1ecd"
+    },
+    {
+      "bundle": "initial_base_global-fa591552-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-fa591552-mesh-0.unity3d",
+      "bytes": 119691,
+      "sha256": "8af9a6fb2dbfebf503cc5efe7f1627b38fec3c697dcceb7d699c0c2255a995ea"
+    },
+    {
+      "bundle": "initial_base_global-fc6d50fb-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-fc6d50fb-texture-0.unity3d",
+      "bytes": 18854066,
+      "sha256": "b3bf855db7cf784a60c1d08df96741457b9cca2dbca3fddd20b90caecb678a68"
+    },
+    {
+      "bundle": "initial_base_global-fc6d50fb-texture-2.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-fc6d50fb-texture-2.unity3d",
+      "bytes": 23845397,
+      "sha256": "726908bca9f5986186a52ee0c333f2cd6a4259359f38e87c60e2be5370a1cd24"
+    },
+    {
+      "bundle": "initial_base_global-fd9efb99-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-fd9efb99-texture-0.unity3d",
+      "bytes": 9558957,
+      "sha256": "cd9432c65d3dc8568ab4e53cfd9adc33676dd7c13622892caf2cb2b9a64806b6"
+    },
+    {
+      "bundle": "initial_base_global-ffbd77eb-prefab-13.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-ffbd77eb-prefab-13.unity3d",
+      "bytes": 32179,
+      "sha256": "a61baf0c4551bb18557641b118388e612a1a7fc302d53758c2ed1a39cecb0f60"
+    },
+    {
+      "bundle": "initial_base_global-ffbd77eb-prefab-15.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-ffbd77eb-prefab-15.unity3d",
+      "bytes": 26968,
+      "sha256": "74819b81d78274452943c67c3982089415c5c82a5fa204642af1d6d60a952040"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_cm_global-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_cm_global-material-0.unity3d",
+      "bytes": 2975,
+      "sha256": "a2ff65c7b3e4d9409e0a1bad2c25d11041ed8b0eb721b8ce4b439830bf041957"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_cm_global-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_cm_global-prefab-0.unity3d",
+      "bytes": 159982,
+      "sha256": "b888a268e458abeb1660e696f401630b721ad805fc189c1c93df80aa6d3fb0aa"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_cm_global-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_cm_global-texture-0.unity3d",
+      "bytes": 252968,
+      "sha256": "f8c8838cac71c23fa7a8e34b265bd02ca175cda6363c06d4973e9af7761bd926"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_global-1982ed8a-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_global-1982ed8a-material-0.unity3d",
+      "bytes": 4464,
+      "sha256": "d85fdba51a7133f0a95a8cb12a08600a107177c93e3176dc3d8ca62c63215e42"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_global-1982ed8a-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_global-1982ed8a-mesh-0.unity3d",
+      "bytes": 72653,
+      "sha256": "e9e10223dfaff7269b7d3a4c7499e7512fcab3a626f94f0c455f022743d42e52"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_global-1fbc9c0f-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_global-1fbc9c0f-prefab-0.unity3d",
+      "bytes": 116126,
+      "sha256": "b69875957ee590ee9285ed415b83a0d143ddd04d7f8d49d3c22d4bf2ed8d4b1b"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_global-3f9d10e4-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_global-3f9d10e4-material-0.unity3d",
+      "bytes": 2416,
+      "sha256": "77a89e4ced5d5c8c97cdfda4b8007eb0d883792fcfe05012bd038f93183b11ac"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_global-3f9d10e4-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_global-3f9d10e4-mesh-0.unity3d",
+      "bytes": 50674,
+      "sha256": "5f4010c61e8343da02bd7bd4ec37a2f5c6d0616515d60c107d35b05b36c240b0"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_global-4bbced1c-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_global-4bbced1c-texture-0.unity3d",
+      "bytes": 17778235,
+      "sha256": "6f0e2eac15621aa32dff2dace4296e5b3a0534007eac197aa05e22830fd7c752"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_global-830ab036-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_global-830ab036-prefab-0.unity3d",
+      "bytes": 16413,
+      "sha256": "b273380602549214077c575388f654d80f2d96cb6f3ae3ad9b43c4c944cfd361"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_global-8411aad9-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_global-8411aad9-texture-0.unity3d",
+      "bytes": 9535620,
+      "sha256": "9d0528b5e67c354b85acbc2eaa35a516dcd5f5b0ddd5765ed78a39231d11bd19"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_global-951be0e8-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_global-951be0e8-material-0.unity3d",
+      "bytes": 2578,
+      "sha256": "bffac960e3ca002d59344fcd48365ea2e929707c7934e480eb750ead38d74f3a"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_global-997577e7-material-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_global-997577e7-material-0.unity3d",
+      "bytes": 5049,
+      "sha256": "9e3f991dd4cd0245fcebc339239206af20389f80e6708a49a0f8b5acdcc74666"
+    },
+    {
+      "bundle": "initial_base_qualityhigh_global-997577e7-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualityhigh_global-997577e7-mesh-0.unity3d",
+      "bytes": 80714,
+      "sha256": "e7a9e2465979972ae7928f450ade37cdd0fff37bd9603997c39882c74d37e7f1"
+    },
+    {
+      "bundle": "initial_base_qualitylow_cm_global-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualitylow_cm_global-texture-0.unity3d",
+      "bytes": 924265,
+      "sha256": "dbfca0df8ba89db91dc7fe1e2d65c22d72a38c3f1c494e810c6d64c7cf7360c2"
+    },
+    {
+      "bundle": "initial_base_qualitylow_global-1982ed8a-mesh-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualitylow_global-1982ed8a-mesh-0.unity3d",
+      "bytes": 163390,
+      "sha256": "d08318f67c7b9a92835533a7c8bc21585464e81a2705ee31c76c196e78a68960"
+    },
+    {
+      "bundle": "initial_base_qualitylow_global-1fbc9c0f-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualitylow_global-1fbc9c0f-prefab-0.unity3d",
+      "bytes": 120313,
+      "sha256": "cdd9fecf68495c17411cd58f54c597b236a5d4c83b99f0788463ca3b2a58b440"
+    },
+    {
+      "bundle": "initial_base_qualitylow_global-4bbced1c-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualitylow_global-4bbced1c-texture-0.unity3d",
+      "bytes": 18103655,
+      "sha256": "aeaaf3d5df1c7eec725d546150a0b58c51e669f6cde6ed8c5b321c1b38b686a0"
+    },
+    {
+      "bundle": "initial_base_qualitylow_global-830ab036-prefab-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualitylow_global-830ab036-prefab-0.unity3d",
+      "bytes": 15749,
+      "sha256": "0e83a7e01f5aa8f60602f4b535e6415e3f3573a660fc7c4bd59409c624573cd7"
+    },
+    {
+      "bundle": "initial_base_qualitylow_global-8411aad9-texture-0.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualitylow_global-8411aad9-texture-0.unity3d",
+      "bytes": 13699408,
+      "sha256": "600aeee7a5e1dba43acf946d43f96f1d04aff562bfd21d8d23758f49bb8d7556"
+    },
+    {
+      "bundle": "initial_base_qualitylow_global-8411aad9-texture-1.unity3d",
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_qualitylow_global-8411aad9-texture-1.unity3d",
+      "bytes": 1553459,
+      "sha256": "e7bc6ec685f58b933c2a80f99c7377349dc89d9ad43d7db500dbba1cf6056cb6"
+    }
+  ],
+  "missingCABs": []
+}

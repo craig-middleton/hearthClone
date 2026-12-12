@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Rune_Blood_Scrylines_Mat
+  m_Shader: {fileID: 0}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _MainTex:
+        m_Texture: {fileID: 2800000, guid: e98e7ba06cd0d084586bd9929bd7cb98, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _ColorAlphaWeight: 1
+      _ColorIntensity: 1
+      _ColorMul: 2
+      _Cutoff: 0.9
+      _FlareIntensity: 0.18
+      _FxDistortion: 1
+      _FxIntensity: 1
+      _GlowAddMul: 0
+      _GlowIntensity: 0
+      _Intensity: 0
+      _LightingBlend: 0
+      _MaskModIntensity: 1
+      _ModIntensity: 1
+      _ScaleMainX: 1
+      _ScaleMainY: 1
+      _ScaleMaskX: 1
+      _ScaleMaskY: 1
+      _ScaleModX: 1
+      _ScaleModY: 1
+      _ScaleX: 1
+      _ScaleY: 1
+      _ScrollMainX: 0
+      _ScrollMainY: 0
+      _ScrollMaskX: 0
+      _ScrollMaskY: 0
+      _ScrollModX: 0
+      _ScrollModY: 0
+      _ScrollX: 0
+      _ScrollY: 0
+      _Seed: 0
+      _TexCoordTwoWeight: 1
+      _TexIntensity: 1
+      _UVOffsetMainU: 0
+      _UVOffsetMainV: 0
+      _UVOffsetModMaskU: 0
+      _UVOffsetModMaskV: 0
+      _UflareScale: 0.3
+      _VflareScale: 0.2
+      _VflareSpeed: 2.7
+    m_Colors:
+      _Color: {r: 0, g: 0.84280735, b: 0.9339623, a: 1}
+      _Colorize: {r: 0.17254902, g: 0.5294118, b: 0.8352942, a: 1}
+      _GlowColor: {r: 1, g: 1, b: 1, a: 1}
+      _HiColor: {r: 0.5294118, g: 0.7019608, b: 0.9490197, a: 1}
+      _SaturateColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
+      _TintColor: {r: 0.023362402, g: 0.4922944, b: 0.990566, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

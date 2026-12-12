@@ -1,0 +1,177 @@
+TYPE Login
+ FIELD System.Int32 m_nextMissionId
+ FIELD ExistingAccountPopup m_existingAccountPopup
+ FIELD Login s_instance
+ FIELD System.Boolean m_blockingBnetBar
+ METHOD System.Void Login::Start()
+  IL_0000: call SceneMgr SceneMgr::Get()
+  IL_0005: callvirt System.Void SceneMgr::NotifySceneLoaded()
+  IL_000a: ret
+ METHOD System.Void Login::ChangeMode_Hub()
+  IL_0000: ldarg.0
+  IL_0001: ldc.i4.1
+  IL_0002: call System.Void Login::SetBlockingBnetBar(System.Boolean)
+  IL_0007: call !!0 Blizzard.T5.Services.ServiceManager::Get<LoginManager>()
+  IL_000c: ldarg.0
+  IL_000d: ldftn System.Void Login::<ChangeMode_Hub>b__15_0()
+  IL_0013: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+  IL_0018: callvirt System.Void LoginManager::add_OnFullLoginFlowComplete(System.Action)
+  IL_001d: call Options Options::Get()
+  IL_0022: ldc.i4 221
+  IL_0027: ldc.i4.0
+  IL_0028: callvirt System.Boolean Options::GetBool(Option,System.Boolean)
+  IL_002d: brfalse.s IL_0035
+  IL_002f: ldarg.0
+  IL_0030: call System.Void Login::PlayInnkeeperIntroVO()
+  IL_0035: call Box Box::Get()
+  IL_003a: ldc.i4.1
+  IL_003b: callvirt Spell Box::GetEventSpell(BoxEventType)
+  IL_0040: dup
+  IL_0041: ldarg.0
+  IL_0042: ldftn System.Void Login::OnStartupHubSpellFinished(Spell,System.Object)
+  IL_0048: newobj System.Void Blizzard.T5.Game.Spells.ISpellCallbackHandler`1/FinishedCallback<Spell>::.ctor(System.Object,System.IntPtr)
+  IL_004d: callvirt System.Void Spell::AddFinishedCallback(Blizzard.T5.Game.Spells.ISpellCallbackHandler`1/FinishedCallback<Spell>)
+  IL_0052: callvirt System.Void Blizzard.T5.Game.Spells.SpellBase::Activate()
+  IL_0057: ret
+ METHOD System.Void Login::StartTutorial()
+  LOCAL 0 System.Nullable`1<System.Int32>
+  IL_0000: call MusicManager MusicManager::Get()
+  IL_0005: callvirt System.Boolean MusicManager::StopPlaylist()
+  IL_000a: pop
+  IL_000b: call Box Box::Get()
+  IL_0010: ldc.i4.8
+  IL_0011: callvirt System.Boolean Box::ChangeState(Box/State)
+  IL_0016: pop
+  IL_0017: call GameMgr GameMgr::Get()
+  IL_001c: ldarg.0
+  IL_001d: ldftn System.Boolean Login::OnFindGameEvent(FindGameEventData,System.Object)
+  IL_0023: newobj System.Void GameMgr/FindGameCallback::.ctor(System.Object,System.IntPtr)
+  IL_0028: callvirt System.Void GameMgr::RegisterFindGameEvent(GameMgr/FindGameCallback)
+  IL_002d: call GameMgr GameMgr::Get()
+  IL_0032: ldc.i4.4
+  IL_0033: ldc.i4.1
+  IL_0034: ldarg.0
+  IL_0035: ldfld System.Int32 Login::m_nextMissionId
+  IL_003a: ldc.i4.0
+  IL_003b: ldc.i4.0
+  IL_003c: conv.i8
+  IL_003d: ldnull
+  IL_003e: ldloca.s V_0
+  IL_0040: initobj System.Nullable`1<System.Int32>
+  IL_0046: ldloc.0
+  IL_0047: ldc.i4.0
+  IL_0048: ldnull
+  IL_0049: ldloca.s V_0
+  IL_004b: initobj System.Nullable`1<System.Int32>
+  IL_0051: ldloc.0
+  IL_0052: ldc.i4.0
+  IL_0053: conv.i8
+  IL_0054: ldc.i4.0
+  IL_0055: ldc.i4.0
+  IL_0056: callvirt System.Void GameMgr::FindGame(PegasusShared.GameType,PegasusShared.FormatType,System.Int32,System.Int32,System.Int64,System.String,System.Nullable`1<System.Int32>,System.Boolean,System.Byte[],System.Nullable`1<System.Int32>,System.Int64,PegasusShared.GameType,System.Int32)
+  IL_005b: ret
+ METHOD System.Void Login::OnSetRotationSpellFinished(Spell,System.Object)
+  IL_0000: ldstr "Login.GoToNextMode"
+  IL_0005: ldarg.0
+  IL_0006: call System.Collections.Generic.IEnumerator`1<Blizzard.T5.Jobs.IAsyncJobResult> Login::GoToNextMode()
+  IL_000b: call !!0[] System.Array::Empty<Blizzard.T5.Jobs.IJobDependency>()
+  IL_0010: call Blizzard.T5.Jobs.JobDefinition Hearthstone.Core.Processor::QueueJob(System.String,System.Collections.Generic.IEnumerator`1<Blizzard.T5.Jobs.IAsyncJobResult>,Blizzard.T5.Jobs.IJobDependency[])
+  IL_0015: pop
+  IL_0016: ret
+ METHOD System.Void Login::OnTutorialPlaySpellStateBirthFinished(Spell,SpellStateType,System.Object)
+  LOCAL 0 SpellStateType
+  IL_0000: ldarg.1
+  IL_0001: callvirt SpellStateType Blizzard.T5.Game.Spells.SpellBase::GetActiveState()
+  IL_0006: stloc.0
+  IL_0007: ldarg.2
+  IL_0008: ldc.i4.1
+  IL_0009: bne.un.s IL_0069
+  IL_000b: call LoadingScreen LoadingScreen::Get()
+  IL_0010: call UnityEngine.Color UnityEngine.Color::get_white()
+  IL_0015: callvirt System.Void LoadingScreen::SetFadeColor(UnityEngine.Color)
+  IL_001a: call LoadingScreen LoadingScreen::Get()
+  IL_001f: ldc.i4.0
+  IL_0020: callvirt System.Void LoadingScreen::EnableFadeOut(System.Boolean)
+  IL_0025: call LoadingScreen LoadingScreen::Get()
+  IL_002a: call Box Box::Get()
+  IL_002f: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0034: callvirt System.Void LoadingScreen::AddTransitionObject(UnityEngine.GameObject)
+  IL_0039: call LoadingScreen LoadingScreen::Get()
+  IL_003e: callvirt System.Void LoadingScreen::AddTransitionBlocker()
+  IL_0043: call SceneMgr SceneMgr::Get()
+  IL_0048: ldarg.0
+  IL_0049: ldftn System.Void Login::OnMissionSceneLoaded(SceneMgr/Mode,PegasusScene,System.Object)
+  IL_004f: newobj System.Void SceneMgr/SceneLoadedCallback::.ctor(System.Object,System.IntPtr)
+  IL_0054: callvirt System.Void SceneMgr::RegisterSceneLoadedEvent(SceneMgr/SceneLoadedCallback)
+  IL_0059: call SceneMgr SceneMgr::Get()
+  IL_005e: ldc.i4.4
+  IL_005f: ldc.i4.1
+  IL_0060: ldnull
+  IL_0061: ldnull
+  IL_0062: ldc.i4.0
+  IL_0063: callvirt System.Void SceneMgr::SetNextMode(SceneMgr/Mode,SceneMgr/TransitionHandlerType,SceneMgr/OnSceneLoadCompleteForSceneDrivenTransition,System.Object,System.Boolean)
+  IL_0068: ret
+  IL_0069: ldloc.0
+  IL_006a: brtrue.s IL_0077
+  IL_006c: call LoadingScreen LoadingScreen::Get()
+  IL_0071: callvirt System.Void LoadingScreen::NotifyTransitionBlockerComplete()
+  IL_0076: ret
+  IL_0077: ret
+ METHOD System.Void Login::OnStartupHubSpellFinished(Spell,System.Object)
+  LOCAL 0 Blizzard.T5.Jobs.JobDefinition
+  LOCAL 1 Blizzard.T5.Jobs.IJobDependency[]
+  IL_0000: call Logger Log::get_Login()
+  IL_0005: ldstr "Login.cs: OnStartupHubSpellFinished"
+  IL_000a: call !!0[] System.Array::Empty<System.Object>()
+  IL_000f: callvirt System.Void Logger::PrintDebug(System.String,System.Object[])
+  IL_0014: ldstr "Login.OnStartupHubSpellFinished"
+  IL_0019: call System.Void Hearthstone.HearthstoneApplication::SendStartupTimeTelemetry(System.String)
+  IL_001e: call System.Boolean Network::ShouldBeConnectedToAurora()
+  IL_0023: brfalse.s IL_0032
+  IL_0025: ldarg.0
+  IL_0026: ldfld System.Int32 Login::m_nextMissionId
+  IL_002b: ldc.i4 5287
+  IL_0030: ble.s IL_0033
+  IL_0032: ret
+  IL_0033: ldstr "LoginManager.ShowIntroPopups"
+  IL_0038: call LoginManager LoginManager::Get()
+  IL_003d: callvirt System.Collections.Generic.IEnumerator`1<Blizzard.T5.Jobs.IAsyncJobResult> LoginManager::ShowIntroPopups()
+  IL_0042: call !!0[] System.Array::Empty<Blizzard.T5.Jobs.IJobDependency>()
+  IL_0047: call Blizzard.T5.Jobs.JobDefinition Hearthstone.Core.Processor::QueueJob(System.String,System.Collections.Generic.IEnumerator`1<Blizzard.T5.Jobs.IAsyncJobResult>,Blizzard.T5.Jobs.IJobDependency[])
+  IL_004c: stloc.0
+  IL_004d: ldc.i4.1
+  IL_004e: newarr Blizzard.T5.Jobs.IJobDependency
+  IL_0053: dup
+  IL_0054: ldc.i4.0
+  IL_0055: ldloc.0
+  IL_0056: callvirt Blizzard.T5.Jobs.WaitForJob Blizzard.T5.Jobs.JobDefinition::CreateDependency()
+  IL_005b: stelem.ref
+  IL_005c: stloc.1
+  IL_005d: call Logger Log::get_Login()
+  IL_0062: ldstr "Login.cs: OnStartupHubSpellFinished CompleteLoginFlow"
+  IL_0067: call !!0[] System.Array::Empty<System.Object>()
+  IL_006c: callvirt System.Void Logger::PrintDebug(System.String,System.Object[])
+  IL_0071: ldstr "LoginManager.CompleteLoginFlow"
+  IL_0076: call LoginManager LoginManager::Get()
+  IL_007b: callvirt System.Collections.Generic.IEnumerator`1<Blizzard.T5.Jobs.IAsyncJobResult> LoginManager::CompleteLoginFlow()
+  IL_0080: ldloc.1
+  IL_0081: call Blizzard.T5.Jobs.JobDefinition Hearthstone.Core.Processor::QueueJob(System.String,System.Collections.Generic.IEnumerator`1<Blizzard.T5.Jobs.IAsyncJobResult>,Blizzard.T5.Jobs.IJobDependency[])
+  IL_0086: pop
+  IL_0087: ret
+ METHOD System.Void Login::<ChangeMode_Hub>b__15_0()
+  IL_0000: ldarg.0
+  IL_0001: ldc.i4.0
+  IL_0002: call System.Void Login::SetBlockingBnetBar(System.Boolean)
+  IL_0007: ret
+TYPE Login/<GoToNextMode>d__18
+ FIELD System.Int32 <>1__state
+ FIELD Blizzard.T5.Jobs.IAsyncJobResult <>2__current
+ FIELD Login <>4__this
+TYPE Login/<OnLoginStateResolved>d__10
+ FIELD System.Int32 <>1__state
+ FIELD Blizzard.T5.Jobs.IAsyncJobResult <>2__current
+ FIELD Login <>4__this
+TYPE Login/<ReconnectOrChangeMode>d__11
+ FIELD System.Int32 <>1__state
+ FIELD Blizzard.T5.Jobs.IAsyncJobResult <>2__current
+ FIELD Login <>4__this
