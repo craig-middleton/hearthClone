@@ -1,0 +1,6 @@
+TYPE ScreenCategory
+ FIELD System.Int32 value__
+ FIELD ScreenCategory Phone = 1
+ FIELD ScreenCategory MiniTablet = 2
+ FIELD ScreenCategory Tablet = 3
+ FIELD ScreenCategory PC = 4

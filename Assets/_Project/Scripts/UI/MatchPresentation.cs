@@ -13,6 +13,7 @@ namespace HearthstoneClone.UI
         public GameObject mulliganPanel;
         public GameObject mulliganHeading;
         public RectTransform mulliganShade;
+        public NativeOpeningSequence openingSequence;
 
         private void LateUpdate()
         {
@@ -21,7 +22,7 @@ namespace HearthstoneClone.UI
             if (opponentFace != null && opponentFace.Player != null && opponentMana != null)
                 opponentMana.text = $"{opponentFace.Player.CurrentMana}/{opponentFace.Player.MaxMana}";
             if (mulliganHeading != null && mulliganPanel != null)
-                mulliganHeading.SetActive(mulliganPanel.activeSelf);
+                mulliganHeading.SetActive(mulliganPanel.activeSelf && (openingSequence == null || !openingSequence.IsDealing));
             if(mulliganShade!=null&&mulliganShade.gameObject.activeInHierarchy)
                 mulliganShade.sizeDelta=((RectTransform)mulliganShade.GetComponentInParent<Canvas>().rootCanvas.transform).rect.size;
         }

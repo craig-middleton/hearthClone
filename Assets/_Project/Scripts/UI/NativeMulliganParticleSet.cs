@@ -10,7 +10,7 @@ namespace HearthstoneClone.UI
  {
   public sealed class Draw
   {
-   public Mesh mesh;public Matrix4x4 pose;public Material material;public MaterialPropertyBlock properties;public int pass;
+   public Mesh mesh;public Matrix4x4 pose;public Material material;public MaterialPropertyBlock properties;public int pass,submesh;
   }
   readonly ParticleSystem[] systems;
   readonly ParticleSystemRenderer[] renderers;

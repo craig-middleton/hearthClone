@@ -1,0 +1,26 @@
+TYPE Spinner
+ FIELD System.Single SpeedX
+ FIELD System.Single SpeedY
+ METHOD System.Void Spinner::Update()
+  IL_0000: ldarg.0
+  IL_0001: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0006: call UnityEngine.Vector3 UnityEngine.Vector3::get_right()
+  IL_000b: call System.Single UnityEngine.Time::get_deltaTime()
+  IL_0010: ldarg.0
+  IL_0011: ldfld System.Single Spinner::SpeedX
+  IL_0016: mul
+  IL_0017: callvirt System.Void UnityEngine.Transform::Rotate(UnityEngine.Vector3,System.Single)
+  IL_001c: ldarg.0
+  IL_001d: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0022: call UnityEngine.Vector3 UnityEngine.Vector3::get_up()
+  IL_0027: call System.Single UnityEngine.Time::get_deltaTime()
+  IL_002c: ldarg.0
+  IL_002d: ldfld System.Single Spinner::SpeedY
+  IL_0032: mul
+  IL_0033: ldc.i4.0
+  IL_0034: callvirt System.Void UnityEngine.Transform::Rotate(UnityEngine.Vector3,System.Single,UnityEngine.Space)
+  IL_0039: ret
+ METHOD System.Void Spinner::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void UnityEngine.MonoBehaviour::.ctor()
+  IL_0006: ret

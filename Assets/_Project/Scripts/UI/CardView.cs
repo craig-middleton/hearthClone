@@ -142,7 +142,7 @@ namespace HearthstoneClone.UI
             SetOutline(backOutline);
         }
 
-        public void SetCardForMulligan(CardInstance cardData, Action<CardInstance> toggleCallback)
+        public void SetCardForMulligan(CardInstance cardData, Action<CardInstance> toggleCallback, Func<bool> canToggle = null)
         {
             if (cardData == null)
             {
@@ -164,6 +164,7 @@ namespace HearthstoneClone.UI
                 button.onClick.RemoveAllListeners();
                 button.onClick.AddListener(() =>
                 {
+                    if (!button.interactable || (canToggle != null && !canToggle())) return;
                     isSelectedForMulligan = !isSelectedForMulligan;
                     UpdateMulliganVisual();
                     // Pass the CardInstance directly - it now has real per-copy identity (root

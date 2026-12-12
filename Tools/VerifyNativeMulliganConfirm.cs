@@ -25,6 +25,7 @@ public static class VerifyNativeMulliganConfirm
   NoPreviewCanvas();
  }
  static async Task Frame(){int f=Time.frameCount;var t=System.Diagnostics.Stopwatch.StartNew();while(Time.frameCount==f){if(t.Elapsed.TotalSeconds>20)throw new Exception("No game frames");await Task.Delay(20);}Canvas.ForceUpdateCanvases();}
+ static async Task Ready(EffectTester e){var opening=e.GetComponent<NativeOpeningSequence>();var n=e.confirmMulliganButton.GetComponent<NativeMulliganConfirmPresentation>();var timer=System.Diagnostics.Stopwatch.StartNew();while(!opening.SelectionReady||!opening.Deal.VisualComplete||!n.isActiveAndEnabled||n.BirthAge<.95f){if(timer.Elapsed.TotalSeconds>30)throw new Exception("Source opening/Confirm did not settle");await Frame();}}
  public static async Task<string> Main()
  {
   Check(EditorApplication.isPlaying&&Time.timeScale==1,"Normal Play required");
@@ -34,9 +35,8 @@ public static class VerifyNativeMulliganConfirm
    NoPreviewCanvas();
    foreach(var starter in new[]{StartingPlayerSelection.PlayerOne,StartingPlayerSelection.PlayerTwo})
    {
-    e.frontEnd.ShowMenu();e.startingPlayer=starter;e.manualControlMode=true;e.frontEnd.Play();await Frame();await Frame();
+    e.frontEnd.ShowMenu();e.startingPlayer=starter;e.manualControlMode=true;e.frontEnd.Play();await Ready(e);
     var n=e.confirmMulliganButton.GetComponent<NativeMulliganConfirmPresentation>();
-    var ready=System.Diagnostics.Stopwatch.StartNew();while(n.BirthAge<.95f){if(ready.Elapsed.TotalSeconds>20)throw new Exception("Confirm birth did not finish");await Frame();}
     Check(n!=null&&n.actor.gameObject.activeInHierarchy,"Original button is hidden");
     CheckLayers(n);
     Check(Vector3.Distance(n.actor.position,new Vector3(-7.740872f,2.87161303f,-8.0540152f))<.0001f,"Wrong source runtime position");
@@ -63,7 +63,7 @@ public static class VerifyNativeMulliganConfirm
     e.frontEnd.ShowMenu();await Frame();Check(!n.actor.gameObject.activeInHierarchy,"Menu left original button visible");NoPreviewCanvas();
 
     // Exercise a real replacement as well as the keep-all exit above.
-    e.frontEnd.Play();await Frame();await Frame();CheckLayers(n);
+    e.frontEnd.Play();await Ready(e);CheckLayers(n);
     var cards=e.mulliganPanel.GetComponentsInChildren<CardView>();
     Check(cards.Length==(starter==StartingPlayerSelection.PlayerOne?3:4),"Wrong opening card count");
     var selected=cards[0];var replaced=selected.Card;var marker=selected.GetComponent<NativeMulliganCard>();

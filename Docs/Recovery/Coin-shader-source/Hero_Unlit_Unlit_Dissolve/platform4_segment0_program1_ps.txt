@@ -1,0 +1,36 @@
+ps_4_0
+0002: dcl_constant_buffer cb0[5].xyzw
+0006: dcl_constant_buffer cb1[5].xyzw
+0010: dcl_sampler s0
+0013: dcl_sampler s1
+0016: dcl_sampler s2
+0019: dcl_resource t0, extra=0x5555
+0023: dcl_resource t1, extra=0x5555
+0027: dcl_resource t2, extra=0x5555
+0031: dcl_input_ps v1.xy
+0034: dcl_input_ps v1.zw
+0037: dcl_input_ps v2.xyzw
+0040: dcl_output o0.xyzw
+0043: dcl_temps 4
+0045: sample_b r0.xyzw, v1.xyxx, t0.xyzw, s0, cb0[4].x
+0057: mad r0.xyz, r0.xyzx, cb1[1].xyzx, cb1[4].xxxx
+0068: mul r0.w, r0.w, cb1[1].w
+0076: sample_b r1.xyzw, v1.xyxx, t1.xyzw, s1, cb0[4].x
+0088: add r1.y, r1.x, -cb1[3].y
+0097: add r1.x, -r1.x, l(1)
+0105: add_sat r1.x, r1.x, cb1[3].y
+0113: log r1.x, r1.x
+0118: mul r1.x, r1.x, cb1[4].y
+0126: exp r1.x, r1.x
+0131: add r1.x, -r1.x, l(1)
+0139: mul r2.w, r0.w, r1.x
+0146: mad_sat r0.w, cb1[3].z, cb1[3].w, r1.y
+0157: mad_sat r1.x, cb1[3].z, l(2), r1.y
+0167: mad r0.xyz, r0.wwww, r0.xyzx, -cb1[4].xxxx
+0178: sample_b r3.xyzw, v1.zwzz, t2.xyzw, s2, cb0[4].x
+0190: mul r1.yzw, cb1[2].xxyz, cb1[3].xxxx
+0199: mad r0.xyz, -r1.yzwy, r3.xxxx, r0.xyzx
+0209: mul r1.yzw, r3.xxxx, r1.yyzw
+0216: mad r2.xyz, r1.xxxx, r0.xyzx, r1.yzwy
+0225: mul o0.xyzw, r2.xyzw, v2.xyzw
+0232: ret

@@ -27,6 +27,12 @@ public static class VerifyKeptMulliganTransition
     }
     static async Task Frame()
     { int before=Time.frameCount;await Until(()=>Time.frameCount!=before,"Editor did not advance a frame",20); }
+    static async Task Ready(EffectTester match)
+    {
+        var opening=match.GetComponent<NativeOpeningSequence>();
+        await Until(()=>opening.SelectionReady&&opening.Deal.VisualComplete,"Source opening did not settle");
+        await Frame();
+    }
     static async Task Idle(EffectTester match)
     {
         await Frame();
@@ -75,7 +81,7 @@ public static class VerifyKeptMulliganTransition
 
     static async Task Complete(EffectTester match,StartingPlayerSelection starter,List<string> result)
     {
-        Open(match,starter,true);await Frame();
+        Open(match,starter,true);await Ready(match);
         var controller=Controller(match);var one=Hand(match);var two=Hand(match,true);
         int humanCount=starter==StartingPlayerSelection.PlayerOne?3:4;
         Check(one.Hand.Count==humanCount&&two.Hand.Count==7-humanCount,"Three/four-card opening changed");
@@ -93,7 +99,8 @@ public static class VerifyKeptMulliganTransition
             "Opening transition did not block actions/clock/Confirm");
         Check(row.All(v=>v==null||!v.button.interactable),"Accepted selection row remains interactive");
         Check(one.Hand.SequenceEqual(accepted)&&one.Deck.Count==oneDeck.Length&&two.Deck.Count==twoDeck.Length&&
-            Coins(one,match)==0&&Coins(two,match)==0,"Transition started Coin/draw before completion or changed kept identities");
+            Coins(one,match)==0&&Coins(two,match)==(starter==StartingPlayerSelection.PlayerOne?1:0),
+            "Transition changed kept identities/deck counts or granted friendly Coin before Birth");
         Check(!Field<CardDragResolver>(match,"cardDragResolver").CanPlayerOneDrag()&&
             !Field<GameManager>(match,"gameManager").CanUseHeroPower(one.CorePlayer),"Opening transition accepts card/power input");
         // Invoke listeners directly as well as the controller: a disabled Unity
@@ -103,6 +110,14 @@ public static class VerifyKeptMulliganTransition
         foreach(var view in row)if(view!=null)view.button.onClick.Invoke();
         Check(turns.TurnNumber==turn&&one.Hand.SequenceEqual(accepted)&&one.Deck.Count==oneDeck.Length&&Coins(one,match)==0,
             "Repeated Confirm/EndTurn/selection mutated the accepted opening");
+        // Kept cards finish at .5s while Coin/board waits run concurrently.
+        // Slow scaled time lets this check observe that distinct source boundary.
+        Time.timeScale=.25f;
+        await Until(()=>!match.handDisplay.drawPresentation.IsOpeningBusy,"Kept .5s motion did not finish");
+        Check(!controller.MulliganComplete&&controller.IsConfirming&&!match.TurnTimerActive&&
+            match.GetComponent<NativeOpeningSequence>().IsFinishing&&one.Deck.Count==oneDeck.Length&&two.Deck.Count==twoDeck.Length,
+            "Kept motion prematurely completed Coin/board wait or started first draw/clock");
+        Time.timeScale=1;
         await Until(()=>controller.MulliganComplete,"Source keep-all transition never completed");
         Check(!controller.IsConfirming&&!match.handDisplay.drawPresentation.IsOpeningBusy,
             "Completed transition retained pending state");
@@ -125,7 +140,7 @@ public static class VerifyKeptMulliganTransition
     static async Task Cancel(EffectTester match,StartingPlayerSelection starter,List<string> result)
     {
         // Manual=false checks that an AI starter cannot act before completion.
-        Open(match,starter,false);await Frame();
+        Open(match,starter,false);await Ready(match);
         var old=Controller(match);var one=Hand(match);var two=Hand(match,true);
         int oneCount=one.Hand.Count,twoCount=two.Hand.Count,oneDeck=one.Deck.Count,twoDeck=two.Deck.Count;
         match.confirmMulliganButton.onClick.Invoke();
@@ -133,19 +148,26 @@ public static class VerifyKeptMulliganTransition
             "Cancellation fixture has no pending opening");
         Check(one.CorePlayer.BoardMinions.Count==0&&two.CorePlayer.BoardMinions.Count==0&&
             one.Deck.Count==oneDeck&&two.Deck.Count==twoDeck,"AI/draw began before pending opening finished");
+        // The first-player branch grants the opponent's Coin synchronously at
+        // EndMulligan entry. Menu cancellation must preserve accepted changes.
+        oneCount=one.Hand.Count;twoCount=two.Hand.Count;
+        int oneCoins=Coins(one,match),twoCoins=Coins(two,match);
         await Frame();match.frontEnd.ShowMenu();
         Check(!old.IsConfirming&&!old.MulliganComplete&&!match.handDisplay.drawPresentation.IsOpeningBusy&&!match.ActionEffectsBusy,
             "Menu failed to cancel opening pending state");
         DeliverOldCompletion(old);await Frame();
         Check(one.Hand.Count==oneCount&&two.Hand.Count==twoCount&&one.Deck.Count==oneDeck&&two.Deck.Count==twoDeck&&
-            Coins(one,match)==0&&Coins(two,match)==0,"Cancelled old completion granted Coin/draw or resumed the old match");
+            Coins(one,match)==oneCoins&&Coins(two,match)==twoCoins,"Cancelled old completion granted Coin/draw or resumed the old match");
         match.frontEnd.Play();await Frame();var fresh=Controller(match);
         Check(!ReferenceEquals(old,fresh)&&!fresh.IsConfirming&&!fresh.MulliganComplete&&
-            match.mulliganPanel.gameObject.activeInHierarchy&&match.confirmMulliganButton.interactable,
-            "Restart retained old controller state or disabled Confirm");
+            match.mulliganPanel.gameObject.activeInHierarchy&&match.GetComponent<NativeOpeningSequence>().IsDealing&&
+            !match.confirmMulliganButton.gameObject.activeInHierarchy,
+            "Restart retained old controller or skipped the new opening gate");
         DeliverOldCompletion(old);
-        Check(!fresh.MulliganComplete&&match.mulliganPanel.gameObject.activeInHierarchy&&match.confirmMulliganButton.interactable,
+        Check(!fresh.MulliganComplete&&match.mulliganPanel.gameObject.activeInHierarchy&&match.GetComponent<NativeOpeningSequence>().IsDealing,
             "Late old completion dismissed or completed the new mulligan");
+        await Ready(match);
+        Check(match.confirmMulliganButton.interactable,"Fresh source choice did not restore Confirm");
         result.Add(starter+": menu cancellation, AI withheld, stale callback ignored, fresh restart/Confirm passed");
     }
 

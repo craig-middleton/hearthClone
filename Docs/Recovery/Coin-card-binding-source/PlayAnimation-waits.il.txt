@@ -1,0 +1,154 @@
+TYPE HutongGames.PlayMaker.Actions.PlayAnimation
+ FIELD HutongGames.PlayMaker.FsmOwnerDefault gameObject
+ FIELD HutongGames.PlayMaker.FsmString animName
+ FIELD UnityEngine.PlayMode playMode
+ FIELD HutongGames.PlayMaker.FsmFloat blendTime
+ FIELD HutongGames.PlayMaker.FsmEvent finishEvent
+ FIELD HutongGames.PlayMaker.FsmEvent loopEvent
+ FIELD System.Boolean stopOnExit
+ FIELD UnityEngine.AnimationState anim
+ FIELD System.Single prevAnimtTime
+ METHOD System.Void HutongGames.PlayMaker.Actions.PlayAnimation::DoPlayAnimation()
+  LOCAL 0 UnityEngine.GameObject
+  LOCAL 1 System.Single
+  IL_0000: ldarg.0
+  IL_0001: call HutongGames.PlayMaker.Fsm HutongGames.PlayMaker.FsmStateAction::get_Fsm()
+  IL_0006: ldarg.0
+  IL_0007: ldfld HutongGames.PlayMaker.FsmOwnerDefault HutongGames.PlayMaker.Actions.PlayAnimation::gameObject
+  IL_000c: callvirt UnityEngine.GameObject HutongGames.PlayMaker.Fsm::GetOwnerDefaultTarget(HutongGames.PlayMaker.FsmOwnerDefault)
+  IL_0011: stloc.0
+  IL_0012: ldarg.0
+  IL_0013: ldloc.0
+  IL_0014: call System.Boolean HutongGames.PlayMaker.Actions.ComponentAction`1<UnityEngine.Animation>::UpdateCache(UnityEngine.GameObject)
+  IL_0019: brtrue.s IL_0022
+  IL_001b: ldarg.0
+  IL_001c: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_0021: ret
+  IL_0022: ldarg.0
+  IL_0023: ldfld HutongGames.PlayMaker.FsmString HutongGames.PlayMaker.Actions.PlayAnimation::animName
+  IL_0028: callvirt System.String HutongGames.PlayMaker.FsmString::get_Value()
+  IL_002d: call System.Boolean System.String::IsNullOrEmpty(System.String)
+  IL_0032: brfalse.s IL_0046
+  IL_0034: ldarg.0
+  IL_0035: ldstr "Missing animName!"
+  IL_003a: call System.Void HutongGames.PlayMaker.FsmStateAction::LogWarning(System.String)
+  IL_003f: ldarg.0
+  IL_0040: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_0045: ret
+  IL_0046: ldarg.0
+  IL_0047: ldarg.0
+  IL_0048: call UnityEngine.Animation HutongGames.PlayMaker.Actions.ComponentAction`1<UnityEngine.Animation>::get_animation()
+  IL_004d: ldarg.0
+  IL_004e: ldfld HutongGames.PlayMaker.FsmString HutongGames.PlayMaker.Actions.PlayAnimation::animName
+  IL_0053: callvirt System.String HutongGames.PlayMaker.FsmString::get_Value()
+  IL_0058: callvirt UnityEngine.AnimationState UnityEngine.Animation::get_Item(System.String)
+  IL_005d: stfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_0062: ldarg.0
+  IL_0063: ldfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_0068: ldnull
+  IL_0069: call System.Boolean UnityEngine.TrackedReference::op_Equality(UnityEngine.TrackedReference,UnityEngine.TrackedReference)
+  IL_006e: brfalse.s IL_0092
+  IL_0070: ldarg.0
+  IL_0071: ldstr "Missing animation: "
+  IL_0076: ldarg.0
+  IL_0077: ldfld HutongGames.PlayMaker.FsmString HutongGames.PlayMaker.Actions.PlayAnimation::animName
+  IL_007c: callvirt System.String HutongGames.PlayMaker.FsmString::get_Value()
+  IL_0081: call System.String System.String::Concat(System.String,System.String)
+  IL_0086: call System.Void HutongGames.PlayMaker.FsmStateAction::LogWarning(System.String)
+  IL_008b: ldarg.0
+  IL_008c: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_0091: ret
+  IL_0092: ldarg.0
+  IL_0093: ldfld HutongGames.PlayMaker.FsmFloat HutongGames.PlayMaker.Actions.PlayAnimation::blendTime
+  IL_0098: callvirt System.Single HutongGames.PlayMaker.FsmFloat::get_Value()
+  IL_009d: stloc.1
+  IL_009e: ldloc.1
+  IL_009f: ldc.r4 0.001
+  IL_00a4: bge.un.s IL_00c5
+  IL_00a6: ldarg.0
+  IL_00a7: call UnityEngine.Animation HutongGames.PlayMaker.Actions.ComponentAction`1<UnityEngine.Animation>::get_animation()
+  IL_00ac: ldarg.0
+  IL_00ad: ldfld HutongGames.PlayMaker.FsmString HutongGames.PlayMaker.Actions.PlayAnimation::animName
+  IL_00b2: callvirt System.String HutongGames.PlayMaker.FsmString::get_Value()
+  IL_00b7: ldarg.0
+  IL_00b8: ldfld UnityEngine.PlayMode HutongGames.PlayMaker.Actions.PlayAnimation::playMode
+  IL_00bd: callvirt System.Boolean UnityEngine.Animation::Play(System.String,UnityEngine.PlayMode)
+  IL_00c2: pop
+  IL_00c3: br.s IL_00e2
+  IL_00c5: ldarg.0
+  IL_00c6: call UnityEngine.Animation HutongGames.PlayMaker.Actions.ComponentAction`1<UnityEngine.Animation>::get_animation()
+  IL_00cb: ldarg.0
+  IL_00cc: ldfld HutongGames.PlayMaker.FsmString HutongGames.PlayMaker.Actions.PlayAnimation::animName
+  IL_00d1: callvirt System.String HutongGames.PlayMaker.FsmString::get_Value()
+  IL_00d6: ldloc.1
+  IL_00d7: ldarg.0
+  IL_00d8: ldfld UnityEngine.PlayMode HutongGames.PlayMaker.Actions.PlayAnimation::playMode
+  IL_00dd: callvirt System.Void UnityEngine.Animation::CrossFade(System.String,System.Single,UnityEngine.PlayMode)
+  IL_00e2: ldarg.0
+  IL_00e3: ldarg.0
+  IL_00e4: ldfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_00e9: callvirt System.Single UnityEngine.AnimationState::get_time()
+  IL_00ee: stfld System.Single HutongGames.PlayMaker.Actions.PlayAnimation::prevAnimtTime
+  IL_00f3: ret
+ METHOD System.Void HutongGames.PlayMaker.Actions.PlayAnimation::OnUpdate()
+  IL_0000: ldarg.0
+  IL_0001: call HutongGames.PlayMaker.Fsm HutongGames.PlayMaker.FsmStateAction::get_Fsm()
+  IL_0006: ldarg.0
+  IL_0007: ldfld HutongGames.PlayMaker.FsmOwnerDefault HutongGames.PlayMaker.Actions.PlayAnimation::gameObject
+  IL_000c: callvirt UnityEngine.GameObject HutongGames.PlayMaker.Fsm::GetOwnerDefaultTarget(HutongGames.PlayMaker.FsmOwnerDefault)
+  IL_0011: ldnull
+  IL_0012: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0017: brtrue.s IL_0027
+  IL_0019: ldarg.0
+  IL_001a: ldfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_001f: ldnull
+  IL_0020: call System.Boolean UnityEngine.TrackedReference::op_Equality(UnityEngine.TrackedReference,UnityEngine.TrackedReference)
+  IL_0025: brfalse.s IL_0028
+  IL_0027: ret
+  IL_0028: ldarg.0
+  IL_0029: ldfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_002e: callvirt System.Boolean UnityEngine.AnimationState::get_enabled()
+  IL_0033: brfalse.s IL_005b
+  IL_0035: ldarg.0
+  IL_0036: ldfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_003b: callvirt UnityEngine.WrapMode UnityEngine.AnimationState::get_wrapMode()
+  IL_0040: ldc.i4.8
+  IL_0041: bne.un.s IL_0072
+  IL_0043: ldarg.0
+  IL_0044: ldfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_0049: callvirt System.Single UnityEngine.AnimationState::get_time()
+  IL_004e: ldarg.0
+  IL_004f: ldfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_0054: callvirt System.Single UnityEngine.AnimationState::get_length()
+  IL_0059: ble.un.s IL_0072
+  IL_005b: ldarg.0
+  IL_005c: call HutongGames.PlayMaker.Fsm HutongGames.PlayMaker.FsmStateAction::get_Fsm()
+  IL_0061: ldarg.0
+  IL_0062: ldfld HutongGames.PlayMaker.FsmEvent HutongGames.PlayMaker.Actions.PlayAnimation::finishEvent
+  IL_0067: callvirt System.Void HutongGames.PlayMaker.Fsm::Event(HutongGames.PlayMaker.FsmEvent)
+  IL_006c: ldarg.0
+  IL_006d: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_0072: ldarg.0
+  IL_0073: ldfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_0078: callvirt UnityEngine.WrapMode UnityEngine.AnimationState::get_wrapMode()
+  IL_007d: ldc.i4.8
+  IL_007e: beq.s IL_00bc
+  IL_0080: ldarg.0
+  IL_0081: ldfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_0086: callvirt System.Single UnityEngine.AnimationState::get_time()
+  IL_008b: ldarg.0
+  IL_008c: ldfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_0091: callvirt System.Single UnityEngine.AnimationState::get_length()
+  IL_0096: ble.un.s IL_00bc
+  IL_0098: ldarg.0
+  IL_0099: ldfld System.Single HutongGames.PlayMaker.Actions.PlayAnimation::prevAnimtTime
+  IL_009e: ldarg.0
+  IL_009f: ldfld UnityEngine.AnimationState HutongGames.PlayMaker.Actions.PlayAnimation::anim
+  IL_00a4: callvirt System.Single UnityEngine.AnimationState::get_length()
+  IL_00a9: bge.un.s IL_00bc
+  IL_00ab: ldarg.0
+  IL_00ac: call HutongGames.PlayMaker.Fsm HutongGames.PlayMaker.FsmStateAction::get_Fsm()
+  IL_00b1: ldarg.0
+  IL_00b2: ldfld HutongGames.PlayMaker.FsmEvent HutongGames.PlayMaker.Actions.PlayAnimation::loopEvent
+  IL_00b7: callvirt System.Void HutongGames.PlayMaker.Fsm::Event(HutongGames.PlayMaker.FsmEvent)
+  IL_00bc: ret

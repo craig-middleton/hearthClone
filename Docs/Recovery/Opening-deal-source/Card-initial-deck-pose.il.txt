@@ -1,0 +1,199 @@
+TYPE Card
+ FIELD UnityEngine.Vector3 ABOVE_DECK_OFFSET
+ FIELD UnityEngine.Vector3 IN_DECK_OFFSET
+ FIELD UnityEngine.Vector3 IN_DECK_SCALE
+ FIELD UnityEngine.Vector3 IN_DECK_ANGLES
+ FIELD UnityEngine.Quaternion IN_DECK_ROTATION
+ FIELD UnityEngine.Vector3 IN_DECK_HIDDEN_ANGLES
+ FIELD UnityEngine.Quaternion IN_DECK_HIDDEN_ROTATION
+ FIELD UnityEngine.Vector3 EVOLUTION_CARD_OFFSET_RIGHT
+ FIELD UnityEngine.Vector3 EVOLUTION_CARD_OFFSET_LEFT
+ FIELD UnityEngine.Vector3 EVOLUTION_CARD_OFFSET_RIGHT_2
+ FIELD UnityEngine.Vector3 EVOLUTION_CARD_OFFSET_LEFT_2
+ FIELD System.Single DEFAULT_KEYWORD_DEATH_DELAY_SEC = 0.3
+ FIELD System.Action`1<Card> HandToPlaySummonOutStart
+ FIELD Card/EmotePlayCallback OnEmotePlayCallback
+ FIELD Entity m_entity
+ FIELD DefLoader/DisposableCardDef m_cardDef
+ FIELD CardEffect m_playEffect
+ FIELD System.Collections.Generic.List`1<CardEffect> m_additionalPlayEffects
+ FIELD CardEffect m_attackEffect
+ FIELD CardEffect m_deathEffect
+ FIELD CardEffect m_lifetimeEffect
+ FIELD System.Collections.Generic.List`1<CardEffect> m_subOptionEffects
+ FIELD System.Collections.Generic.List`1<System.Collections.Generic.List`1<CardEffect>> m_additionalSubOptionEffects
+ FIELD System.Collections.Generic.List`1<CardEffect> m_triggerEffects
+ FIELD System.Collections.Generic.List`1<CardEffect> m_resetGameEffects
+ FIELD BaconLegendaryHeroSkin m_baconLegendaryHeroSkin
+ FIELD System.String BGQuestDescComponent = Card_Hand_BG_Quest_Text_Tray_Mesh
+ FIELD System.String DefaultDescComponent = Description_mesh
+ FIELD System.String NonBGQuestComponent = NonQuestObjects
+ FIELD System.String BGRewardVFX = BGRewardVFX
+ FIELD Blizzard.T5.Core.Map`2<Network/HistBlockStart,CardEffect> m_proxyEffects
+ FIELD System.Collections.Generic.List`1<CardEffect> m_allEffects
+ FIELD CardEffect m_customKeywordEffect
+ FIELD CardEffect m_customChoiceRevealEffect
+ FIELD CardEffect m_customChoiceConcealEffect
+ FIELD Blizzard.T5.Core.Map`2<SpellType,CardEffect> m_spellTableOverrideEffects
+ FIELD CardSound[] m_announcerLine
+ FIELD System.Collections.Generic.List`1<EmoteEntry> m_emotes
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customSummonSpell
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customSpawnSpell
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customSpawnSpellOverride
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customDeathSpell
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customDeathSpellOverride
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customDiscardSpell
+ FIELD Blizzard.T5.Game.Spells.ISpell m_customDiscardSpellOverride
+ FIELD System.Int32 m_spellLoadCount
+ FIELD System.String m_actorPath
+ FIELD Actor m_actor
+ FIELD Actor m_actorWaitingToBeReplaced
+ FIELD System.Boolean m_actorReady
+ FIELD System.Boolean m_actorLoading
+ FIELD System.Boolean m_transitioningZones
+ FIELD System.Boolean m_hasBeenGrabbedByEnemyActionHandler
+ FIELD Zone m_zone
+ FIELD Zone m_prevZone
+ FIELD System.Boolean m_goingThroughDeathrattleReturnfromGraveyard
+ FIELD System.Int32 m_zonePosition
+ FIELD System.Int32 m_predictedZonePosition
+ FIELD ZonePositionChange m_minionWasMovedFromSrcToDst
+ FIELD System.Boolean m_doNotSort
+ FIELD System.Boolean m_beingDrawnByOpponent
+ FIELD System.Boolean m_cardStandInInteractive
+ FIELD ZoneTransitionStyle m_transitionStyle
+ FIELD System.Boolean m_doNotWarpToNewZone
+ FIELD System.Single m_transitionDelay
+ FIELD System.Boolean m_shouldShowTooltip
+ FIELD System.Boolean m_alwaysAllowTooltip
+ FIELD System.Boolean m_showTooltip
+ FIELD System.Boolean m_overPlayfield
+ FIELD System.Boolean m_overOpposingPlayfield
+ FIELD MoveMinionHoverTarget m_overMoveMinionTarget
+ FIELD System.Boolean m_mousedOver
+ FIELD System.Boolean m_mousedOverByOpponent
+ FIELD System.Boolean m_mousedOverByTeammate
+ FIELD System.Boolean m_shown
+ FIELD System.Boolean m_inputEnabled
+ FIELD System.Boolean m_attacking
+ FIELD System.Boolean m_moving
+ FIELD System.Int32 m_activeDeathEffectCount
+ FIELD System.Boolean m_ignoreDeath
+ FIELD System.Boolean m_suppressDeathEffects
+ FIELD System.Boolean m_suppressDeathSounds
+ FIELD System.Boolean m_suppressKeywordDeaths
+ FIELD System.Boolean m_suppressHandToDeckTransition
+ FIELD System.Boolean m_suppressPlayToHandTransition
+ FIELD System.Single m_keywordDeathDelaySec
+ FIELD System.Boolean m_suppressActorTriggerSpell
+ FIELD System.Int32 m_suppressPlaySoundCount
+ FIELD System.Boolean m_isBattleCrySource
+ FIELD System.Boolean m_secretTriggered
+ FIELD System.Boolean m_secretSheathed
+ FIELD System.Boolean m_isBaubleAnimating
+ FIELD Blizzard.T5.Game.Spells.ISpell m_activeSpawnSpell
+ FIELD System.Nullable`1<Player/Side> m_playZoneBlockerSide
+ FIELD System.Single m_delayBeforeHideInNullZoneVisuals
+ FIELD DisplayCardsInToolip m_cardsInTooltip
+ FIELD MagneticPlayData m_magneticPlayData
+ FIELD System.Boolean m_magneticTarget
+ FIELD ZoneChange m_latestZoneChange
+ FIELD System.Boolean m_skipMilling
+ FIELD System.Int32 m_cardDrawTracker
+ FIELD System.Nullable`1<System.Single> m_drawTimeScale
+ FIELD System.Int32 DRAW_FAST_THRESHOLD_START = 3
+ FIELD System.Int32 DRAW_FAST_THRESHOLD_MAX = 6
+ FIELD System.Single NORMAL_DRAW_TIME_SCALE = 1
+ FIELD System.Single FAST_DRAW_TIME_SCALE = 0.556
+ FIELD System.Boolean m_disableHeroPowerFlipSoundOnce
+ FIELD System.Boolean <IsBeingDragged>k__BackingField
+ FIELD System.Int32 m_lettuceAbilityActionOrder
+ FIELD System.Boolean m_lettuceAbilityActionOrderIsTied
+ FIELD Actor m_questRewardActor
+ FIELD Actor m_evolutionCardActor
+ FIELD Actor m_evolutionCardActor2
+ FIELD System.Boolean m_questRewardChanged
+ FIELD System.Boolean m_alwaysShowCardsInTooltip
+ FIELD System.Boolean m_useTransformPositionForBigCard
+ FIELD System.Int32 LARGE_MINION_COST = 7
+ FIELD System.Int32 MEDIUM_MINION_COST = 4
+ METHOD System.Void Card::Process_OldActorIsNull_ZoneIsHand_IsBeginPhase(Actor,System.Boolean&)
+  LOCAL 0 System.Boolean
+  LOCAL 1 Player
+  IL_0000: call GameState GameState::Get()
+  IL_0005: callvirt System.Boolean GameState::IsMulliganPhaseNowOrPending()
+  IL_000a: call CosmeticCoinManager CosmeticCoinManager::Get()
+  IL_000f: ldarg.0
+  IL_0010: ldfld Entity Card::m_entity
+  IL_0015: callvirt System.String EntityBase::GetCardId()
+  IL_001a: callvirt System.Boolean CosmeticCoinManager::IsOwnedCoinCard(System.String)
+  IL_001f: stloc.0
+  IL_0020: brfalse IL_00d1
+  IL_0025: call GameState GameState::Get()
+  IL_002a: callvirt System.Boolean GameState::HasTheCoinBeenSpawned()
+  IL_002f: brtrue IL_00d1
+  IL_0034: ldloc.0
+  IL_0035: brfalse.s IL_0081
+  IL_0037: call GameState GameState::Get()
+  IL_003c: callvirt System.Void GameState::NotifyOfCoinSpawn()
+  IL_0041: ldarg.0
+  IL_0042: ldfld Actor Card::m_actor
+  IL_0047: callvirt System.Void Actor::TurnOffCollider()
+  IL_004c: ldarg.0
+  IL_004d: ldfld Actor Card::m_actor
+  IL_0052: callvirt System.Void Actor::Hide()
+  IL_0057: ldarg.0
+  IL_0058: ldc.i4.1
+  IL_0059: stfld System.Boolean Card::m_actorReady
+  IL_005e: ldarg.2
+  IL_005f: ldc.i4.1
+  IL_0060: stind.i1
+  IL_0061: ldarg.0
+  IL_0062: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0067: call UnityEngine.Vector3 UnityEngine.Vector3::get_zero()
+  IL_006c: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_0071: ldarg.0
+  IL_0072: ldc.i4.1
+  IL_0073: stfld System.Boolean Card::m_doNotWarpToNewZone
+  IL_0078: ldarg.0
+  IL_0079: ldc.i4.1
+  IL_007a: stfld System.Boolean Card::m_doNotSort
+  IL_007f: br.s IL_00d1
+  IL_0081: ldarg.0
+  IL_0082: ldfld Entity Card::m_entity
+  IL_0087: callvirt Player Entity::GetController()
+  IL_008c: stloc.1
+  IL_008d: ldloc.1
+  IL_008e: callvirt System.Boolean Player::IsOpposingSide()
+  IL_0093: brfalse.s IL_00d1
+  IL_0095: ldarg.0
+  IL_0096: ldarg.0
+  IL_0097: ldfld Zone Card::m_zone
+  IL_009c: callvirt Card Zone::GetLastCard()
+  IL_00a1: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_00a6: brfalse.s IL_00d1
+  IL_00a8: ldloc.1
+  IL_00a9: ldc.i4.s 24
+  IL_00ab: callvirt System.Boolean EntityBase::HasTag(GAME_TAG)
+  IL_00b0: brtrue.s IL_00d1
+  IL_00b2: call GameState GameState::Get()
+  IL_00b7: callvirt System.Void GameState::NotifyOfCoinSpawn()
+  IL_00bc: ldarg.0
+  IL_00bd: ldfld Actor Card::m_actor
+  IL_00c2: callvirt System.Void Actor::TurnOffCollider()
+  IL_00c7: ldarg.0
+  IL_00c8: ldc.i4.1
+  IL_00c9: stfld System.Boolean Card::m_actorReady
+  IL_00ce: ldarg.2
+  IL_00cf: ldc.i4.1
+  IL_00d0: stind.i1
+  IL_00d1: ldloc.0
+  IL_00d2: brtrue.s IL_00ef
+  IL_00d4: call ZoneMgr ZoneMgr::Get()
+  IL_00d9: ldarg.0
+  IL_00da: ldfld Zone Card::m_zone
+  IL_00df: ldfld Player/Side Zone::m_Side
+  IL_00e4: callvirt T ZoneMgr::FindZoneOfType<ZoneDeck>(Player/Side)
+  IL_00e9: ldarg.0
+  IL_00ea: callvirt System.Void ZoneDeck::SetCardToInDeckState(Card)
+  IL_00ef: ret

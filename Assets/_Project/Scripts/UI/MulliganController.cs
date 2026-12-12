@@ -19,6 +19,8 @@ namespace HearthstoneClone.UI
         private readonly Button confirmMulliganButton;
         private readonly Action onMulliganComplete;
         private readonly Func<IReadOnlyList<CardView>, Action, bool> beginKeptExit;
+        private readonly Func<bool> canSelect;
+        private readonly Func<Action, bool> beginFinalExit;
         private bool completionCancelled;
 
         // Keyed by CardInstance, which now has real per-copy identity (root fix for the
@@ -38,7 +40,8 @@ namespace HearthstoneClone.UI
         // calls through the CURRENT mulliganController field, so restart just swaps what the
         // trampoline delegates to instead of adding another listener.
         public MulliganController(PlayerHand playerOneHand, Transform mulliganPanel, GameObject cardViewPrefab, Button confirmMulliganButton, Action onMulliganComplete,
-            Func<IReadOnlyList<CardView>, Action, bool> beginKeptExit = null)
+            Func<IReadOnlyList<CardView>, Action, bool> beginKeptExit = null,
+            Func<bool> canSelect = null, Func<Action, bool> beginFinalExit = null)
         {
             this.playerOneHand = playerOneHand;
             this.mulliganPanel = mulliganPanel;
@@ -46,6 +49,8 @@ namespace HearthstoneClone.UI
             this.confirmMulliganButton = confirmMulliganButton;
             this.onMulliganComplete = onMulliganComplete;
             this.beginKeptExit = beginKeptExit;
+            this.canSelect = canSelect;
+            this.beginFinalExit = beginFinalExit;
         }
 
         public void ShowMulliganUI()
@@ -83,7 +88,7 @@ namespace HearthstoneClone.UI
                 }
 
                 if(presentation!=null)presentation.PrepareCard((RectTransform)cardObj.transform);
-                view.SetCardForMulligan(card, OnMulliganCardToggled);
+                view.SetCardForMulligan(card, OnMulliganCardToggled, () => canSelect == null || canSelect());
                 if(presentation!=null)presentation.Decorate(view);
                 mulliganCardObjects.Add(cardObj);
             }
@@ -104,7 +109,7 @@ namespace HearthstoneClone.UI
 
         private void OnMulliganCardToggled(CardInstance card)
         {
-            if (MulliganComplete || IsConfirming || completionCancelled) return;
+            if (MulliganComplete || IsConfirming || completionCancelled || (canSelect != null && !canSelect())) return;
             if (mulliganSelections.Contains(card))
             {
                 mulliganSelections.Remove(card);
@@ -119,7 +124,7 @@ namespace HearthstoneClone.UI
         // exactly once (see the constructor's comment above).
         public void OnConfirmMulliganClicked()
         {
-            if (MulliganComplete || IsConfirming || completionCancelled) return;
+            if (MulliganComplete || IsConfirming || completionCancelled || (canSelect != null && !canSelect())) return;
 
             IsConfirming = true;
             bool keptAll = mulliganSelections.Count == 0;
@@ -141,12 +146,26 @@ namespace HearthstoneClone.UI
             playerOneHand.MulliganCards(new List<CardInstance>(mulliganSelections));
             mulliganSelections.Clear();
 
-            // Only the recovered keep-all exit is installed. Replacement selections
-            // retain the existing immediate path until their own source sequence exists.
-            // The completion flag stays false throughout the accepted presentation,
-            // so first draw/Coin/AI/clock remain behind the existing rules boundary.
-            if (keptAll && beginKeptExit != null && beginKeptExit(views, CompleteConfirmedMulligan)) return;
-            CompleteConfirmedMulligan();
+            // Original UpdateLayout launches kept motion, then starts the Coin /
+            // board coroutine immediately. These phases run concurrently.
+            bool dispatching = true, keptDone = true, finalDone = true;
+            Action tryComplete = () =>
+            {
+                if (!dispatching && keptDone && finalDone && !completionCancelled)
+                    CompleteConfirmedMulligan();
+            };
+            if (keptAll && beginKeptExit != null)
+            {
+                keptDone = false;
+                if (!beginKeptExit(views, () => { keptDone = true; tryComplete(); })) keptDone = true;
+            }
+            if (beginFinalExit != null)
+            {
+                finalDone = false;
+                if (!beginFinalExit(() => { finalDone = true; tryComplete(); })) finalDone = true;
+            }
+            dispatching = false;
+            tryComplete();
         }
 
         // Menu/new-game teardown must cancel rather than finish the old match.

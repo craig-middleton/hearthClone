@@ -80,7 +80,7 @@ namespace HearthstoneClone.UI
                 commands.ClearRenderTarget(true, true, Color.clear);
                 commands.SetViewProjectionMatrices(view, projection);
                 commands.SetGlobalMatrix("unity_MatrixVP", projection * view);
-                foreach(var draw in list)commands.DrawMesh(draw.mesh,draw.pose,draw.material,0,draw.pass,draw.properties);
+                foreach(var draw in list)commands.DrawMesh(draw.mesh,draw.pose,draw.material,draw.submesh,draw.pass,draw.properties);
                 commands.SetViewProjectionMatrices(oldView, oldProjection);
                 commands.SetGlobalMatrix("unity_MatrixVP", oldVP);
                 Graphics.ExecuteCommandBuffer(commands);

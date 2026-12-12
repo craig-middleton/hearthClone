@@ -1,0 +1,27 @@
+{
+  "#374": {
+    "m_FileID": 0,
+    "m_PathID": -6717283998029180098
+  },
+  "#349": 1,
+  "#490": {
+    "m_FileID": 0,
+    "m_PathID": 5395326102866774978
+  },
+  "#427": "",
+  "m_AudioClip": "FX_MulliganCoin03_CoinFlip.wav:e66ce39566d8cd64f971494330abe922",
+  "m_Category": 1,
+  "m_RandomClips": {
+    "#49": []
+  },
+  "m_RandomPitchMin": 1.0,
+  "m_RandomPitchMax": 1.0,
+  "m_RandomVolumeMin": 1.0,
+  "m_RandomVolumeMax": 1.0,
+  "m_IgnoreDucking": 0,
+  "m_persistPastGameEnd": 0,
+  "m_InstanceLimited": 0,
+  "m_InstanceLimitedDuration": 0.0,
+  "m_InstanceLimitMaximum": 1,
+  "m_LimitMaxOutOption": 0
+}

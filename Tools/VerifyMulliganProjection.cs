@@ -14,6 +14,7 @@ public static class VerifyMulliganProjection
  const BindingFlags B=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static|BindingFlags.Instance|BindingFlags.FlattenHierarchy;
  static void Check(bool b,string s){if(!b)throw new Exception("Mulligan projection: "+s);}
  static async Task Frame(){int f=Time.frameCount;var t=System.Diagnostics.Stopwatch.StartNew();while(f==Time.frameCount){if(t.Elapsed.TotalSeconds>20)throw new Exception("No frames");await Task.Delay(20);}Canvas.ForceUpdateCanvases();}
+ static async Task Ready(EffectTester e){var opening=e.GetComponent<NativeOpeningSequence>();var n=e.confirmMulliganButton.GetComponent<NativeMulliganConfirmPresentation>();var timer=System.Diagnostics.Stopwatch.StartNew();while(!opening.SelectionReady||!opening.Deal.VisualComplete||!n.isActiveAndEnabled||n.BirthAge<.95f){if(timer.Elapsed.TotalSeconds>30)throw new Exception("Source opening/Confirm did not settle");await Frame();}}
  static bool Finite(Vector3 p)=>!float.IsNaN(p.x)&&!float.IsInfinity(p.x)&&!float.IsNaN(p.y)&&!float.IsInfinity(p.y);
  public static async Task<string> Main()
  {
@@ -32,7 +33,7 @@ public static class VerifyMulliganProjection
     selected.SetValue(window,index);window.Repaint();var resize=System.Diagnostics.Stopwatch.StartNew();while(Screen.width!=size.x||Screen.height!=size.y){if(resize.Elapsed.TotalSeconds>15)throw new Exception("Resize failed");await Task.Delay(20);}await Frame();await Frame();
     foreach(var starter in new[]{StartingPlayerSelection.PlayerOne,StartingPlayerSelection.PlayerTwo})
     {
-     e.frontEnd.ShowMenu();e.startingPlayer=starter;e.frontEnd.Play();await Frame();await Frame();
+     e.frontEnd.ShowMenu();e.startingPlayer=starter;e.frontEnd.Play();await Ready(e);
      Check(!p.projectionCamera.enabled&&p.projectionCamera.cullingMask==0&&p.projectionCamera.GetComponent<AudioListener>()==null,"Projection camera renders/listens");
      Check(p.row.boardCamera==p.projectionCamera&&p.confirm.boardCamera==p.projectionCamera&&p.banner.boardCamera==p.projectionCamera,"Visual consumers disagree");
      Check(e.handDisplay.drawPresentation.boardCamera==p.boardCamera,"Kept-card hand destination camera changed");

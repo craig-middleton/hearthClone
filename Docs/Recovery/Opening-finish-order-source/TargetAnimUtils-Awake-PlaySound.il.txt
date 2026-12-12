@@ -1,0 +1,62 @@
+TYPE TargetAnimUtils
+ FIELD UnityEngine.GameObject m_Target
+ METHOD System.Void TargetAnimUtils::Awake()
+  IL_0000: ldarg.0
+  IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+  IL_0006: ldnull
+  IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_000c: brfalse.s IL_0015
+  IL_000e: ldarg.0
+  IL_000f: ldc.i4.0
+  IL_0010: call System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+  IL_0015: ret
+ METHOD System.Void TargetAnimUtils::PlaySound(SoundDef)
+  LOCAL 0 UnityEngine.AudioSource
+  IL_0000: ldarg.0
+  IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+  IL_0006: ldnull
+  IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_000c: brfalse.s IL_000f
+  IL_000e: ret
+  IL_000f: ldarg.1
+  IL_0010: ldnull
+  IL_0011: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0016: brfalse.s IL_002e
+  IL_0018: ldstr "TargetAnimUtils.PlayDefaultSound() - No clip was given when trying to play the AudioSource on {0}. You need a clip to use this function."
+  IL_001d: ldarg.0
+  IL_001e: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+  IL_0023: call System.String System.String::Format(System.String,System.Object)
+  IL_0028: call System.Void UnityEngine.Debug::LogError(System.Object)
+  IL_002d: ret
+  IL_002e: ldarg.0
+  IL_002f: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+  IL_0034: ldloca.s V_0
+  IL_0036: callvirt System.Boolean UnityEngine.GameObject::TryGetComponent<UnityEngine.AudioSource>(!!0&)
+  IL_003b: brtrue.s IL_0054
+  IL_003d: ldstr "TargetAnimUtils.PlayDefaultSound() - Tried to play clip {0} on {1} but it has no AudioSource. You need an AudioSource to use this function."
+  IL_0042: ldarg.1
+  IL_0043: ldarg.0
+  IL_0044: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+  IL_0049: call System.String System.String::Format(System.String,System.Object,System.Object)
+  IL_004e: call System.Void UnityEngine.Debug::LogError(System.Object)
+  IL_0053: ret
+  IL_0054: call SoundManager SoundManager::Get()
+  IL_0059: brtrue.s IL_0075
+  IL_005b: ldstr "TargetAnimutils2: SoundManager is null attempting to play {0}"
+  IL_0060: ldc.i4.1
+  IL_0061: newarr System.Object
+  IL_0066: dup
+  IL_0067: ldc.i4.0
+  IL_0068: ldarg.1
+  IL_0069: ldfld System.String SoundDef::m_AudioClip
+  IL_006e: stelem.ref
+  IL_006f: call System.Void UnityEngine.Debug::LogErrorFormat(System.String,System.Object[])
+  IL_0074: ret
+  IL_0075: call SoundManager SoundManager::Get()
+  IL_007a: ldloc.0
+  IL_007b: ldarg.1
+  IL_007c: ldc.r4 1
+  IL_0081: ldnull
+  IL_0082: callvirt System.Boolean SoundManager::PlayOneShot(UnityEngine.AudioSource,SoundDef,System.Single,SoundManager/SoundOptions)
+  IL_0087: pop
+  IL_0088: ret

@@ -1,0 +1,293 @@
+System.Void TargetAnimUtils::Awake()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_0015
+IL_000e: ldarg.0
+IL_000f: ldc.i4.0
+IL_0010: call System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_0015: ret
+System.Void TargetAnimUtils::PlayNewParticles()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.ParticleSystem>()
+IL_000b: callvirt System.Void UnityEngine.ParticleSystem::Play()
+IL_0010: ret
+System.Void TargetAnimUtils::StopNewParticles()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0015: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.ParticleSystem>()
+IL_001a: callvirt System.Void UnityEngine.ParticleSystem::Stop()
+IL_001f: ret
+System.Void TargetAnimUtils::PlayAnimation()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0015: ldloca.s V_0
+IL_0017: callvirt System.Boolean UnityEngine.GameObject::TryGetComponent<UnityEngine.Animation>(!!0&)
+IL_001c: brfalse.s IL_0025
+IL_001e: ldloc.0
+IL_001f: callvirt System.Boolean UnityEngine.Animation::Play()
+IL_0024: pop
+IL_0025: ret
+System.Void TargetAnimUtils::StopAnimation()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0015: ldloca.s V_0
+IL_0017: callvirt System.Boolean UnityEngine.GameObject::TryGetComponent<UnityEngine.Animation>(!!0&)
+IL_001c: brfalse.s IL_0024
+IL_001e: ldloc.0
+IL_001f: callvirt System.Void UnityEngine.Animation::Stop()
+IL_0024: ret
+System.Void TargetAnimUtils::PlayAnimationsInChildren()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0015: callvirt !!0[] UnityEngine.GameObject::GetComponentsInChildren<UnityEngine.Animation>()
+IL_001a: stloc.0
+IL_001b: ldc.i4.0
+IL_001c: stloc.1
+IL_001d: br.s IL_002c
+IL_001f: ldloc.0
+IL_0020: ldloc.1
+IL_0021: ldelem.ref
+IL_0022: callvirt System.Boolean UnityEngine.Animation::Play()
+IL_0027: pop
+IL_0028: ldloc.1
+IL_0029: ldc.i4.1
+IL_002a: add
+IL_002b: stloc.1
+IL_002c: ldloc.1
+IL_002d: ldloc.0
+IL_002e: ldlen
+IL_002f: conv.i4
+IL_0030: blt.s IL_001f
+IL_0032: ret
+System.Void TargetAnimUtils::StopAnimationsInChildren()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0015: callvirt !!0[] UnityEngine.GameObject::GetComponentsInChildren<UnityEngine.Animation>()
+IL_001a: stloc.0
+IL_001b: ldc.i4.0
+IL_001c: stloc.1
+IL_001d: br.s IL_002b
+IL_001f: ldloc.0
+IL_0020: ldloc.1
+IL_0021: ldelem.ref
+IL_0022: callvirt System.Void UnityEngine.Animation::Stop()
+IL_0027: ldloc.1
+IL_0028: ldc.i4.1
+IL_0029: add
+IL_002a: stloc.1
+IL_002b: ldloc.1
+IL_002c: ldloc.0
+IL_002d: ldlen
+IL_002e: conv.i4
+IL_002f: blt.s IL_001f
+IL_0031: ret
+System.Void TargetAnimUtils::ActivateHierarchy()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldc.i4.1
+IL_0007: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+IL_000c: ret
+System.Void TargetAnimUtils::DeactivateHierarchy()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0015: ldc.i4.0
+IL_0016: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+IL_001b: ret
+System.Void TargetAnimUtils::DestroyHierarchy()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0015: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+IL_001a: ret
+System.Void TargetAnimUtils::FadeIn(System.Single)
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0015: ldc.r4 1
+IL_001a: ldarg.1
+IL_001b: call System.Void iTween::FadeTo(UnityEngine.GameObject,System.Single,System.Single)
+IL_0020: ret
+System.Void TargetAnimUtils::FadeOut(System.Single)
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0015: ldc.r4 0
+IL_001a: ldarg.1
+IL_001b: call System.Void iTween::FadeTo(UnityEngine.GameObject,System.Single,System.Single)
+IL_0020: ret
+System.Void TargetAnimUtils::SetAlphaHierarchy(System.Single)
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0015: callvirt !!0[] UnityEngine.GameObject::GetComponentsInChildren<UnityEngine.Renderer>()
+IL_001a: stloc.0
+IL_001b: ldc.i4.0
+IL_001c: stloc.1
+IL_001d: br.s IL_004f
+IL_001f: ldloc.0
+IL_0020: ldloc.1
+IL_0021: ldelem.ref
+IL_0022: call UnityEngine.Material Blizzard.T5.MaterialService.Extensions.RendererExtension::GetMaterial(UnityEngine.Renderer)
+IL_0027: stloc.2
+IL_0028: ldloc.2
+IL_0029: ldstr "_Color"
+IL_002e: callvirt System.Boolean UnityEngine.Material::HasProperty(System.String)
+IL_0033: brfalse.s IL_004b
+IL_0035: ldloc.2
+IL_0036: callvirt UnityEngine.Color UnityEngine.Material::get_color()
+IL_003b: stloc.3
+IL_003c: ldloca.s V_3
+IL_003e: ldarg.1
+IL_003f: stfld System.Single UnityEngine.Color::a
+IL_0044: ldloc.2
+IL_0045: ldloc.3
+IL_0046: callvirt System.Void UnityEngine.Material::set_color(UnityEngine.Color)
+IL_004b: ldloc.1
+IL_004c: ldc.i4.1
+IL_004d: add
+IL_004e: stloc.1
+IL_004f: ldloc.1
+IL_0050: ldloc.0
+IL_0051: ldlen
+IL_0052: conv.i4
+IL_0053: blt.s IL_001f
+IL_0055: ret
+System.Void TargetAnimUtils::PlayDefaultSound()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0015: ldloca.s V_0
+IL_0017: callvirt System.Boolean UnityEngine.GameObject::TryGetComponent<UnityEngine.AudioSource>(!!0&)
+IL_001c: brtrue.s IL_0034
+IL_001e: ldstr "TargetAnimUtils.PlayDefaultSound() - Tried to play the AudioSource on {0} but it has no AudioSource. You need an AudioSource to use this function."
+IL_0023: ldarg.0
+IL_0024: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0029: call System.String System.String::Format(System.String,System.Object)
+IL_002e: call System.Void UnityEngine.Debug::LogError(System.Object)
+IL_0033: ret
+IL_0034: call SoundManager SoundManager::Get()
+IL_0039: brtrue.s IL_0042
+IL_003b: ldloc.0
+IL_003c: callvirt System.Void UnityEngine.AudioSource::Play()
+IL_0041: ret
+IL_0042: call SoundManager SoundManager::Get()
+IL_0047: ldloc.0
+IL_0048: ldnull
+IL_0049: ldnull
+IL_004a: ldnull
+IL_004b: callvirt System.Boolean SoundManager::Play(UnityEngine.AudioSource,SoundDef,UnityEngine.AudioClip,SoundManager/SoundOptions)
+IL_0050: pop
+IL_0051: ret
+System.Void TargetAnimUtils::PlaySound(SoundDef)
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse.s IL_000f
+IL_000e: ret
+IL_000f: ldarg.1
+IL_0010: ldnull
+IL_0011: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0016: brfalse.s IL_002e
+IL_0018: ldstr "TargetAnimUtils.PlayDefaultSound() - No clip was given when trying to play the AudioSource on {0}. You need a clip to use this function."
+IL_001d: ldarg.0
+IL_001e: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0023: call System.String System.String::Format(System.String,System.Object)
+IL_0028: call System.Void UnityEngine.Debug::LogError(System.Object)
+IL_002d: ret
+IL_002e: ldarg.0
+IL_002f: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0034: ldloca.s V_0
+IL_0036: callvirt System.Boolean UnityEngine.GameObject::TryGetComponent<UnityEngine.AudioSource>(!!0&)
+IL_003b: brtrue.s IL_0054
+IL_003d: ldstr "TargetAnimUtils.PlayDefaultSound() - Tried to play clip {0} on {1} but it has no AudioSource. You need an AudioSource to use this function."
+IL_0042: ldarg.1
+IL_0043: ldarg.0
+IL_0044: ldfld UnityEngine.GameObject TargetAnimUtils::m_Target
+IL_0049: call System.String System.String::Format(System.String,System.Object,System.Object)
+IL_004e: call System.Void UnityEngine.Debug::LogError(System.Object)
+IL_0053: ret
+IL_0054: call SoundManager SoundManager::Get()
+IL_0059: brtrue.s IL_0075
+IL_005b: ldstr "TargetAnimutils2: SoundManager is null attempting to play {0}"
+IL_0060: ldc.i4.1
+IL_0061: newarr System.Object
+IL_0066: dup
+IL_0067: ldc.i4.0
+IL_0068: ldarg.1
+IL_0069: ldfld System.String SoundDef::m_AudioClip
+IL_006e: stelem.ref
+IL_006f: call System.Void UnityEngine.Debug::LogErrorFormat(System.String,System.Object[])
+IL_0074: ret
+IL_0075: call SoundManager SoundManager::Get()
+IL_007a: ldloc.0
+IL_007b: ldarg.1
+IL_007c: ldc.r4 1
+IL_0081: ldnull
+IL_0082: callvirt System.Boolean SoundManager::PlayOneShot(UnityEngine.AudioSource,SoundDef,System.Single,SoundManager/SoundOptions)
+IL_0087: pop
+IL_0088: ret

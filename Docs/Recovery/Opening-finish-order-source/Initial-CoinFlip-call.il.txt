@@ -1,0 +1,73 @@
+TYPE MulliganManager/<DealStartingCards>d__193
+ FIELD System.Int32 <>1__state
+ FIELD System.Object <>2__current
+ FIELD MulliganManager <>4__this
+ FIELD System.Single <spaceForEachCard>5__2
+ FIELD System.Single <spacingToUse>5__3
+ FIELD System.Single <leftSideOfZone>5__4
+ FIELD System.Single <rightSideOfZone>5__5
+ FIELD System.Single <timingBonus>5__6
+ FIELD System.Int32 <numCardsToDealExcludingBonusCard>5__7
+ FIELD System.Single <cardHeightOffset>5__8
+ FIELD System.Single <cardZpos>5__9
+ FIELD System.Single <xOffset>5__10
+ FIELD System.Int32 <i>5__11
+ FIELD UnityEngine.GameObject <topCard>5__12
+ METHOD System.Boolean MulliganManager/<DealStartingCards>d__193::MoveNext()
+  LOCAL 0 System.Int32
+  LOCAL 1 MulliganManager
+  LOCAL 2 Player
+  LOCAL 3 System.Single
+  LOCAL 4 System.Single
+  LOCAL 5 Banner
+  LOCAL 6 System.Collections.Generic.List`1/Enumerator<Card>
+  LOCAL 7 UnityEngine.Bounds
+  LOCAL 8 UnityEngine.Vector3[]
+  LOCAL 9 System.Collections.Hashtable
+  LOCAL 10 System.Collections.Hashtable
+  LOCAL 11 System.Int32
+  LOCAL 12 UnityEngine.Transform
+  LOCAL 13 UnityEngine.Vector3[]
+  LOCAL 14 System.Collections.Hashtable
+  LOCAL 15 System.Collections.Hashtable
+  LOCAL 16 System.Int32
+  LOCAL 17 System.Collections.Hashtable
+  LOCAL 18 System.Int32
+  LOCAL 19 Option
+  IL_0713: ldloc.1
+  IL_0714: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_0719: ldnull
+  IL_071a: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_071f: brfalse IL_07f0
+  IL_0724: call Board Board::Get()
+  IL_0729: ldstr "MulliganCoinPosition"
+  IL_072e: callvirt UnityEngine.Transform Board::FindBone(System.String)
+  IL_0733: stloc.s V_12
+  IL_0735: ldloc.1
+  IL_0736: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_073b: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0740: ldloc.s V_12
+  IL_0742: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0747: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_074c: ldloc.1
+  IL_074d: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_0752: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0757: ldloc.s V_12
+  IL_0759: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_localEulerAngles()
+  IL_075e: callvirt System.Void UnityEngine.Transform::set_localEulerAngles(UnityEngine.Vector3)
+  IL_0763: ldloc.1
+  IL_0764: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_0769: ldc.i4.1
+  IL_076a: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_076f: ldloc.1
+  IL_0770: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_0775: callvirt !!0 UnityEngine.GameObject::GetComponent<CoinEffect>()
+  IL_077a: ldloc.1
+  IL_077b: ldfld System.Boolean MulliganManager::friendlyPlayerGoesFirst
+  IL_0780: callvirt System.Void CoinEffect::DoAnim(System.Boolean)
+  IL_0785: call SoundManager SoundManager::Get()
+  IL_078a: ldstr "FX_MulliganCoin03_CoinFlip.prefab:07015cb3f02713a45aa03fc3aa798778"
+  IL_078f: call AssetReference AssetReference::op_Implicit(System.String)
+  IL_0794: ldloc.1
+  IL_0795: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_079a: callvirt System.Void SoundManager::LoadAndPlay(AssetReference,UnityEngine.GameObject)

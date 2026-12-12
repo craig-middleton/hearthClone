@@ -1,0 +1,23 @@
+vs_4_0
+0002: dcl_constant_buffer cb0[83].xyzw
+0006: dcl_constant_buffer cb1[4].xyzw
+0010: dcl_input v0.xyz
+0013: dcl_input v1.xyz
+0016: dcl_output_siv o0.xyzw, extra=0x1
+0020: dcl_output o1.x
+0023: dcl_temps 2
+0025: mul r0.xyzw, v0.yyyy, cb1[1].xyzw
+0033: mad r0.xyzw, cb1[0].xyzw, v0.xxxx, r0.xyzw
+0043: mad r0.xyzw, cb1[2].xyzw, v0.zzzz, r0.xyzw
+0053: add r0.xyzw, r0.xyzw, cb1[3].xyzw
+0061: mul r1.xyzw, r0.yyyy, cb0[80].xyzw
+0069: mad r1.xyzw, cb0[79].xyzw, r0.xxxx, r1.xyzw
+0079: mad r1.xyzw, cb0[81].xyzw, r0.zzzz, r1.xyzw
+0089: mad o0.xyzw, cb0[82].xyzw, r0.wwww, r1.xyzw
+0099: add r0.xyz, -r0.xyzx, cb0[21].xyzx
+0108: dp3 r0.w, r0.xyzx, r0.xyzx
+0115: rsq r0.w, r0.w
+0120: mul r0.xyz, r0.wwww, r0.xyzx
+0127: dp3 r0.x, v1.xyzx, r0.xyzx
+0134: add_sat o1.x, -r0.x, l(1)
+0142: ret

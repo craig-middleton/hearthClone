@@ -1,0 +1,261 @@
+TYPE ActorNames
+ FIELD System.Collections.Generic.Dictionary`2<ActorNames/ACTOR_ASSET,System.String> s_actorAssets
+ FIELD System.Collections.Generic.Dictionary`2<ActorNames/ACTOR_ASSET,System.String> s_premiumActorAssets
+ FIELD System.Collections.Generic.Dictionary`2<ActorNames/ACTOR_ASSET,System.String> s_diamondActorAssets
+ FIELD System.Collections.Generic.Dictionary`2<System.String,System.Int32> m_signatureFrames
+ FIELD System.Collections.Generic.Dictionary`2<System.Int32,System.String> m_signatureHand
+ FIELD System.Collections.Generic.Dictionary`2<System.Int32,System.String> m_signaturePlay
+ METHOD System.String ActorNames::GetHandActor(TAG_CARDTYPE,TAG_PREMIUM,System.String)
+  IL_0000: ldarg.0
+  IL_0001: ldc.i4.3
+  IL_0002: sub
+  IL_0003: switch IL_007a,IL_005c,IL_0070,IL_00ce,IL_0066,IL_00ce,IL_00ce,IL_0084,IL_00ce,IL_00c4
+  IL_0030: ldarg.0
+  IL_0031: ldc.i4.s 24
+  IL_0033: beq.s IL_008f
+  IL_0035: ldarg.0
+  IL_0036: ldc.i4.s 39
+  IL_0038: sub
+  IL_0039: switch IL_0099,IL_0070,IL_00ce,IL_0070,IL_00a3,IL_00ae,IL_00b9
+  IL_005a: br.s IL_00ce
+  IL_005c: ldc.i4.0
+  IL_005d: ldarg.1
+  IL_005e: ldarg.2
+  IL_005f: ldnull
+  IL_0060: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_0065: ret
+  IL_0066: ldc.i4.2
+  IL_0067: ldarg.1
+  IL_0068: ldarg.2
+  IL_0069: ldnull
+  IL_006a: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_006f: ret
+  IL_0070: ldc.i4.1
+  IL_0071: ldarg.1
+  IL_0072: ldarg.2
+  IL_0073: ldnull
+  IL_0074: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_0079: ret
+  IL_007a: ldc.i4.3
+  IL_007b: ldarg.1
+  IL_007c: ldarg.2
+  IL_007d: ldnull
+  IL_007e: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_0083: ret
+  IL_0084: ldc.i4.s 23
+  IL_0086: ldarg.1
+  IL_0087: ldarg.2
+  IL_0088: ldnull
+  IL_0089: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_008e: ret
+  IL_008f: ldc.i4.0
+  IL_0090: ldarg.1
+  IL_0091: ldarg.2
+  IL_0092: ldnull
+  IL_0093: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_0098: ret
+  IL_0099: ldc.i4.5
+  IL_009a: ldarg.1
+  IL_009b: ldarg.2
+  IL_009c: ldnull
+  IL_009d: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_00a2: ret
+  IL_00a3: ldc.i4.s 28
+  IL_00a5: ldarg.1
+  IL_00a6: ldarg.2
+  IL_00a7: ldnull
+  IL_00a8: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_00ad: ret
+  IL_00ae: ldc.i4.s 29
+  IL_00b0: ldarg.1
+  IL_00b1: ldarg.2
+  IL_00b2: ldnull
+  IL_00b3: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_00b8: ret
+  IL_00b9: ldc.i4.s 32
+  IL_00bb: ldarg.1
+  IL_00bc: ldarg.2
+  IL_00bd: ldnull
+  IL_00be: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_00c3: ret
+  IL_00c4: ldc.i4.6
+  IL_00c5: ldarg.1
+  IL_00c6: ldarg.2
+  IL_00c7: ldnull
+  IL_00c8: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_00cd: ret
+  IL_00ce: ldstr "Card_Hidden.prefab:1a94649d257bc284ca6e2962f634a8b9"
+  IL_00d3: ret
+ METHOD System.String ActorNames::GetHandActorByTags(EntityBase,TAG_PREMIUM)
+  IL_0000: ldarg.0
+  IL_0001: callvirt System.Boolean EntityBase::IsLettuceMercenary()
+  IL_0006: brfalse.s IL_0012
+  IL_0008: ldc.i4.4
+  IL_0009: ldarg.1
+  IL_000a: ldnull
+  IL_000b: ldnull
+  IL_000c: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_0011: ret
+  IL_0012: ldarg.0
+  IL_0013: callvirt System.Boolean EntityBase::IsLettuceEquipment()
+  IL_0018: brfalse.s IL_0025
+  IL_001a: ldc.i4.s 27
+  IL_001c: ldarg.1
+  IL_001d: ldnull
+  IL_001e: ldnull
+  IL_001f: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_0024: ret
+  IL_0025: ldarg.0
+  IL_0026: callvirt System.Boolean EntityBase::IsLettuceAbility()
+  IL_002b: brfalse.s IL_004b
+  IL_002d: ldarg.0
+  IL_002e: callvirt System.Boolean EntityBase::IsLettuceAbilityMinionSummoning()
+  IL_0033: brfalse.s IL_0040
+  IL_0035: ldc.i4.s 26
+  IL_0037: ldarg.1
+  IL_0038: ldnull
+  IL_0039: ldnull
+  IL_003a: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_003f: ret
+  IL_0040: ldc.i4.s 25
+  IL_0042: ldarg.1
+  IL_0043: ldnull
+  IL_0044: ldnull
+  IL_0045: call System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  IL_004a: ret
+  IL_004b: ldarg.0
+  IL_004c: callvirt TAG_CARDTYPE EntityBase::GetCardType()
+  IL_0051: ldarg.1
+  IL_0052: ldarg.0
+  IL_0053: callvirt System.String EntityBase::GetCardId()
+  IL_0058: call System.String ActorNames::GetHandActor(TAG_CARDTYPE,TAG_PREMIUM,System.String)
+  IL_005d: ret
+ METHOD System.String ActorNames::GetHandActor(TAG_CARDTYPE)
+  IL_0000: ldarg.0
+  IL_0001: ldc.i4.0
+  IL_0002: ldnull
+  IL_0003: call System.String ActorNames::GetHandActor(TAG_CARDTYPE,TAG_PREMIUM,System.String)
+  IL_0008: ret
+ METHOD System.String ActorNames::GetHandActor(Entity)
+  IL_0000: ldarg.0
+  IL_0001: ldarg.0
+  IL_0002: callvirt TAG_PREMIUM EntityBase::GetPremiumType()
+  IL_0007: call System.String ActorNames::GetHandActorByTags(EntityBase,TAG_PREMIUM)
+  IL_000c: ret
+ METHOD System.String ActorNames::GetHandActor(EntityDef)
+  IL_0000: ldarg.0
+  IL_0001: ldc.i4.0
+  IL_0002: call System.String ActorNames::GetHandActorByTags(EntityBase,TAG_PREMIUM)
+  IL_0007: ret
+ METHOD System.String ActorNames::GetHandActor(EntityDef,TAG_PREMIUM)
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: call System.String ActorNames::GetHandActorByTags(EntityBase,TAG_PREMIUM)
+  IL_0007: ret
+ METHOD System.String ActorNames::GetNameWithPremiumType(ActorNames/ACTOR_ASSET,TAG_PREMIUM,System.String,Entity)
+  LOCAL 0 System.String
+  LOCAL 1 CornerReplacementSpellType
+  LOCAL 2 EntityDef
+  LOCAL 3 CornerReplacementSpellType
+  LOCAL 4 GameModeButtonType
+  LOCAL 5 System.String
+  IL_0000: ldnull
+  IL_0001: stloc.0
+  IL_0002: ldarg.3
+  IL_0003: brfalse.s IL_0027
+  IL_0005: ldarg.3
+  IL_0006: ldc.i4 3564
+  IL_000b: callvirt TagEnum EntityBase::GetTag<CornerReplacementSpellType>(GAME_TAG)
+  IL_0010: stloc.1
+  IL_0011: ldloc.1
+  IL_0012: brfalse.s IL_0027
+  IL_0014: call CornerReplacementConfig CornerReplacementConfig::Get()
+  IL_0019: ldloc.1
+  IL_001a: ldarg.0
+  IL_001b: ldarg.1
+  IL_001c: callvirt System.String CornerReplacementConfig::GetActor(CornerReplacementSpellType,ActorNames/ACTOR_ASSET,TAG_PREMIUM)
+  IL_0021: stloc.0
+  IL_0022: ldloc.0
+  IL_0023: brfalse.s IL_0027
+  IL_0025: ldloc.0
+  IL_0026: ret
+  IL_0027: ldarg.2
+  IL_0028: call System.Boolean System.String::IsNullOrEmpty(System.String)
+  IL_002d: brtrue.s IL_0085
+  IL_002f: call DefLoader DefLoader::Get()
+  IL_0034: ldarg.2
+  IL_0035: callvirt EntityDef DefLoader::GetEntityDef(System.String)
+  IL_003a: stloc.2
+  IL_003b: ldloc.2
+  IL_003c: brfalse.s IL_0085
+  IL_003e: ldloc.2
+  IL_003f: ldc.i4 3564
+  IL_0044: callvirt TagEnum EntityBase::GetTag<CornerReplacementSpellType>(GAME_TAG)
+  IL_0049: stloc.3
+  IL_004a: ldloc.3
+  IL_004b: brfalse.s IL_0060
+  IL_004d: call CornerReplacementConfig CornerReplacementConfig::Get()
+  IL_0052: ldloc.3
+  IL_0053: ldarg.0
+  IL_0054: ldarg.1
+  IL_0055: callvirt System.String CornerReplacementConfig::GetActor(CornerReplacementSpellType,ActorNames/ACTOR_ASSET,TAG_PREMIUM)
+  IL_005a: stloc.0
+  IL_005b: ldloc.0
+  IL_005c: brfalse.s IL_0060
+  IL_005e: ldloc.0
+  IL_005f: ret
+  IL_0060: ldloc.2
+  IL_0061: ldc.i4 4846
+  IL_0066: callvirt TagEnum EntityBase::GetTag<GameModeButtonType>(GAME_TAG)
+  IL_006b: stloc.s V_4
+  IL_006d: ldloc.s V_4
+  IL_006f: brfalse.s IL_0085
+  IL_0071: call GameModeButtonActorConfig GameModeButtonActorConfig::Get()
+  IL_0076: ldloc.s V_4
+  IL_0078: ldarg.0
+  IL_0079: ldarg.1
+  IL_007a: callvirt System.String GameModeButtonActorConfig::GetActor(GameModeButtonType,ActorNames/ACTOR_ASSET,TAG_PREMIUM)
+  IL_007f: stloc.0
+  IL_0080: ldloc.0
+  IL_0081: brfalse.s IL_0085
+  IL_0083: ldloc.0
+  IL_0084: ret
+  IL_0085: ldarg.1
+  IL_0086: ldc.i4.1
+  IL_0087: sub
+  IL_0088: switch IL_00c4,IL_009b,IL_00ac
+  IL_0099: br.s IL_00d5
+  IL_009b: ldsfld System.Collections.Generic.Dictionary`2<ActorNames/ACTOR_ASSET,System.String> ActorNames::s_diamondActorAssets
+  IL_00a0: ldarg.0
+  IL_00a1: ldloca.s V_0
+  IL_00a3: callvirt System.Boolean System.Collections.Generic.Dictionary`2<ActorNames/ACTOR_ASSET,System.String>::TryGetValue(!0,!1&)
+  IL_00a8: brfalse.s IL_00ac
+  IL_00aa: ldloc.0
+  IL_00ab: ret
+  IL_00ac: ldarg.2
+  IL_00ad: brfalse.s IL_00c4
+  IL_00af: ldarg.2
+  IL_00b0: ldarg.0
+  IL_00b1: call System.String ActorNames::GetSignatureActor(System.String,ActorNames/ACTOR_ASSET)
+  IL_00b6: stloc.s V_5
+  IL_00b8: ldloc.s V_5
+  IL_00ba: call System.Boolean System.String::IsNullOrEmpty(System.String)
+  IL_00bf: brtrue.s IL_00c4
+  IL_00c1: ldloc.s V_5
+  IL_00c3: ret
+  IL_00c4: ldsfld System.Collections.Generic.Dictionary`2<ActorNames/ACTOR_ASSET,System.String> ActorNames::s_premiumActorAssets
+  IL_00c9: ldarg.0
+  IL_00ca: ldloca.s V_0
+  IL_00cc: callvirt System.Boolean System.Collections.Generic.Dictionary`2<ActorNames/ACTOR_ASSET,System.String>::TryGetValue(!0,!1&)
+  IL_00d1: brfalse.s IL_00d5
+  IL_00d3: ldloc.0
+  IL_00d4: ret
+  IL_00d5: ldsfld System.Collections.Generic.Dictionary`2<ActorNames/ACTOR_ASSET,System.String> ActorNames::s_actorAssets
+  IL_00da: ldarg.0
+  IL_00db: ldloca.s V_0
+  IL_00dd: callvirt System.Boolean System.Collections.Generic.Dictionary`2<ActorNames/ACTOR_ASSET,System.String>::TryGetValue(!0,!1&)
+  IL_00e2: brfalse.s IL_00e6
+  IL_00e4: ldloc.0
+  IL_00e5: ret
+  IL_00e6: ldnull
+  IL_00e7: ret

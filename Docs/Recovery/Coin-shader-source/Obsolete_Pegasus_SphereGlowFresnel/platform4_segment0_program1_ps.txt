@@ -1,0 +1,10 @@
+ps_4_0
+0002: dcl_constant_buffer cb0[2].xyzw
+0006: dcl_input_ps v1.x
+0009: dcl_output o0.xyzw
+0012: dcl_temps 2
+0014: add r0.x, -v1.x, l(1)
+0022: mul r0.x, r0.x, r0.x
+0029: mul r1.xyzw, cb0[0].xyzw, cb0[1].xxxx
+0038: mul_sat o0.xyzw, r0.xxxx, r1.xyzw
+0045: ret

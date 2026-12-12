@@ -46,9 +46,9 @@
     },
     {
       "asset": "Docs/Recovery/Coin-opening-source/Coin-initial-creation.il.txt",
-      "sha256": "f9e941078b2df969dab489d54f3e300fb6d6da9bb16a62d7877ce69e5ef1002b",
+      "sha256": "e7e743af931c4aae8fb8ed7e8c04198f7f12edda095b7eeeb1b5d2db661519ca",
       "typeRegex": "^MulliganManager$",
-      "methodRegex": "^BeginMulligan$",
+      "methodRegex": "^HandleGameStart$",
       "ranges": [
         [
           188,
@@ -201,7 +201,7 @@
     ]
   },
   "conditional": "IsMulliganPhase && GameEntityOption.HANDLE_COIN (8)",
-  "initialPhysicalCoin": "Created inactive at BeginMulligan; activated and CoinEffect.DoAnim called during DealStartingCards after base deal and before extra fourth-card deal/Confirm",
+  "initialPhysicalCoin": "Created inactive at HandleGameStart; activated and CoinEffect.DoAnim called during DealStartingCards after base deal and before extra fourth-card deal/Confirm",
   "endSecondPlayer": "If active physicalCoin: .5s -> Birth -> .1s; then Coin CARD Summon spell, fixed1s wait; later1.5s board wait",
   "summonFinished": "RefreshActor, UpdateActorComponents, DoNotSortfalse, destroy physicalCoin, VERY_SLOW2, friendlyZone.UpdateLayout",
   "actorSpellBoundary": "Generic Card_Hand_Ability SpellTable type2 maps SummonIn, but exact Coin CardDef actor/override binding remains unverified; do not assume"

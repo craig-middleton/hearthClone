@@ -1,0 +1,103 @@
+{
+  "method": "Original client IL and installed UnityFS/type trees read as data only; no original client code or Unity actor executed.",
+  "managed": {
+    "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+    "sha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb"
+  },
+  "outputs": [
+    {
+      "path": "Docs/Recovery/Opening-finish-order-source/EndMulliganWithTiming.il.txt",
+      "sha256": "9f9817f62e471956ee0ec7ad14eb834f13054763f785f3d01d3d997596d2180b",
+      "typeRegex": "^MulliganManager/<EndMulliganWithTiming>.*$",
+      "methodRegex": "^MoveNext$",
+      "region": null
+    },
+    {
+      "path": "Docs/Recovery/Opening-finish-order-source/WaitForBoardAnimToCompleteThenStartTurn.il.txt",
+      "sha256": "f32b6da075e4c04fa7f82f5a7c10907bca0f327e07c2667ba5650ff3f8ea9a7c",
+      "typeRegex": "^MulliganManager/<WaitForBoardAnimToCompleteThenStartTurn>.*$",
+      "methodRegex": "^MoveNext$",
+      "region": null
+    },
+    {
+      "path": "Docs/Recovery/Opening-finish-order-source/Board-RaiseTheLights.il.txt",
+      "sha256": "0f3aa76d2cdaefd393a6b59000bd6af52c8240c04d1968e2d86271cc0c082109",
+      "typeRegex": "^Board$",
+      "methodRegex": "^RaiseTheLights$",
+      "region": null
+    },
+    {
+      "path": "Docs/Recovery/Opening-finish-order-source/Initial-CoinFlip-call.il.txt",
+      "sha256": "32ace9d2f42b809ec95cbbbe227740b02a873ded9492fcce1ed6735d40ef7b56",
+      "typeRegex": "^MulliganManager/<DealStartingCards>.*$",
+      "methodRegex": "^MoveNext$",
+      "region": [
+        1811,
+        1951
+      ]
+    }
+  ],
+  "order": {
+    "optionalCoinAwait": "EndMulliganWithTiming IL003a\u2013004d",
+    "raiseLights": "IL014e\u20130153",
+    "fadeBothPowers": "IL0158\u2013017d",
+    "startBoardWait": "IL01b1\u201301c2",
+    "boardWait": "WaitForBoardAnimToCompleteThenStartTurn IL001e\u20130035 WaitForSeconds1.5",
+    "releaseMulliganBusy": "IL003e\u20130044 AFTER wait",
+    "conclusion": "RaiseTheLights starts BEFORE1.5second board wait, after optional Coin coroutine."
+  },
+  "manifest": {
+    "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/asset_manifest.unity3d",
+    "sha256": "d80d2d2e67234242d3069ad7f7d85a73b70a50ef65d5d77a0455974ca11ba4c7",
+    "catalogPathId": "-1673838845360317036",
+    "prefabBinding": {
+      "guid": "07015cb3f02713a45aa03fc3aa798778",
+      "bundleId": 2707,
+      "bundle": "initial_base_global-4f17698f-prefab-0.unity3d"
+    },
+    "audioBinding": {
+      "guid": "e66ce39566d8cd64f971494330abe922",
+      "bundleId": 569,
+      "bundle": "initial_base_global-4f17698f-audio-0.unity3d"
+    }
+  },
+  "bundles": [
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-4f17698f-prefab-0.unity3d",
+      "sha256": "69695fcc41f00482829093696802447d640ef2e824c19554db6633c404dec1cd"
+    },
+    {
+      "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/initial_base_global-4f17698f-audio-0.unity3d",
+      "sha256": "3b353b3a878e2580c6c0ef014da9d560fb10c4c7a24892beefae83ed68390bdc"
+    }
+  ],
+  "soundBinding": {
+    "prefabGameObjectPathId": "-6717283998029180098",
+    "soundDefPathId": "6232405338776081214",
+    "audioSourcePathId": "2810470606915244862",
+    "audioClipPathId": "-8148026526436866828",
+    "audioResource": "FX_MulliganCoin03_CoinFlip.wav:e66ce39566d8cd64f971494330abe922",
+    "play": "DealStartingCards IL0780 DoAnim, then IL0785\u2013079a SoundManager.LoadAndPlay with physicalCoin parent",
+    "sourceVolume": 0.699999988079071,
+    "sourcePitch": 1.0,
+    "sourceSpatialBlend": 0.75,
+    "minDistance": 20.0,
+    "maxDistance": 500.0,
+    "rolloffMode": 1
+  },
+  "desktopOriginal": {
+    "path": "/home/craig-middleton/Desktop/Hearthstone Export/AudioClip/FX_MulliganCoin03_CoinFlip.wav",
+    "sha256": "07e5398fbdca91272c0033077aa4739f15663c3be1ad1def576c736488fc6d20",
+    "wave": {
+      "channels": 2,
+      "frequency": 44100,
+      "frames": 85292,
+      "seconds": 1.9340589569160997
+    },
+    "limit": "Original desktop exporter WAV, not claimed byte-identical to compressed installed Vorbis resource. Exact logical GUID->AudioClip binding and matching metadata verified."
+  },
+  "limits": [
+    "No live audio listening, Unity import or mixer equivalence test by this evidence tool.",
+    "2D playback/mixer rerouting is compatibility if integration uses it."
+  ]
+}

@@ -1,0 +1,43 @@
+vs_4_0
+0002: dcl_constant_buffer cb0[83].xyzw
+0006: dcl_constant_buffer cb1[30].xyzw
+0010: dcl_constant_buffer cb2[2].xyzw
+0014: dcl_input v0.xyzw
+0017: dcl_input v1.xyz
+0020: dcl_input v2.xy
+0023: dcl_output_siv o0.xyzw, extra=0x1
+0027: dcl_output o1.xy
+0030: dcl_output o1.zw
+0033: dcl_output o2.xyzw
+0036: dcl_temps 3
+0038: mul r0.xyzw, v0.yyyy, cb1[1].xyzw
+0046: mad r0.xyzw, cb1[0].xyzw, v0.xxxx, r0.xyzw
+0056: mad r0.xyzw, cb1[2].xyzw, v0.zzzz, r0.xyzw
+0066: add r1.xyzw, r0.xyzw, cb1[3].xyzw
+0074: mad r0.xy, cb1[3].xzxx, v0.wwww, r0.xzxx
+0084: mul r2.xyzw, r1.yyyy, cb0[80].xyzw
+0092: mad r2.xyzw, cb0[79].xyzw, r1.xxxx, r2.xyzw
+0102: mad r2.xyzw, cb0[81].xyzw, r1.zzzz, r2.xyzw
+0112: mad o0.xyzw, cb0[82].xyzw, r1.wwww, r2.xyzw
+0122: mul r0.zw, v1.yyyy, cb1[1].xxxz
+0130: mad r0.zw, cb1[0].xxxz, v1.xxxx, r0.zzzw
+0140: mad r0.zw, cb1[2].xxxz, v1.zzzz, r0.zzzw
+0150: mul r0.zw, r0.zzzw, l(0, 0, 0.300000012, 0.300000012)
+0160: mad r1.xy, v2.xyxx, cb2[0].xyxx, cb2[0].zwzz
+0171: mad r0.xy, -r1.xxxx, r0.zwzz, r0.xyxx
+0181: mov o1.xy, r1.xyxx
+0186: dp2 r0.z, cb0[15].xxxx, cb2[1].yyyy
+0195: mad r0.xy, r0.xyxx, l(0.0700000003, 0.0700000003, 0, 0), r0.zzzz
+0207: add o1.zw, r0.xxxy, r0.xxxy
+0214: mov r0.x, abs(cb1[27].w)
+0221: mov r0.y, abs(cb1[28].w)
+0228: mov r0.z, abs(cb1[29].w)
+0235: log r0.xyz, r0.xyzx
+0240: mul r0.xyz, r0.xyzx, l(0.416666657, 0.416666657, 0.416666657, 0)
+0250: exp r0.xyz, r0.xyzx
+0255: mad_sat r0.xyz, r0.xyzx, l(1.05499995, 1.05499995, 1.05499995, 0), l(-0.0549999997, -0.0549999997, -0.0549999997, 0)
+0270: add r0.xyz, r0.xyzx, cb0[6].xyzx
+0278: add r0.xyz, r0.xyzx, l(-1, -1, -1, 0)
+0288: mov r0.w, l(0)
+0293: mad o2.xyzw, cb2[1].wwww, r0.xyzw, l(1, 1, 1, 1)
+0306: ret

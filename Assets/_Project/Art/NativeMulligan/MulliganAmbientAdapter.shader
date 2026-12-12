@@ -3,6 +3,7 @@ Shader "HearthClone/UI/Mulligan Ambient Adapter"
  Properties
  {
   _AmbientRGB ("Recovered mulligan ambient in current linear colour space", Vector) = (.0221739,.0307134,.0648033,1)
+  _OpeningBlend ("Source timed lighting adapter", Float) = 1
   _StencilComp ("Stencil Comparison", Float) = 8
   _Stencil ("Stencil ID", Float) = 0
   _StencilOp ("Stencil Operation", Float) = 0
@@ -29,7 +30,7 @@ Shader "HearthClone/UI/Mulligan Ambient Adapter"
    #include "UnityUI.cginc"
    struct input { float4 vertex:POSITION; };
    struct output { float4 vertex:SV_POSITION; float4 local:TEXCOORD0; };
-   float4 _AmbientRGB, _ClipRect;
+   float4 _AmbientRGB, _ClipRect;float _OpeningBlend;
    output vert(input i){output o;o.local=i.vertex;o.vertex=UnityObjectToClipPos(i.vertex);return o;}
    float4 frag(output i):SV_Target
    {
@@ -37,7 +38,7 @@ Shader "HearthClone/UI/Mulligan Ambient Adapter"
     #ifdef UNITY_UI_CLIP_RECT
     coverage=UnityGet2DClipping(i.local.xy,_ClipRect);
     #endif
-    return float4(lerp(float3(1,1,1),_AmbientRGB.rgb,coverage),1);
+    return float4(lerp(float3(1,1,1),_AmbientRGB.rgb,coverage*_OpeningBlend),1);
    }
    ENDCG
   }

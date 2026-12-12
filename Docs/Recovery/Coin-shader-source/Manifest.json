@@ -1,0 +1,354 @@
+{
+  "method": "Read serialized original shader program blobs; LZ4 decode and DXBC token inspection only; no original shader/client execution.",
+  "sourceBundleRoot": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win",
+  "shaders": [
+    {
+      "name": "Hero/Additive/Additive",
+      "bundle": "essential_base_global-material-0.unity3d",
+      "bundleSha256": "1c6d1785bdcb892b79c19526a5a45353ac961b4f9c00aa0d2f224478edb36010",
+      "cab": "CAB-3563ba8b89db13ca6eb196aa111591f1",
+      "pathId": "-666151408197827071",
+      "sourceObjectSha256": "737cd5dc448dba3fc14c1549fdfb14914b812cc8cf2e89fce29949de963474bf",
+      "compressedBlobSha256": "d3b49b0649c4a02396c2e3e8c5fbb859cdad35cb72c592b850b6956725959968",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 270,
+          "bytes": 1220,
+          "sha256": "4625c1656f1a974c73ab2692e47d0a0689bb9d981f8da3fab3ecbcf50588686b",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1646,
+          "bytes": 396,
+          "sha256": "7ab4ee2f668aadc37876d817a20e16097b7d697e22d149fae5c0a547e9e7eec5",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program1_ps.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 2122,
+          "bytes": 784,
+          "sha256": "5ae4bd8ae98aa398aadfc1fcc65ddcb3fd675c41856fee9f4188500a4ec8bc05",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program2.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program2_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 3094,
+          "bytes": 704,
+          "sha256": "e1addd20c276a8a296164e5e4c7edf82ffc5377c0961b39ab7db243d1170ec19",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program3.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program3_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Hero/Unlit/Unlit_Dissolve",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "-3072726488366958506",
+      "sourceObjectSha256": "5ef1524f3bdc5470fc5515516c1cf4c8b1e7336b01fa0da15d580fcfaa689212",
+      "compressedBlobSha256": "731cc24be0284a0a0fdaf1e5ab84b3cbc479f4dbc88c0770f4cf8650e358f84d",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 234,
+          "bytes": 1272,
+          "sha256": "0be36ed0dbba415b94ccaf85f5e71f2beefe3f0797b15f5843e431d22ff95e85",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Unlit_Unlit_Dissolve/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Unlit_Unlit_Dissolve/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1694,
+          "bytes": 1176,
+          "sha256": "3fea1751f0b674ff41d59bdee0aec4bf6c4bd4906c532bf9fb95bcefba138248",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Unlit_Unlit_Dissolve/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Unlit_Unlit_Dissolve/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Hero/AddMultiply/AddMultiplyFXScrollingManual",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "-2418971604062054018",
+      "sourceObjectSha256": "0038f00f17e63247e4b22ffda073ece6184254f1426b6229b1fac8f533fd0f04",
+      "compressedBlobSha256": "99c648792546cd9f0640e0603e918f3533458279954a51eb425f201f681d87bf",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 234,
+          "bytes": 1396,
+          "sha256": "e483e970ad232eb37db7b10fbecb105ddf34804af3cb98d3c4b10cae299a503b",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_AddMultiply_AddMultiplyFXScrollingManual/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_AddMultiply_AddMultiplyFXScrollingManual/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1818,
+          "bytes": 648,
+          "sha256": "67ba2a0e54406a645152332de244b80fcb10e244794cc2a17d8da1ffc383fdcc",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_AddMultiply_AddMultiplyFXScrollingManual/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_AddMultiply_AddMultiplyFXScrollingManual/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Hero/Particle/Particle Additive + 1",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "-230275896195282385",
+      "sourceObjectSha256": "43a5979e2c1d3a86d02f6ff932e1ae66d355de3f16ebe6d91c0f214eef79b362",
+      "compressedBlobSha256": "3fc8445c1b808643de2345c4d8c4fabf19e1a851d62bfbc541044a6d8fce0f13",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 270,
+          "bytes": 1168,
+          "sha256": "b6bd6c5d7662e7fb356a18e62d9a394a61b5aa7ffb8fd44db57f2eddd56c0aa8",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1594,
+          "bytes": 396,
+          "sha256": "7ab4ee2f668aadc37876d817a20e16097b7d697e22d149fae5c0a547e9e7eec5",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program1_ps.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 2070,
+          "bytes": 784,
+          "sha256": "5ae4bd8ae98aa398aadfc1fcc65ddcb3fd675c41856fee9f4188500a4ec8bc05",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program2.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program2_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 3042,
+          "bytes": 704,
+          "sha256": "eb54d1dbe4c561b6ce2e18a684ed82eb2b67fa246b1b0c02559704f5ac8eebaa",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program3.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive + 1/platform4_segment0_program3_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Hero/Particle/Particle Additive",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "240134070624251049",
+      "sourceObjectSha256": "1522b3d96a46a1e74116d2ee91249b7cdbf75fbddcc5bdff9ff9a8b6e3c003a0",
+      "compressedBlobSha256": "ce6ab568f90533281e6809dcf88f5aa96b01b645d940695fa37b463520b1e0db",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 270,
+          "bytes": 1188,
+          "sha256": "e6ee9fdc104918d102cef000c3bdac1b07581fa77193c2166bab19b7118af537",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1614,
+          "bytes": 396,
+          "sha256": "7ab4ee2f668aadc37876d817a20e16097b7d697e22d149fae5c0a547e9e7eec5",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive/platform4_segment0_program1_ps.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 2090,
+          "bytes": 784,
+          "sha256": "5ae4bd8ae98aa398aadfc1fcc65ddcb3fd675c41856fee9f4188500a4ec8bc05",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive/platform4_segment0_program2.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive/platform4_segment0_program2_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 3062,
+          "bytes": 704,
+          "sha256": "7b93cdc50ee379a7b5ae62b6ff1e5c8a7d85b5993ccb1d17fae8f5473071caee",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive/platform4_segment0_program3.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Particle_Particle Additive/platform4_segment0_program3_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Custom/Card/UnlitTextureReflection",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "2114911788129993780",
+      "sourceObjectSha256": "8612a42bd8204eaa5fa02ac0d51d16c72395c11f45f15effb5c94b6c441b6ae0",
+      "compressedBlobSha256": "36024b3c46a9fdaa85eab402b4d2a68dd6b034c9cddfbc648c380938ba466a49",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 282,
+          "bytes": 1536,
+          "sha256": "46838f868a0c94bda62f9fbcd677e9f461b39999290fc05cc128ab4df359d4c1",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Custom_Card_UnlitTextureReflection/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Custom_Card_UnlitTextureReflection/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 2006,
+          "bytes": 708,
+          "sha256": "b198d8a8476d2568c784af98afad503ac3deea850e5288c5c84ae12aa604bf37",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Custom_Card_UnlitTextureReflection/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Custom_Card_UnlitTextureReflection/platform4_segment0_program1_ps.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 2874,
+          "bytes": 532,
+          "sha256": "af828485661ae1ad5d1e9004796d1bf8ea9358bfdf6345059b974e05d8571066",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Custom_Card_UnlitTextureReflection/platform4_segment0_program2.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Custom_Card_UnlitTextureReflection/platform4_segment0_program2_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 3522,
+          "bytes": 212,
+          "sha256": "885a638d6ad49f34ab736eb4d2193bf983a56760a583ddab4d0817bc652211fe",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Custom_Card_UnlitTextureReflection/platform4_segment0_program3.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Custom_Card_UnlitTextureReflection/platform4_segment0_program3_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Obsolete/Pegasus/SphereGlowFresnel",
+      "bundle": "essential_base_global-shader-0.unity3d",
+      "bundleSha256": "dcda1b2da1fdd06accf9502fb2712983659ca65b5d5acb41b4347ae7b82b9f5e",
+      "cab": "CAB-c394926ba464822396a05cbfae08a8b3",
+      "pathId": "4625158185646996402",
+      "sourceObjectSha256": "e570cd83ac8c96b345717f7e196cd7e63c5020aec5e5cbf5d9abc20731b17169",
+      "compressedBlobSha256": "22ae522d3a17a59c977316e0b669f6e53861b34429c14aedc300c16e611dc258",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 202,
+          "bytes": 792,
+          "sha256": "f5f43c8a170d06c32c19f64773a0c560d6cba328f6390e5f44e8f06d8e51ac58",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Obsolete_Pegasus_SphereGlowFresnel/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Obsolete_Pegasus_SphereGlowFresnel/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1150,
+          "bytes": 376,
+          "sha256": "a01b6d758b7f6797f9f344b7d5817c1351659186e6954267e59f612e39deb358",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Obsolete_Pegasus_SphereGlowFresnel/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Obsolete_Pegasus_SphereGlowFresnel/platform4_segment0_program1_ps.txt"
+        }
+      ]
+    },
+    {
+      "name": "Hero/Additive/Additive",
+      "bundle": "essential_base_global-prefab-0.unity3d",
+      "bundleSha256": "564d2f936d5298d302123050a253a75c998b96f1a34fa90731f7245e779d0324",
+      "cab": "CAB-69c88b234dfa427e02d1fcee9337ae34",
+      "pathId": "-666151408197827071",
+      "sourceObjectSha256": "737cd5dc448dba3fc14c1549fdfb14914b812cc8cf2e89fce29949de963474bf",
+      "compressedBlobSha256": "d3b49b0649c4a02396c2e3e8c5fbb859cdad35cb72c592b850b6956725959968",
+      "programs": [
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 270,
+          "bytes": 1220,
+          "sha256": "4625c1656f1a974c73ab2692e47d0a0689bb9d981f8da3fab3ecbcf50588686b",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program0.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program0_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 1646,
+          "bytes": 396,
+          "sha256": "7ab4ee2f668aadc37876d817a20e16097b7d697e22d149fae5c0a547e9e7eec5",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program1.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program1_ps.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 2122,
+          "bytes": 784,
+          "sha256": "5ae4bd8ae98aa398aadfc1fcc65ddcb3fd675c41856fee9f4188500a4ec8bc05",
+          "stage": "vs",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program2.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program2_vs.txt"
+        },
+        {
+          "platform": 4,
+          "segment": 0,
+          "dxbcOffset": 3094,
+          "bytes": 704,
+          "sha256": "e1addd20c276a8a296164e5e4c7edf82ffc5377c0961b39ab7db243d1170ec19",
+          "stage": "ps",
+          "asset": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program3.dxbc",
+          "disassembly": "Docs/Recovery/Coin-shader-source/Hero_Additive_Additive/platform4_segment0_program3_ps.txt"
+        }
+      ]
+    }
+  ]
+}

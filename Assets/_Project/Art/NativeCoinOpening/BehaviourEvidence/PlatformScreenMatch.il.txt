@@ -1,0 +1,56 @@
+TYPE PlatformSettings
+ FIELD System.Boolean s_isDeviceSupported
+ FIELD System.Boolean s_isDeviceInMinSpec
+ FIELD OSCategory s_os
+ FIELD MemoryCategory s_memory
+ FIELD ScreenCategory s_screen
+ FIELD InputCategory s_input
+ FIELD ScreenDensityCategory s_screenDensity
+ FIELD LocaleVariant s_CurrentLocaleVariant
+ FIELD IGraphicsManager s_graphicsManager
+ FIELD System.String s_deviceModel
+ FIELD System.Boolean s_isEmulating
+ METHOD ScreenCategory PlatformSettings::get_Screen()
+  IL_0000: ldsfld ScreenCategory PlatformSettings::s_screen
+  IL_0005: ret
+ METHOD System.Int32 PlatformSettings::GetBestScreenMatch(System.Collections.Generic.List`1<ScreenCategory>)
+  LOCAL 0 ScreenCategory
+  LOCAL 1 System.Int32
+  LOCAL 2 System.Int32
+  LOCAL 3 System.Int32
+  LOCAL 4 System.Int32
+  IL_0000: call ScreenCategory PlatformSettings::get_Screen()
+  IL_0005: stloc.0
+  IL_0006: ldc.i4.0
+  IL_0007: stloc.1
+  IL_0008: ldc.i4 2147483647
+  IL_000d: stloc.2
+  IL_000e: ldc.i4.0
+  IL_000f: stloc.3
+  IL_0010: br.s IL_0030
+  IL_0012: ldarg.0
+  IL_0013: ldloc.3
+  IL_0014: callvirt !0 System.Collections.Generic.List`1<ScreenCategory>::get_Item(System.Int32)
+  IL_0019: ldloc.0
+  IL_001a: sub
+  IL_001b: stloc.s V_4
+  IL_001d: ldloc.s V_4
+  IL_001f: ldc.i4.0
+  IL_0020: blt.s IL_002c
+  IL_0022: ldloc.s V_4
+  IL_0024: ldloc.2
+  IL_0025: bge.s IL_002c
+  IL_0027: ldloc.3
+  IL_0028: stloc.1
+  IL_0029: ldloc.s V_4
+  IL_002b: stloc.2
+  IL_002c: ldloc.3
+  IL_002d: ldc.i4.1
+  IL_002e: add
+  IL_002f: stloc.3
+  IL_0030: ldloc.3
+  IL_0031: ldarg.0
+  IL_0032: callvirt System.Int32 System.Collections.Generic.List`1<ScreenCategory>::get_Count()
+  IL_0037: blt.s IL_0012
+  IL_0039: ldloc.1
+  IL_003a: ret

@@ -1,0 +1,84 @@
+TYPE GameDbfIndex
+ FIELD Blizzard.T5.Core.Map`2<System.String,CardDbfRecord> m_cardsByCardId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<CardTagDbfRecord>> m_cardTagsByCardDbId
+ FIELD Blizzard.T5.Core.Map`2<System.String,CardDiscoverStringDbfRecord> m_cardDiscoverStringsByCardId
+ FIELD System.Collections.Generic.List`1<System.String> m_allCardIds
+ FIELD System.Collections.Generic.List`1<System.Int32> m_allCardDbIds
+ FIELD System.Collections.Generic.List`1<System.String> m_collectibleCardIds
+ FIELD System.Collections.Generic.List`1<System.Int32> m_collectibleCardDbIds
+ FIELD System.Int32 m_collectibleCardCount
+ FIELD System.Collections.Generic.HashSet`1<CardDbfRecord> m_featuredCardEventCards
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<CardSetTimingDbfRecord>> m_cardSetTimingsByCardId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,CardHeroDbfRecord> m_cardHeroByCardId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<CounterpartCardsDbfRecord>> m_counterpartCardsByCardId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<RelatedCardsDbfRecord>> m_relatedCardsByCardId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<BundledCardsDbfRecord>> m_bundledCardsByPrimaryCardId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,BundledCardsDbfRecord> m_bundledCardsByBundledCardId
+ FIELD Blizzard.T5.Core.Map`2<System.ValueTuple`2<System.Int32,System.Int32>,FixedRewardDbfRecord> m_fixedRewardsByCardId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<FixedRewardMapDbfRecord>> m_fixedRewardsByAction
+ FIELD Blizzard.T5.Core.Map`2<Assets.FixedRewardAction/Type,System.Collections.Generic.List`1<FixedRewardActionDbfRecord>> m_fixedActionRecordsByType
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<SubsetRuleDbfRecord>> m_subsetRulesBySubsetId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<System.Int32>> m_subsetsReferencedByRuleId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.HashSet`1<System.String>> m_subsetCards
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.HashSet`1<System.Int32>> m_rulesByDeckRulesetId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<DeckCardDbfRecord>> m_deckCardsByDeckId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,Blizzard.T5.Core.Map`2<SpellType,System.String>> m_spellOverridesByCardSetId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Int32> m_cardsWithPlayerDeckOverrides
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<RewardTrackLevelDbfRecord>> m_rewardTrackLevelsByRewardTrackId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<RewardItemDbfRecord>> m_rewardItemsByRewardListId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<LettuceTreasureDbfRecord>> m_mercenaryValidTreasureIndex
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,LettuceEquipmentTierDbfRecord> m_equipmentTierByCardId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,MercenaryUnlock> m_equipmentUnlockByEquipmentId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,Blizzard.T5.Core.Map`2<TAG_PREMIUM,MercenaryUnlock>> m_UnlockByArtVariationIdAndPremium
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Int32> m_MercenariesTaskIndex
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<LettuceAbilityTierDbfRecord>> m_LettuceAbilitiyTiersByAbilityID
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<LettuceEquipmentTierDbfRecord>> m_LettuceEquipmentTiersByEquipmentID
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<MercenaryArtVariationDbfRecord>> m_MercenaryArtVariationsByMercenaryID
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<LettuceMercenarySpecializationDbfRecord>> m_MercenarySpecializationsByMercenaryID
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<LettuceMercenaryAbilityDbfRecord>> m_MercenaryAbilitiesBySpecializationID
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<LettuceMercenaryEquipmentDbfRecord>> m_MercenaryEquipmentByMercenaryID
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<MercenaryAllowedTreasureDbfRecord>> m_MercenaryTreasureByMercenaryID
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<PetVariantDbfRecord>> m_petVariants
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<PetLevelDbfRecord>> m_petLevels
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<LuckyDrawButtonDbfRecord>> m_luckyDrawButtons
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<LuckyDrawRewardsDbfRecord>> m_luckyDrawRewards
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<LuckyDrawPullLicensesDbfRecord>> m_luckyDrawPullLicences
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<NarrativeSequenceStepDbfRecord>> m_narrativeSteps
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,NarrativeSequenceDialogElementsDbfRecord> m_narrativeStepDialogElements
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,NarrativeSequenceVisualLayoutDbfRecord> m_narrativeStepVisualElements
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<PuppetPlacementDbfRecord>> m_narrativeLayoutPuppets
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<SpjChapterDbfRecord>> m_spjChaptersByStoryId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<SpjPartDbfRecord>> m_spjPartsByChapterId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<SpjMissionDbfRecord>> m_spjMissionsByPartId
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<SpjPageDbfRecord>> m_spjPages
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<SpjStoryDataDbfRecord>> m_spjPageStoryBlocks
+ FIELD Blizzard.T5.Core.Map`2<System.Int32,System.Collections.Generic.List`1<TextElementsDbfRecord>> m_spjPageTextElements
+ FIELD System.Int32 m_maxMercenaryLevel
+ METHOD System.String GameDbfIndex::GetCardSetSpellOverride(TAG_CARD_SET,SpellType,System.Boolean&)
+  LOCAL 0 Blizzard.T5.Core.Map`2<SpellType,System.String>
+  LOCAL 1 System.String
+  IL_0000: ldarg.3
+  IL_0001: ldc.i4.0
+  IL_0002: stind.i1
+  IL_0003: ldnull
+  IL_0004: stloc.0
+  IL_0005: ldarg.0
+  IL_0006: ldfld Blizzard.T5.Core.Map`2<System.Int32,Blizzard.T5.Core.Map`2<SpellType,System.String>> GameDbfIndex::m_spellOverridesByCardSetId
+  IL_000b: ldarg.1
+  IL_000c: ldloca.s V_0
+  IL_000e: callvirt System.Boolean Blizzard.T5.Core.Map`2<System.Int32,Blizzard.T5.Core.Map`2<SpellType,System.String>>::TryGetValue(!0,!1&)
+  IL_0013: brfalse.s IL_0027
+  IL_0015: ldnull
+  IL_0016: stloc.1
+  IL_0017: ldloc.0
+  IL_0018: ldarg.2
+  IL_0019: ldloca.s V_1
+  IL_001b: callvirt System.Boolean Blizzard.T5.Core.Map`2<SpellType,System.String>::TryGetValue(!0,!1&)
+  IL_0020: brfalse.s IL_0027
+  IL_0022: ldarg.3
+  IL_0023: ldc.i4.1
+  IL_0024: stind.i1
+  IL_0025: ldloc.1
+  IL_0026: ret
+  IL_0027: ldnull
+  IL_0028: ret

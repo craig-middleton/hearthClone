@@ -1,0 +1,20 @@
+{
+  "#427": "FX_MulliganCoin03_CoinFlip",
+  "m_LoadType": 1,
+  "m_Channels": 2,
+  "m_Frequency": 44100,
+  "m_BitsPerSample": 16,
+  "m_Length": 1.9340589046478271,
+  "m_IsTrackerFormat": 0,
+  "m_Ambisonic": 0,
+  "m_SubsoundIndex": 0,
+  "m_PreloadAudioData": 1,
+  "m_LoadInBackground": 0,
+  "m_Legacy3D": 1,
+  "m_Resource": {
+    "m_Source": "archive:/CAB-7cf090cc099e7e1f255b9ea77118bf69/CAB-7cf090cc099e7e1f255b9ea77118bf69.resource",
+    "m_Offset": 0,
+    "m_Size": 59488
+  },
+  "m_CompressionFormat": 1
+}

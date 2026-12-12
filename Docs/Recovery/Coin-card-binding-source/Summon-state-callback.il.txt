@@ -1,0 +1,30 @@
+TYPE HutongGames.PlayMaker.Actions.SpellStateAction
+ FIELD HutongGames.PlayMaker.FsmOwnerDefault m_SpellObject
+ FIELD SpellStateType m_spellStateType
+ FIELD System.Boolean m_stateInvalid
+ FIELD System.Boolean m_stateDirty
+ METHOD System.Void HutongGames.PlayMaker.Actions.SpellStateAction::OnEnter()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void HutongGames.PlayMaker.Actions.SpellAction::OnEnter()
+  IL_0006: ldarg.0
+  IL_0007: ldfld Spell HutongGames.PlayMaker.Actions.SpellAction::m_spell
+  IL_000c: ldnull
+  IL_000d: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0012: brfalse.s IL_0015
+  IL_0014: ret
+  IL_0015: ldarg.0
+  IL_0016: call System.Void HutongGames.PlayMaker.Actions.SpellStateAction::DiscoverSpellStateType()
+  IL_001b: ldarg.0
+  IL_001c: ldfld System.Boolean HutongGames.PlayMaker.Actions.SpellStateAction::m_stateInvalid
+  IL_0021: brfalse.s IL_0024
+  IL_0023: ret
+  IL_0024: ldarg.0
+  IL_0025: ldfld Spell HutongGames.PlayMaker.Actions.SpellAction::m_spell
+  IL_002a: ldarg.0
+  IL_002b: call HutongGames.PlayMaker.FsmState HutongGames.PlayMaker.FsmStateAction::get_State()
+  IL_0030: ldarg.0
+  IL_0031: ldfld SpellStateType HutongGames.PlayMaker.Actions.SpellStateAction::m_spellStateType
+  IL_0036: callvirt System.Void Spell::OnFsmStateStarted(HutongGames.PlayMaker.FsmState,SpellStateType)
+  IL_003b: ldarg.0
+  IL_003c: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_0041: ret

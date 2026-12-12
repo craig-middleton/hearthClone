@@ -13,6 +13,8 @@ namespace HearthstoneClone.UI
     {
         public const int StartingCardCount = DeckSelection.DeckSize;
         public FrontEndController frontEnd;
+        public NativeOpeningSequence openingSequence;
+        private bool openingCoinGranted;
         private List<CardData> selectedDeck;
         public List<CardData> cardPool;
         public int copiesPerCard = 2;
@@ -36,6 +38,7 @@ namespace HearthstoneClone.UI
         // Draws hide/block only their own live card. They must not lock End Turn,
         // powers or other hand cards; combat effects retain their existing action lock.
         private bool PresentationBusy => (battleEffects!=null&&battleEffects.IsBusy)||
+            (openingSequence!=null&&openingSequence.IsBusy)||
             (areaSpellAnimator!=null&&areaSpellAnimator.IsBusy)||
             (handDisplay!=null&&handDisplay.drawPresentation!=null&&handDisplay.drawPresentation.IsOpeningBusy);
         public bool ActionEffectsBusy => PresentationBusy;
@@ -222,7 +225,7 @@ namespace HearthstoneClone.UI
             BeginNewGame();return true;
         }
         public void CancelPendingInput() {powerPending=false;targetingRibbon?.Hide();combatInputController?.ClearSelection();cardDragResolver?.CancelDrag();}
-        public void ResetPresentation(){mulliganController?.CancelPendingCompletion();battleEffects?.ResetEffects();areaSpellAnimator?.ClearEffects();handDisplay?.drawPresentation?.ResetDraws();opponentHandDisplay?.drawPresentation?.ResetDraws();}
+        public void ResetPresentation(){mulliganController?.CancelPendingCompletion();openingSequence?.Cancel();battleEffects?.ResetEffects();areaSpellAnimator?.ClearEffects();handDisplay?.drawPresentation?.ResetDraws();opponentHandDisplay?.drawPresentation?.ResetDraws();}
         private void OnPowerPressed(bool opponent)
         {
             var owner=opponent?playerTwo:playerOne;
@@ -254,6 +257,7 @@ namespace HearthstoneClone.UI
         private void BeginNewGame()
         {
             StopTurnClock();CancelPendingInput();ResetPresentation();
+            openingCoinGranted=false;
             if (cardPool == null || cardPool.Count == 0)
             {
                 Debug.LogWarning("No cards assigned to EffectTester's Card Pool.", this);
@@ -349,7 +353,9 @@ namespace HearthstoneClone.UI
 
             aiController.PerformMulligan();
 
-            mulliganController = new MulliganController(playerOneHand, mulliganPanel, cardViewPrefab, confirmMulliganButton, OnMulliganComplete, BeginKeptMulliganExit);
+            mulliganController = new MulliganController(playerOneHand, mulliganPanel, cardViewPrefab, confirmMulliganButton, OnMulliganComplete, BeginKeptMulliganExit,
+                () => openingSequence == null || openingSequence.SelectionReady,
+                completed => openingSequence != null && openingSequence.BeginFinish(GrantOpeningCoin, completed));
             playerOneHand.CardDrawn+=(card,remaining)=>{if(mulliganController.MulliganComplete)handDisplay?.drawPresentation?.Queue(card,remaining);};
             playerTwoHand.CardDrawn+=(card,remaining)=>{if(mulliganController.MulliganComplete)opponentHandDisplay?.drawPresentation?.Queue(card,remaining);};
 
@@ -410,6 +416,7 @@ namespace HearthstoneClone.UI
             RefreshFaceDisplay();
 
             mulliganController.ShowMulliganUI();
+            openingSequence?.Begin(first==playerOne);
         }
 
         // playAgainButton's only listener (wired once in Start()). Restart is a composition-
@@ -496,7 +503,7 @@ namespace HearthstoneClone.UI
 
         private void OnMulliganComplete()
         {
-            if(coinCard!=null)(secondPlayer==playerOne?playerOneHand:playerTwoHand).AddCardToHand(coinCard);
+            GrantOpeningCoin();
             if (endTurnButton != null)
             {
                 endTurnButton.gameObject.SetActive(true);
@@ -516,6 +523,14 @@ namespace HearthstoneClone.UI
             if(gameManager.OpponentTurnPendingCompletion)
                 endTurnButton?.GetComponent<NativeTurnButtonPresentation>()?.TurnEnded();
             RefreshAll();
+        }
+
+        private void GrantOpeningCoin()
+        {
+            if(openingCoinGranted)return;
+            openingCoinGranted=true;
+            if(coinCard!=null)(secondPlayer==playerOne?playerOneHand:playerTwoHand).AddCardToHand(coinCard);
+            RefreshHandDisplay();
         }
 
         private void RefreshAll()

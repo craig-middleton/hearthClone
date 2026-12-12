@@ -1,0 +1,185 @@
+{
+  "#374": {
+    "m_FileID": 0,
+    "m_PathID": 1072812434018316360
+  },
+  "#349": 1,
+  "#490": {
+    "m_FileID": 0,
+    "m_PathID": 5709674619040558722
+  },
+  "#427": "",
+  "m_PortraitTexturePath": "coin_D.psd:5839c0547088885449a462a81548aca9",
+  "m_GoldenPortraitTexturePath": "",
+  "m_SignaturePortraitTexturePath": "",
+  "m_GoldenPortraitMaterialPath": "GAME_005_PremiumCard.mat:40d65be080bacb74a8f64b621da3ed10",
+  "m_SignaturePortraitMaterialPath": "",
+  "m_GoldenUberShaderAnimationPath": "",
+  "m_SignatureUberShaderAnimationPath": "",
+  "m_DeckCardBarPortraitPath": "",
+  "m_SignatureDeckCardBarPortraitPath": "",
+  "m_EnchantmentPortraitPath": "",
+  "m_HistoryTileHalfPortraitPath": "GAME_005_HistoryTileHalf_Portrait.mat:f9838807a3c47f64197ab433af260e48",
+  "m_HistoryTileFullPortraitPath": "GAME_005_HistoryTileFull_Portrait.mat:9a1dc78cddc7c99459d34bb649685070",
+  "m_HistoryTileFullSignaturePortraitPath": "",
+  "m_HistoryTileHalfSignaturePortraitPath": "",
+  "m_LeaderboardTileFullPortraitPath": "",
+  "m_CustomDeckPortraitPath": {
+    "screens": {
+      "#49": [
+        4
+      ]
+    },
+    "values": {
+      "#49": [
+        ""
+      ]
+    }
+  },
+  "m_DeckPickerPortraitPath": {
+    "screens": {
+      "#49": [
+        4
+      ]
+    },
+    "values": {
+      "#49": [
+        ""
+      ]
+    }
+  },
+  "m_BattlegroundHeroBuddyPortraitMaterialPath": "",
+  "m_BattlegroundsQuestRewardsMaterialPath": "",
+  "m_BattlegroundsTrinketMaterialPath": "",
+  "m_BattlegroundAnomalyMedallionMaterialPath": "",
+  "m_BattlegroundSpellOnBoardMaterialPath": "",
+  "m_LockedClassPortraitPath": "",
+  "m_PracticeAIPortraitPath": "",
+  "m_DeckBoxPortraitPath": "",
+  "m_MercenaryBarPortraitPath": "",
+  "m_MercenaryCoinPortraitPath": "",
+  "m_MercenaryMapBossCoinPortraitPath": "",
+  "m_TeamTrayPath": "",
+  "m_DiamondPlaneRTT_Hand": "",
+  "m_DiamondPlaneRTT_Play": "",
+  "m_DiamondBackground_Hand": "",
+  "m_DiamondBackground_Play": "",
+  "m_DiamondPlaneRTT_CearColor": {
+    "r": 0.0,
+    "g": 0.0,
+    "b": 0.0,
+    "a": 0.0
+  },
+  "m_DiamondPortraitTexturePath": "",
+  "m_DiamondModel": "",
+  "m_LegendaryModel": "",
+  "m_MobileLegendaryModel": "",
+  "m_PreferredActorPortraitIndex": 0,
+  "m_BattlegroundHeroBuddyPortraitTexturePath": "",
+  "m_CustomRenderDisplayOverride": "",
+  "m_AlwaysRenderGoldenPortrait": 0,
+  "m_CardSilhouetteOverride": 0,
+  "m_FrameMeshOverride": {
+    "m_FileID": 0,
+    "m_PathID": 0
+  },
+  "m_IgnoreLegendaryPortraitForDeckCollection": 0,
+  "m_UseLegendaryPortraitForHistoryTile": 0,
+  "m_PlayEffectDef": {
+    "m_SpellPath": "Holy_Untargeted_FX.prefab:9abe2b276b167a9459cc37d1d50b1660",
+    "m_SoundSpellPaths": {
+      "#49": []
+    }
+  },
+  "m_AdditionalPlayEffectDefs": {
+    "#49": []
+  },
+  "m_AttackEffectDef": {
+    "m_SpellPath": "",
+    "m_SoundSpellPaths": {
+      "#49": []
+    }
+  },
+  "m_DeathEffectDef": {
+    "m_SpellPath": "",
+    "m_SoundSpellPaths": {
+      "#49": []
+    }
+  },
+  "m_LifetimeEffectDef": {
+    "m_SpellPath": "",
+    "m_SoundSpellPaths": {
+      "#49": []
+    }
+  },
+  "m_TriggerEffectDefs": {
+    "#49": []
+  },
+  "m_SubOptionEffectDefs": {
+    "#49": []
+  },
+  "m_ResetGameEffectDefs": {
+    "#49": []
+  },
+  "m_SubSpellEffectDefs": {
+    "#49": []
+  },
+  "m_CustomSummonSpellPath": "",
+  "m_GoldenCustomSummonSpellPath": "",
+  "m_DiamondCustomSummonSpellPath": "",
+  "m_CustomSpawnSpellPath": "",
+  "m_GoldenCustomSpawnSpellPath": "",
+  "m_DiamondCustomSpawnSpellPath": "",
+  "m_CustomDeathSpellPath": "",
+  "m_GoldenCustomDeathSpellPath": "",
+  "m_DiamondCustomDeathSpellPath": "",
+  "m_CustomDiscardSpellPath": "",
+  "m_GoldenCustomDiscardSpellPath": "",
+  "m_DiamondCustomDiscardSpellPath": "",
+  "m_CustomKeywordSpellPath": "",
+  "m_CustomChoiceRevealSpellPath": "",
+  "m_CustomChoiceConcealSpellPath": "",
+  "m_SpellTableOverrides": {
+    "#49": []
+  },
+  "m_CollectionHeroDefPath": "",
+  "m_CustomHeroArmorSpell": "",
+  "m_SocketInEffectFriendly": "",
+  "m_SocketInEffectOpponent": "",
+  "m_SocketInEffectFriendlyPhone": "",
+  "m_SocketInEffectOpponentPhone": "",
+  "m_SocketInOverrideHeroAnimation": 0,
+  "m_SocketInParentEffectToHero": 1,
+  "m_CustomHeroTray": "",
+  "m_CustomHeroTrayGolden": "",
+  "m_DisableGoldenHeroTray": 0,
+  "m_HeroFrameFriendlyPath": "",
+  "m_HeroFrameEnemyPath": "",
+  "m_CustomHeroTraySettings": {
+    "#49": []
+  },
+  "m_CustomHeroPhoneTray": "",
+  "m_CustomHeroPhoneManaGem": "",
+  "m_AnnouncerLinePath": "",
+  "m_AnnouncerLineBeforeVersusPath": "",
+  "m_AnnouncerLineAfterVersusPath": "",
+  "m_HeroPickerSelectedPrefab": "",
+  "m_EmoteDefs": {
+    "#49": []
+  },
+  "m_LegendaryHeroSkinConfig": {
+    "m_FileID": 0,
+    "m_PathID": 0
+  },
+  "m_StoreItemDisplayPath": "",
+  "m_CustomHeroFramePrefab": "",
+  "m_CustomHeroInfoFramePrefab": "",
+  "m_SuppressDeathrattleDeath": 0,
+  "m_SuppressPlaySoundsOnSummon": 0,
+  "m_SuppressPlaySoundsDuringMulligan": 0,
+  "m_SpecialEvents": {
+    "#49": []
+  },
+  "m_petDataAssetPath": "",
+  "m_petVariantDataAssetPath": ""
+}

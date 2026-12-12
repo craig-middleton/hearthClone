@@ -1,0 +1,138 @@
+{
+  "scope": "Ordinary base GAME_005, friendly visible hand, non-premium, no server/runtime actor override. Not every cosmetic Coin identity.",
+  "method": "Own UnityFS/type-tree and Mono.Cecil readers inspect original bytes; never execute original managed client code or prefabs.",
+  "bundle": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Data/Win/carddef_base_global-244154c1-prefab-1.unity3d",
+  "bundleSha256": "e2ebad445d898da06790a9f21d18e10d39a16fd58e07e9446e5a6775df842c68",
+  "cab": "CAB-44a1731e53dbbbf681a40ead8d1bfe82",
+  "cardDefPathId": "4442805947996811336",
+  "gameObjectPathId": "1072812434018316360",
+  "gameObjectName": "GAME_005",
+  "cardDatabase": {
+    "path": "/home/craig-middleton/Desktop/Hearthstone Card Database/Cards.json",
+    "sha256": "f465a4c8cfee22e6fa18bf5881c10be27124470ee8cb6fa7ccb73b390ef036aa",
+    "record": {
+      "dbfId": "1746",
+      "cardId": "GAME_005",
+      "name": "The Coin",
+      "type": "SPELL",
+      "class": "NEUTRAL",
+      "rarity": "",
+      "set": "BASIC",
+      "cost": "",
+      "attack": "",
+      "health": "",
+      "armor": "",
+      "race": "",
+      "spellSchool": "",
+      "collectible": "No",
+      "keywords": "",
+      "text": "Gain 1 Mana Crystal this turn only.",
+      "flavor": "Whether you spend it or save it, it's always there for a second.",
+      "artist": "Ben Thompson",
+      "textRaw": "Gain 1 Mana Crystal this turn only.",
+      "tags": {
+        "CLASS": 12,
+        "CARDTYPE": 5,
+        "HIDE_WATERMARK": 1,
+        "COIN_CARD": 1
+      }
+    }
+  },
+  "overrideDatabase": {
+    "path": "/home/craig-middleton/Desktop/Hearthstone Card Database/All tables (raw)/CARD_SET_SPELL_OVERRIDE.txt",
+    "sha256": "eb31cea757a0acec8ceaabe77cc50954a41267b68a755bd612965ae8cd79e2b8",
+    "recordCount": 1,
+    "onlyCardSet": 1143,
+    "onlySpellType": "SUMMON_IN_FORGE",
+    "ordinaryCoinSummonOverride": false
+  },
+  "managed": {
+    "path": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+    "sha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+    "animationActionAssembly": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.PlayMaker.Runtime.dll",
+    "animationActionSha256": "6737a12cc53a30ae028474dd9acb5c8b8c21856e9b14958ea38e5ec75ca02bb9"
+  },
+  "sourceFiles": [
+    {
+      "path": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Hand_Ability.prefab",
+      "sha256": "ebf555568c2d4ca0870bd06e2eef4119784ba64afc19da09b9f84ec7fb48c1c6"
+    },
+    {
+      "path": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Hand_Ability_SpellTable.prefab",
+      "sha256": "284c9149faae5d7493c45e277d0da97d9735318658b63c5237f4c1a9eac9c6c1"
+    },
+    {
+      "path": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Hand_Ability_SummonIn.prefab",
+      "sha256": "29813bd368b2017b44a3daffc3d1f2270c9e16f207200133d168617743f983a6"
+    },
+    {
+      "path": "AssetBundles/essential_base_global-prefab-0.unity3d/Secret_AbilityEchoOut.anim",
+      "sha256": "5cd32d67e727f869a8814b81426adb705cdbe9967b359f37c9a7dc814c6edf02"
+    },
+    {
+      "path": "AssetBundles/essential_base_global-prefab-0.unity3d/Secret_AbilityEchoFade.anim",
+      "sha256": "3a8733316e8a69ade50116a2900373c1d4a262a590547ecdc4ad1eaf08a08d4f"
+    }
+  ],
+  "binding": {
+    "cardType": 5,
+    "cardTypeName": "SPELL",
+    "premium": 0,
+    "actorAssetEnum": 1,
+    "actor": "Card_Hand_Ability.prefab:3c3f5189f0d0b3745a1c1ca21d41efe0",
+    "spellTable": "Card_Hand_Ability_SpellTable.prefab:62c19ebc0789b4f00b9f393b17349cb2",
+    "spellType": 2,
+    "summon": "Card_Hand_Ability_SummonIn.prefab:58d7bdf9c104f4c1fb04bd97e3435ebc",
+    "customSummon": "",
+    "overrides": []
+  },
+  "lifecycle": {
+    "birthWaitSeconds": 0.5,
+    "birthClock": "scaled",
+    "state2Clip": "Secret_AbilityEchoOut",
+    "state1Clip": "Secret_AbilityEchoFade",
+    "completion": "None state SpellStateAction; PlayAnimation waits for actual AnimationState end/disabled. Not immediate Finish, not the manager fixed1second wait."
+  },
+  "outputs": [
+    {
+      "path": "Docs/Recovery/Coin-card-binding-source/Card-actor-path.il.txt",
+      "sha256": "416237d2982684bdea148138834e0cf3402070bed4d654d55eb19a59fcefc81f",
+      "typeRegex": "^Card$",
+      "methodRegex": "^DetermineActorPathForZone$"
+    },
+    {
+      "path": "Docs/Recovery/Coin-card-binding-source/ActorNames-hand.il.txt",
+      "sha256": "b80e0924ba65176f1e5b8661940fc872513632fcf66b8fbe6ca7b0bdfaf5629f",
+      "typeRegex": "^ActorNames$",
+      "methodRegex": "^(GetHandActor|GetHandActorByTags|GetNameWithPremiumType)$"
+    },
+    {
+      "path": "Docs/Recovery/Coin-card-binding-source/Actor-LoadSpell.il.txt",
+      "sha256": "4c19d28709353f6f1da79d5036951810ca169f98f5dce7026ae450a8ead92abc",
+      "typeRegex": "^Actor$",
+      "methodRegex": "^(LoadSpell|AssignSpells)$"
+    },
+    {
+      "path": "Docs/Recovery/Coin-card-binding-source/Card-spell-overrides.il.txt",
+      "sha256": "99f690da7ccbab85ad81276e1ceeec1409a459b32b26c160e1c95091c134afdb",
+      "typeRegex": "^Card$",
+      "methodRegex": "^(GetSpellTableOverride|ActivateActorSpell)$"
+    },
+    {
+      "path": "Docs/Recovery/Coin-card-binding-source/CardSet-spell-override.il.txt",
+      "sha256": "961544d5c887cc93b508a6d2c06ee19b45bcf1a9164cc03c9005ddbb7bffb585",
+      "typeRegex": "^GameDbfIndex$",
+      "methodRegex": "^GetCardSetSpellOverride$"
+    },
+    {
+      "path": "Docs/Recovery/Coin-card-binding-source/Summon-state-callback.il.txt",
+      "sha256": "c70f9ea193914b39e2d16c0615ff0d776a46263fc653760af7c90e1ee2488608",
+      "typeRegex": "^HutongGames.PlayMaker.Actions.SpellStateAction$",
+      "methodRegex": "^OnEnter$"
+    }
+  ],
+  "limits": [
+    "Binding evidence only; no Unity import/play/visual test.",
+    "Do not infer original legacy clip length solely from exported MuscleClip StopTime1 or latest key."
+  ]
+}

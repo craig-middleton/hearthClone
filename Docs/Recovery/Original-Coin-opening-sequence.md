@@ -17,7 +17,10 @@ CoinSpawn, coin/drop/glow geometry, particles, Animation and PlayMaker events.
 The eventual hand Coin is a Card with its own actor Summon spell and completion
 callback. CoinDrop clips alone do not constitute that card's materialisation.
 
-BeginMulligan IL00bc–00e0 instantiates the physical Coin and sets it INACTIVE.
+HandleGameStart IL00c8–00e0 instantiates the physical Coin and sets it INACTIVE.
+11 December correction: the earlier query accidentally targeted BeginMulligan,
+which ends0049 and contains no creation code. The focused evidence and manifest
+now target the actual method; see Opening-deal-source.md for the full initial deal.
 DealStartingCards activates it before choice/Confirm, in this order:
 
 1. Base-card deal loop launches source movement, then waits1.1seconds (IL069b–06b6).

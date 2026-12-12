@@ -11,6 +11,21 @@ public static class VerifyMulliganEffects
  static void Check(bool b,string s){if(!b)throw new Exception("Original mulligan effects: "+s);}
  static async Task Frame(){int frame=Time.frameCount;var timeout=System.Diagnostics.Stopwatch.StartNew();while(frame==Time.frameCount){if(timeout.Elapsed.TotalSeconds>20)throw new Exception("No Editor frames");await Task.Delay(20);}Canvas.ForceUpdateCanvases();}
  static async Task Age(NativeMulliganConfirmPresentation n,float age){var timeout=System.Diagnostics.Stopwatch.StartNew();while(n.BirthAge<age){if(timeout.Elapsed.TotalSeconds>30)throw new Exception("Birth not advancing");await Frame();}}
+ static async Task FreezeNewChoice(EffectTester e)
+ {
+  var opening=e.GetComponent<NativeOpeningSequence>();bool frozen=false;
+  // Capture the real activation frame after the full opening, without manually
+  // resetting Birth or bypassing its source readiness/one-frame dispatch.
+  Canvas.WillRenderCanvases freeze=()=>{if(!frozen&&opening.SelectionReady&&e.confirmMulliganButton.gameObject.activeInHierarchy){Time.timeScale=0;frozen=true;}};
+  Canvas.willRenderCanvases+=freeze;
+  try
+  {
+   Time.timeScale=1;e.frontEnd.Play();var timer=System.Diagnostics.Stopwatch.StartNew();
+   while(!frozen){if(timer.Elapsed.TotalSeconds>30)throw new Exception("Opening did not activate fresh choice");await Frame();}
+   await Frame();
+  }
+  finally{Canvas.willRenderCanvases-=freeze;}
+ }
  public static async Task<string> Main()
  {
   Check(EditorApplication.isPlaying,"Play required");var e=Object.FindAnyObjectByType<EffectTester>();var old=e.startingPlayer;var random=UnityEngine.Random.state;float scale=Time.timeScale;
@@ -18,8 +33,8 @@ public static class VerifyMulliganEffects
   {
    foreach(var starter in new[]{StartingPlayerSelection.PlayerOne,StartingPlayerSelection.PlayerTwo})
    {
-    e.frontEnd.ShowMenu();e.startingPlayer=starter;Time.timeScale=0;e.frontEnd.Play();await Frame();await Frame();
-    var n=e.confirmMulliganButton.GetComponent<NativeMulliganConfirmPresentation>();var b=Object.FindAnyObjectByType<NativeMulliganBannerEffects>();
+    e.frontEnd.ShowMenu();e.startingPlayer=starter;await FreezeNewChoice(e);
+    var n=e.confirmMulliganButton.GetComponent<NativeMulliganConfirmPresentation>();var b=e.mulliganPanel.GetComponent<NativeMulliganProjection>().banner;
     Check(n.sourceEffects&&n.BirthAge==0&&n.caption.color.a==0,"Birth should start hidden and respect scaled time");
     Check(n.echoAlpha.keys.Length==4&&Mathf.Abs(n.echoAlpha.Evaluate(.33333334f)-.5019608f)<.0001f,"Original Echo curve missing");
     Check(n.ParticleCount==0,"Confirm particles started before State2");
@@ -43,7 +58,7 @@ public static class VerifyMulliganEffects
     e.frontEnd.ShowMenu();await Frame();await Frame();
     Check(!b.actor.activeInHierarchy&&b.surface.Target==null&&n.paint.Target==null&&(bt==null||!bt.IsCreated())&&(ct==null||!ct.IsCreated()),"Menu left source stages/GPU targets active");
     Check(!Resources.FindObjectsOfTypeAll<Mesh>().Any(m=>m.name=="Owned original mulligan particle mesh"),"Menu leaked particle meshes");
-    e.frontEnd.Play();await Frame();Check(n.BirthAge<.2f,"New match reused old birth");e.frontEnd.ShowMenu();await Frame();await Frame();
+    await FreezeNewChoice(e);Check(n.BirthAge==0,"New match reused old birth");e.frontEnd.ShowMenu();await Frame();await Frame();
     Check(!Resources.FindObjectsOfTypeAll<GameObject>().Any(g=>g.name=="Owned original Confirm particles"),"Cancelled birth leaked owned root");
    }
    return "PASS both starters: original Echo/caption/State4 timing, scaled-time pause, 3+3 original particle simulation/world billboards, no input/render duplicates, menu GPU/mesh/root cleanup, fresh restart and mid-birth cancellation.";

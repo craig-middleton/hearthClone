@@ -1,0 +1,536 @@
+TYPE Actor
+ FIELD UnityEngine.Vector2 GEM_TEXTURE_OFFSET_RARE
+ FIELD UnityEngine.Vector2 GEM_TEXTURE_OFFSET_EPIC
+ FIELD UnityEngine.Vector2 GEM_TEXTURE_OFFSET_LEGENDARY
+ FIELD UnityEngine.Vector2 GEM_TEXTURE_OFFSET_COMMON
+ FIELD UnityEngine.Color GEM_COLOR_RARE
+ FIELD UnityEngine.Color GEM_COLOR_EPIC
+ FIELD UnityEngine.Color GEM_COLOR_LEGENDARY
+ FIELD UnityEngine.Color GEM_COLOR_COMMON
+ FIELD UnityEngine.Color CLASS_COLOR_GENERIC
+ FIELD UnityEngine.Color CLASS_COLOR_WARLOCK
+ FIELD UnityEngine.Color CLASS_COLOR_ROGUE
+ FIELD UnityEngine.Color CLASS_COLOR_DRUID
+ FIELD UnityEngine.Color CLASS_COLOR_SHAMAN
+ FIELD UnityEngine.Color CLASS_COLOR_HUNTER
+ FIELD UnityEngine.Color CLASS_COLOR_MAGE
+ FIELD UnityEngine.Color CLASS_COLOR_PALADIN
+ FIELD UnityEngine.Color CLASS_COLOR_PRIEST
+ FIELD UnityEngine.Color CLASS_COLOR_WARRIOR
+ FIELD UnityEngine.Color CLASS_COLOR_DEATHKNIGHT
+ FIELD UnityEngine.Color CLASS_COLOR_DEMONHUNTER
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_GENERIC
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_WARLOCK
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_ROGUE
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_DRUID
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_SHAMAN
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_HUNTER
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_MAGE
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_PALADIN
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_PRIEST
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_WARRIOR
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_DEATHKNIGHT
+ FIELD UnityEngine.Color CLASS_COLOR_LOCATION_DEMONHUNTER
+ FIELD UnityEngine.Color MISSING_CARD_WILD_GOLDEN_COLOR
+ FIELD UnityEngine.Color MISSING_CARD_STANDARD_GOLDEN_COLOR
+ FIELD System.String STARSHIP_LAUNCH_COST
+ FIELD System.String STARSHIP_LAUNCH_COST_COLOR
+ FIELD UnityEngine.Color MISSING_CARD_WILD_DIAMOND_COLOR
+ FIELD System.String MISSING_CARD_WILD_DIAMOND_CONTRAST_KEY
+ FIELD System.Single MISSING_CARD_WILD_DIAMOND_CONTRAST
+ FIELD System.String MISSING_CARD_WILD_DIAMOND_INTENSITY_KEY
+ FIELD System.Single MISSING_CARD_WILD_DIAMOND_INTENSITY
+ FIELD System.Single WATERMARK_ALPHA_VALUE
+ FIELD System.String SIGNATURE_TEXT_PLAYMAKER_OFF
+ FIELD System.String SIGNATURE_TEXT_PLAYMAKER_ON
+ FIELD System.String SIGNATURE_TEXT_PLAYMAKER_TRANSITION_OFF
+ FIELD System.String SIGNATURE_TEXT_PLAYMAKER_TRANSITION_ON
+ FIELD System.String SIGNATURE_TEXT_PLAYMAKER_ON_NO_POWER
+ FIELD System.String SIGNATURE_TEXT_PLAYMAKER_TRANSITION_ON_NO_POWER
+ FIELD System.String SIGNATURE_TEXT_PLAYMAKER_TRANSITION_OFF_NO_POWER
+ FIELD System.Single SIGNATURE_TEXT_FADE_OUT_DELAY
+ FIELD System.Single SIGNATURE_TEXT_FADE_OUT_DELAY_CUSTOM_DISCOVER
+ FIELD System.Single SIGNATURE_TEXT_FADE_IN_DELAY
+ FIELD System.Collections.Generic.List`1<GAME_TAG> VALID_FACTIONS
+ FIELD UnityEngine.GameObject m_cardMesh
+ FIELD System.Int32 m_cardFrontMatIdx
+ FIELD System.Int32 m_cardBackMatIdx
+ FIELD System.Int32 m_premiumRibbon
+ FIELD UnityEngine.GameObject m_portraitMesh
+ FIELD UnityEngine.GameObject m_portraitMeshRTT
+ FIELD UnityEngine.GameObject m_portraitMeshRTT_background
+ FIELD System.Boolean m_usePlayPortrait
+ FIELD System.Int32 m_portraitFrameMatIdx
+ FIELD System.Int32 m_portraitMatIdx
+ FIELD UnityEngine.GameObject m_xpBarRootObject
+ FIELD UnityEngine.GameObject m_nameBannerMesh
+ FIELD UnityEngine.GameObject m_descriptionMesh
+ FIELD UnityEngine.GameObject m_descriptionTrimMesh
+ FIELD UnityEngine.GameObject m_baconQuestDescriptionMesh
+ FIELD UnityEngine.GameObject m_watermarkMesh
+ FIELD UnityEngine.GameObject m_rarityFrameMesh
+ FIELD UnityEngine.GameObject m_rarityNoGemMesh
+ FIELD UnityEngine.GameObject m_rarityGemMesh
+ FIELD UnityEngine.GameObject m_racePlateMesh
+ FIELD UnityEngine.Mesh m_spellDescriptionMeshNeutral
+ FIELD UnityEngine.Mesh m_spellDescriptionMeshSchool
+ FIELD UnityEngine.GameObject m_attackObject
+ FIELD UnityEngine.GameObject m_healthObject
+ FIELD UnityEngine.GameObject m_armorObject
+ FIELD UnityEngine.GameObject m_manaObject
+ FIELD UnityEngine.GameObject m_baconCoinObject
+ FIELD UnityEngine.GameObject m_tierShieldObject
+ FIELD UnityEngine.GameObject m_tierStarsObject
+ FIELD CardRuneBanner m_cardRuneBanner
+ FIELD UnityEngine.GameObject m_deckRunesContainer
+ FIELD RuneSlotVisual m_deckRuneSlotVisual
+ FIELD UnityEngine.GameObject m_speedWingObject
+ FIELD UnityEngine.GameObject m_racePlateObject
+ FIELD UnityEngine.GameObject m_multiRacePlateObject
+ FIELD UnityEngine.GameObject m_cardTypeAnchorObject
+ FIELD UnityEngine.GameObject m_eliteObject
+ FIELD UnityEngine.GameObject m_classIconObject
+ FIELD UnityEngine.GameObject m_classIconPos
+ FIELD UnityEngine.GameObject m_diamondPortraitClassIconPos
+ FIELD UnityEngine.GameObject m_heroSpotLight
+ FIELD UnityEngine.GameObject m_glints
+ FIELD UnityEngine.GameObject m_armorSpellBone
+ FIELD UnityEngine.GameObject m_decorationRoot
+ FIELD NestedPrefab m_tradeableBannerContainer
+ FIELD NestedPrefab m_forgeBannerContainer
+ FIELD NestedPrefab m_prepareBannerContainer
+ FIELD NestedPrefab m_hearthstoneFactionBannerContainer
+ FIELD NestedPrefab m_bannedRibbonContainer
+ FIELD UnityEngine.GameObject m_multiclassRibbon
+ FIELD System.Collections.Generic.List`1<MercenaryRoleGemObject> m_mercenaryRoleObjects
+ FIELD MercenaryActorLevelObject m_mercenaryLevelObject
+ FIELD UnityEngine.GameObject m_portraitFrameObject
+ FIELD UnityEngine.GameObject m_mercenaryTreasureBannerObject
+ FIELD LoanerFlag m_loanerFlag
+ FIELD UnityEngine.GameObject m_actorSpecificPortraitOverlay
+ FIELD UnityEngine.GameObject m_trinketLevelIndicator
+ FIELD UnityEngine.GameObject m_trinketLevelPortraitMesh
+ FIELD UnityEngine.Material m_greaterTrinketMaterial
+ FIELD UnityEngine.Material m_lesserTrinketMaterial
+ FIELD UnityEngine.GameObject m_gemMeshCommon
+ FIELD UnityEngine.GameObject m_gemMeshRare
+ FIELD UnityEngine.GameObject m_gemMeshEpic
+ FIELD UnityEngine.GameObject m_gemMeshLegendary
+ FIELD UnityEngine.GameObject m_arenaPuckBone
+ FIELD System.Collections.Generic.List`1<Actor/FactionObject> m_factionBannerIcons
+ FIELD UnityEngine.GameObject m_factionBannerBackground
+ FIELD System.Collections.Generic.List`1<UnityEngine.MeshRenderer> m_meshesThatAffectBoundsCalculations
+ FIELD UberText m_costTextMesh
+ FIELD UberText m_attackTextMesh
+ FIELD UberText m_healthTextMesh
+ FIELD UberText m_armorTextMesh
+ FIELD UberText m_nameTextMesh
+ FIELD UberText m_powersTextMesh
+ FIELD UberText m_raceTextMesh
+ FIELD UberText m_multiRaceTextMesh
+ FIELD UberText m_bgQuestPowerTextMesh
+ FIELD UberText m_bgQuestRaceTextMesh
+ FIELD UberText m_secretText
+ FIELD UnityEngine.GameObject m_missingCardEffect
+ FIELD UnityEngine.GameObject m_ghostCardGameObject
+ FIELD System.Boolean m_ghostCardActive
+ FIELD UnityEngine.GameObject m_diamondPortraitR2T
+ FIELD LettuceMinionInPlayFrame m_lettuceMinionInPlayFrame
+ FIELD UnityEngine.GameObject m_enchantmentBannerAnchorObject
+ FIELD Hearthstone.UI.Widget m_amountBannerWidget
+ FIELD System.Boolean m_useCardDefMaterial
+ FIELD System.Boolean m_isDebuggingBattlegroundQuestReward
+ FIELD PetController m_petController
+ FIELD System.Boolean m_showUICardText
+ FIELD System.String m_UICardText
+ FIELD UnityEngine.Transform m_spellsParent
+ FIELD System.Boolean m_skipArmorAnimation
+ FIELD System.Boolean m_isTextVisible
+ FIELD System.Boolean m_healthDisplayRequiresHeroCard
+ FIELD System.Int32 m_showCostOverride
+ FIELD System.String m_spellTablePrefab
+ FIELD System.Boolean <ForceUseBigNumberAbbreviations>k__BackingField
+ FIELD System.Collections.Generic.List`1<Actor/LargeNumberOverrideSize> m_AttackNumberOverrideSizes
+ FIELD System.Collections.Generic.List`1<Actor/LargeNumberOverrideSize> m_healthNumberOverrideSizes
+ FIELD System.String m_abilityUsedBannerPath
+ FIELD UnityEngine.Vector3 m_abilityUsedBannerLocalPosition
+ FIELD UnityEngine.GameObject m_abilityUsedBannerInstance
+ FIELD Card m_card
+ FIELD Entity m_entity
+ FIELD CardDefHandle m_cardDefHandle
+ FIELD EntityDef m_entityDef
+ FIELD TAG_PREMIUM m_premiumType
+ FIELD ProjectedShadow m_projectedShadow
+ FIELD System.Boolean m_ignoreGameEntity
+ FIELD System.Boolean m_shown
+ FIELD System.Boolean m_shadowVisible
+ FIELD ActorStateMgr m_actorStateMgr
+ FIELD ActorStateType m_actorState
+ FIELD System.Boolean forceIdleState
+ FIELD UnityEngine.GameObject m_rootObject
+ FIELD UnityEngine.GameObject m_bones
+ FIELD UnityEngine.MeshRenderer m_meshRenderer
+ FIELD UnityEngine.MeshRenderer m_meshRendererPortrait
+ FIELD System.Int32 m_legacyPortraitMaterialIndex
+ FIELD System.Int32 m_legacyCardColorMaterialIndex
+ FIELD UnityEngine.Material m_initialPortraitMaterial
+ FIELD UnityEngine.Material m_initialPremiumRibbonMaterial
+ FIELD UnityEngine.Material m_initialCardBackMaterial
+ FIELD System.Boolean m_usingInitialPortraitMaterial
+ FIELD SpellTable m_sharedSpellTable
+ FIELD System.Boolean m_useSharedSpellTable
+ FIELD System.Collections.Generic.Dictionary`2<SpellType,Spell> m_ownedSpells
+ FIELD SpellTable m_localSpellTable
+ FIELD ArmorSpell m_armorSpell
+ FIELD UnityEngine.GameObject m_hiddenCardStandIn
+ FIELD System.Boolean m_shadowform
+ FIELD GhostCard/Type m_ghostCard
+ FIELD TAG_PREMIUM m_ghostPremium
+ FIELD System.Boolean m_missingcard
+ FIELD System.Boolean m_armorSpellLoading
+ FIELD System.Boolean m_materialEffectsSeeded
+ FIELD System.Nullable`1<Player/Side> m_cardBackSideOverride
+ FIELD System.Nullable`1<CardBackManager/CardBackSlot> m_cardBackSlotOverride
+ FIELD System.String m_cardDefPowerTextOverride
+ FIELD System.Nullable`1<System.Int32> m_attackTextOverride
+ FIELD System.Nullable`1<System.Int32> m_healthTextOverride
+ FIELD System.Boolean m_ignoreUpdateCardback
+ FIELD System.Boolean isPortraitMaterialDirty
+ FIELD UnityEngine.Texture m_portraitTextureOverride
+ FIELD System.Boolean m_blockTextComponentUpdate
+ FIELD System.Boolean m_armorSpellDisabledForTransition
+ FIELD HearthstoneFactionBanner m_hearthstoneFactionBanner
+ FIELD DeckActionBanner m_deckActionBanner
+ FIELD UberShaderController m_uberShaderController
+ FIELD System.Boolean m_ignoreHideStats
+ FIELD TAG_CARD_SET m_watermarkCardSetOverride
+ FIELD System.Boolean m_useShortName
+ FIELD UnityEngine.GameObject m_bannedRibbon
+ FIELD System.Boolean m_useBGQuestSiloutte
+ FIELD TEAMMATE_PING_TYPE m_activePingType
+ FIELD System.Boolean m_blockPings
+ FIELD System.Boolean m_isTeammateActor
+ FIELD System.Boolean m_hasUsedStarshipLaunchAnimationDelay
+ FIELD System.Collections.IEnumerator m_divineShieldFunction
+ FIELD System.Boolean m_lastDivineShieldEmpowered
+ FIELD TAG_CARD_ALTERNATE_COST m_lastCardAlternateCostType
+ FIELD TAG_ZONE m_lastCardAlternateCostZone
+ FIELD System.Boolean m_signatureTextIsOn
+ FIELD UnityEngine.Coroutine m_turnSignatureTextOffCoroutine
+ FIELD UnityEngine.Coroutine m_turnSignatureTextOnCoroutine
+ FIELD System.Collections.Generic.List`1<Actor/ContactShadowData> m_contactShadows
+ FIELD System.Boolean m_shadowObjectInitialized
+ FIELD System.Int32 m_initialMissingCardRenderQueue
+ FIELD System.Boolean m_isDiamondViewer
+ FIELD UnityEngine.GameObject m_diamondModelObject
+ FIELD DiamondRenderToTexture m_diamondRenderToTexture
+ FIELD System.String m_diamondModelShown
+ FIELD System.Boolean m_portraitMeshDirty
+ FIELD ILegendaryHeroPortrait <LegendaryHeroPortrait>k__BackingField
+ FIELD CustomFrameController m_customFrameController
+ FIELD System.Single m_cachedProjectedShadowAutoDisableHeight
+ FIELD Actor/CustomFrameChangedEventHandler OnCustomFrameChanged
+ FIELD System.Single <ZoneHeroPositionOffset>k__BackingField
+ FIELD Spell m_interactableCardGlowSpell
+ FIELD Spell m_unpassableCardGlowSpell
+ FIELD System.Threading.CancellationTokenSource m_updateTokenSource
+ FIELD System.Boolean m_useAlternateCostTextPos
+ FIELD UnityEngine.Vector3 m_alternateCostTextLocalPos
+ FIELD Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Texture> m_portraitTextureHandle
+ FIELD Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Material> m_portraitMaterialHandle
+ FIELD Blizzard.T5.AssetManager.AssetHandle`1<UberShaderAnimation> m_portraitAnimationHandle
+ FIELD Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Texture> m_watermarkTex
+ FIELD Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Texture> m_cardColorTex
+ FIELD Blizzard.T5.AssetManager.AssetHandle`1<UnityEngine.Texture> m_cardColorTex2
+ FIELD IGraphicsManager m_graphicsManager
+ FIELD System.Action DiamondCardArtUpdatedCallback
+ FIELD System.Action OnSetCard
+ FIELD System.Action OnPortraitMaterialUpdated
+ FIELD Actor/PortraitMode m_portraitMode
+ FIELD System.Boolean <IsDesiredHidden>k__BackingField
+ FIELD SpellType[] AllInteractableObjectBaubleTypes
+ FIELD System.Single descriptionMesh_WithoutRace_TextureOffset
+ FIELD System.Single descriptionMesh_WithRace_TextureOffset
+ METHOD Spell Actor::LoadSpell(SpellType)
+  LOCAL 0 Spell
+  LOCAL 1 CardDef
+  LOCAL 2 System.Collections.Generic.List`1/Enumerator<SpellTableOverride>
+  LOCAL 3 SpellTableOverride
+  LOCAL 4 TAG_CARD_SET
+  LOCAL 5 System.String
+  LOCAL 6 System.Boolean
+  LOCAL 7 UnityEngine.Vector3
+  IL_0000: ldnull
+  IL_0001: stloc.0
+  IL_0002: ldarg.0
+  IL_0003: ldfld Card Actor::m_card
+  IL_0008: ldnull
+  IL_0009: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_000e: brfalse.s IL_0022
+  IL_0010: ldarg.0
+  IL_0011: ldfld Card Actor::m_card
+  IL_0016: ldarg.1
+  IL_0017: callvirt Blizzard.T5.Game.Spells.ISpell Card::GetSpellTableOverride(SpellType)
+  IL_001c: isinst Spell
+  IL_0021: stloc.0
+  IL_0022: ldloc.0
+  IL_0023: ldnull
+  IL_0024: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0029: brfalse.s IL_00a8
+  IL_002b: ldarg.0
+  IL_002c: ldfld CardDefHandle Actor::m_cardDefHandle
+  IL_0031: callvirt CardDef CardDefHandle::Get()
+  IL_0036: stloc.1
+  IL_0037: ldloc.1
+  IL_0038: ldnull
+  IL_0039: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_003e: brfalse.s IL_00a8
+  IL_0040: ldloc.1
+  IL_0041: ldfld System.Collections.Generic.List`1<SpellTableOverride> CardDef::m_SpellTableOverrides
+  IL_0046: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<SpellTableOverride>::GetEnumerator()
+  IL_004b: stloc.2
+  IL_004c: br.s IL_008f
+  IL_004e: ldloca.s V_2
+  IL_0050: call !0 System.Collections.Generic.List`1/Enumerator<SpellTableOverride>::get_Current()
+  IL_0055: stloc.3
+  IL_0056: ldloc.3
+  IL_0057: ldfld SpellType SpellTableOverride::m_Type
+  IL_005c: ldarg.1
+  IL_005d: bne.un.s IL_008f
+  IL_005f: ldloc.3
+  IL_0060: ldfld System.String SpellTableOverride::m_SpellPrefabName
+  IL_0065: call System.Boolean System.String::IsNullOrEmpty(System.String)
+  IL_006a: brtrue.s IL_0098
+  IL_006c: call SpellManager SpellManager::Get()
+  IL_0071: ldloc.3
+  IL_0072: ldfld System.String SpellTableOverride::m_SpellPrefabName
+  IL_0077: callvirt Spell SpellManager::GetSpell(System.String)
+  IL_007c: stloc.0
+  IL_007d: ldloc.0
+  IL_007e: ldnull
+  IL_007f: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_0084: brfalse.s IL_0098
+  IL_0086: ldloc.0
+  IL_0087: ldarg.1
+  IL_0088: callvirt System.Void Spell::SetSpellType(SpellType)
+  IL_008d: leave.s IL_00a8
+  IL_008f: ldloca.s V_2
+  IL_0091: call System.Boolean System.Collections.Generic.List`1/Enumerator<SpellTableOverride>::MoveNext()
+  IL_0096: brtrue.s IL_004e
+  IL_0098: leave.s IL_00a8
+  IL_009a: ldloca.s V_2
+  IL_009c: constrained. System.Collections.Generic.List`1/Enumerator<SpellTableOverride>
+  IL_00a2: callvirt System.Void System.IDisposable::Dispose()
+  IL_00a7: endfinally
+  IL_00a8: ldloc.0
+  IL_00a9: ldnull
+  IL_00aa: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_00af: brfalse.s IL_00f8
+  IL_00b1: ldarg.0
+  IL_00b2: call TAG_CARD_SET Actor::GetCardSet()
+  IL_00b7: stloc.s V_4
+  IL_00b9: call GameDbfIndex GameDbf::GetIndex()
+  IL_00be: ldloc.s V_4
+  IL_00c0: ldarg.1
+  IL_00c1: ldloca.s V_6
+  IL_00c3: callvirt System.String GameDbfIndex::GetCardSetSpellOverride(TAG_CARD_SET,SpellType,System.Boolean&)
+  IL_00c8: stloc.s V_5
+  IL_00ca: ldloc.s V_5
+  IL_00cc: call System.Boolean System.String::IsNullOrEmpty(System.String)
+  IL_00d1: brtrue.s IL_00f2
+  IL_00d3: call SpellManager SpellManager::Get()
+  IL_00d8: ldloc.s V_5
+  IL_00da: callvirt Spell SpellManager::GetSpell(System.String)
+  IL_00df: stloc.0
+  IL_00e0: ldloc.0
+  IL_00e1: ldnull
+  IL_00e2: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_00e7: brfalse.s IL_00f8
+  IL_00e9: ldloc.0
+  IL_00ea: ldarg.1
+  IL_00eb: callvirt System.Void Spell::SetSpellType(SpellType)
+  IL_00f0: br.s IL_00f8
+  IL_00f2: ldloc.s V_6
+  IL_00f4: brfalse.s IL_00f8
+  IL_00f6: ldnull
+  IL_00f7: ret
+  IL_00f8: ldloc.0
+  IL_00f9: ldnull
+  IL_00fa: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_00ff: brfalse.s IL_011c
+  IL_0101: ldarg.0
+  IL_0102: ldfld SpellTable Actor::m_sharedSpellTable
+  IL_0107: ldnull
+  IL_0108: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_010d: brfalse.s IL_011c
+  IL_010f: ldarg.0
+  IL_0110: ldfld SpellTable Actor::m_sharedSpellTable
+  IL_0115: ldarg.1
+  IL_0116: callvirt Spell SpellTable::GetSpellInstance(SpellType)
+  IL_011b: stloc.0
+  IL_011c: ldloc.0
+  IL_011d: ldnull
+  IL_011e: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0123: brfalse.s IL_0127
+  IL_0125: ldnull
+  IL_0126: ret
+  IL_0127: ldarg.0
+  IL_0128: ldfld System.Collections.Generic.Dictionary`2<SpellType,Spell> Actor::m_ownedSpells
+  IL_012d: ldarg.1
+  IL_012e: callvirt System.Boolean System.Collections.Generic.Dictionary`2<SpellType,Spell>::ContainsKey(!0)
+  IL_0133: brfalse.s IL_0142
+  IL_0135: ldarg.0
+  IL_0136: ldfld System.Collections.Generic.Dictionary`2<SpellType,Spell> Actor::m_ownedSpells
+  IL_013b: ldarg.1
+  IL_013c: callvirt System.Boolean System.Collections.Generic.Dictionary`2<SpellType,Spell>::Remove(!0)
+  IL_0141: pop
+  IL_0142: ldarg.0
+  IL_0143: ldfld System.Collections.Generic.Dictionary`2<SpellType,Spell> Actor::m_ownedSpells
+  IL_0148: ldarg.1
+  IL_0149: ldloc.0
+  IL_014a: callvirt System.Void System.Collections.Generic.Dictionary`2<SpellType,Spell>::Add(!0,!1)
+  IL_014f: ldloc.0
+  IL_0150: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0155: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_015a: dup
+  IL_015b: ldarg.0
+  IL_015c: call UnityEngine.Transform Actor::GetSpellParent()
+  IL_0161: call System.Void TransformUtil::AttachAndPreserveLocalTransform(UnityEngine.Transform,UnityEngine.Transform)
+  IL_0166: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_localScale()
+  IL_016b: stloc.s V_7
+  IL_016d: ldloca.s V_7
+  IL_016f: ldarg.0
+  IL_0170: ldfld SpellTable Actor::m_sharedSpellTable
+  IL_0175: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_017a: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_017f: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_localScale()
+  IL_0184: call System.Void UnityEngine.Vector3::Scale(UnityEngine.Vector3)
+  IL_0189: ldloc.0
+  IL_018a: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_018f: ldarg.0
+  IL_0190: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0195: callvirt System.Int32 UnityEngine.GameObject::get_layer()
+  IL_019a: call System.Void LayerUtils::SetLayer(UnityEngine.GameObject,GameLayer)
+  IL_019f: ldloc.0
+  IL_01a0: ldarg.0
+  IL_01a1: ldftn System.Void Actor::OnSpellRelease(Spell)
+  IL_01a7: newobj System.Void Blizzard.T5.Game.Spells.ISpellCallbackHandler`1/SpellReleasedCallback<Spell>::.ctor(System.Object,System.IntPtr)
+  IL_01ac: callvirt System.Void Spell::AddSpellReleasedCallback(Blizzard.T5.Game.Spells.ISpellCallbackHandler`1/SpellReleasedCallback<Spell>)
+  IL_01b1: ldloc.0
+  IL_01b2: callvirt System.Void Spell::OnLoad()
+  IL_01b7: ldarg.0
+  IL_01b8: ldfld ActorStateMgr Actor::m_actorStateMgr
+  IL_01bd: ldnull
+  IL_01be: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_01c3: brfalse.s IL_01d7
+  IL_01c5: ldloc.0
+  IL_01c6: ldarg.0
+  IL_01c7: ldftn System.Void Actor::OnSpellStateStarted(Spell,SpellStateType,System.Object)
+  IL_01cd: newobj System.Void Blizzard.T5.Game.Spells.ISpellCallbackHandler`1/StateStartedCallback<Spell>::.ctor(System.Object,System.IntPtr)
+  IL_01d2: callvirt System.Void Spell::AddStateStartedCallback(Blizzard.T5.Game.Spells.ISpellCallbackHandler`1/StateStartedCallback<Spell>)
+  IL_01d7: ldarg.1
+  IL_01d8: ldc.i4 277
+  IL_01dd: beq.s IL_01ef
+  IL_01df: ldarg.1
+  IL_01e0: ldc.i4 278
+  IL_01e5: beq.s IL_01ef
+  IL_01e7: ldarg.1
+  IL_01e8: ldc.i4 279
+  IL_01ed: bne.un.s IL_01f5
+  IL_01ef: ldarg.0
+  IL_01f0: call System.Void Actor::UpdateLaunchpadComponents()
+  IL_01f5: ldloc.0
+  IL_01f6: ret
+ METHOD System.Void Actor::AssignSpells()
+  LOCAL 0 SpellManager
+  LOCAL 1 SpellTable
+  LOCAL 2 System.Collections.Generic.List`1/Enumerator<SpellTableEntry>
+  LOCAL 3 SpellTableEntry
+  IL_0000: ldarg.0
+  IL_0001: ldarg.0
+  IL_0002: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0007: callvirt !!0 UnityEngine.GameObject::GetComponentInChildren<SpellTable>()
+  IL_000c: stfld SpellTable Actor::m_localSpellTable
+  IL_0011: ldarg.0
+  IL_0012: ldarg.0
+  IL_0013: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0018: callvirt !!0 UnityEngine.GameObject::GetComponentInChildren<ActorStateMgr>()
+  IL_001d: stfld ActorStateMgr Actor::m_actorStateMgr
+  IL_0022: ldarg.0
+  IL_0023: ldfld SpellTable Actor::m_localSpellTable
+  IL_0028: ldnull
+  IL_0029: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_002e: brfalse.s IL_00a5
+  IL_0030: ldarg.0
+  IL_0031: ldfld System.String Actor::m_spellTablePrefab
+  IL_0036: call System.Boolean System.String::IsNullOrEmpty(System.String)
+  IL_003b: brtrue IL_010c
+  IL_0040: call SpellManager SpellManager::Get()
+  IL_0045: stloc.0
+  IL_0046: ldloc.0
+  IL_0047: brfalse.s IL_008f
+  IL_0049: ldloc.0
+  IL_004a: ldarg.0
+  IL_004b: ldfld System.String Actor::m_spellTablePrefab
+  IL_0050: callvirt SpellTable SpellManager::GetSpellTable(System.String)
+  IL_0055: stloc.1
+  IL_0056: ldloc.1
+  IL_0057: ldnull
+  IL_0058: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_005d: brfalse.s IL_0079
+  IL_005f: ldarg.0
+  IL_0060: ldc.i4.1
+  IL_0061: stfld System.Boolean Actor::m_useSharedSpellTable
+  IL_0066: ldarg.0
+  IL_0067: ldloc.1
+  IL_0068: stfld SpellTable Actor::m_sharedSpellTable
+  IL_006d: ldarg.0
+  IL_006e: newobj System.Void System.Collections.Generic.Dictionary`2<SpellType,Spell>::.ctor()
+  IL_0073: stfld System.Collections.Generic.Dictionary`2<SpellType,Spell> Actor::m_ownedSpells
+  IL_0078: ret
+  IL_0079: ldstr "failed to load spell table: "
+  IL_007e: ldarg.0
+  IL_007f: ldfld System.String Actor::m_spellTablePrefab
+  IL_0084: call System.String System.String::Concat(System.String,System.String)
+  IL_0089: call System.Void UnityEngine.Debug::LogWarning(System.Object)
+  IL_008e: ret
+  IL_008f: ldstr "Null spell cache: "
+  IL_0094: ldarg.0
+  IL_0095: ldfld System.String Actor::m_spellTablePrefab
+  IL_009a: call System.String System.String::Concat(System.String,System.String)
+  IL_009f: call System.Void UnityEngine.Debug::LogWarning(System.Object)
+  IL_00a4: ret
+  IL_00a5: ldarg.0
+  IL_00a6: ldfld ActorStateMgr Actor::m_actorStateMgr
+  IL_00ab: ldnull
+  IL_00ac: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_00b1: brfalse.s IL_010c
+  IL_00b3: ldarg.0
+  IL_00b4: ldfld SpellTable Actor::m_localSpellTable
+  IL_00b9: ldfld System.Collections.Generic.List`1<SpellTableEntry> SpellTable::m_Table
+  IL_00be: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<SpellTableEntry>::GetEnumerator()
+  IL_00c3: stloc.2
+  IL_00c4: br.s IL_00f3
+  IL_00c6: ldloca.s V_2
+  IL_00c8: call !0 System.Collections.Generic.List`1/Enumerator<SpellTableEntry>::get_Current()
+  IL_00cd: stloc.3
+  IL_00ce: ldloc.3
+  IL_00cf: ldfld Spell SpellTableEntry::m_Spell
+  IL_00d4: ldnull
+  IL_00d5: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_00da: brtrue.s IL_00f3
+  IL_00dc: ldloc.3
+  IL_00dd: ldfld Spell SpellTableEntry::m_Spell
+  IL_00e2: ldarg.0
+  IL_00e3: ldftn System.Void Actor::OnSpellStateStarted(Spell,SpellStateType,System.Object)
+  IL_00e9: newobj System.Void Blizzard.T5.Game.Spells.ISpellCallbackHandler`1/StateStartedCallback<Spell>::.ctor(System.Object,System.IntPtr)
+  IL_00ee: callvirt System.Void Spell::AddStateStartedCallback(Blizzard.T5.Game.Spells.ISpellCallbackHandler`1/StateStartedCallback<Spell>)
+  IL_00f3: ldloca.s V_2
+  IL_00f5: call System.Boolean System.Collections.Generic.List`1/Enumerator<SpellTableEntry>::MoveNext()
+  IL_00fa: brtrue.s IL_00c6
+  IL_00fc: leave.s IL_010c
+  IL_00fe: ldloca.s V_2
+  IL_0100: constrained. System.Collections.Generic.List`1/Enumerator<SpellTableEntry>
+  IL_0106: callvirt System.Void System.IDisposable::Dispose()
+  IL_010b: endfinally
+  IL_010c: ret

@@ -1388,3 +1388,20 @@ finish/haze/goldenvariant differences not guessedaway. Reference attachment/prio
 bounds used (localJPEGmissing). Menucapture discarded andrecapturedcorrectly.
 No productionchange; reviewdoc saved, cleanEdit14roots/Playoff/autotickoff/FullHD/
 currentConsole0/0. RecommendUltra/pause fororiginalopening/deal/Coin sequence.
+
+
+## 12 December 2026 — original opening deal and Coin checkpoint
+
+Craig selected Ultra. Recovered ordinary initial-deal poses/cadence, canonical
+physical Coin hierarchy, source shader programs and GAME_005's exact ordinary
+Card_Hand_Ability_SummonIn binding. Safe owned adapters evaluate explicit original
+curves; no client scripts or mixed AnimationClip sampling execute. Kept movement
+and Coin/board timing run concurrently, with rules/clock behind completion.
+
+Production compile,21 independent Coin shader GPU cases and normal both-starter
+opening/identity/count/pause/cancellation/resource checks passed. Updated older
+focused tests compile but were NOT rerun live. Actual1240x700 second-player flip
+capture exposed moving-card world Canvases BELOW the ambient overlay, making
+cards too dark. This remains an unfinished visual checkpoint, not exact parity.
+Craig requested save/commit/stop for credits before this repair. Original settled
+mulligan framing remains. Read Opening-sequence-integration.md and HANDOFF.md.

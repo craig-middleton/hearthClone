@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MulliganCoinManaCap
+  m_Shader: {fileID: 4800000, guid: 7120320916669989ab550fba22ce1ad0, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _DissolveTex:
+        m_Texture: {fileID: 2800000, guid: cb8ff990ced85a19c1a5c2ce6ca58a36, type: 3}
+        m_Scale: {x: 2, y: 2}
+        m_Offset: {x: 0, y: 0}
+    - _EdgeDetailTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 92f6b47897dd4c61c0736cc77c5ffbaf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Amount: 1.0137264
+    - _Brightness: 4.4776115
+    - _Cutout: 40
+    - _DarkenIntensity: -0.72
+    - _DarkenSize: 9.1
+    - _Dissolve: 1
+    - _EdgeIntensity: 6.53
+    - _EdgeSize: 0.29014924
+    - _ErodeTile: 0.16000009
+    - _FxIntensity: 1
+    - _Intensity: 1
+    - _Intensity1: 1
+    - _Intensity2: 1
+    - _IntensityVertexColor: 2
+    - _LightingBlend: 0
+    - _MaskIntensity: 1
+    - _OffsetX: 0.2531704
+    - _Scale: 1.01
+    - _Scale1: 1
+    - _Scale2: 1
+    - _ScaleX: 0.37
+    - _ScaleY: 1
+    - _ScrollX: 0
+    - _ScrollY: 0
+    - _SequenceTime: 0
+    - _Strength: -1.1578325
+    - _XSpeed: 2
+    - _XSpeed1: 0.1
+    - _XSpeed2: 0.2
+    - _XSpeedDiffuse: 0.13906983
+    - _YSpeed: 0.6832329
+    - _YSpeed1: 0.1
+    - _YSpeed2: 0.2
+    - _YSpeedDiffuse: -0.5
+    - _power: 4.8760505
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 0.60784316}
+    - _EdgeColor: {r: 0.28792003, g: 0.6449426, b: 0.99215686, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

@@ -1,0 +1,45 @@
+{
+  "method": "Own Mono.Cecil reader only; original assemblies read as metadata, never executed",
+  "outputs": [
+    {
+      "path": "Docs/Recovery/Opening-deal-source/DealStartingCards.il.txt",
+      "source": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+      "sourceSha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+      "typeRegex": "^MulliganManager/<DealStartingCards>.*$",
+      "methodRegex": "^MoveNext$",
+      "sha256": "3ff45520f8d7b6bf29db15a62dd47e2ffe3b2b40ddb52fb9fd2f42f469ee4e52"
+    },
+    {
+      "path": "Docs/Recovery/Opening-deal-source/Opening-constants-and-creation.il.txt",
+      "source": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+      "sourceSha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+      "typeRegex": "^MulliganManager$",
+      "methodRegex": "^(\\.cctor|HandleGameStart)$",
+      "sha256": "97badcf64865aea7e18535a5fd05870a16902c56993ee021b5e5627057fae2b5"
+    },
+    {
+      "path": "Docs/Recovery/Opening-deal-source/Card-initial-deck-pose.il.txt",
+      "source": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+      "sourceSha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+      "typeRegex": "^Card$",
+      "methodRegex": "^Process_OldActorIsNull_ZoneIsHand_IsBeginPhase$",
+      "sha256": "597d6805d60f799cad4e773916dbab37fac8384f1ab0588a2cba104ea17e498b"
+    },
+    {
+      "path": "Docs/Recovery/Opening-deal-source/Deck-initial-pose.il.txt",
+      "source": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+      "sourceSha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+      "typeRegex": "^ZoneDeck$",
+      "methodRegex": "^SetCardToInDeckState$",
+      "sha256": "297a972ece6f11deacd06bd5f14da7657e18638d174a6b2ab9c75db1b9e67b0d"
+    },
+    {
+      "path": "Docs/Recovery/Opening-deal-source/Tween-defaults-and-ease.il.txt",
+      "source": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.iTween.dll",
+      "sourceSha256": "04f0721435ac1cd14e68ffebd373db46205818cdbd4408d39ad72ee20021e1b3",
+      "typeRegex": "^iTween(?:/Defaults|/EaseType)?$",
+      "methodRegex": "^(\\.cctor|easeInSineOutExpo|easeInOutCubic)$",
+      "sha256": "b22a677d73f822211fab56ed4adc5852e06101a38177b6b1b944a74da8a0796c"
+    }
+  ]
+}

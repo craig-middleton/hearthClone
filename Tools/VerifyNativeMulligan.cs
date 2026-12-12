@@ -11,13 +11,15 @@ public static class VerifyNativeMulligan
 {
  static void Check(bool b,string message){if(!b)throw new Exception(message);}
  static void Click(Button button)=>ExecuteEvents.Execute(button.gameObject,new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,position=button.transform.position},ExecuteEvents.pointerClickHandler);
+ static async Task Until(Func<bool> condition,string message){var timer=System.Diagnostics.Stopwatch.StartNew();while(!condition()){Check(timer.Elapsed.TotalSeconds<30,message);await Task.Delay(20);}Canvas.ForceUpdateCanvases();}
+ static async Task Ready(EffectTester e){var opening=e.GetComponent<NativeOpeningSequence>();var confirm=e.confirmMulliganButton.GetComponent<NativeMulliganConfirmPresentation>();await Until(()=>opening.SelectionReady&&opening.Deal.VisualComplete&&confirm.isActiveAndEnabled&&confirm.BirthAge>=.95f,"Opening did not reach settled source choice/Confirm");}
  public static async Task<string> Main()
  {
   var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var oldStarter=e.startingPlayer;
   try
   {
   e.startingPlayer=StartingPlayerSelection.PlayerOne;
-  await Task.Delay(150);e.frontEnd.ShowMenu();e.frontEnd.Play();await Task.Delay(50);
+  await Task.Delay(150);e.frontEnd.ShowMenu();e.frontEnd.Play();await Ready(e);
   var views=e.mulliganPanel.GetComponentsInChildren<CardView>();Check(views.Length==3,"Starting hand count changed");
   var style=e.mulliganPanel.GetComponent<NativeMulliganPresentation>();Check(style!=null&&style.library.shapes.Length==5,"Native source art missing");
   var threeOffsets=new[]{-1f/3,0,1f/3};var fourOffsets=new[]{-3f/8,-1f/8,1f/8,3f/8};
@@ -42,9 +44,9 @@ public static class VerifyNativeMulligan
   Check(parchment.rect.Contains((Vector2)parchment.InverseTransformPoint(headline.rectTransform.position)),"Headline has left the original banner geometry");
   Check(style.library.Get("header").source.StartsWith("OriginalChooseBanner/"),"Standalone banner mesh lost original wrapper transform");
   Check(overlay.mulliganShade.rect.width>=((RectTransform)overlay.mulliganShade.GetComponentInParent<Canvas>().rootCanvas.transform).rect.width-1,"Dimming leaves viewport edge uncovered");
-  Click(e.confirmMulliganButton);await Task.Delay(50);Check(!e.mulliganPanel.gameObject.activeSelf&&!overlay.mulliganHeading.activeSelf,"Confirm did not dismiss native presentation");
+  Click(e.confirmMulliganButton);await Until(()=>!e.mulliganPanel.gameObject.activeSelf,"Confirmed source Coin/board sequence did not finish");await Task.Delay(50);Check(!overlay.mulliganHeading.activeSelf,"Confirm did not dismiss native presentation");
   Check(!e.handDisplay.handPanel.GetComponentsInChildren<CardView>().Any(v=>ReferenceEquals(v.Card,instance)),"Chosen instance was not replaced");
-  e.frontEnd.ShowMenu();e.frontEnd.Play();await Task.Delay(50);Check(e.mulliganPanel.GetComponentsInChildren<CardView>().Length==3,"Restart duplicates/misses cards");
+  e.frontEnd.ShowMenu();e.frontEnd.Play();await Ready(e);Check(e.mulliganPanel.GetComponentsInChildren<CardView>().Length==3,"Restart duplicates/misses cards");
   Click(e.confirmMulliganButton);await Task.Delay(50);e.frontEnd.ShowMenu();Check(!overlay.mulliganHeading.activeInHierarchy,"Menu left mulligan overlay active");
   return "Original banner/confirm/replace-X art, no ordinary Keep labels, settled three/four-card spacing, source camera/desktop scale, real replacement and deselection/per-copy identity, full viewport shade, confirm cleanup, and restart/menu passed.";
   }

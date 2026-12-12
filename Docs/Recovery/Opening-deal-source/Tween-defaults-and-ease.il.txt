@@ -1,0 +1,369 @@
+TYPE iTween
+ FIELD iTween/EasingFunction easeInQuadFunction
+ FIELD iTween/EasingFunction easeOutQuadFunction
+ FIELD iTween/EasingFunction easeInOutQuadFunction
+ FIELD iTween/EasingFunction easeInCubicFunction
+ FIELD iTween/EasingFunction easeOutCubicFunction
+ FIELD iTween/EasingFunction easeInOutCubicFunction
+ FIELD iTween/EasingFunction easeInQuartFunction
+ FIELD iTween/EasingFunction easeOutQuartFunction
+ FIELD iTween/EasingFunction easeInOutQuartFunction
+ FIELD iTween/EasingFunction easeInQuintFunction
+ FIELD iTween/EasingFunction easeOutQuintFunction
+ FIELD iTween/EasingFunction easeInOutQuintFunction
+ FIELD iTween/EasingFunction easeInSineFunction
+ FIELD iTween/EasingFunction easeOutSineFunction
+ FIELD iTween/EasingFunction easeInOutSineFunction
+ FIELD iTween/EasingFunction easeInExpoFunction
+ FIELD iTween/EasingFunction easeOutExpoFunction
+ FIELD iTween/EasingFunction easeInOutExpoFunction
+ FIELD iTween/EasingFunction easeInCircFunction
+ FIELD iTween/EasingFunction easeOutCircFunction
+ FIELD iTween/EasingFunction easeInOutCircFunction
+ FIELD iTween/EasingFunction easeInBounceFunction
+ FIELD iTween/EasingFunction easeOutBounceFunction
+ FIELD iTween/EasingFunction easeInOutBounceFunction
+ FIELD iTween/EasingFunction easeInBackFunction
+ FIELD iTween/EasingFunction easeOutBackFunction
+ FIELD iTween/EasingFunction easeInOutBackFunction
+ FIELD iTween/EasingFunction easeInElasticFunction
+ FIELD iTween/EasingFunction easeOutElasticFunction
+ FIELD iTween/EasingFunction easeInOutElasticFunction
+ FIELD iTween/EasingFunction easeInSineOutExpoFunction
+ FIELD iTween/EasingFunction easeOutElasticLightFunction
+ FIELD System.String kEaseType = easetype
+ FIELD System.String kEaseInType = easeintype
+ FIELD iTween/EaseType easeType
+ FIELD iTween/EasingFunction ease
+ METHOD System.Single iTween::easeInOutCubic(System.Single,System.Single,System.Single)
+  IL_0000: ldarg.2
+  IL_0001: ldc.r4 0.5
+  IL_0006: div
+  IL_0007: starg.s value
+  IL_0009: ldarg.1
+  IL_000a: ldarg.0
+  IL_000b: sub
+  IL_000c: starg.s end
+  IL_000e: ldarg.2
+  IL_000f: ldc.r4 1
+  IL_0014: bge.un.s IL_0026
+  IL_0016: ldarg.1
+  IL_0017: ldc.r4 2
+  IL_001c: div
+  IL_001d: ldarg.2
+  IL_001e: mul
+  IL_001f: ldarg.2
+  IL_0020: mul
+  IL_0021: ldarg.2
+  IL_0022: mul
+  IL_0023: ldarg.0
+  IL_0024: add
+  IL_0025: ret
+  IL_0026: ldarg.2
+  IL_0027: ldc.r4 2
+  IL_002c: sub
+  IL_002d: starg.s value
+  IL_002f: ldarg.1
+  IL_0030: ldc.r4 2
+  IL_0035: div
+  IL_0036: ldarg.2
+  IL_0037: ldarg.2
+  IL_0038: mul
+  IL_0039: ldarg.2
+  IL_003a: mul
+  IL_003b: ldc.r4 2
+  IL_0040: add
+  IL_0041: mul
+  IL_0042: ldarg.0
+  IL_0043: add
+  IL_0044: ret
+ METHOD System.Single iTween::easeInSineOutExpo(System.Single,System.Single,System.Single)
+  LOCAL 0 System.Single
+  IL_0000: ldarg.2
+  IL_0001: stloc.0
+  IL_0002: ldloc.0
+  IL_0003: ldarg.0
+  IL_0004: ldc.r4 2
+  IL_0009: div
+  IL_000a: ble.un.s IL_0015
+  IL_000c: ldarg.0
+  IL_000d: ldarg.1
+  IL_000e: ldloc.0
+  IL_000f: call System.Single iTween::easeOutExpo(System.Single,System.Single,System.Single)
+  IL_0014: ret
+  IL_0015: ldarg.0
+  IL_0016: ldarg.1
+  IL_0017: ldloc.0
+  IL_0018: call System.Single iTween::easeInSine(System.Single,System.Single,System.Single)
+  IL_001d: ret
+ METHOD System.Void iTween::.cctor()
+  IL_0000: ldnull
+  IL_0001: ldftn System.Single iTween::easeInQuad(System.Single,System.Single,System.Single)
+  IL_0007: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_000c: stsfld iTween/EasingFunction iTween::easeInQuadFunction
+  IL_0011: ldnull
+  IL_0012: ldftn System.Single iTween::easeOutQuad(System.Single,System.Single,System.Single)
+  IL_0018: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_001d: stsfld iTween/EasingFunction iTween::easeOutQuadFunction
+  IL_0022: ldnull
+  IL_0023: ldftn System.Single iTween::easeInOutQuad(System.Single,System.Single,System.Single)
+  IL_0029: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_002e: stsfld iTween/EasingFunction iTween::easeInOutQuadFunction
+  IL_0033: ldnull
+  IL_0034: ldftn System.Single iTween::easeInCubic(System.Single,System.Single,System.Single)
+  IL_003a: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_003f: stsfld iTween/EasingFunction iTween::easeInCubicFunction
+  IL_0044: ldnull
+  IL_0045: ldftn System.Single iTween::easeOutCubic(System.Single,System.Single,System.Single)
+  IL_004b: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_0050: stsfld iTween/EasingFunction iTween::easeOutCubicFunction
+  IL_0055: ldnull
+  IL_0056: ldftn System.Single iTween::easeInOutCubic(System.Single,System.Single,System.Single)
+  IL_005c: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_0061: stsfld iTween/EasingFunction iTween::easeInOutCubicFunction
+  IL_0066: ldnull
+  IL_0067: ldftn System.Single iTween::easeInQuart(System.Single,System.Single,System.Single)
+  IL_006d: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_0072: stsfld iTween/EasingFunction iTween::easeInQuartFunction
+  IL_0077: ldnull
+  IL_0078: ldftn System.Single iTween::easeOutQuart(System.Single,System.Single,System.Single)
+  IL_007e: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_0083: stsfld iTween/EasingFunction iTween::easeOutQuartFunction
+  IL_0088: ldnull
+  IL_0089: ldftn System.Single iTween::easeInOutQuart(System.Single,System.Single,System.Single)
+  IL_008f: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_0094: stsfld iTween/EasingFunction iTween::easeInOutQuartFunction
+  IL_0099: ldnull
+  IL_009a: ldftn System.Single iTween::easeInQuint(System.Single,System.Single,System.Single)
+  IL_00a0: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_00a5: stsfld iTween/EasingFunction iTween::easeInQuintFunction
+  IL_00aa: ldnull
+  IL_00ab: ldftn System.Single iTween::easeOutQuint(System.Single,System.Single,System.Single)
+  IL_00b1: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_00b6: stsfld iTween/EasingFunction iTween::easeOutQuintFunction
+  IL_00bb: ldnull
+  IL_00bc: ldftn System.Single iTween::easeInOutQuint(System.Single,System.Single,System.Single)
+  IL_00c2: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_00c7: stsfld iTween/EasingFunction iTween::easeInOutQuintFunction
+  IL_00cc: ldnull
+  IL_00cd: ldftn System.Single iTween::easeInSine(System.Single,System.Single,System.Single)
+  IL_00d3: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_00d8: stsfld iTween/EasingFunction iTween::easeInSineFunction
+  IL_00dd: ldnull
+  IL_00de: ldftn System.Single iTween::easeOutSine(System.Single,System.Single,System.Single)
+  IL_00e4: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_00e9: stsfld iTween/EasingFunction iTween::easeOutSineFunction
+  IL_00ee: ldnull
+  IL_00ef: ldftn System.Single iTween::easeInOutSine(System.Single,System.Single,System.Single)
+  IL_00f5: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_00fa: stsfld iTween/EasingFunction iTween::easeInOutSineFunction
+  IL_00ff: ldnull
+  IL_0100: ldftn System.Single iTween::easeInExpo(System.Single,System.Single,System.Single)
+  IL_0106: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_010b: stsfld iTween/EasingFunction iTween::easeInExpoFunction
+  IL_0110: ldnull
+  IL_0111: ldftn System.Single iTween::easeOutExpo(System.Single,System.Single,System.Single)
+  IL_0117: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_011c: stsfld iTween/EasingFunction iTween::easeOutExpoFunction
+  IL_0121: ldnull
+  IL_0122: ldftn System.Single iTween::easeInOutExpo(System.Single,System.Single,System.Single)
+  IL_0128: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_012d: stsfld iTween/EasingFunction iTween::easeInOutExpoFunction
+  IL_0132: ldnull
+  IL_0133: ldftn System.Single iTween::easeInCirc(System.Single,System.Single,System.Single)
+  IL_0139: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_013e: stsfld iTween/EasingFunction iTween::easeInCircFunction
+  IL_0143: ldnull
+  IL_0144: ldftn System.Single iTween::easeOutCirc(System.Single,System.Single,System.Single)
+  IL_014a: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_014f: stsfld iTween/EasingFunction iTween::easeOutCircFunction
+  IL_0154: ldnull
+  IL_0155: ldftn System.Single iTween::easeInOutCirc(System.Single,System.Single,System.Single)
+  IL_015b: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_0160: stsfld iTween/EasingFunction iTween::easeInOutCircFunction
+  IL_0165: ldnull
+  IL_0166: ldftn System.Single iTween::linear(System.Single,System.Single,System.Single)
+  IL_016c: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_0171: stsfld iTween/EasingFunction iTween::linearFunction
+  IL_0176: ldnull
+  IL_0177: ldftn System.Single iTween::spring(System.Single,System.Single,System.Single)
+  IL_017d: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_0182: stsfld iTween/EasingFunction iTween::springFunction
+  IL_0187: ldnull
+  IL_0188: ldftn System.Single iTween::easeInBounce(System.Single,System.Single,System.Single)
+  IL_018e: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_0193: stsfld iTween/EasingFunction iTween::easeInBounceFunction
+  IL_0198: ldnull
+  IL_0199: ldftn System.Single iTween::easeOutBounce(System.Single,System.Single,System.Single)
+  IL_019f: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_01a4: stsfld iTween/EasingFunction iTween::easeOutBounceFunction
+  IL_01a9: ldnull
+  IL_01aa: ldftn System.Single iTween::easeInOutBounce(System.Single,System.Single,System.Single)
+  IL_01b0: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_01b5: stsfld iTween/EasingFunction iTween::easeInOutBounceFunction
+  IL_01ba: ldnull
+  IL_01bb: ldftn System.Single iTween::easeInBack(System.Single,System.Single,System.Single)
+  IL_01c1: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_01c6: stsfld iTween/EasingFunction iTween::easeInBackFunction
+  IL_01cb: ldnull
+  IL_01cc: ldftn System.Single iTween::easeOutBack(System.Single,System.Single,System.Single)
+  IL_01d2: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_01d7: stsfld iTween/EasingFunction iTween::easeOutBackFunction
+  IL_01dc: ldnull
+  IL_01dd: ldftn System.Single iTween::easeInOutBack(System.Single,System.Single,System.Single)
+  IL_01e3: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_01e8: stsfld iTween/EasingFunction iTween::easeInOutBackFunction
+  IL_01ed: ldnull
+  IL_01ee: ldftn System.Single iTween::easeInElastic(System.Single,System.Single,System.Single)
+  IL_01f4: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_01f9: stsfld iTween/EasingFunction iTween::easeInElasticFunction
+  IL_01fe: ldnull
+  IL_01ff: ldftn System.Single iTween::easeOutElastic(System.Single,System.Single,System.Single)
+  IL_0205: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_020a: stsfld iTween/EasingFunction iTween::easeOutElasticFunction
+  IL_020f: ldnull
+  IL_0210: ldftn System.Single iTween::easeInOutElastic(System.Single,System.Single,System.Single)
+  IL_0216: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_021b: stsfld iTween/EasingFunction iTween::easeInOutElasticFunction
+  IL_0220: ldnull
+  IL_0221: ldftn System.Single iTween::easeInSineOutExpo(System.Single,System.Single,System.Single)
+  IL_0227: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_022c: stsfld iTween/EasingFunction iTween::easeInSineOutExpoFunction
+  IL_0231: ldnull
+  IL_0232: ldftn System.Single iTween::easeOutElasticLight(System.Single,System.Single,System.Single)
+  IL_0238: newobj System.Void iTween/EasingFunction::.ctor(System.Object,System.IntPtr)
+  IL_023d: stsfld iTween/EasingFunction iTween::easeOutElasticLightFunction
+  IL_0242: ldc.i4.1
+  IL_0243: stsfld System.Int32 iTween::nextId
+  IL_0248: ldc.i4.4
+  IL_0249: newarr System.String
+  IL_024e: dup
+  IL_024f: ldc.i4.0
+  IL_0250: ldstr "onstart"
+  IL_0255: stelem.ref
+  IL_0256: dup
+  IL_0257: ldc.i4.1
+  IL_0258: ldstr "onupdate"
+  IL_025d: stelem.ref
+  IL_025e: dup
+  IL_025f: ldc.i4.2
+  IL_0260: ldstr "oncomplete"
+  IL_0265: stelem.ref
+  IL_0266: dup
+  IL_0267: ldc.i4.3
+  IL_0268: ldstr "onconflict"
+  IL_026d: stelem.ref
+  IL_026e: stsfld System.String[] iTween::CALLBACK_NAMES
+  IL_0273: ldc.i4.4
+  IL_0274: newarr System.String
+  IL_0279: dup
+  IL_027a: ldc.i4.0
+  IL_027b: ldstr "onstarttarget"
+  IL_0280: stelem.ref
+  IL_0281: dup
+  IL_0282: ldc.i4.1
+  IL_0283: ldstr "onupdatetarget"
+  IL_0288: stelem.ref
+  IL_0289: dup
+  IL_028a: ldc.i4.2
+  IL_028b: ldstr "oncompletetarget"
+  IL_0290: stelem.ref
+  IL_0291: dup
+  IL_0292: ldc.i4.3
+  IL_0293: ldstr "onconflicttarget"
+  IL_0298: stelem.ref
+  IL_0299: stsfld System.String[] iTween::CALLBACK_TARGET_NAMES
+  IL_029e: ldc.i4.4
+  IL_029f: newarr System.String
+  IL_02a4: dup
+  IL_02a5: ldc.i4.0
+  IL_02a6: ldstr "onstartparams"
+  IL_02ab: stelem.ref
+  IL_02ac: dup
+  IL_02ad: ldc.i4.1
+  IL_02ae: ldstr "onupdateparams"
+  IL_02b3: stelem.ref
+  IL_02b4: dup
+  IL_02b5: ldc.i4.2
+  IL_02b6: ldstr "oncompleteparams"
+  IL_02bb: stelem.ref
+  IL_02bc: dup
+  IL_02bd: ldc.i4.3
+  IL_02be: ldstr "onconflictparams"
+  IL_02c3: stelem.ref
+  IL_02c4: stsfld System.String[] iTween::CALLBACK_PARAMS_NAMES
+  IL_02c9: newobj System.Void System.Collections.Generic.List`1<UnityEngine.Material>::.ctor()
+  IL_02ce: stsfld System.Collections.Generic.List`1<UnityEngine.Material> iTween::m_MaterialTempList
+  IL_02d3: ret
+TYPE iTween/EaseType
+ FIELD iTween/EaseType easeInQuad = 0
+ FIELD iTween/EaseType easeOutQuad = 1
+ FIELD iTween/EaseType easeInOutQuad = 2
+ FIELD iTween/EaseType easeInCubic = 3
+ FIELD iTween/EaseType easeOutCubic = 4
+ FIELD iTween/EaseType easeInOutCubic = 5
+ FIELD iTween/EaseType easeInQuart = 6
+ FIELD iTween/EaseType easeOutQuart = 7
+ FIELD iTween/EaseType easeInOutQuart = 8
+ FIELD iTween/EaseType easeInQuint = 9
+ FIELD iTween/EaseType easeOutQuint = 10
+ FIELD iTween/EaseType easeInOutQuint = 11
+ FIELD iTween/EaseType easeInSine = 12
+ FIELD iTween/EaseType easeOutSine = 13
+ FIELD iTween/EaseType easeInOutSine = 14
+ FIELD iTween/EaseType easeInExpo = 15
+ FIELD iTween/EaseType easeOutExpo = 16
+ FIELD iTween/EaseType easeInOutExpo = 17
+ FIELD iTween/EaseType easeInCirc = 18
+ FIELD iTween/EaseType easeOutCirc = 19
+ FIELD iTween/EaseType easeInOutCirc = 20
+ FIELD iTween/EaseType linear = 21
+ FIELD iTween/EaseType spring = 22
+ FIELD iTween/EaseType easeInBounce = 23
+ FIELD iTween/EaseType easeOutBounce = 24
+ FIELD iTween/EaseType easeInOutBounce = 25
+ FIELD iTween/EaseType easeInBack = 26
+ FIELD iTween/EaseType easeOutBack = 27
+ FIELD iTween/EaseType easeInOutBack = 28
+ FIELD iTween/EaseType easeInElastic = 29
+ FIELD iTween/EaseType easeOutElastic = 30
+ FIELD iTween/EaseType easeInOutElastic = 31
+ FIELD iTween/EaseType punch = 32
+ FIELD iTween/EaseType easeInSineOutExpo = 33
+ FIELD iTween/EaseType easeOutElasticLight = 34
+TYPE iTween/Defaults
+ FIELD iTween/EaseType easeType
+ METHOD System.Void iTween/Defaults::.cctor()
+  IL_0000: ldc.r4 1
+  IL_0005: stsfld System.Single iTween/Defaults::time
+  IL_000a: ldc.r4 0
+  IL_000f: stsfld System.Single iTween/Defaults::delay
+  IL_0014: ldc.i4.0
+  IL_0015: stsfld iTween/NamedValueColor iTween/Defaults::namedColorValue
+  IL_001a: ldc.i4.0
+  IL_001b: stsfld iTween/LoopType iTween/Defaults::loopType
+  IL_0020: ldc.i4.s 16
+  IL_0022: stsfld iTween/EaseType iTween/Defaults::easeType
+  IL_0027: ldc.r4 3
+  IL_002c: stsfld System.Single iTween/Defaults::lookSpeed
+  IL_0031: ldc.i4.0
+  IL_0032: stsfld System.Boolean iTween/Defaults::isLocal
+  IL_0037: ldc.i4.1
+  IL_0038: stsfld UnityEngine.Space iTween/Defaults::space
+  IL_003d: ldc.i4.0
+  IL_003e: stsfld System.Boolean iTween/Defaults::orientToPath
+  IL_0043: call UnityEngine.Color UnityEngine.Color::get_white()
+  IL_0048: stsfld UnityEngine.Color iTween/Defaults::color
+  IL_004d: ldc.r4 0.05
+  IL_0052: stsfld System.Single iTween/Defaults::updateTimePercentage
+  IL_0057: ldc.r4 1
+  IL_005c: ldsfld System.Single iTween/Defaults::updateTimePercentage
+  IL_0061: mul
+  IL_0062: stsfld System.Single iTween/Defaults::updateTime
+  IL_0067: ldc.r4 0.05
+  IL_006c: stsfld System.Single iTween/Defaults::lookAhead
+  IL_0071: ldc.i4.0
+  IL_0072: stsfld System.Boolean iTween/Defaults::useRealTime
+  IL_0077: call UnityEngine.Vector3 UnityEngine.Vector3::get_up()
+  IL_007c: stsfld UnityEngine.Vector3 iTween/Defaults::up
+  IL_0081: ret

@@ -1,0 +1,228 @@
+{
+  "sourceRoot": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets",
+  "source": "AssetBundles/essential_base_global-prefab-0.unity3d/Card_Hand_Ability_SummonIn.prefab",
+  "sourceSha256": "d487e017c138e18a11594fd444f6c9006998a401aa9fbe376e9805fff86a63cc",
+  "files": [
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_BlueMotes_Grave.mat",
+      "sourceSha256": "765f913b2795c034a38f54623ae2a43eba7eeba37abd113678773088ad70bb3a",
+      "sourceGuid": "0abfba91c8dd48044845aa9bc40292e9",
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/GenFX_BlueMotes_Grave.mat",
+      "guid": "f5f9c04296e41728670d9f4069073ee3"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_AbilityCard_Echo.png",
+      "sourceSha256": "85ee6916687bf76d27de1f0d287e117c1456d43444e687654d9ca457e6f715a7",
+      "sourceGuid": "286651c2973ddca47bf9402fbfadacb4",
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/GenFX_AbilityCard_Echo.png",
+      "guid": "fcf9cb409c874cdf26221e34871b1129"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/Secret_AbilityEchoOut.anim",
+      "sourceSha256": "5cd32d67e727f869a8814b81426adb705cdbe9967b359f37c9a7dc814c6edf02",
+      "sourceGuid": "963ccdc64c2ab054a8dbd88302ee6109",
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/Secret_AbilityEchoOut.anim",
+      "guid": "3dbd348795d0339a25db6186558c9d3a"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_Card_Ability_Echo.mat",
+      "sourceSha256": "0bdf395964be7815f22a91f014da96e6050e7908dbee1e3a1688ebe6a8d3221d",
+      "sourceGuid": "a4cf6af376431664fb6ed1427bc9f7d0",
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/GenFX_Card_Ability_Echo.mat",
+      "guid": "3cf6c38de291fdd3316dd9a635f4717e"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/RoundedSquareInwardEmitter_mesh.asset",
+      "sourceSha256": "cd6c61bb2ffe8d1247948c4f92ba0bad46e5a3fa1540a6184f1ed0659ef6d9ac",
+      "sourceGuid": "aa85a6e57f4384849912e3136a7e3f25",
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/RoundedSquareInwardEmitter_mesh.asset",
+      "guid": "028a4e891ef202d808e200120416d75d"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-prefab-0.unity3d/Secret_AbilityEchoFade.anim",
+      "sourceSha256": "3a8733316e8a69ade50116a2900373c1d4a262a590547ecdc4ad1eaf08a08d4f",
+      "sourceGuid": "d0d18dfb0ad5ea547830d641a3bf9b2a",
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/Secret_AbilityEchoFade.anim",
+      "guid": "63453de2392fa9dc12cb383f04adef9a"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_moteB.png",
+      "sourceSha256": "e46b150bc4ebf266c4948fe684b5468731784eaf8647e7a490431b4432064383",
+      "sourceGuid": "dd70e22be747f8e408084adecd5b2fb1",
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/GenFX_moteB.png",
+      "guid": "fa8f24e663e776161765f576fcb7ec74"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/WeldSparkQuad.asset",
+      "sourceSha256": "c2ab4a8a466315d9e56bcde4a63e30c4ac89836117b8fd631dd4ef48051b3964",
+      "sourceGuid": "e3287d59771cb7449927e86316a048ca",
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/WeldSparkQuad.asset",
+      "guid": "a642745f0c9e505089a6c45e1c2a9353"
+    }
+  ],
+  "materials": [
+    {
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/GenFX_BlueMotes_Grave.mat",
+      "name": "GenFX_BlueMotes_Grave",
+      "shader": "Hero/Additive/Additive",
+      "sourceShader": "AssetBundles/essential_base_global-material-0.unity3d/Shader/Hero_Additive_Additive.shader",
+      "sourceShaderSha256": "493b94ab2f992a33f6999addf0319b871d35e6abb3a12dd0b4aba8483bb6645d",
+      "savedProperties": {
+        "serializedVersion": "3",
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "dd70e22be747f8e408084adecd5b2fb1",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_GlowAddMul": "0",
+          "_GlowIntensity": "0",
+          "_InvFade": "0.5008955",
+          "_LightingBlend": "0"
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": "1",
+            "g": "1",
+            "b": "1",
+            "a": "1"
+          },
+          "_GlowColor": {
+            "r": "1",
+            "g": "1",
+            "b": "1",
+            "a": "1"
+          },
+          "_TintColor": {
+            "r": "0.9218608",
+            "g": "0.94336116",
+            "b": "0.99607843",
+            "a": "1"
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/GenFX_Card_Ability_Echo.mat",
+      "name": "GenFX_Card_Ability_Echo",
+      "shader": "Hero/Particle/Particle Additive + 1",
+      "sourceShader": "AssetBundles/essential_base_global-shader-0.unity3d/9a442c1f6e5d84559b37d90301d4c5d5.shader",
+      "sourceShaderSha256": "6aecb1ccc98194400bf80c749a3370c1cffec98eb57cc05c12d87619ef981b01",
+      "savedProperties": {
+        "serializedVersion": "3",
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": "2800000",
+              "guid": "286651c2973ddca47bf9402fbfadacb4",
+              "type": "3"
+            },
+            "m_Scale": {
+              "x": "1",
+              "y": "1"
+            },
+            "m_Offset": {
+              "x": "0",
+              "y": "0"
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_ColorMul": "2",
+          "_GlowAddMul": "0",
+          "_GlowIntensity": "0",
+          "_InvFade": "1",
+          "_LightingBlend": "0"
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": "0",
+            "g": "0.12889832",
+            "b": "0.23137255",
+            "a": "0"
+          },
+          "_GlowColor": {
+            "r": "1",
+            "g": "1",
+            "b": "1",
+            "a": "1"
+          },
+          "_TintColor": {
+            "r": "1",
+            "g": "1",
+            "b": "1",
+            "a": "1"
+          }
+        }
+      }
+    }
+  ],
+  "hierarchy": [
+    {
+      "fileId": 1709254077376921,
+      "name": "Card_Hand_Ability_SummonIn",
+      "active": "1"
+    },
+    {
+      "fileId": 1730242686860875,
+      "name": "GameObjectContainer",
+      "active": "1"
+    },
+    {
+      "fileId": 1724804207875695,
+      "name": "AbilityCard_Echo_Quad",
+      "active": "1"
+    },
+    {
+      "fileId": 1618682377417806,
+      "name": "FX_Condensation",
+      "active": "1"
+    }
+  ],
+  "nativeCounts": {
+    "1": 4,
+    "4": 4,
+    "23": 1,
+    "33": 1,
+    "198": 1,
+    "199": 1
+  },
+  "lifecycle": "Birth .5scaled wait -> Secret_AbilityEchoOut -> Actor visible and highlight off; Secret_AbilityEchoFade -> None/SpellStateAction completion. PlayAnimation waits for actual native state completion; default speed1, no source speed change.",
+  "clips": [
+    {
+      "name": "Secret_AbilityEchoOut.anim",
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/Secret_AbilityEchoOut.anim",
+      "maximumKeyTime": 0.6666667,
+      "exportedStopTime": 1,
+      "timingLimit": "Legacy AnimationState length must be checked independently; never substitute manager fixed1second wait for spell completion."
+    },
+    {
+      "name": "Secret_AbilityEchoFade.anim",
+      "asset": "Assets/_Project/Art/NativeCoinSummon/Source/Secret_AbilityEchoFade.anim",
+      "maximumKeyTime": 0.35,
+      "exportedStopTime": 1,
+      "timingLimit": "Legacy AnimationState length must be checked independently; never substitute manager fixed1second wait for spell completion."
+    }
+  ],
+  "adaptations": [
+    "Only original GO/Transform/Mesh/ParticleSystem/Renderer retained; no source MonoBehaviour, Animation, collider or AudioSource.",
+    "Original native particle modules/gradients/shape/transform preserved; owned simulation must start explicitly.",
+    "Renderers disabled for owned offscreen capture, playOnAwake disabled; shader references detached for tested compatibility binding.",
+    "Source .anim curves copied without events for authoring extraction only; never AnimationClip.SampleAnimation.",
+    "Coin CardDef binding proven only for ordinary GAME_005 nonpremium visible hand; cosmetic Coin variants outside scope."
+  ]
+}

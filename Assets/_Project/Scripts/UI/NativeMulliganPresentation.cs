@@ -20,6 +20,7 @@ namespace HearthstoneClone.UI
         public Vector2 compositionOffset = Vector2.zero;
         public float sourceBadgeWidth = 2.1f;
         public float sourceCrossWidth = 1.8f;
+        public NativeMulliganOpeningDeal openingDeal;
 
         readonly List<CardView> cards = new List<CardView>();
         RectTransform Panel => (RectTransform)transform;
@@ -75,6 +76,8 @@ namespace HearthstoneClone.UI
                 var view = cards[i];
                 var rect = (RectTransform)view.transform;
                 var world = SourceCardPosition(i, cards.Count);
+                if(openingDeal!=null&&openingDeal.IsRunning&&!openingDeal.VisualComplete)
+                    openingDeal.SourcePose(i,cards.Count,out world,out _,out _);
                 rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f;
                 rect.anchoredPosition = Project(world);
                 rect.sizeDelta = SourceCardSize(world);

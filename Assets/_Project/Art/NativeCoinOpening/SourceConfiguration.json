@@ -1,0 +1,3318 @@
+{
+  "sourceRoot": "/home/craig-middleton/Documents/Codex/2026-11-12/if-x20/recovery/Box-complete-source/ExportedProject/Assets",
+  "source": "AssetBundles/essential_base_global-prefab-0.unity3d/Coin.prefab",
+  "sourceSha256": "779d564926475fbba23d2dd1564d755b84d1013727a1fd3bf9508c00b646428f",
+  "files": [
+    {
+      "source": "AssetBundles/essential_base_global-audio-0.unity3d/the_coin_card.wav",
+      "sha256": "39c61c4acf7ea6c84f59999e8a295112d6fd328300fc506d0f5cc890bfc86aec",
+      "sourceGuid": "0aa4bd914a7d9f04fbd9aef7f459a07e",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/the_coin_card.wav",
+      "guid": "9ff39f21b500e55cb394a2629a44ae49"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_BlueMotes_Grave.mat",
+      "sha256": "765f913b2795c034a38f54623ae2a43eba7eeba37abd113678773088ad70bb3a",
+      "sourceGuid": "0abfba91c8dd48044845aa9bc40292e9",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_BlueMotes_Grave.mat",
+      "guid": "9fd5ae5f00a32a86e371055d76d0061d"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/CoinB_S.png",
+      "sha256": "dae69c53ff509ab1a5645462a537b0098d7c305498499f23418bda5a3acb4892",
+      "sourceGuid": "0b748db320636394bbab13a2072723c7",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CoinB_S.png",
+      "guid": "51f7889d80df0e6bcfe73a8c4e3738ca"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_CoinBurstMote.mat",
+      "sha256": "d4b6ead0ddbaf87c716ccb4784099095166b07cbeb4141c9815185d29fbab63e",
+      "sourceGuid": "1b0a3c42fc85cef4fa21e1256e4a5920",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_CoinBurstMote.mat",
+      "guid": "e67d1af645691e996e9b235a49feba5d"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_CometSweepStars.png",
+      "sha256": "5c8677d0ef827a83bea67442c9966703c36f7e8f17258f8806f6c28cb643c800",
+      "sourceGuid": "20fc4a446e1adac4780df686b806e993",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_CometSweepStars.png",
+      "guid": "6fd6430d2da0562ea6e4f05ae9a72dd4"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/sparks.asset",
+      "sha256": "f0e2eed45b84e7c8e7a0993597178e070c048fb34fdcd2430397e8e7355995bc",
+      "sourceGuid": "2bdd94606e47e4b4085a5a0eeadcae58",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/sparks.asset",
+      "guid": "bd7a3dabbed15304cc53b76f11d0dec9"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_clouds6b.png",
+      "sha256": "407dde9a19f4bef09b6d7ec737d98e15c99b26b76a6e8aabf11b763578a132b3",
+      "sourceGuid": "4028c1bc3426d5044bb9cc414531d161",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_clouds6b.png",
+      "guid": "cb8ff990ced85a19c1a5c2ce6ca58a36"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/trail2.asset",
+      "sha256": "8005b983105dc1e2cb8343831e51ba7e2cbeb10204f54a77c769638bb770b2cf",
+      "sourceGuid": "4191ec0315096df4bb5ba5eb3742605b",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/trail2.asset",
+      "guid": "a3db4d9c83a96a3d11736b8373503aef"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/sparks001.asset",
+      "sha256": "042489a591aad1ae77f9abac6890b84a5e154d4f2c414416c49366b1426bbe36",
+      "sourceGuid": "5f11082ca46e6824393f92a3f037e485",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/sparks001.asset",
+      "guid": "33bc49cfa78521fce2e8d17b7e642888"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_moteFlamed1.png",
+      "sha256": "c053e66e6019b9aa8010dc358dd2e2762e867168f82b6c1ce705f7c781bfa30c",
+      "sourceGuid": "68abbe6363baf6a4aa7604ce86f709b4",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_moteFlamed1.png",
+      "guid": "063f3372d14c19dfb7e809d97d1c67d5"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/CoinSpawn-cointrail2.mat",
+      "sha256": "49b7f1b490283c28957cf79945bfe45287340587a6b72e37a2cda762af88ab67",
+      "sourceGuid": "694680b8de300cf4e826c6602dd5e0b8",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CoinSpawn-cointrail2.mat",
+      "guid": "a49dafd1b03be1143e635a679b74b219"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/ManaCoinHoverGlow_mesh.asset",
+      "sha256": "626a7f1614111adaa354e31b85bcb219ad5c0e8b9db6a38d20ec0c92631e4f08",
+      "sourceGuid": "6b44e6420258f1f45905e4303c497c32",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/ManaCoinHoverGlow_mesh.asset",
+      "guid": "4d0d893b84b3a78db410dee89d70d234"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/TheCoin_Mana_mesh.asset",
+      "sha256": "044cdaf7a18cfa6408bd74157d4681d653cfd9bf4812d687ee219a58f8863637",
+      "sourceGuid": "6ea883ce8a6ca2b43b0886ed7661a0ff",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/TheCoin_Mana_mesh.asset",
+      "guid": "914f62e2864cdd782e60004d8335fcee"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/TheCoin_mesh.asset",
+      "sha256": "8e96418562a00f9556d2325e1ce95d666c545ca918caa0a426df72296f116a28",
+      "sourceGuid": "76a8740b47e3c644bbbe33b7fee3c9a4",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/TheCoin_mesh.asset",
+      "guid": "74d43054f4eda81e3d644fa09850f7a4"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/GenFX_GoldMotes_Grave.mat",
+      "sha256": "d77dff0f9f35c3368f1bd36994d74ebdb3f44efc6f6b2063e8dcb64fc6dc8894",
+      "sourceGuid": "7842ca468324bd9408301f5d3bf85d05",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_GoldMotes_Grave.mat",
+      "guid": "80d6bdf174652d5c43f222e02447e7e4"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/Vortex_mesh.asset",
+      "sha256": "676aeaf2bb319e6ff91f7b24cabcddf93be2bef69f14cdf50db110823d63a4af",
+      "sourceGuid": "8097b125808cb30408b7febb656aff14",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/Vortex_mesh.asset",
+      "guid": "bf55baeddfb154394e7e6f7a232b652d"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/CoinSpawn-coinstarburst1.mat",
+      "sha256": "be95f08d6cf111715e501aee008c431cc4adbb8422fb58119a5ae0f66af0b8ed",
+      "sourceGuid": "8e74b63c4720fd34bbb94d247637a424",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CoinSpawn-coinstarburst1.mat",
+      "guid": "f34ce8f3701591dea5d74a1be308b3b9"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/MulliganCoinManaHoverGlow.mat",
+      "sha256": "d3dbc6a922812af16ffbf1ca3d5eb0e4623100c44e9c16dc9d57f2bcdd6a9949",
+      "sourceGuid": "8f96ecce1525e29459d8eb3ffaee7a39",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/MulliganCoinManaHoverGlow.mat",
+      "guid": "f267af676da22bfeea687fba3d3cfb22"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/CoinSpawn-cointstars.mat",
+      "sha256": "e5391730ba2b5f7999b52d7b14886694bfe4de55d50a63705c745a325cd15527",
+      "sourceGuid": "90fabd8401459fc48ac0e14ded5b0736",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CoinSpawn-cointstars.mat",
+      "guid": "823b5d54a9ba7d99d0696495eeac6f2e"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/CoinGlint.asset",
+      "sha256": "4d34c0a4b8fecb3041ceac0a866a94eb31c02488aa7fcd3825cf48558476f64c",
+      "sourceGuid": "99d27ddc0ce8ac84a8646ed7f8791903",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CoinGlint.asset",
+      "guid": "9262fd9990a557c110b4456c853a7d08"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-1.unity3d/StarBurst1.png",
+      "sha256": "dbbd4dbacc4f15dfacacc5e158e90b9ea793d3be968b24ee50b92457681ac506",
+      "sourceGuid": "aaccfcc9cae803942831c043a6e0c9b2",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/StarBurst1.png",
+      "guid": "8dcd0ea70dd0125581d69d760eced3b7"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/GradientB.png",
+      "sha256": "1286e2e869fd253b0d0c20fdcdec38f0d1e3df6404f3f14e01a889ab40716d97",
+      "sourceGuid": "b4a8148237390be4c8f519425b3ffd92",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GradientB.png",
+      "guid": "bc171e1f81bcccbbf92d852fc7e4df2f"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-mesh-0.unity3d/trail1.asset",
+      "sha256": "5d943da3548587ef25b187f38546bc3c2ab7572b4b9cf07f616d0013f420ab99",
+      "sourceGuid": "bd014da85aabd7845aeef927369e3574",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/trail1.asset",
+      "guid": "0f6cfd6d487d6e494e81f0fee1e2bd0c"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-1.unity3d/CometSweep1.png",
+      "sha256": "52250aa53c6582aa43dbf8a93d90322cbd1a2c18c7e2ad1b92872797bec23e59",
+      "sourceGuid": "c2686d92d74be1846b4e25844a9ea569",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CometSweep1.png",
+      "guid": "87ade210ba6cd0824c07ec7e51eb2259"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/MulliganCoinDrop1-mat_coinGlint_New.mat",
+      "sha256": "12ba873a4da8c40af30ce03c110946724ae6d8471c0700b9f7504c2c3fb52a00",
+      "sourceGuid": "c5ee330c2b0d97244bae016497e0ae29",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/MulliganCoinDrop1-mat_coinGlint_New.mat",
+      "guid": "64832fb70a9b8a911177afb4f0b76777"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/MulliganCoinManaCap.mat",
+      "sha256": "6e38c6d1793f577dbbaa2653f888578aa89b7ec672b0d7c043575b2b3e1ee90d",
+      "sourceGuid": "cc28de65e358f1349a505329a3d00030",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/MulliganCoinManaCap.mat",
+      "guid": "4ec015e9bb3b9f582321bfbdd8f81c36"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_white32x32.png",
+      "sha256": "bf2b1172168b87765f2e3beefb3ec29fb040c98bd3f822f9f7b41d023bd63302",
+      "sourceGuid": "db2ac97e85e632149aec1fda925cb939",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_white32x32.png",
+      "guid": "5f381c79052efb2b15756340bb493689"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/MulliganCoinDrop1-mat_coin.mat",
+      "sha256": "4e9beb8b69969000029a8cff135881cdf5a27b626ddd71be7985e6f13089ffdd",
+      "sourceGuid": "dcce789e682ba1a438143c9dbe7f61cb",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/MulliganCoinDrop1-mat_coin.mat",
+      "guid": "04d62828aee98af2c0a7accb10ff8793"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_moteB.png",
+      "sha256": "e46b150bc4ebf266c4948fe684b5468731784eaf8647e7a490431b4432064383",
+      "sourceGuid": "dd70e22be747f8e408084adecd5b2fb1",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_moteB.png",
+      "guid": "5ff138d09c0c69316bf6a83e4da6aaec"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-2.unity3d/GenFX_Reflection01.png",
+      "sha256": "04a2b11c1f562ad87940ed8fc278d31025c54924b2704a986c66901614e0019a",
+      "sourceGuid": "e31a79389e45d124f8bcde2d1ffba7b4",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_Reflection01.png",
+      "guid": "1f46398215e72a9ff13f97d7e17daa0f"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-texture-0.unity3d/CoinB_D.png",
+      "sha256": "2c2131f3d20a07c8eb8570687deb7012dc4c4d8146c48a89e52d9fbb6a515601",
+      "sourceGuid": "ed99df395a6d7ff43b7800c69b0efa24",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CoinB_D.png",
+      "guid": "92f6b47897dd4c61c0736cc77c5ffbaf"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/CoinSpawn-cointrail1.mat",
+      "sha256": "80a29c10a334f18c27ee7db1250856c7d032448b5f37e6b1c204bba07a259097",
+      "sourceGuid": "ef8f51336a5fea541b63f7413cb8dcba",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CoinSpawn-cointrail1.mat",
+      "guid": "bcd16bd341c15489725bfa284d6141f1"
+    },
+    {
+      "source": "AssetBundles/essential_base_global-material-0.unity3d/FX_GlowCoin.mat",
+      "sha256": "3525d7a45cec56618579f31e2a66740f51b0f281537373a1d967fb970aa711a2",
+      "sourceGuid": "fd70b3f9a75b8a145b20d91c84f06f18",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/FX_GlowCoin.mat",
+      "guid": "346f7b68cf5a640180847a9c5f99bcc4"
+    }
+  ],
+  "materials": [
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_BlueMotes_Grave.mat",
+      "name": "GenFX_BlueMotes_Grave",
+      "shader": "Hero/Additive/Additive",
+      "sourceShader": "AssetBundles/essential_base_global-material-0.unity3d/Shader/Hero_Additive_Additive.shader",
+      "sourceShaderSha256": "493b94ab2f992a33f6999addf0319b871d35e6abb3a12dd0b4aba8483bb6645d",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "dd70e22be747f8e408084adecd5b2fb1",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_GlowAddMul": 0,
+          "_GlowIntensity": 0,
+          "_InvFade": 0.5008955,
+          "_LightingBlend": 0
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_GlowColor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_TintColor": {
+            "r": 0.9218608,
+            "g": 0.94336116,
+            "b": 0.99607843,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_CoinBurstMote.mat",
+      "name": "GenFX_CoinBurstMote",
+      "shader": "Hero/Additive/Additive",
+      "sourceShader": "AssetBundles/essential_base_global-material-0.unity3d/Shader/Hero_Additive_Additive.shader",
+      "sourceShaderSha256": "493b94ab2f992a33f6999addf0319b871d35e6abb3a12dd0b4aba8483bb6645d",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "68abbe6363baf6a4aa7604ce86f709b4",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_GlowAddMul": 0,
+          "_GlowIntensity": 0,
+          "_InvFade": 0.01,
+          "_LightingBlend": 0
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_GlowColor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_TintColor": {
+            "r": 1,
+            "g": 0.83430004,
+            "b": 0.22745097,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CoinSpawn-cointrail2.mat",
+      "name": "CoinSpawn-cointrail2",
+      "shader": "Hero/Particle/Particle Additive + 1",
+      "sourceShader": "AssetBundles/essential_base_global-shader-0.unity3d/9a442c1f6e5d84559b37d90301d4c5d5.shader",
+      "sourceShaderSha256": "6aecb1ccc98194400bf80c749a3370c1cffec98eb57cc05c12d87619ef981b01",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "c2686d92d74be1846b4e25844a9ea569",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_ColorMul": 2,
+          "_GlowAddMul": 0,
+          "_GlowIntensity": 0,
+          "_InvFade": 1,
+          "_LightingBlend": 0
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 0.5882353,
+            "g": 0.5882353,
+            "b": 0.5882353,
+            "a": 1
+          },
+          "_GlowColor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/GenFX_GoldMotes_Grave.mat",
+      "name": "GenFX_GoldMotes_Grave",
+      "shader": "Hero/Additive/Additive",
+      "sourceShader": "AssetBundles/essential_base_global-material-0.unity3d/Shader/Hero_Additive_Additive.shader",
+      "sourceShaderSha256": "493b94ab2f992a33f6999addf0319b871d35e6abb3a12dd0b4aba8483bb6645d",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "dd70e22be747f8e408084adecd5b2fb1",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_GlowAddMul": 0,
+          "_GlowIntensity": 0,
+          "_InvFade": 0.5008955,
+          "_LightingBlend": 0
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_GlowColor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_TintColor": {
+            "r": 1,
+            "g": 0.84730196,
+            "b": 0.42537314,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CoinSpawn-coinstarburst1.mat",
+      "name": "CoinSpawn-coinstarburst1",
+      "shader": "Hero/Particle/Particle Additive + 1",
+      "sourceShader": "AssetBundles/essential_base_global-shader-0.unity3d/9a442c1f6e5d84559b37d90301d4c5d5.shader",
+      "sourceShaderSha256": "6aecb1ccc98194400bf80c749a3370c1cffec98eb57cc05c12d87619ef981b01",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "aaccfcc9cae803942831c043a6e0c9b2",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_ColorMul": 2,
+          "_GlowAddMul": 0,
+          "_GlowIntensity": 0,
+          "_InvFade": 1,
+          "_LightingBlend": 0
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_GlowColor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/MulliganCoinManaHoverGlow.mat",
+      "name": "MulliganCoinManaHoverGlow",
+      "shader": "Hero/Particle/Particle Additive",
+      "sourceShader": "AssetBundles/essential_base_global-shader-0.unity3d/cca7ed9f5968849bf8fd791e82f7516e.shader",
+      "sourceShaderSha256": "f2fec87c92ee1041b2e28e8d04e5579831bc048e2ffbe3032b8802f62188142a",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "ed99df395a6d7ff43b7800c69b0efa24",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_Amount": 1.0137264,
+          "_Brightness": 4.4776115,
+          "_Cutout": 40,
+          "_DarkenIntensity": 6.61,
+          "_DarkenSize": 7.64,
+          "_Dissolve": 1,
+          "_EdgeIntensity": 1.73,
+          "_EdgeSize": 0.1,
+          "_ErodeTile": 0.16000009,
+          "_FxIntensity": 1,
+          "_GlowAddMul": 0,
+          "_GlowIntensity": 0,
+          "_Intensity": 1,
+          "_Intensity1": 1,
+          "_Intensity2": 1,
+          "_IntensityVertexColor": 2,
+          "_LightingBlend": 0,
+          "_MaskIntensity": 1,
+          "_OffsetX": 0.2531704,
+          "_Scale": 0.66,
+          "_Scale1": 1,
+          "_Scale2": 1,
+          "_ScaleX": 0.37,
+          "_ScaleY": 1,
+          "_ScrollX": 0,
+          "_ScrollY": 0,
+          "_Strength": -1.1578325,
+          "_XSpeed": 2,
+          "_XSpeed1": 0.1,
+          "_XSpeed2": 0.2,
+          "_XSpeedDiffuse": 0.13906983,
+          "_YSpeed": 0.6832329,
+          "_YSpeed1": 0.1,
+          "_YSpeed2": 0.2,
+          "_YSpeedDiffuse": -0.5,
+          "_power": 4.8760505
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 0.8901961,
+            "g": 0.59607846,
+            "b": 0.98039216,
+            "a": 0
+          },
+          "_EdgeColor": {
+            "r": 0.28792003,
+            "g": 0.6449426,
+            "b": 0.99215686,
+            "a": 1
+          },
+          "_GlowColor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CoinSpawn-cointstars.mat",
+      "name": "CoinSpawn-cointstars",
+      "shader": "Hero/Particle/Particle Additive + 1",
+      "sourceShader": "AssetBundles/essential_base_global-shader-0.unity3d/9a442c1f6e5d84559b37d90301d4c5d5.shader",
+      "sourceShaderSha256": "6aecb1ccc98194400bf80c749a3370c1cffec98eb57cc05c12d87619ef981b01",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "20fc4a446e1adac4780df686b806e993",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_ColorMul": 2,
+          "_GlowAddMul": 0,
+          "_GlowIntensity": 0,
+          "_InvFade": 1,
+          "_LightingBlend": 0
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "_GlowColor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/MulliganCoinDrop1-mat_coinGlint_New.mat",
+      "name": "MulliganCoinDrop1-mat_coinGlint_New",
+      "shader": "Hero/AddMultiply/AddMultiplyFXScrollingManual",
+      "sourceShader": "AssetBundles/essential_base_global-shader-0.unity3d/4dd52532462cdbf4c8aa24e1f4485c0d.shader",
+      "sourceShaderSha256": "6f988bc558b9b8ac41efbb5ccbe5d77bba85ee933d7ec4b38a947aa211f5b5ae",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_FxTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "b4a8148237390be4c8f519425b3ffd92",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "db2ac97e85e632149aec1fda925cb939",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_Amount": 1.0137264,
+          "_Brightness": 4.4776115,
+          "_ErodeTile": 0.16000009,
+          "_FxIntensity": 1,
+          "_Intensity": 1,
+          "_LightingBlend": 0,
+          "_OffsetX": 0.2531704,
+          "_ScaleX": 0.37,
+          "_ScaleY": 1,
+          "_ScrollX": 0,
+          "_ScrollY": 0,
+          "_Strength": -1.1578325,
+          "_XSpeed": 2,
+          "_XSpeedDiffuse": 0.13906983,
+          "_YSpeed": 0.6832329,
+          "_YSpeedDiffuse": -0.5,
+          "_power": 4.8760505
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 0.60784316
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/MulliganCoinManaCap.mat",
+      "name": "MulliganCoinManaCap",
+      "shader": "Hero/Unlit/Unlit_Dissolve",
+      "sourceShader": "AssetBundles/essential_base_global-shader-0.unity3d/03431155903f2479c89a8999e170f6ef.shader",
+      "sourceShaderSha256": "aaf4ec1b9397504deab0aa0e85f66da5d747a6a9d3b4cdfb916e86234a4bc0b4",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_DissolveTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "4028c1bc3426d5044bb9cc414531d161",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 2,
+              "y": 2
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "_EdgeDetailTex": {
+            "m_Texture": {
+              "fileID": 0
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "ed99df395a6d7ff43b7800c69b0efa24",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_Amount": 1.0137264,
+          "_Brightness": 4.4776115,
+          "_Cutout": 40,
+          "_DarkenIntensity": -0.72,
+          "_DarkenSize": 9.1,
+          "_Dissolve": 1,
+          "_EdgeIntensity": 6.53,
+          "_EdgeSize": 0.29014924,
+          "_ErodeTile": 0.16000009,
+          "_FxIntensity": 1,
+          "_Intensity": 1,
+          "_Intensity1": 1,
+          "_Intensity2": 1,
+          "_IntensityVertexColor": 2,
+          "_LightingBlend": 0,
+          "_MaskIntensity": 1,
+          "_OffsetX": 0.2531704,
+          "_Scale": 1.01,
+          "_Scale1": 1,
+          "_Scale2": 1,
+          "_ScaleX": 0.37,
+          "_ScaleY": 1,
+          "_ScrollX": 0,
+          "_ScrollY": 0,
+          "_Strength": -1.1578325,
+          "_XSpeed": 2,
+          "_XSpeed1": 0.1,
+          "_XSpeed2": 0.2,
+          "_XSpeedDiffuse": 0.13906983,
+          "_YSpeed": 0.6832329,
+          "_YSpeed1": 0.1,
+          "_YSpeed2": 0.2,
+          "_YSpeedDiffuse": -0.5,
+          "_power": 4.8760505
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 0.60784316
+          },
+          "_EdgeColor": {
+            "r": 0.28792003,
+            "g": 0.6449426,
+            "b": 0.99215686,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/MulliganCoinDrop1-mat_coin.mat",
+      "name": "MulliganCoinDrop1-mat_coin",
+      "shader": "Custom/Card/UnlitTextureReflection",
+      "sourceShader": "AssetBundles/essential_base_global-shader-0.unity3d/b7678d0a8fdd34db294a1c5678ba308d.shader",
+      "sourceShaderSha256": "352e66b518bd88a48546968a548d05da220794bf1876d9f5bef7a79bc32d357c",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "ed99df395a6d7ff43b7800c69b0efa24",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "_ReflTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "e31a79389e45d124f8bcde2d1ffba7b4",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "_SpecTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "0b748db320636394bbab13a2072723c7",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_EmissionLM": 0,
+          "_LightingBlend": 0,
+          "_ReflectionFalloff": 2.5,
+          "_ReflectionIntensity": 1.2,
+          "_ReflectionRotation": 0.4,
+          "_ShaderTime": 0,
+          "_Shininess": 0.2406623
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 0.6509804,
+            "g": 0.6509804,
+            "b": 0.6509804,
+            "a": 1
+          },
+          "_ReflectColor": {
+            "r": 1,
+            "g": 0.6402971,
+            "b": 0.13333333,
+            "a": 0.85882354
+          },
+          "_ReflectionColor": {
+            "r": 0.99607843,
+            "g": 0.6431373,
+            "b": 0.07450981,
+            "a": 1
+          },
+          "_ReflectionFalloffColor": {
+            "r": 0.3,
+            "g": 0.3,
+            "b": 0.3,
+            "a": 1
+          },
+          "_SpecColor": {
+            "r": 1,
+            "g": 0.6468185,
+            "b": 0.0745098,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/CoinSpawn-cointrail1.mat",
+      "name": "CoinSpawn-cointrail1",
+      "shader": "Hero/Particle/Particle Additive + 1",
+      "sourceShader": "AssetBundles/essential_base_global-shader-0.unity3d/9a442c1f6e5d84559b37d90301d4c5d5.shader",
+      "sourceShaderSha256": "6aecb1ccc98194400bf80c749a3370c1cffec98eb57cc05c12d87619ef981b01",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {
+          "_MainTex": {
+            "m_Texture": {
+              "fileID": 2800000,
+              "guid": "c2686d92d74be1846b4e25844a9ea569",
+              "type": 3
+            },
+            "m_Scale": {
+              "x": 1,
+              "y": 1
+            },
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "m_Ints": {},
+        "m_Floats": {
+          "_ColorMul": 2,
+          "_GlowAddMul": 0,
+          "_GlowIntensity": 0,
+          "_InvFade": 1,
+          "_LightingBlend": 0
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 0.5882353,
+            "g": 0.5882353,
+            "b": 0.5882353,
+            "a": 1
+          },
+          "_GlowColor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/FX_GlowCoin.mat",
+      "name": "FX_GlowCoin",
+      "shader": "Obsolete/Pegasus/SphereGlowFresnel",
+      "sourceShader": "AssetBundles/essential_base_global-shader-0.unity3d/da03c4ce81540254fa5b6d90e010b3f0.shader",
+      "sourceShaderSha256": "be31cf5c1034f6e368d6112e63323eaca546d91bc217ebf99e943d7ef01594d7",
+      "savedProperties": {
+        "serializedVersion": 3,
+        "m_TexEnvs": {},
+        "m_Ints": {},
+        "m_Floats": {
+          "_Cutoff": 0.6985074,
+          "_ElectricityBrightness": 5.0746264,
+          "_GlowBrightness": 6.022388,
+          "_InvFade": 0.50910443
+        },
+        "m_Colors": {
+          "_Color": {
+            "r": 1,
+            "g": 0.86542135,
+            "b": 0.372549,
+            "a": 1
+          }
+        }
+      }
+    }
+  ],
+  "hierarchy": [
+    {
+      "path": "Coin",
+      "goFileId": 1709254077376921,
+      "transformFileId": 4977153420339851,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1709254077376921"
+        },
+        "m_LocalRotation": {
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "w": "1"
+        },
+        "m_LocalPosition": {
+          "x": "-3.3888233",
+          "y": "0.15",
+          "z": "-4.930731"
+        },
+        "m_LocalScale": {
+          "x": "1",
+          "y": "1",
+          "z": "1"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [
+          {
+            "fileID": "4002669891404536"
+          },
+          {
+            "fileID": "4320256170494724"
+          },
+          {
+            "fileID": "4089843903986396"
+          }
+        ],
+        "m_Father": {
+          "fileID": "0"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "0",
+          "y": "-0",
+          "z": "-0"
+        }
+      }
+    },
+    {
+      "path": "Coin/CoinSpawn",
+      "goFileId": 1730242686860875,
+      "transformFileId": 4002669891404536,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1730242686860875"
+        },
+        "m_LocalRotation": {
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "w": "1"
+        },
+        "m_LocalPosition": {
+          "x": "-2.0000002",
+          "y": "9.840829",
+          "z": "-0.2419362"
+        },
+        "m_LocalScale": {
+          "x": "0.27027026",
+          "y": "0.27027026",
+          "z": "0.27027026"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [
+          {
+            "fileID": "4632457200066912"
+          },
+          {
+            "fileID": "4969106005120503"
+          },
+          {
+            "fileID": "4711914853252429"
+          },
+          {
+            "fileID": "4875609422105747"
+          }
+        ],
+        "m_Father": {
+          "fileID": "4977153420339851"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "0",
+          "y": "-0",
+          "z": "-0"
+        }
+      }
+    },
+    {
+      "path": "Coin/CoinSpawn/sparks",
+      "goFileId": 1724804207875695,
+      "transformFileId": 4632457200066912,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1724804207875695"
+        },
+        "m_LocalRotation": {
+          "x": "-0.7071068",
+          "y": "6.1817246E-08",
+          "z": "6.1817246E-08",
+          "w": "0.7071068"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "0.18553066",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "0.00028715338",
+          "y": "0.00028715355",
+          "z": "0.00028715338"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4002669891404536"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "-90",
+          "y": "-1.0017913E-05",
+          "z": "0"
+        }
+      }
+    },
+    {
+      "path": "Coin/CoinSpawn/sparks001",
+      "goFileId": 1618682377417806,
+      "transformFileId": 4969106005120503,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1618682377417806"
+        },
+        "m_LocalRotation": {
+          "x": "0.038538266",
+          "y": "0.7060558",
+          "z": "0.7060558",
+          "w": "-0.038538266"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "0.47306538",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "0.00958133",
+          "y": "0.009581345",
+          "z": "0.009581345"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4002669891404536"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "90",
+          "y": "6.248489",
+          "z": "180"
+        }
+      }
+    },
+    {
+      "path": "Coin/CoinSpawn/trail1",
+      "goFileId": 1703437598541787,
+      "transformFileId": 4711914853252429,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1703437598541787"
+        },
+        "m_LocalRotation": {
+          "x": "-0.7052579",
+          "y": "-0.051101472",
+          "z": "-0.05110148",
+          "w": "0.70525783"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "0.019966125",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "0.0110516045",
+          "y": "0.0110516045",
+          "z": "0.0110516045"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4002669891404536"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "-90.00001",
+          "y": "8.288574",
+          "z": "2.5576946E-07"
+        }
+      }
+    },
+    {
+      "path": "Coin/CoinSpawn/trail2",
+      "goFileId": 1884547391421755,
+      "transformFileId": 4875609422105747,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1884547391421755"
+        },
+        "m_LocalRotation": {
+          "x": "-0.7071069",
+          "y": "1.7319121E-16",
+          "z": "1.7319124E-16",
+          "w": "0.70710677"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "0",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "0.03040709",
+          "y": "0.03040709",
+          "z": "0.03040709"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4002669891404536"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "-90.00001",
+          "y": "-2.8066838E-14",
+          "z": "2.210518E-22"
+        }
+      }
+    },
+    {
+      "path": "Coin/FX_SparksSuckin_new",
+      "goFileId": 1099118695303065,
+      "transformFileId": 4320256170494724,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1099118695303065"
+        },
+        "m_LocalRotation": {
+          "x": "1",
+          "y": "0",
+          "z": "0",
+          "w": "0"
+        },
+        "m_LocalPosition": {
+          "x": "-2.9468145",
+          "y": "11.023258",
+          "z": "-0.19373846"
+        },
+        "m_LocalScale": {
+          "x": "0.47919556",
+          "y": "0.47919556",
+          "z": "0.47919556"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4977153420339851"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "180",
+          "y": "-0",
+          "z": "-0"
+        }
+      }
+    },
+    {
+      "path": "Coin/GameObject",
+      "goFileId": 1243736805655561,
+      "transformFileId": 4089843903986396,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1243736805655561"
+        },
+        "m_LocalRotation": {
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "w": "1"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "0",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "3.3881936",
+          "y": "3.3881936",
+          "z": "3.3881936"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [
+          {
+            "fileID": "4472185465350827"
+          },
+          {
+            "fileID": "4801075752484240"
+          },
+          {
+            "fileID": "4581786255902400"
+          },
+          {
+            "fileID": "4722951815217645"
+          },
+          {
+            "fileID": "4689364072382846"
+          },
+          {
+            "fileID": "4094320201520353"
+          }
+        ],
+        "m_Father": {
+          "fileID": "4977153420339851"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "0",
+          "y": "-0",
+          "z": "-0"
+        }
+      }
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1",
+      "goFileId": 1061268324235159,
+      "transformFileId": 4472185465350827,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1061268324235159"
+        },
+        "m_LocalRotation": {
+          "x": "-2.1463253E-09",
+          "y": "-0.31018704",
+          "z": "-6.578162E-09",
+          "w": "0.95067555"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "0",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "0.008325351",
+          "y": "0.008325351",
+          "z": "0.008325352"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [
+          {
+            "fileID": "4291844617409189"
+          },
+          {
+            "fileID": "4719342369648492"
+          }
+        ],
+        "m_Father": {
+          "fileID": "4089843903986396"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "2.2690411E-13",
+          "y": "36.141006",
+          "z": "7.9291186E-07"
+        }
+      }
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1/FX_CoinBurst1_new",
+      "goFileId": 1587765826080250,
+      "transformFileId": 4291844617409189,
+      "active": "0",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1587765826080250"
+        },
+        "m_LocalRotation": {
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "w": "1"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "0",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "0.9",
+          "y": "0.9",
+          "z": "0.9"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [
+          {
+            "fileID": "4107629493147155"
+          }
+        ],
+        "m_Father": {
+          "fileID": "4472185465350827"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "0",
+          "y": "-0",
+          "z": "-0"
+        }
+      }
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1/FX_CoinBurst1_new/FX_CoinBurst1_center",
+      "goFileId": 1709867586078768,
+      "transformFileId": 4107629493147155,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1709867586078768"
+        },
+        "m_LocalRotation": {
+          "x": "-0.7071068",
+          "y": "-1.4901161E-08",
+          "z": "-1.0949893E-08",
+          "w": "0.7071068"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "3.1111107",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "1.0001137",
+          "y": "1.0001141",
+          "z": "1.0001141"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4291844617409189"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "-90",
+          "y": "2.0946713E-06",
+          "z": "-3.2016516E-07"
+        }
+      }
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1/MulliganCoinDrop1_Glint",
+      "goFileId": 1044625135789424,
+      "transformFileId": 4719342369648492,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1044625135789424"
+        },
+        "m_LocalRotation": {
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "w": "1"
+        },
+        "m_LocalPosition": {
+          "x": "-0.023844508",
+          "y": "0.032868974",
+          "z": "0.010056353"
+        },
+        "m_LocalScale": {
+          "x": "1",
+          "y": "1",
+          "z": "1"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4472185465350827"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "0",
+          "y": "-0",
+          "z": "-0"
+        }
+      }
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1_Glow",
+      "goFileId": 1589667821646929,
+      "transformFileId": 4801075752484240,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1589667821646929"
+        },
+        "m_LocalRotation": {
+          "x": "-2.1463253E-09",
+          "y": "-0.31018704",
+          "z": "-6.578162E-09",
+          "w": "0.95067555"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "0",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "0.008325351",
+          "y": "0.008325351",
+          "z": "0.008325352"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4089843903986396"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "2.2690411E-13",
+          "y": "36.141006",
+          "z": "7.9291186E-07"
+        }
+      }
+    },
+    {
+      "path": "Coin/GameObject/FX_Motes",
+      "goFileId": 1372920208702427,
+      "transformFileId": 4581786255902400,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1372920208702427"
+        },
+        "m_LocalRotation": {
+          "x": "-0.7071068",
+          "y": "0",
+          "z": "0",
+          "w": "0.7071068"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "-0.033802137",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "0.29514253",
+          "y": "0.29514244",
+          "z": "0.29514244"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4089843903986396"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "-90",
+          "y": "-0",
+          "z": "0"
+        }
+      }
+    },
+    {
+      "path": "Coin/GameObject/TheCoinManaCap",
+      "goFileId": 1025901758691103,
+      "transformFileId": 4722951815217645,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1025901758691103"
+        },
+        "m_LocalRotation": {
+          "x": "-2.1463253E-09",
+          "y": "-0.31018704",
+          "z": "-6.578162E-09",
+          "w": "0.95067555"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "0",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "0.008325351",
+          "y": "0.008325351",
+          "z": "0.008325352"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4089843903986396"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "2.2690411E-13",
+          "y": "36.141006",
+          "z": "7.9291186E-07"
+        }
+      }
+    },
+    {
+      "path": "Coin/GameObject/FX_Motes2",
+      "goFileId": 1985305603660343,
+      "transformFileId": 4689364072382846,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1985305603660343"
+        },
+        "m_LocalRotation": {
+          "x": "-0.7071068",
+          "y": "0",
+          "z": "0",
+          "w": "0.7071068"
+        },
+        "m_LocalPosition": {
+          "x": "0",
+          "y": "0.04207531",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "0.29514253",
+          "y": "0.29514244",
+          "z": "0.29514244"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4089843903986396"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "-90",
+          "y": "-0",
+          "z": "0"
+        }
+      }
+    },
+    {
+      "path": "Coin/GameObject/GlowPlane_mesh",
+      "goFileId": 1705390221481576,
+      "transformFileId": 4094320201520353,
+      "active": "1",
+      "transform": {
+        "serializedVersion": "2",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1705390221481576"
+        },
+        "m_LocalRotation": {
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "w": "1"
+        },
+        "m_LocalPosition": {
+          "x": "0.0053491937",
+          "y": "-0.046386443",
+          "z": "0"
+        },
+        "m_LocalScale": {
+          "x": "0.47656602",
+          "y": "0.47656602",
+          "z": "0.47656602"
+        },
+        "m_ConstrainProportionsScale": "0",
+        "m_Children": [],
+        "m_Father": {
+          "fileID": "4089843903986396"
+        },
+        "m_LocalEulerAnglesHint": {
+          "x": "0",
+          "y": "-0",
+          "z": "-0"
+        }
+      }
+    }
+  ],
+  "originalRenderers": [
+    {
+      "path": "Coin/CoinSpawn/sparks",
+      "fileId": 23302127217294661,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "90fabd8401459fc48ac0e14ded5b0736",
+          "type": "2"
+        }
+      ]
+    },
+    {
+      "path": "Coin/CoinSpawn/sparks001",
+      "fileId": 23946936116752871,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "8e74b63c4720fd34bbb94d247637a424",
+          "type": "2"
+        }
+      ]
+    },
+    {
+      "path": "Coin/CoinSpawn/trail1",
+      "fileId": 23587397909062814,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "ef8f51336a5fea541b63f7413cb8dcba",
+          "type": "2"
+        }
+      ]
+    },
+    {
+      "path": "Coin/CoinSpawn/trail2",
+      "fileId": 23694121525821480,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "694680b8de300cf4e826c6602dd5e0b8",
+          "type": "2"
+        }
+      ]
+    },
+    {
+      "path": "Coin/FX_SparksSuckin_new",
+      "fileId": 199733206282342372,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "8e74b63c4720fd34bbb94d247637a424",
+          "type": "2"
+        },
+        {
+          "fileID": "0"
+        }
+      ]
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1",
+      "fileId": 23220653531496868,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "dcce789e682ba1a438143c9dbe7f61cb",
+          "type": "2"
+        }
+      ]
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1/FX_CoinBurst1_new",
+      "fileId": 199919942235722503,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "1b0a3c42fc85cef4fa21e1256e4a5920",
+          "type": "2"
+        },
+        {
+          "fileID": "0"
+        }
+      ]
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1/FX_CoinBurst1_new/FX_CoinBurst1_center",
+      "fileId": 199632746491512912,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "1b0a3c42fc85cef4fa21e1256e4a5920",
+          "type": "2"
+        },
+        {
+          "fileID": "0"
+        }
+      ]
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1/MulliganCoinDrop1_Glint",
+      "fileId": 23436073260064126,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "c5ee330c2b0d97244bae016497e0ae29",
+          "type": "2"
+        }
+      ]
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1_Glow",
+      "fileId": 23397768327470545,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "fd70b3f9a75b8a145b20d91c84f06f18",
+          "type": "2"
+        }
+      ]
+    },
+    {
+      "path": "Coin/GameObject/FX_Motes",
+      "fileId": 199045458335737618,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "7842ca468324bd9408301f5d3bf85d05",
+          "type": "2"
+        },
+        {
+          "fileID": "0"
+        }
+      ]
+    },
+    {
+      "path": "Coin/GameObject/TheCoinManaCap",
+      "fileId": 23215879266689626,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "cc28de65e358f1349a505329a3d00030",
+          "type": "2"
+        }
+      ]
+    },
+    {
+      "path": "Coin/GameObject/FX_Motes2",
+      "fileId": 199743393880019028,
+      "enabled": "1",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "0abfba91c8dd48044845aa9bc40292e9",
+          "type": "2"
+        },
+        {
+          "fileID": "0"
+        }
+      ]
+    },
+    {
+      "path": "Coin/GameObject/GlowPlane_mesh",
+      "fileId": 23572839542275309,
+      "enabled": "0",
+      "materials": [
+        {
+          "fileID": "2100000",
+          "guid": "8f96ecce1525e29459d8eb3ffaee7a39",
+          "type": "2"
+        }
+      ]
+    }
+  ],
+  "particleSystems": [
+    {
+      "path": "Coin/FX_SparksSuckin_new",
+      "fileId": 198017697238300914,
+      "serializedModuleSha256": "047add87d5bcd79e8d6da495ec8287cc4f5eb4a10a8893c8b04d87d0fcae1f19",
+      "playOnAwake": "0"
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1/FX_CoinBurst1_new",
+      "fileId": 198344419225485095,
+      "serializedModuleSha256": "4cef5f2a069761aa267f130886a77a7780474e0ebde76e9d77afa16c0de2f268",
+      "playOnAwake": "1"
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1/FX_CoinBurst1_new/FX_CoinBurst1_center",
+      "fileId": 198833703512093738,
+      "serializedModuleSha256": "6a0ec2c713e0f6e713824ef5d3e6772f35754aff106a1871c4fc474625891460",
+      "playOnAwake": "1"
+    },
+    {
+      "path": "Coin/GameObject/FX_Motes",
+      "fileId": 198477046003934300,
+      "serializedModuleSha256": "1f67d6d55acd8e0d186758a70b002a0d5ac0c876e5e69453306d5acf5ccd847d",
+      "playOnAwake": "0"
+    },
+    {
+      "path": "Coin/GameObject/FX_Motes2",
+      "fileId": 198043919389829319,
+      "serializedModuleSha256": "ce224bb380fd10a49065bd611597ce575ce38d36f36eedc33e3852bdf18932d7",
+      "playOnAwake": "0"
+    }
+  ],
+  "animations": [
+    {
+      "path": "Coin/CoinSpawn",
+      "playAutomatically": "0",
+      "default": "AssetBundles/essential_base_global-prefab-0.unity3d/CoinSpawn1_edit.anim",
+      "clips": [
+        "AssetBundles/essential_base_global-prefab-0.unity3d/CoinSpawn1_edit.anim"
+      ]
+    },
+    {
+      "path": "Coin/GameObject",
+      "playAutomatically": "0",
+      "default": "AssetBundles/essential_base_global-prefab-0.unity3d/Coin2Card.anim",
+      "clips": [
+        "AssetBundles/essential_base_global-prefab-0.unity3d/Coin2Card.anim"
+      ]
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1",
+      "playAutomatically": "0",
+      "default": "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganCoinDrop1_Edit.anim",
+      "clips": [
+        "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganCoinDrop1_Edit.anim",
+        "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganCoinDrop2_Edit.anim",
+        "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganCoinDropGo2Card.anim"
+      ]
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1/MulliganCoinDrop1_Glint",
+      "playAutomatically": "0",
+      "default": "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganCoinDrop1_Edit.anim",
+      "clips": [
+        "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganCoinDrop1_Edit.anim"
+      ]
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1_Glow",
+      "playAutomatically": "0",
+      "default": "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganCoinDrop1Glow_Edit.anim",
+      "clips": [
+        "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganCoinDrop1Glow_Edit.anim",
+        "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganCoinDrop2Glow_Edit.anim",
+        "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganCoinDrop1_Edit.anim",
+        "AssetBundles/essential_base_global-prefab-0.unity3d/MulliganCoinDrop2_Edit.anim"
+      ]
+    }
+  ],
+  "removedBehaviours": [
+    {
+      "path": "Coin",
+      "fileId": 114336590748365959,
+      "sourceScript": "Scripts/Assembly-CSharp/CoinEffect.cs",
+      "sourceData": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1709254077376921"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "0959cd36daab443c753194a41067c442",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "coinSpawnObject": {
+          "fileID": "1730242686860875"
+        },
+        "coin": {
+          "fileID": "1061268324235159"
+        },
+        "coinGlow": {
+          "fileID": "1589667821646929"
+        }
+      }
+    },
+    {
+      "path": "Coin",
+      "fileId": 114161607090078389,
+      "sourceScript": "Scripts/Assembly-CSharp/SoundDef.cs",
+      "sourceData": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1709254077376921"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "550cdba90b33df16c70ae79e174db442",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_AudioClip": "",
+        "m_Category": "1",
+        "m_RandomClips": [],
+        "m_RandomPitchMin": "1",
+        "m_RandomPitchMax": "1",
+        "m_RandomVolumeMin": "1",
+        "m_RandomVolumeMax": "1",
+        "m_IgnoreDucking": "0",
+        "m_persistPastGameEnd": "0",
+        "m_InstanceLimited": "0",
+        "m_InstanceLimitedDuration": "0",
+        "m_InstanceLimitMaximum": "1",
+        "m_LimitMaxOutOption": "0"
+      }
+    },
+    {
+      "path": "Coin/CoinSpawn",
+      "fileId": 114313026266067498,
+      "sourceScript": "Scripts/Assembly-CSharp/TargetAnimUtils.cs",
+      "sourceData": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1730242686860875"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "210c38de11aa2d06c5c2efaddab1b556",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_Target": {
+          "fileID": "1099118695303065"
+        }
+      }
+    },
+    {
+      "path": "Coin/CoinSpawn",
+      "fileId": 114621510681728303,
+      "sourceScript": "Scripts/Assembly-CSharp/TransformOverride.cs",
+      "sourceData": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1730242686860875"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "95f11d1a663529f58a32f7cb91b83051",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_screenCategory": "0400000001000000",
+        "m_localPosition": [
+          {
+            "x": "-2.0000002",
+            "y": "9.840829",
+            "z": "-0.2419362"
+          },
+          {
+            "x": "-0.579",
+            "y": "3.509",
+            "z": "0.13"
+          }
+        ],
+        "m_localScale": [
+          {
+            "x": "0.27027026",
+            "y": "0.27027026",
+            "z": "0.27027026"
+          },
+          {
+            "x": "0.27027026",
+            "y": "0.27027026",
+            "z": "0.27027026"
+          }
+        ],
+        "m_localRotation": [
+          {
+            "x": "0",
+            "y": "0",
+            "z": "0",
+            "w": "1"
+          },
+          {
+            "x": "0",
+            "y": "0",
+            "z": "0",
+            "w": "1"
+          }
+        ],
+        "testVal": "0"
+      }
+    },
+    {
+      "path": "Coin/FX_SparksSuckin_new",
+      "fileId": 114217368724061974,
+      "sourceScript": "Scripts/Assembly-CSharp/Spinner.cs",
+      "sourceData": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1099118695303065"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "788b3eab1c7c3daabd7f4d7b89a5d00e",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "SpeedX": "0",
+        "SpeedY": "-30"
+      }
+    },
+    {
+      "path": "Coin/GameObject",
+      "fileId": 114808113985169905,
+      "sourceScript": "Scripts/PlayMaker/PlayMakerFSM.cs",
+      "sourceData": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1243736805655561"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "93b76d6ca32738635d1a0d8b86cbf7a3",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "fsm": {
+          "dataVersion": "2",
+          "usedInTemplate": {
+            "fileID": "0"
+          },
+          "name": "FSM",
+          "startState": "State 1",
+          "states": [
+            {
+              "name": "State 1",
+              "description": "",
+              "colorIndex": "0",
+              "position": {
+                "serializedVersion": "2",
+                "x": "64",
+                "y": "112",
+                "width": "100",
+                "height": "16"
+              },
+              "isBreakpoint": "0",
+              "isSequence": "0",
+              "hideUnused": "0",
+              "transitions": [],
+              "actionData": {
+                "actionNames": [],
+                "customNames": [],
+                "actionEnabled": "",
+                "actionIsOpen": "",
+                "actionStartIndex": "",
+                "actionHashCodes": "",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [],
+                "fsmObjectParams": [],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [],
+                "fsmIntParams": [],
+                "fsmBoolParams": [],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [],
+                "byteData": "",
+                "arrayParamSizes": "",
+                "arrayParamTypes": [],
+                "customTypeSizes": "",
+                "customTypeNames": [],
+                "paramDataType": "",
+                "paramName": [],
+                "paramDataPos": "",
+                "paramByteDataSize": ""
+              }
+            },
+            {
+              "name": "State 2",
+              "description": "",
+              "colorIndex": "0",
+              "position": {
+                "serializedVersion": "2",
+                "x": "192",
+                "y": "112",
+                "width": "100",
+                "height": "32"
+              },
+              "isBreakpoint": "0",
+              "isSequence": "0",
+              "hideUnused": "0",
+              "transitions": [
+                {
+                  "fsmEvent": {
+                    "name": "FINISHED",
+                    "isSystemEvent": "1",
+                    "isGlobal": "1"
+                  },
+                  "toState": "State 3",
+                  "linkStyle": "0",
+                  "linkConstraint": "0",
+                  "linkTarget": "0",
+                  "colorIndex": "0"
+                }
+              ],
+              "actionData": {
+                "actionNames": [
+                  "HutongGames.PlayMaker.Actions.AnimationPlaythroughAction",
+                  "HutongGames.PlayMaker.Actions.ParticlePlayAction",
+                  "HutongGames.PlayMaker.Actions.ParticlePlayAction",
+                  "HutongGames.PlayMaker.Actions.Wait",
+                  "HutongGames.PlayMaker.Actions.AudioPlaythroughAction"
+                ],
+                "customNames": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "actionEnabled": "0101010101",
+                "actionIsOpen": "0101010101",
+                "actionStartIndex": "000000000500000007000000090000000c000000",
+                "actionHashCodes": "ed835b0215264c0115264c0148c0110153e02700",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [
+                  {
+                    "ownerOption": "1",
+                    "gameObject": {
+                      "useVariable": "0",
+                      "name": "",
+                      "tooltip": "",
+                      "showInInspector": "0",
+                      "networkSync": "0",
+                      "value": {
+                        "fileID": "1243736805655561"
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": "1",
+                    "gameObject": {
+                      "useVariable": "0",
+                      "name": "",
+                      "tooltip": "",
+                      "showInInspector": "0",
+                      "networkSync": "0",
+                      "value": {
+                        "fileID": "1372920208702427"
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": "1",
+                    "gameObject": {
+                      "useVariable": "0",
+                      "name": "",
+                      "tooltip": "",
+                      "showInInspector": "0",
+                      "networkSync": "0",
+                      "value": {
+                        "fileID": "1985305603660343"
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": "0",
+                    "gameObject": {
+                      "useVariable": "0",
+                      "name": "",
+                      "tooltip": "",
+                      "showInInspector": "0",
+                      "networkSync": "0",
+                      "value": {
+                        "fileID": "0"
+                      }
+                    }
+                  }
+                ],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [
+                  {
+                    "useVariable": "0",
+                    "name": "",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "value": "Coin2Card"
+                  },
+                  {
+                    "useVariable": "0",
+                    "name": "",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "value": ""
+                  }
+                ],
+                "fsmObjectParams": [
+                  {
+                    "useVariable": "0",
+                    "name": "",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "typeName": "UnityEngine.AudioClip",
+                    "value": {
+                      "fileID": "8300000",
+                      "guid": "0aa4bd914a7d9f04fbd9aef7f459a07e",
+                      "type": "3"
+                    }
+                  },
+                  {
+                    "useVariable": "0",
+                    "name": "",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "typeName": "SoundDef",
+                    "value": {
+                      "fileID": "114618682377417806",
+                      "guid": "9d1f7e019eff8674e943cc53c7cd8d7a",
+                      "type": "2"
+                    }
+                  }
+                ],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [
+                  {
+                    "useVariable": "0",
+                    "name": "",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "value": "0"
+                  },
+                  {
+                    "useVariable": "0",
+                    "name": "",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "value": "0.1"
+                  },
+                  {
+                    "useVariable": "0",
+                    "name": "",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "value": "0.35"
+                  }
+                ],
+                "fsmIntParams": [],
+                "fsmBoolParams": [
+                  {
+                    "useVariable": "0",
+                    "name": "",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "value": "0"
+                  },
+                  {
+                    "useVariable": "0",
+                    "name": "",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "value": "0"
+                  }
+                ],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [
+                  "FINISHED",
+                  ""
+                ],
+                "byteData": "040000000000000000000000000000000100000000000000",
+                "arrayParamSizes": "",
+                "arrayParamTypes": [],
+                "customTypeSizes": "",
+                "customTypeNames": [],
+                "paramDataType": "140000001200000012000000070000000f000000140000001100000014000000110000000f0000001700000001000000140000000f00000018000000020000001800000017000000010000000100000001000000020000000000000007000000",
+                "paramName": [
+                  "m_GameObject",
+                  "m_AnimName",
+                  "m_PhoneAnimName",
+                  "m_PlayMode",
+                  "m_CrossFadeSec",
+                  "m_GameObject",
+                  "m_IncludeChildren",
+                  "m_GameObject",
+                  "m_IncludeChildren",
+                  "time",
+                  "finishEvent",
+                  "realTime",
+                  "m_GameObject",
+                  "m_VolumeScale",
+                  "m_OneShotClip",
+                  "m_Delay",
+                  "m_OneShotSound",
+                  "m_FinishedEvent",
+                  "m_IsMinionSummonVO",
+                  "m_IsKeywordVO",
+                  "m_InstanceLimited",
+                  "m_InstanceLimitedDuration",
+                  "m_InstanceLimitMaximum",
+                  "m_LimitMaxOutOption"
+                ],
+                "paramDataPos": "000000000000000001000000000000000000000001000000000000000200000001000000010000000000000004000000030000000200000000000000050000000100000001000000090000000a0000000b0000000c0000001000000014000000",
+                "paramByteDataSize": "000000000000000000000000040000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000040000000000000000000000010000000100000001000000040000000400000004000000"
+              }
+            },
+            {
+              "name": "State 3",
+              "description": "",
+              "colorIndex": "0",
+              "position": {
+                "serializedVersion": "2",
+                "x": "192",
+                "y": "160",
+                "width": "100",
+                "height": "16"
+              },
+              "isBreakpoint": "0",
+              "isSequence": "0",
+              "hideUnused": "0",
+              "transitions": [],
+              "actionData": {
+                "actionNames": [
+                  "HutongGames.PlayMaker.Actions.ParticleStopAction",
+                  "HutongGames.PlayMaker.Actions.ParticleStopAction"
+                ],
+                "customNames": [
+                  "",
+                  ""
+                ],
+                "actionEnabled": "0101",
+                "actionIsOpen": "0101",
+                "actionStartIndex": "0000000002000000",
+                "actionHashCodes": "15264c0115264c01",
+                "unityObjectParams": [],
+                "fsmGameObjectParams": [],
+                "fsmOwnerDefaultParams": [
+                  {
+                    "ownerOption": "1",
+                    "gameObject": {
+                      "useVariable": "0",
+                      "name": "",
+                      "tooltip": "",
+                      "showInInspector": "0",
+                      "networkSync": "0",
+                      "value": {
+                        "fileID": "1372920208702427"
+                      }
+                    }
+                  },
+                  {
+                    "ownerOption": "1",
+                    "gameObject": {
+                      "useVariable": "0",
+                      "name": "",
+                      "tooltip": "",
+                      "showInInspector": "0",
+                      "networkSync": "0",
+                      "value": {
+                        "fileID": "1985305603660343"
+                      }
+                    }
+                  }
+                ],
+                "animationCurveParams": [],
+                "functionCallParams": [],
+                "fsmTemplateControlParams": [],
+                "fsmEventTargetParams": [],
+                "fsmPropertyParams": [],
+                "layoutOptionParams": [],
+                "fsmStringParams": [],
+                "fsmObjectParams": [],
+                "fsmVarParams": [],
+                "fsmArrayParams": [],
+                "fsmEnumParams": [],
+                "fsmFloatParams": [],
+                "fsmIntParams": [],
+                "fsmBoolParams": [
+                  {
+                    "useVariable": "0",
+                    "name": "",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "value": "0"
+                  },
+                  {
+                    "useVariable": "0",
+                    "name": "",
+                    "tooltip": "",
+                    "showInInspector": "0",
+                    "networkSync": "0",
+                    "value": "0"
+                  }
+                ],
+                "fsmVector2Params": [],
+                "fsmVector3Params": [],
+                "fsmColorParams": [],
+                "fsmRectParams": [],
+                "fsmQuaternionParams": [],
+                "stringParams": [],
+                "byteData": "",
+                "arrayParamSizes": "",
+                "arrayParamTypes": [],
+                "customTypeSizes": "",
+                "customTypeNames": [],
+                "paramDataType": "14000000110000001400000011000000",
+                "paramName": [
+                  "m_GameObject",
+                  "m_IncludeChildren",
+                  "m_GameObject",
+                  "m_IncludeChildren"
+                ],
+                "paramDataPos": "00000000000000000100000001000000",
+                "paramByteDataSize": "00000000000000000000000000000000"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "FINISHED",
+              "isSystemEvent": "1",
+              "isGlobal": "1"
+            },
+            {
+              "name": "Birth",
+              "isSystemEvent": "0",
+              "isGlobal": "1"
+            }
+          ],
+          "globalTransitions": [
+            {
+              "fsmEvent": {
+                "name": "Birth",
+                "isSystemEvent": "0",
+                "isGlobal": "1"
+              },
+              "toState": "State 2",
+              "linkStyle": "0",
+              "linkConstraint": "0",
+              "linkTarget": "0",
+              "colorIndex": "0"
+            }
+          ],
+          "variables": {
+            "floatVariables": [],
+            "intVariables": [],
+            "boolVariables": [],
+            "stringVariables": [],
+            "vector2Variables": [],
+            "vector3Variables": [],
+            "colorVariables": [],
+            "rectVariables": [],
+            "quaternionVariables": [],
+            "gameObjectVariables": [],
+            "objectVariables": [],
+            "materialVariables": [],
+            "textureVariables": [],
+            "arrayVariables": [],
+            "enumVariables": [],
+            "categories": [
+              ""
+            ],
+            "variableCategoryIDs": ""
+          },
+          "description": "",
+          "docUrl": "",
+          "showStateLabel": "1",
+          "maxLoopCount": "0",
+          "watermark": "",
+          "password": "",
+          "locked": "0",
+          "manualUpdate": "0",
+          "outVariableIndices": "",
+          "keepDelayedEventsOnStateExit": "0",
+          "preprocessed": "0",
+          "ExposedEvents": [],
+          "OutputEvents": [],
+          "RestartOnEnable": "1",
+          "ResetVariablesOnEnable": "0",
+          "EnableDebugFlow": "0",
+          "EnableBreakpoints": "1",
+          "editorFlags": "3",
+          "activeStateName": "",
+          "mouseEvents": "0",
+          "handleLevelLoaded": "0",
+          "handleTriggerEnter2D": "0",
+          "handleTriggerExit2D": "0",
+          "handleTriggerStay2D": "0",
+          "handleCollisionEnter2D": "0",
+          "handleCollisionExit2D": "0",
+          "handleCollisionStay2D": "0",
+          "handleTriggerEnter": "0",
+          "handleTriggerExit": "0",
+          "handleTriggerStay": "0",
+          "handleCollisionEnter": "0",
+          "handleCollisionExit": "0",
+          "handleCollisionStay": "0",
+          "handleParticleCollision": "0",
+          "handleControllerColliderHit": "0",
+          "handleJointBreak": "0",
+          "handleJointBreak2D": "0",
+          "handleOnGUI": "0",
+          "handleFixedUpdate": "0",
+          "handleLateUpdate": "0",
+          "handleApplicationEvents": "0",
+          "handleUiEvents": "0",
+          "handleLegacyNetworking": "0",
+          "handleAnimatorMove": "0",
+          "handleAnimatorIK": "0"
+        },
+        "fsmTemplate": {
+          "fileID": "0"
+        },
+        "eventHandlerComponentsAdded": "0"
+      }
+    },
+    {
+      "path": "Coin/GameObject",
+      "fileId": 114900271049623953,
+      "sourceScript": "Scripts/Assembly-CSharp/SoundDef.cs",
+      "sourceData": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1243736805655561"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "550cdba90b33df16c70ae79e174db442",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_AudioClip": "",
+        "m_Category": "1",
+        "m_RandomClips": [],
+        "m_RandomPitchMin": "1",
+        "m_RandomPitchMax": "1",
+        "m_RandomVolumeMin": "1",
+        "m_RandomVolumeMax": "1",
+        "m_IgnoreDucking": "0",
+        "m_persistPastGameEnd": "0",
+        "m_InstanceLimited": "0",
+        "m_InstanceLimitedDuration": "0",
+        "m_InstanceLimitMaximum": "1",
+        "m_LimitMaxOutOption": "0"
+      }
+    },
+    {
+      "path": "Coin/GameObject/MulliganCoinDrop1",
+      "fileId": 114967328832014496,
+      "sourceScript": "Scripts/Assembly-CSharp/TargetAnimUtils.cs",
+      "sourceData": {
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1061268324235159"
+        },
+        "m_Enabled": "1",
+        "m_EditorHideFlags": "0",
+        "m_Script": {
+          "fileID": "11500000",
+          "guid": "210c38de11aa2d06c5c2efaddab1b556",
+          "type": "3"
+        },
+        "m_Name": "",
+        "m_EditorClassIdentifier": "",
+        "m_Target": {
+          "fileID": "0"
+        }
+      }
+    }
+  ],
+  "removedAudioSources": [
+    {
+      "path": "Coin",
+      "sourceData": {
+        "serializedVersion": "4",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1709254077376921"
+        },
+        "m_Enabled": "1",
+        "OutputAudioMixerGroup": {
+          "fileID": "0"
+        },
+        "m_audioClip": {
+          "fileID": "0"
+        },
+        "m_Resource": {
+          "fileID": "0"
+        },
+        "m_PlayOnAwake": "0",
+        "m_Volume": "1",
+        "m_Pitch": "1",
+        "Loop": "0",
+        "Mute": "0",
+        "Spatialize": "0",
+        "SpatializePostEffects": "0",
+        "Priority": "128",
+        "DopplerLevel": "1",
+        "MinDistance": "1",
+        "MaxDistance": "500",
+        "Pan2D": "0",
+        "rolloffMode": "0",
+        "BypassEffects": "0",
+        "BypassListenerEffects": "0",
+        "BypassReverbZones": "0",
+        "rolloffCustomCurve": {
+          "serializedVersion": "2",
+          "m_Curve": [
+            {
+              "serializedVersion": "3",
+              "time": "0",
+              "value": "1",
+              "inSlope": "0",
+              "outSlope": "0",
+              "tangentMode": "0",
+              "weightedMode": "0",
+              "inWeight": "0.33333334",
+              "outWeight": "0.33333334"
+            },
+            {
+              "serializedVersion": "3",
+              "time": "1",
+              "value": "0",
+              "inSlope": "0",
+              "outSlope": "0",
+              "tangentMode": "0",
+              "weightedMode": "0",
+              "inWeight": "0.33333334",
+              "outWeight": "0.33333334"
+            }
+          ],
+          "m_PreInfinity": "2",
+          "m_PostInfinity": "2",
+          "m_RotationOrder": "4"
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": "2",
+          "m_Curve": [
+            {
+              "serializedVersion": "3",
+              "time": "0",
+              "value": "1",
+              "inSlope": "0",
+              "outSlope": "0",
+              "tangentMode": "0",
+              "weightedMode": "0",
+              "inWeight": "0.33333334",
+              "outWeight": "0.33333334"
+            }
+          ],
+          "m_PreInfinity": "2",
+          "m_PostInfinity": "2",
+          "m_RotationOrder": "0"
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": "2",
+          "m_Curve": [
+            {
+              "serializedVersion": "3",
+              "time": "0",
+              "value": "0",
+              "inSlope": "0",
+              "outSlope": "0",
+              "tangentMode": "0",
+              "weightedMode": "0",
+              "inWeight": "0.33333334",
+              "outWeight": "0.33333334"
+            }
+          ],
+          "m_PreInfinity": "2",
+          "m_PostInfinity": "2",
+          "m_RotationOrder": "4"
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": "2",
+          "m_Curve": [
+            {
+              "serializedVersion": "3",
+              "time": "0",
+              "value": "1",
+              "inSlope": "0",
+              "outSlope": "0",
+              "tangentMode": "0",
+              "weightedMode": "0",
+              "inWeight": "0.33333334",
+              "outWeight": "0.33333334"
+            }
+          ],
+          "m_PreInfinity": "2",
+          "m_PostInfinity": "2",
+          "m_RotationOrder": "0"
+        }
+      }
+    },
+    {
+      "path": "Coin/GameObject",
+      "sourceData": {
+        "serializedVersion": "4",
+        "m_ObjectHideFlags": "0",
+        "m_CorrespondingSourceObject": {
+          "fileID": "0"
+        },
+        "m_PrefabInstance": {
+          "fileID": "0"
+        },
+        "m_PrefabAsset": {
+          "fileID": "0"
+        },
+        "m_GameObject": {
+          "fileID": "1243736805655561"
+        },
+        "m_Enabled": "1",
+        "OutputAudioMixerGroup": {
+          "fileID": "0"
+        },
+        "m_audioClip": {
+          "fileID": "0"
+        },
+        "m_Resource": {
+          "fileID": "0"
+        },
+        "m_PlayOnAwake": "0",
+        "m_Volume": "1",
+        "m_Pitch": "1",
+        "Loop": "0",
+        "Mute": "0",
+        "Spatialize": "0",
+        "SpatializePostEffects": "0",
+        "Priority": "128",
+        "DopplerLevel": "1",
+        "MinDistance": "25",
+        "MaxDistance": "500",
+        "Pan2D": "0",
+        "rolloffMode": "1",
+        "BypassEffects": "0",
+        "BypassListenerEffects": "0",
+        "BypassReverbZones": "0",
+        "rolloffCustomCurve": {
+          "serializedVersion": "2",
+          "m_Curve": [
+            {
+              "serializedVersion": "3",
+              "time": "0",
+              "value": "1",
+              "inSlope": "0",
+              "outSlope": "0",
+              "tangentMode": "0",
+              "weightedMode": "0",
+              "inWeight": "0.33333334",
+              "outWeight": "0.33333334"
+            },
+            {
+              "serializedVersion": "3",
+              "time": "1",
+              "value": "0",
+              "inSlope": "0",
+              "outSlope": "0",
+              "tangentMode": "0",
+              "weightedMode": "0",
+              "inWeight": "0.33333334",
+              "outWeight": "0.33333334"
+            }
+          ],
+          "m_PreInfinity": "2",
+          "m_PostInfinity": "2",
+          "m_RotationOrder": "4"
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": "2",
+          "m_Curve": [
+            {
+              "serializedVersion": "3",
+              "time": "0",
+              "value": "0.5",
+              "inSlope": "0",
+              "outSlope": "0",
+              "tangentMode": "0",
+              "weightedMode": "0",
+              "inWeight": "0.33333334",
+              "outWeight": "0.33333334"
+            }
+          ],
+          "m_PreInfinity": "2",
+          "m_PostInfinity": "2",
+          "m_RotationOrder": "0"
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": "2",
+          "m_Curve": [
+            {
+              "serializedVersion": "3",
+              "time": "0",
+              "value": "0.2777778",
+              "inSlope": "0",
+              "outSlope": "0",
+              "tangentMode": "0",
+              "weightedMode": "0",
+              "inWeight": "0.33333334",
+              "outWeight": "0.33333334"
+            }
+          ],
+          "m_PreInfinity": "2",
+          "m_PostInfinity": "2",
+          "m_RotationOrder": "4"
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": "2",
+          "m_Curve": [
+            {
+              "serializedVersion": "3",
+              "time": "0",
+              "value": "1",
+              "inSlope": "0",
+              "outSlope": "0",
+              "tangentMode": "0",
+              "weightedMode": "0",
+              "inWeight": "0.33333334",
+              "outWeight": "0.33333334"
+            }
+          ],
+          "m_PreInfinity": "2",
+          "m_PostInfinity": "2",
+          "m_RotationOrder": "0"
+        }
+      }
+    }
+  ],
+  "directBirthAudio": [
+    {
+      "source": "AssetBundles/essential_base_global-audio-0.unity3d/the_coin_card.wav",
+      "sha256": "39c61c4acf7ea6c84f59999e8a295112d6fd328300fc506d0f5cc890bfc86aec",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/the_coin_card.wav",
+      "sourceGuid": "0aa4bd914a7d9f04fbd9aef7f459a07e",
+      "copiedGuid": "9ff39f21b500e55cb394a2629a44ae49"
+    }
+  ],
+  "adaptations": [
+    "Only all original GO/Transform/MeshFilter/MeshRenderer/ParticleSystem/ParticleSystemRenderer retained; source MonoBehaviour/Animation/AudioSource removed.",
+    "All native renderers disabled and particle playOnAwake off for owned runtime simulation/offscreen composition.",
+    "Copied material shaders detached pending independently verified compatibility shader binding.",
+    "Disconnected AnimationClip data copies retain curves, remove ALL events; NEVER play/sample mixed clips. Full unmodified curves/events with hashes in SourceCurves.json.",
+    "Original root prefab pose remains authored; runtime must apply proven MulliganCoinPosition bone."
+  ],
+  "unresolvedSourceBindings": [
+    "CoinSpawn1_edit legacy class88 m_Emit on FX_SparksSuckin does not match FX_SparksSuckin_new hierarchy.",
+    "Coin2Card material slot[1] colour channels on TheCoinManaCap are outside its single serialized material; preserve as unresolved, do not remap."
+  ],
+  "openingSoundEvidence": {
+    "path": "Docs/Recovery/Opening-finish-order-source/Opening-sounds.json",
+    "initialFlip": {
+      "logicalResource": "FX_MulliganCoin03_CoinFlip.wav:e66ce39566d8cd64f971494330abe922",
+      "asset": "Assets/_Project/Art/NativeCoinOpening/Source/FX_MulliganCoin03_CoinFlip.wav",
+      "guid": "addc9b48bf3c43eafc0b95c20149a7de",
+      "originalDesktop": "/home/craig-middleton/Desktop/Hearthstone Export/AudioClip/FX_MulliganCoin03_CoinFlip.wav",
+      "sha256": "07e5398fbdca91272c0033077aa4739f15663c3be1ad1def576c736488fc6d20",
+      "bundleBinding": {
+        "guid": "e66ce39566d8cd64f971494330abe922",
+        "bundleId": 569,
+        "bundle": "initial_base_global-4f17698f-audio-0.unity3d"
+      },
+      "bundleSha256": "3b353b3a878e2580c6c0ef014da9d560fb10c4c7a24892beefae83ed68390bdc",
+      "cab": "CAB-7cf090cc099e7e1f255b9ea77118bf69",
+      "audioClipPathId": "-8148026526436866828",
+      "clipMetadata": {
+        "#427": "FX_MulliganCoin03_CoinFlip",
+        "m_LoadType": 1,
+        "m_Channels": 2,
+        "m_Frequency": 44100,
+        "m_BitsPerSample": 16,
+        "m_Length": 1.9340589046478271,
+        "m_IsTrackerFormat": 0,
+        "m_Ambisonic": 0,
+        "m_SubsoundIndex": 0,
+        "m_PreloadAudioData": 1,
+        "m_LoadInBackground": 0,
+        "m_Legacy3D": 1,
+        "m_Resource": {
+          "m_Source": "archive:/CAB-7cf090cc099e7e1f255b9ea77118bf69/CAB-7cf090cc099e7e1f255b9ea77118bf69.resource",
+          "m_Offset": 0,
+          "m_Size": 59488
+        },
+        "m_CompressionFormat": 1
+      },
+      "exportLimit": "WAV bytes copied unchanged from original desktop export; not byte-identical to original compressed resource.",
+      "dispatch": "DealStartingCards IL0785\u2013079a LoadAndPlay immediately after physical Coin DoAnim, both branches.",
+      "sourceVolume": 0.7,
+      "sourcePitch": 1,
+      "sourceSpatialBlend": 0.75,
+      "integrated2DLimit": "2D spatial/mixer retargeting is compatibility; original mix is not certified."
+    },
+    "dormantDropEvents": [
+      {
+        "clip": "MulliganCoinDrop1_Edit",
+        "time": 2.5,
+        "audioAsset": "Assets/_Project/Art/NativeCoinOpening/Source/FX_GameStart21_CoinShimmer.wav",
+        "dispatchProven": false,
+        "blocker": "Drop TargetAnimUtils.m_Target is null; Awake disables behavior, PlaySound returns immediately. No direct m_Target field writes in48 client assemblies. Do not invent a target/event route."
+      },
+      {
+        "clip": "MulliganCoinDrop1_Edit",
+        "time": 3.2666667,
+        "audioAsset": "Assets/_Project/Art/NativeCoinOpening/Source/FX_GameStart25_CoinPoof_FULL.wav",
+        "dispatchProven": false,
+        "blocker": "Drop TargetAnimUtils.m_Target is null; Awake disables behavior, PlaySound returns immediately. No direct m_Target field writes in48 client assemblies. Do not invent a target/event route."
+      },
+      {
+        "clip": "MulliganCoinDrop2_Edit",
+        "time": 2.5,
+        "audioAsset": "Assets/_Project/Art/NativeCoinOpening/Source/FX_GameStart21_CoinShimmer.wav",
+        "dispatchProven": false,
+        "blocker": "Drop TargetAnimUtils.m_Target is null; Awake disables behavior, PlaySound returns immediately. No direct m_Target field writes in48 client assemblies. Do not invent a target/event route."
+      },
+      {
+        "clip": "MulliganCoinDrop2_Edit",
+        "time": 3.2666667,
+        "audioAsset": "Assets/_Project/Art/NativeCoinOpening/Source/FX_GameStart25_CoinPoof_FULL.wav",
+        "dispatchProven": false,
+        "blocker": "Drop TargetAnimUtils.m_Target is null; Awake disables behavior, PlaySound returns immediately. No direct m_Target field writes in48 client assemblies. Do not invent a target/event route."
+      }
+    ]
+  }
+}

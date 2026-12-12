@@ -60,7 +60,7 @@ def main():
     queries = {
         'Coin-manager': ('^MulliganManager$', '^(ShouldHandleCoinCard|GetCoinCardFromFriendlyHand|PutCoinCardInSpawnPosition|CoinCardSummonFinishedCallback)$', None),
         'Coin-effect': ('^CoinEffect$', '.*', None),
-        'Coin-initial-creation': ('^MulliganManager$', '^BeginMulligan$', [(0xbc, 0xe5)]),
+        'Coin-initial-creation': ('^MulliganManager$', '^HandleGameStart$', [(0xbc, 0xe5)]),
         'Coin-initial-deal-order': ('^MulliganManager/<DealStartingCards>.*$', '^MoveNext$', [(0x604, 0xb28), (0x10ff, 0x11bf)]),
         'Coin-game-option': ('^GameEntityOption$', '.*', None),
     }
@@ -79,7 +79,7 @@ def main():
         sourceRoot=str(S), sourceFiles=[dict(path=str(p.relative_to(S)), sha256=sha(p)) for p in assets],
         outputs=evidence, boardBones=bones(folder/'BoardStandardGame.prefab'),
         conditional='IsMulliganPhase && GameEntityOption.HANDLE_COIN (8)',
-        initialPhysicalCoin='Created inactive at BeginMulligan; activated and CoinEffect.DoAnim called during DealStartingCards after base deal and before extra fourth-card deal/Confirm',
+        initialPhysicalCoin='Created inactive at HandleGameStart; activated and CoinEffect.DoAnim called during DealStartingCards after base deal and before extra fourth-card deal/Confirm',
         endSecondPlayer='If active physicalCoin: .5s -> Birth -> .1s; then Coin CARD Summon spell, fixed1s wait; later1.5s board wait',
         summonFinished='RefreshActor, UpdateActorComponents, DoNotSortfalse, destroy physicalCoin, VERY_SLOW2, friendlyZone.UpdateLayout',
         actorSpellBoundary='Generic Card_Hand_Ability SpellTable type2 maps SummonIn, but exact Coin CardDef actor/override binding remains unverified; do not assume')

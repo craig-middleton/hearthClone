@@ -1,0 +1,160 @@
+TYPE HutongGames.PlayMaker.Actions.ParticlePlayAction
+ FIELD HutongGames.PlayMaker.FsmOwnerDefault m_GameObject
+ FIELD HutongGames.PlayMaker.FsmBool m_IncludeChildren
+ METHOD System.Void HutongGames.PlayMaker.Actions.ParticlePlayAction::OnEnter()
+  LOCAL 0 UnityEngine.GameObject
+  LOCAL 1 UnityEngine.ParticleSystem
+  LOCAL 2 UnityEngine.ParticleSystem[]
+  LOCAL 3 System.Int32
+  IL_0000: ldarg.0
+  IL_0001: call HutongGames.PlayMaker.Fsm HutongGames.PlayMaker.FsmStateAction::get_Fsm()
+  IL_0006: ldarg.0
+  IL_0007: ldfld HutongGames.PlayMaker.FsmOwnerDefault HutongGames.PlayMaker.Actions.ParticlePlayAction::m_GameObject
+  IL_000c: callvirt UnityEngine.GameObject HutongGames.PlayMaker.Fsm::GetOwnerDefaultTarget(HutongGames.PlayMaker.FsmOwnerDefault)
+  IL_0011: stloc.0
+  IL_0012: ldloc.0
+  IL_0013: ldnull
+  IL_0014: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0019: brfalse.s IL_0022
+  IL_001b: ldarg.0
+  IL_001c: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_0021: ret
+  IL_0022: ldloc.0
+  IL_0023: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.ParticleSystem>()
+  IL_0028: stloc.1
+  IL_0029: ldloc.1
+  IL_002a: ldnull
+  IL_002b: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0030: brfalse.s IL_005c
+  IL_0032: ldarg.0
+  IL_0033: ldfld HutongGames.PlayMaker.FsmBool HutongGames.PlayMaker.Actions.ParticlePlayAction::m_IncludeChildren
+  IL_0038: callvirt System.Boolean HutongGames.PlayMaker.FsmBool::get_Value()
+  IL_003d: brtrue.s IL_005c
+  IL_003f: ldstr "ParticlePlayAction.OnEnter() - {0} has no ParticleSystem component. Owner={1}"
+  IL_0044: ldloc.0
+  IL_0045: ldarg.0
+  IL_0046: call UnityEngine.GameObject HutongGames.PlayMaker.FsmStateAction::get_Owner()
+  IL_004b: call System.String System.String::Format(System.String,System.Object,System.Object)
+  IL_0050: call System.Void UnityEngine.Debug::LogWarning(System.Object)
+  IL_0055: ldarg.0
+  IL_0056: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_005b: ret
+  IL_005c: ldloc.1
+  IL_005d: ldnull
+  IL_005e: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0063: brfalse.s IL_00a1
+  IL_0065: ldarg.0
+  IL_0066: ldfld HutongGames.PlayMaker.FsmBool HutongGames.PlayMaker.Actions.ParticlePlayAction::m_IncludeChildren
+  IL_006b: callvirt System.Boolean HutongGames.PlayMaker.FsmBool::get_Value()
+  IL_0070: brfalse.s IL_00a1
+  IL_0072: ldloc.0
+  IL_0073: callvirt !!0[] UnityEngine.GameObject::GetComponentsInChildren<UnityEngine.ParticleSystem>()
+  IL_0078: stloc.2
+  IL_0079: ldc.i4.0
+  IL_007a: stloc.3
+  IL_007b: br.s IL_0094
+  IL_007d: ldloc.2
+  IL_007e: ldloc.3
+  IL_007f: ldelem.ref
+  IL_0080: ldarg.0
+  IL_0081: ldfld HutongGames.PlayMaker.FsmBool HutongGames.PlayMaker.Actions.ParticlePlayAction::m_IncludeChildren
+  IL_0086: callvirt System.Boolean HutongGames.PlayMaker.FsmBool::get_Value()
+  IL_008b: callvirt System.Void UnityEngine.ParticleSystem::Play(System.Boolean)
+  IL_0090: ldloc.3
+  IL_0091: ldc.i4.1
+  IL_0092: add
+  IL_0093: stloc.3
+  IL_0094: ldloc.3
+  IL_0095: ldloc.2
+  IL_0096: ldlen
+  IL_0097: conv.i4
+  IL_0098: blt.s IL_007d
+  IL_009a: ldarg.0
+  IL_009b: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_00a0: ret
+  IL_00a1: ldloc.1
+  IL_00a2: ldarg.0
+  IL_00a3: ldfld HutongGames.PlayMaker.FsmBool HutongGames.PlayMaker.Actions.ParticlePlayAction::m_IncludeChildren
+  IL_00a8: callvirt System.Boolean HutongGames.PlayMaker.FsmBool::get_Value()
+  IL_00ad: callvirt System.Void UnityEngine.ParticleSystem::Play(System.Boolean)
+  IL_00b2: ldarg.0
+  IL_00b3: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_00b8: ret
+TYPE HutongGames.PlayMaker.Actions.ParticleStopAction
+ FIELD HutongGames.PlayMaker.FsmOwnerDefault m_GameObject
+ FIELD HutongGames.PlayMaker.FsmBool m_IncludeChildren
+ METHOD System.Void HutongGames.PlayMaker.Actions.ParticleStopAction::OnEnter()
+  LOCAL 0 UnityEngine.GameObject
+  LOCAL 1 UnityEngine.ParticleSystem
+  LOCAL 2 UnityEngine.ParticleSystem[]
+  LOCAL 3 System.Int32
+  IL_0000: ldarg.0
+  IL_0001: call HutongGames.PlayMaker.Fsm HutongGames.PlayMaker.FsmStateAction::get_Fsm()
+  IL_0006: ldarg.0
+  IL_0007: ldfld HutongGames.PlayMaker.FsmOwnerDefault HutongGames.PlayMaker.Actions.ParticleStopAction::m_GameObject
+  IL_000c: callvirt UnityEngine.GameObject HutongGames.PlayMaker.Fsm::GetOwnerDefaultTarget(HutongGames.PlayMaker.FsmOwnerDefault)
+  IL_0011: stloc.0
+  IL_0012: ldloc.0
+  IL_0013: ldnull
+  IL_0014: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0019: brfalse.s IL_0022
+  IL_001b: ldarg.0
+  IL_001c: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_0021: ret
+  IL_0022: ldloc.0
+  IL_0023: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.ParticleSystem>()
+  IL_0028: stloc.1
+  IL_0029: ldloc.1
+  IL_002a: ldnull
+  IL_002b: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0030: brfalse.s IL_0056
+  IL_0032: ldarg.0
+  IL_0033: ldfld HutongGames.PlayMaker.FsmBool HutongGames.PlayMaker.Actions.ParticleStopAction::m_IncludeChildren
+  IL_0038: callvirt System.Boolean HutongGames.PlayMaker.FsmBool::get_Value()
+  IL_003d: brtrue.s IL_0056
+  IL_003f: ldstr "ParticleStopAction.OnEnter() - GameObject {0} has no ParticleSystem component"
+  IL_0044: ldloc.0
+  IL_0045: call System.String System.String::Format(System.String,System.Object)
+  IL_004a: call System.Void UnityEngine.Debug::LogWarning(System.Object)
+  IL_004f: ldarg.0
+  IL_0050: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_0055: ret
+  IL_0056: ldloc.1
+  IL_0057: ldnull
+  IL_0058: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_005d: brfalse.s IL_0096
+  IL_005f: ldarg.0
+  IL_0060: ldfld HutongGames.PlayMaker.FsmBool HutongGames.PlayMaker.Actions.ParticleStopAction::m_IncludeChildren
+  IL_0065: callvirt System.Boolean HutongGames.PlayMaker.FsmBool::get_Value()
+  IL_006a: brfalse.s IL_0096
+  IL_006c: ldloc.0
+  IL_006d: callvirt !!0[] UnityEngine.GameObject::GetComponentsInChildren<UnityEngine.ParticleSystem>()
+  IL_0072: stloc.2
+  IL_0073: ldc.i4.0
+  IL_0074: stloc.3
+  IL_0075: br.s IL_008e
+  IL_0077: ldloc.2
+  IL_0078: ldloc.3
+  IL_0079: ldelem.ref
+  IL_007a: ldarg.0
+  IL_007b: ldfld HutongGames.PlayMaker.FsmBool HutongGames.PlayMaker.Actions.ParticleStopAction::m_IncludeChildren
+  IL_0080: callvirt System.Boolean HutongGames.PlayMaker.FsmBool::get_Value()
+  IL_0085: callvirt System.Void UnityEngine.ParticleSystem::Stop(System.Boolean)
+  IL_008a: ldloc.3
+  IL_008b: ldc.i4.1
+  IL_008c: add
+  IL_008d: stloc.3
+  IL_008e: ldloc.3
+  IL_008f: ldloc.2
+  IL_0090: ldlen
+  IL_0091: conv.i4
+  IL_0092: blt.s IL_0077
+  IL_0094: br.s IL_00a7
+  IL_0096: ldloc.1
+  IL_0097: ldarg.0
+  IL_0098: ldfld HutongGames.PlayMaker.FsmBool HutongGames.PlayMaker.Actions.ParticleStopAction::m_IncludeChildren
+  IL_009d: callvirt System.Boolean HutongGames.PlayMaker.FsmBool::get_Value()
+  IL_00a2: callvirt System.Void UnityEngine.ParticleSystem::Stop(System.Boolean)
+  IL_00a7: ldarg.0
+  IL_00a8: call System.Void HutongGames.PlayMaker.FsmStateAction::Finish()
+  IL_00ad: ret

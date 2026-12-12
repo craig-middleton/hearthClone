@@ -1,0 +1,54 @@
+{
+  "method": "Cecil metadata inspection; never execute original client logic.",
+  "outputs": [
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/BehaviourEvidence/Spinner.il.txt",
+      "sourceAssembly": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+      "assemblySha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+      "typeQuery": "^Spinner$",
+      "methodQuery": "^(Update|\\.ctor)$"
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/BehaviourEvidence/TransformOverride.il.txt",
+      "sourceAssembly": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+      "assemblySha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+      "typeQuery": "^TransformOverride$",
+      "methodQuery": "^(Awake|UpdateObject)$"
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/BehaviourEvidence/ScreenCategory.il.txt",
+      "sourceAssembly": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+      "assemblySha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+      "typeQuery": "^ScreenCategory$",
+      "methodQuery": ".*"
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/BehaviourEvidence/PlatformScreenMatch.il.txt",
+      "sourceAssembly": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+      "assemblySha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+      "typeQuery": "^PlatformSettings$",
+      "methodQuery": "^(GetBestScreenMatch|get_Screen)$"
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/BehaviourEvidence/AudioPlaythrough.il.txt",
+      "sourceAssembly": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+      "assemblySha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+      "typeQuery": "AudioPlaythroughAction",
+      "methodQuery": "^(OnEnter|Play)$"
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/BehaviourEvidence/AnimationPlaythrough.il.txt",
+      "sourceAssembly": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll",
+      "assemblySha256": "2408c5eae3d5ab083b8b290a7278147159e79a3c6e72e1d922ef44028ed16afb",
+      "typeQuery": "AnimationPlaythroughAction",
+      "methodQuery": "^OnEnter$"
+    },
+    {
+      "asset": "Assets/_Project/Art/NativeCoinOpening/BehaviourEvidence/ParticleActions.il.txt",
+      "sourceAssembly": "/home/craig-middleton/.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Blizzard.T5.PlayMakerCustomActions.Runtime.dll",
+      "assemblySha256": "e995499480cf27061ed94d5a2a1876ada522fff7fe60b2f46d441eeb461a90fe",
+      "typeQuery": "Particle(Play|Stop)Action",
+      "methodQuery": "^OnEnter$"
+    }
+  ]
+}

@@ -1,0 +1,1411 @@
+TYPE MulliganManager/<DealStartingCards>d__193
+ FIELD System.Int32 <>1__state
+ FIELD System.Object <>2__current
+ FIELD MulliganManager <>4__this
+ FIELD System.Single <spaceForEachCard>5__2
+ FIELD System.Single <spacingToUse>5__3
+ FIELD System.Single <leftSideOfZone>5__4
+ FIELD System.Single <rightSideOfZone>5__5
+ FIELD System.Single <timingBonus>5__6
+ FIELD System.Int32 <numCardsToDealExcludingBonusCard>5__7
+ FIELD System.Single <cardHeightOffset>5__8
+ FIELD System.Single <cardZpos>5__9
+ FIELD System.Single <xOffset>5__10
+ FIELD System.Int32 <i>5__11
+ FIELD UnityEngine.GameObject <topCard>5__12
+ METHOD System.Boolean MulliganManager/<DealStartingCards>d__193::MoveNext()
+  LOCAL 0 System.Int32
+  LOCAL 1 MulliganManager
+  LOCAL 2 Player
+  LOCAL 3 System.Single
+  LOCAL 4 System.Single
+  LOCAL 5 Banner
+  LOCAL 6 System.Collections.Generic.List`1/Enumerator<Card>
+  LOCAL 7 UnityEngine.Bounds
+  LOCAL 8 UnityEngine.Vector3[]
+  LOCAL 9 System.Collections.Hashtable
+  LOCAL 10 System.Collections.Hashtable
+  LOCAL 11 System.Int32
+  LOCAL 12 UnityEngine.Transform
+  LOCAL 13 UnityEngine.Vector3[]
+  LOCAL 14 System.Collections.Hashtable
+  LOCAL 15 System.Collections.Hashtable
+  LOCAL 16 System.Int32
+  LOCAL 17 System.Collections.Hashtable
+  LOCAL 18 System.Int32
+  LOCAL 19 Option
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0006: stloc.0
+  IL_0007: ldarg.0
+  IL_0008: ldfld MulliganManager MulliganManager/<DealStartingCards>d__193::<>4__this
+  IL_000d: stloc.1
+  IL_000e: ldloc.0
+  IL_000f: switch IL_0076,IL_0096,IL_00af,IL_0109,IL_013a,IL_0410,IL_05fd,IL_0651,IL_06b4,IL_06e0,IL_070c,IL_07e9,IL_0815,IL_0a07,IL_0aae,IL_0acf,IL_0ae9,IL_0b21,IL_0c5f,IL_0c8b,IL_0cf2,IL_0dc9,IL_1064,IL_1177
+  IL_0074: ldc.i4.0
+  IL_0075: ret
+  IL_0076: ldarg.0
+  IL_0077: ldc.i4.m1
+  IL_0078: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_007d: ldarg.0
+  IL_007e: ldc.r4 1
+  IL_0083: newobj System.Void UnityEngine.WaitForSeconds::.ctor(System.Single)
+  IL_0088: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_008d: ldarg.0
+  IL_008e: ldc.i4.1
+  IL_008f: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0094: ldc.i4.1
+  IL_0095: ret
+  IL_0096: ldarg.0
+  IL_0097: ldc.i4.m1
+  IL_0098: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_009d: br.s IL_00b6
+  IL_009f: ldarg.0
+  IL_00a0: ldnull
+  IL_00a1: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_00a6: ldarg.0
+  IL_00a7: ldc.i4.2
+  IL_00a8: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_00ad: ldc.i4.1
+  IL_00ae: ret
+  IL_00af: ldarg.0
+  IL_00b0: ldc.i4.m1
+  IL_00b1: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_00b6: ldloc.1
+  IL_00b7: ldfld System.Boolean MulliganManager::introComplete
+  IL_00bc: brfalse.s IL_009f
+  IL_00be: ldloc.1
+  IL_00bf: call System.Boolean MulliganManager::IsHearthstoneAnomaliesActive()
+  IL_00c4: brfalse.s IL_0116
+  IL_00c6: ldloc.1
+  IL_00c7: call System.Void MulliganManager::CreateBannerIfNeeded()
+  IL_00cc: ldloc.1
+  IL_00cd: call System.Void MulliganManager::ShowHearthstoneAnomaliesDetail()
+  IL_00d2: ldloc.1
+  IL_00d3: ldfld UnityEngine.GameObject MulliganManager::mulliganChooseBanner
+  IL_00d8: ldnull
+  IL_00d9: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_00de: brfalse.s IL_0116
+  IL_00e0: ldloc.1
+  IL_00e1: ldfld UnityEngine.GameObject MulliganManager::mulliganChooseBanner
+  IL_00e6: callvirt !!0 UnityEngine.GameObject::GetComponent<Banner>()
+  IL_00eb: stloc.s V_5
+  IL_00ed: ldarg.0
+  IL_00ee: ldloc.s V_5
+  IL_00f0: ldloc.1
+  IL_00f1: call System.Collections.Generic.List`1<System.Int32> MulliganManager::GetAnomalies()
+  IL_00f6: callvirt System.Collections.IEnumerator Banner::ShowHearthstoneAnomalyIntro(System.Collections.Generic.List`1<System.Int32>)
+  IL_00fb: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0100: ldarg.0
+  IL_0101: ldc.i4.3
+  IL_0102: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0107: ldc.i4.1
+  IL_0108: ret
+  IL_0109: ldarg.0
+  IL_010a: ldc.i4.m1
+  IL_010b: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0110: ldloc.1
+  IL_0111: call System.Void MulliganManager::CreateBannerIfNeeded()
+  IL_0116: ldarg.0
+  IL_0117: ldloc.1
+  IL_0118: call GameState GameState::Get()
+  IL_011d: callvirt GameEntity GameState::GetGameEntity()
+  IL_0122: callvirt System.Collections.IEnumerator GameEntity::DoActionsAfterIntroBeforeMulligan()
+  IL_0127: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_012c: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0131: ldarg.0
+  IL_0132: ldc.i4.4
+  IL_0133: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0138: ldc.i4.1
+  IL_0139: ret
+  IL_013a: ldarg.0
+  IL_013b: ldc.i4.m1
+  IL_013c: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0141: call GameState GameState::Get()
+  IL_0146: ldc.i4.s 12
+  IL_0148: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_014d: brfalse.s IL_0174
+  IL_014f: call Cheats Cheats::Get()
+  IL_0154: callvirt System.Boolean Cheats::ShouldSkipMulligan()
+  IL_0159: brtrue.s IL_0174
+  IL_015b: ldloc.1
+  IL_015c: ldloc.1
+  IL_015d: call System.Collections.IEnumerator MulliganManager::PlayStartingTaunts()
+  IL_0162: stfld System.Collections.IEnumerator MulliganManager::m_PlayStartingTaunts
+  IL_0167: ldloc.1
+  IL_0168: ldloc.1
+  IL_0169: ldfld System.Collections.IEnumerator MulliganManager::m_PlayStartingTaunts
+  IL_016e: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_0173: pop
+  IL_0174: call GameState GameState::Get()
+  IL_0179: callvirt Player GameState::GetFriendlySidePlayer()
+  IL_017e: stloc.2
+  IL_017f: ldloc.1
+  IL_0180: ldloc.2
+  IL_0181: ldc.i4.s 24
+  IL_0183: callvirt System.Boolean EntityBase::HasTag(GAME_TAG)
+  IL_0188: stfld System.Boolean MulliganManager::friendlyPlayerGoesFirst
+  IL_018d: ldloc.1
+  IL_018e: call System.Void MulliganManager::GetStartingLists()
+  IL_0193: ldloc.1
+  IL_0194: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_0199: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_019e: brtrue.s IL_01a6
+  IL_01a0: ldloc.1
+  IL_01a1: call System.Void MulliganManager::SkipCardChoosing()
+  IL_01a6: ldloc.1
+  IL_01a7: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_01ac: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Card>::GetEnumerator()
+  IL_01b1: stloc.s V_6
+  IL_01b3: br.s IL_01fa
+  IL_01b5: ldloca.s V_6
+  IL_01b7: call !0 System.Collections.Generic.List`1/Enumerator<Card>::get_Current()
+  IL_01bc: dup
+  IL_01bd: callvirt Actor Card::GetActor()
+  IL_01c2: ldc.i4.1
+  IL_01c3: callvirt System.Void Actor::SetActorState(ActorStateType)
+  IL_01c8: dup
+  IL_01c9: callvirt Actor Card::GetActor()
+  IL_01ce: callvirt System.Void Actor::TurnOffCollider()
+  IL_01d3: dup
+  IL_01d4: callvirt Actor Card::GetActor()
+  IL_01d9: ldc.i4.0
+  IL_01da: callvirt UnityEngine.MeshRenderer Actor::GetMeshRenderer(System.Boolean)
+  IL_01df: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_01e4: ldc.i4.8
+  IL_01e5: callvirt System.Void UnityEngine.GameObject::set_layer(System.Int32)
+  IL_01ea: callvirt Actor Card::GetActor()
+  IL_01ef: ldfld UberText Actor::m_nameTextMesh
+  IL_01f4: ldc.i4.0
+  IL_01f5: callvirt System.Void UberText::UpdateNow(System.Boolean)
+  IL_01fa: ldloca.s V_6
+  IL_01fc: call System.Boolean System.Collections.Generic.List`1/Enumerator<Card>::MoveNext()
+  IL_0201: brtrue.s IL_01b5
+  IL_0203: leave.s IL_0213
+  IL_0205: ldloca.s V_6
+  IL_0207: constrained. System.Collections.Generic.List`1/Enumerator<Card>
+  IL_020d: callvirt System.Void System.IDisposable::Dispose()
+  IL_0212: endfinally
+  IL_0213: ldloc.1
+  IL_0214: ldfld UnityEngine.GameObject MulliganManager::startingHandZone
+  IL_0219: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.Collider>()
+  IL_021e: callvirt UnityEngine.Bounds UnityEngine.Collider::get_bounds()
+  IL_0223: stloc.s V_7
+  IL_0225: ldloca.s V_7
+  IL_0227: call UnityEngine.Vector3 UnityEngine.Bounds::get_size()
+  IL_022c: ldfld System.Single UnityEngine.Vector3::x
+  IL_0231: stloc.3
+  IL_0232: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+  IL_0237: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_023c: brfalse.s IL_0246
+  IL_023e: ldloc.3
+  IL_023f: ldc.r4 0.55
+  IL_0244: mul
+  IL_0245: stloc.3
+  IL_0246: ldarg.0
+  IL_0247: ldloc.3
+  IL_0248: ldloc.1
+  IL_0249: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_024e: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_0253: conv.r4
+  IL_0254: div
+  IL_0255: stfld System.Single MulliganManager/<DealStartingCards>d__193::<spaceForEachCard>5__2
+  IL_025a: ldloc.3
+  IL_025b: ldloc.1
+  IL_025c: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_0261: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_0266: ldc.i4.1
+  IL_0267: add
+  IL_0268: conv.r4
+  IL_0269: div
+  IL_026a: stloc.s V_4
+  IL_026c: ldarg.0
+  IL_026d: ldloc.s V_4
+  IL_026f: stfld System.Single MulliganManager/<DealStartingCards>d__193::<spacingToUse>5__3
+  IL_0274: ldarg.0
+  IL_0275: ldloc.1
+  IL_0276: ldfld UnityEngine.GameObject MulliganManager::startingHandZone
+  IL_027b: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0280: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0285: ldfld System.Single UnityEngine.Vector3::x
+  IL_028a: ldloc.3
+  IL_028b: ldc.r4 2
+  IL_0290: div
+  IL_0291: sub
+  IL_0292: stfld System.Single MulliganManager/<DealStartingCards>d__193::<leftSideOfZone>5__4
+  IL_0297: ldarg.0
+  IL_0298: ldloc.1
+  IL_0299: ldfld UnityEngine.GameObject MulliganManager::startingHandZone
+  IL_029e: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_02a3: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_02a8: ldfld System.Single UnityEngine.Vector3::x
+  IL_02ad: ldloc.3
+  IL_02ae: ldc.r4 2
+  IL_02b3: div
+  IL_02b4: add
+  IL_02b5: stfld System.Single MulliganManager/<DealStartingCards>d__193::<rightSideOfZone>5__5
+  IL_02ba: ldarg.0
+  IL_02bb: ldc.r4 0.1
+  IL_02c0: stfld System.Single MulliganManager/<DealStartingCards>d__193::<timingBonus>5__6
+  IL_02c5: ldarg.0
+  IL_02c6: ldloc.1
+  IL_02c7: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_02cc: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_02d1: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<numCardsToDealExcludingBonusCard>5__7
+  IL_02d6: ldloc.1
+  IL_02d7: ldfld System.Boolean MulliganManager::friendlyPlayerGoesFirst
+  IL_02dc: brtrue.s IL_02f8
+  IL_02de: ldarg.0
+  IL_02df: ldloc.1
+  IL_02e0: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_02e5: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<numCardsToDealExcludingBonusCard>5__7
+  IL_02ea: ldarg.0
+  IL_02eb: ldarg.0
+  IL_02ec: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<spaceForEachCard>5__2
+  IL_02f1: stfld System.Single MulliganManager/<DealStartingCards>d__193::<spacingToUse>5__3
+  IL_02f6: br.s IL_0362
+  IL_02f8: ldloc.1
+  IL_02f9: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingOppCards
+  IL_02fe: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_0303: ldc.i4.0
+  IL_0304: ble.s IL_0362
+  IL_0306: ldloc.1
+  IL_0307: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_030c: ldc.i4.0
+  IL_030d: blt.s IL_0362
+  IL_030f: ldloc.1
+  IL_0310: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_0315: ldloc.1
+  IL_0316: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingOppCards
+  IL_031b: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_0320: bge.s IL_0362
+  IL_0322: ldloc.1
+  IL_0323: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_0328: ldc.i4.0
+  IL_0329: blt.s IL_0342
+  IL_032b: ldloc.1
+  IL_032c: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingOppCards
+  IL_0331: ldloc.1
+  IL_0332: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_0337: callvirt !0 System.Collections.Generic.List`1<Card>::get_Item(System.Int32)
+  IL_033c: ldc.i4.1
+  IL_033d: callvirt System.Void Card::SetDoNotSort(System.Boolean)
+  IL_0342: ldloc.1
+  IL_0343: ldfld System.Int32 MulliganManager::m_coinCardIndex
+  IL_0348: ldc.i4.0
+  IL_0349: blt.s IL_0362
+  IL_034b: ldloc.1
+  IL_034c: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingOppCards
+  IL_0351: ldloc.1
+  IL_0352: ldfld System.Int32 MulliganManager::m_coinCardIndex
+  IL_0357: callvirt !0 System.Collections.Generic.List`1<Card>::get_Item(System.Int32)
+  IL_035c: ldc.i4.1
+  IL_035d: callvirt System.Void Card::SetDoNotSort(System.Boolean)
+  IL_0362: ldloc.1
+  IL_0363: ldfld ZoneHand MulliganManager::opposingSideHandZone
+  IL_0368: ldc.i4.0
+  IL_0369: callvirt System.Void ZoneHand::SetDoNotUpdateLayout(System.Boolean)
+  IL_036e: ldloc.1
+  IL_036f: ldfld ZoneHand MulliganManager::opposingSideHandZone
+  IL_0374: ldnull
+  IL_0375: ldc.i4.1
+  IL_0376: ldc.i4.3
+  IL_0377: callvirt System.Void ZoneHand::UpdateLayout(Card,System.Boolean,System.Int32)
+  IL_037c: ldarg.0
+  IL_037d: ldc.r4 0
+  IL_0382: stfld System.Single MulliganManager/<DealStartingCards>d__193::<cardHeightOffset>5__8
+  IL_0387: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+  IL_038c: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_0391: brfalse.s IL_039e
+  IL_0393: ldarg.0
+  IL_0394: ldc.r4 7
+  IL_0399: stfld System.Single MulliganManager/<DealStartingCards>d__193::<cardHeightOffset>5__8
+  IL_039e: ldarg.0
+  IL_039f: ldloc.1
+  IL_03a0: ldfld UnityEngine.GameObject MulliganManager::startingHandZone
+  IL_03a5: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_03aa: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_03af: ldfld System.Single UnityEngine.Vector3::z
+  IL_03b4: ldc.r4 0.3
+  IL_03b9: sub
+  IL_03ba: stfld System.Single MulliganManager/<DealStartingCards>d__193::<cardZpos>5__9
+  IL_03bf: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+  IL_03c4: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_03c9: brfalse.s IL_03ec
+  IL_03cb: ldarg.0
+  IL_03cc: ldloc.1
+  IL_03cd: ldfld UnityEngine.GameObject MulliganManager::startingHandZone
+  IL_03d2: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_03d7: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_03dc: ldfld System.Single UnityEngine.Vector3::z
+  IL_03e1: ldc.r4 0.2
+  IL_03e6: sub
+  IL_03e7: stfld System.Single MulliganManager/<DealStartingCards>d__193::<cardZpos>5__9
+  IL_03ec: ldarg.0
+  IL_03ed: ldloc.1
+  IL_03ee: call GameState GameState::Get()
+  IL_03f3: callvirt GameEntity GameState::GetGameEntity()
+  IL_03f8: callvirt System.Collections.IEnumerator GameEntity::DoActionsBeforeDealingBaseMulliganCards()
+  IL_03fd: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_0402: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0407: ldarg.0
+  IL_0408: ldc.i4.5
+  IL_0409: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_040e: ldc.i4.1
+  IL_040f: ret
+  IL_0410: ldarg.0
+  IL_0411: ldc.i4.m1
+  IL_0412: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0417: ldarg.0
+  IL_0418: ldarg.0
+  IL_0419: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<spacingToUse>5__3
+  IL_041e: ldc.r4 2
+  IL_0423: div
+  IL_0424: stfld System.Single MulliganManager/<DealStartingCards>d__193::<xOffset>5__10
+  IL_0429: ldarg.0
+  IL_042a: ldc.i4.0
+  IL_042b: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<i>5__11
+  IL_0430: br IL_067c
+  IL_0435: ldarg.0
+  IL_0436: ldloc.1
+  IL_0437: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_043c: ldarg.0
+  IL_043d: ldfld System.Int32 MulliganManager/<DealStartingCards>d__193::<i>5__11
+  IL_0442: callvirt !0 System.Collections.Generic.List`1<Card>::get_Item(System.Int32)
+  IL_0447: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_044c: stfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_0451: ldarg.0
+  IL_0452: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_0457: call System.Void iTween::Stop(UnityEngine.GameObject)
+  IL_045c: ldc.i4.3
+  IL_045d: newarr UnityEngine.Vector3
+  IL_0462: stloc.s V_8
+  IL_0464: ldloc.s V_8
+  IL_0466: ldc.i4.0
+  IL_0467: ldarg.0
+  IL_0468: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_046d: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0472: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0477: stelem.any UnityEngine.Vector3
+  IL_047c: ldloc.s V_8
+  IL_047e: ldc.i4.1
+  IL_047f: ldarg.0
+  IL_0480: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_0485: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_048a: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_048f: ldfld System.Single UnityEngine.Vector3::x
+  IL_0494: ldarg.0
+  IL_0495: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_049a: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_049f: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_04a4: ldfld System.Single UnityEngine.Vector3::y
+  IL_04a9: ldc.r4 3.6
+  IL_04ae: add
+  IL_04af: ldarg.0
+  IL_04b0: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_04b5: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_04ba: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_04bf: ldfld System.Single UnityEngine.Vector3::z
+  IL_04c4: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_04c9: stelem.any UnityEngine.Vector3
+  IL_04ce: ldloc.s V_8
+  IL_04d0: ldc.i4.2
+  IL_04d1: ldarg.0
+  IL_04d2: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<leftSideOfZone>5__4
+  IL_04d7: ldarg.0
+  IL_04d8: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<xOffset>5__10
+  IL_04dd: add
+  IL_04de: ldloc.1
+  IL_04df: ldfld ZoneHand MulliganManager::friendlySideHandZone
+  IL_04e4: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_04e9: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_04ee: ldfld System.Single UnityEngine.Vector3::y
+  IL_04f3: ldarg.0
+  IL_04f4: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<cardHeightOffset>5__8
+  IL_04f9: add
+  IL_04fa: ldarg.0
+  IL_04fb: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<cardZpos>5__9
+  IL_0500: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0505: stelem.any UnityEngine.Vector3
+  IL_050a: call iTweenManager iTweenManager::Get()
+  IL_050f: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0514: stloc.s V_9
+  IL_0516: ldloc.s V_9
+  IL_0518: ldstr "path"
+  IL_051d: ldloc.s V_8
+  IL_051f: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0524: ldloc.s V_9
+  IL_0526: ldstr "time"
+  IL_052b: ldsfld System.Single MulliganManager::ANIMATION_TIME_DEAL_CARD
+  IL_0530: box System.Single
+  IL_0535: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_053a: ldloc.s V_9
+  IL_053c: ldstr "easetype"
+  IL_0541: ldc.i4.s 33
+  IL_0543: box iTween/EaseType
+  IL_0548: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_054d: ldarg.0
+  IL_054e: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_0553: ldloc.s V_9
+  IL_0555: call System.Void iTween::MoveTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_055a: ldarg.0
+  IL_055b: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_0560: ldsfld PlatformDependentValue`1<UnityEngine.Vector3> MulliganManager::FRIENDLY_PLAYER_CARD_SCALE
+  IL_0565: call T PlatformDependentValue`1<UnityEngine.Vector3>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_056a: ldsfld System.Single MulliganManager::ANIMATION_TIME_DEAL_CARD
+  IL_056f: call System.Void iTween::ScaleTo(UnityEngine.GameObject,UnityEngine.Vector3,System.Single)
+  IL_0574: call iTweenManager iTweenManager::Get()
+  IL_0579: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_057e: stloc.s V_10
+  IL_0580: ldloc.s V_10
+  IL_0582: ldstr "rotation"
+  IL_0587: ldc.r4 0
+  IL_058c: ldc.r4 0
+  IL_0591: ldc.r4 0
+  IL_0596: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_059b: box UnityEngine.Vector3
+  IL_05a0: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_05a5: ldloc.s V_10
+  IL_05a7: ldstr "time"
+  IL_05ac: ldsfld System.Single MulliganManager::ANIMATION_TIME_DEAL_CARD
+  IL_05b1: box System.Single
+  IL_05b6: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_05bb: ldloc.s V_10
+  IL_05bd: ldstr "delay"
+  IL_05c2: ldsfld System.Single MulliganManager::ANIMATION_TIME_DEAL_CARD
+  IL_05c7: ldc.r4 16
+  IL_05cc: div
+  IL_05cd: box System.Single
+  IL_05d2: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_05d7: ldarg.0
+  IL_05d8: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_05dd: ldloc.s V_10
+  IL_05df: call System.Void iTween::RotateTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_05e4: ldarg.0
+  IL_05e5: ldc.r4 0.04
+  IL_05ea: newobj System.Void UnityEngine.WaitForSeconds::.ctor(System.Single)
+  IL_05ef: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_05f4: ldarg.0
+  IL_05f5: ldc.i4.6
+  IL_05f6: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_05fb: ldc.i4.1
+  IL_05fc: ret
+  IL_05fd: ldarg.0
+  IL_05fe: ldc.i4.m1
+  IL_05ff: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0604: call SoundManager SoundManager::Get()
+  IL_0609: ldstr "FX_GameStart09_CardsOntoTable.prefab:da502e035813b5742a04d2ef4f588255"
+  IL_060e: call AssetReference AssetReference::op_Implicit(System.String)
+  IL_0613: ldarg.0
+  IL_0614: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_0619: callvirt System.Void SoundManager::LoadAndPlay(AssetReference,UnityEngine.GameObject)
+  IL_061e: ldarg.0
+  IL_061f: ldarg.0
+  IL_0620: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<xOffset>5__10
+  IL_0625: ldarg.0
+  IL_0626: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<spacingToUse>5__3
+  IL_062b: add
+  IL_062c: stfld System.Single MulliganManager/<DealStartingCards>d__193::<xOffset>5__10
+  IL_0631: ldarg.0
+  IL_0632: ldc.r4 0.05
+  IL_0637: ldarg.0
+  IL_0638: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<timingBonus>5__6
+  IL_063d: add
+  IL_063e: newobj System.Void UnityEngine.WaitForSeconds::.ctor(System.Single)
+  IL_0643: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0648: ldarg.0
+  IL_0649: ldc.i4.7
+  IL_064a: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_064f: ldc.i4.1
+  IL_0650: ret
+  IL_0651: ldarg.0
+  IL_0652: ldc.i4.m1
+  IL_0653: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0658: ldarg.0
+  IL_0659: ldc.r4 0
+  IL_065e: stfld System.Single MulliganManager/<DealStartingCards>d__193::<timingBonus>5__6
+  IL_0663: ldarg.0
+  IL_0664: ldnull
+  IL_0665: stfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_066a: ldarg.0
+  IL_066b: ldfld System.Int32 MulliganManager/<DealStartingCards>d__193::<i>5__11
+  IL_0670: stloc.s V_11
+  IL_0672: ldarg.0
+  IL_0673: ldloc.s V_11
+  IL_0675: ldc.i4.1
+  IL_0676: add
+  IL_0677: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<i>5__11
+  IL_067c: ldarg.0
+  IL_067d: ldfld System.Int32 MulliganManager/<DealStartingCards>d__193::<i>5__11
+  IL_0682: ldarg.0
+  IL_0683: ldfld System.Int32 MulliganManager/<DealStartingCards>d__193::<numCardsToDealExcludingBonusCard>5__7
+  IL_0688: blt IL_0435
+  IL_068d: ldloc.1
+  IL_068e: ldfld System.Boolean MulliganManager::skipCardChoosing
+  IL_0693: brfalse.s IL_069b
+  IL_0695: ldloc.1
+  IL_0696: call System.Void MulliganManager::CreateBannerShrinking()
+  IL_069b: ldarg.0
+  IL_069c: ldc.r4 1.1
+  IL_06a1: newobj System.Void UnityEngine.WaitForSeconds::.ctor(System.Single)
+  IL_06a6: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_06ab: ldarg.0
+  IL_06ac: ldc.i4.8
+  IL_06ad: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_06b2: ldc.i4.1
+  IL_06b3: ret
+  IL_06b4: ldarg.0
+  IL_06b5: ldc.i4.m1
+  IL_06b6: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_06bb: ldarg.0
+  IL_06bc: ldloc.1
+  IL_06bd: call GameState GameState::Get()
+  IL_06c2: callvirt GameEntity GameState::GetGameEntity()
+  IL_06c7: callvirt System.Collections.IEnumerator GameEntity::DoActionsAfterDealingBaseMulliganCards()
+  IL_06cc: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_06d1: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_06d6: ldarg.0
+  IL_06d7: ldc.i4.s 9
+  IL_06d9: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_06de: ldc.i4.1
+  IL_06df: ret
+  IL_06e0: ldarg.0
+  IL_06e1: ldc.i4.m1
+  IL_06e2: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_06e7: ldarg.0
+  IL_06e8: ldloc.1
+  IL_06e9: call GameState GameState::Get()
+  IL_06ee: callvirt GameEntity GameState::GetGameEntity()
+  IL_06f3: callvirt System.Collections.IEnumerator GameEntity::DoActionsBeforeCoinFlip()
+  IL_06f8: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_06fd: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0702: ldarg.0
+  IL_0703: ldc.i4.s 10
+  IL_0705: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_070a: ldc.i4.1
+  IL_070b: ret
+  IL_070c: ldarg.0
+  IL_070d: ldc.i4.m1
+  IL_070e: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0713: ldloc.1
+  IL_0714: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_0719: ldnull
+  IL_071a: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_071f: brfalse IL_07f0
+  IL_0724: call Board Board::Get()
+  IL_0729: ldstr "MulliganCoinPosition"
+  IL_072e: callvirt UnityEngine.Transform Board::FindBone(System.String)
+  IL_0733: stloc.s V_12
+  IL_0735: ldloc.1
+  IL_0736: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_073b: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0740: ldloc.s V_12
+  IL_0742: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0747: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_074c: ldloc.1
+  IL_074d: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_0752: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0757: ldloc.s V_12
+  IL_0759: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_localEulerAngles()
+  IL_075e: callvirt System.Void UnityEngine.Transform::set_localEulerAngles(UnityEngine.Vector3)
+  IL_0763: ldloc.1
+  IL_0764: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_0769: ldc.i4.1
+  IL_076a: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+  IL_076f: ldloc.1
+  IL_0770: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_0775: callvirt !!0 UnityEngine.GameObject::GetComponent<CoinEffect>()
+  IL_077a: ldloc.1
+  IL_077b: ldfld System.Boolean MulliganManager::friendlyPlayerGoesFirst
+  IL_0780: callvirt System.Void CoinEffect::DoAnim(System.Boolean)
+  IL_0785: call SoundManager SoundManager::Get()
+  IL_078a: ldstr "FX_MulliganCoin03_CoinFlip.prefab:07015cb3f02713a45aa03fc3aa798778"
+  IL_078f: call AssetReference AssetReference::op_Implicit(System.String)
+  IL_0794: ldloc.1
+  IL_0795: ldfld UnityEngine.GameObject MulliganManager::coinObject
+  IL_079a: callvirt System.Void SoundManager::LoadAndPlay(AssetReference,UnityEngine.GameObject)
+  IL_079f: ldloc.1
+  IL_07a0: ldloc.s V_12
+  IL_07a2: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_07a7: stfld UnityEngine.Vector3 MulliganManager::coinLocation
+  IL_07ac: call IAssetLoader AssetLoader::Get()
+  IL_07b1: ldstr "MulliganResultText.prefab:0369b435afd2e344db21e58648f8636c"
+  IL_07b6: call AssetReference AssetReference::op_Implicit(System.String)
+  IL_07bb: ldloc.1
+  IL_07bc: ldftn System.Void MulliganManager::CoinTossTextCallback(AssetReference,UnityEngine.GameObject,System.Object)
+  IL_07c2: newobj System.Void PrefabCallback`1<UnityEngine.GameObject>::.ctor(System.Object,System.IntPtr)
+  IL_07c7: ldnull
+  IL_07c8: ldc.i4.2
+  IL_07c9: callvirt System.Boolean IAssetLoader::InstantiatePrefab(AssetReference,PrefabCallback`1<UnityEngine.GameObject>,System.Object,AssetLoadingOptions)
+  IL_07ce: pop
+  IL_07cf: ldarg.0
+  IL_07d0: ldc.r4 2
+  IL_07d5: newobj System.Void UnityEngine.WaitForSeconds::.ctor(System.Single)
+  IL_07da: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_07df: ldarg.0
+  IL_07e0: ldc.i4.s 11
+  IL_07e2: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_07e7: ldc.i4.1
+  IL_07e8: ret
+  IL_07e9: ldarg.0
+  IL_07ea: ldc.i4.m1
+  IL_07eb: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_07f0: ldarg.0
+  IL_07f1: ldloc.1
+  IL_07f2: call GameState GameState::Get()
+  IL_07f7: callvirt GameEntity GameState::GetGameEntity()
+  IL_07fc: callvirt System.Collections.IEnumerator GameEntity::DoActionsAfterCoinFlip()
+  IL_0801: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_0806: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_080b: ldarg.0
+  IL_080c: ldc.i4.s 12
+  IL_080e: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0813: ldc.i4.1
+  IL_0814: ret
+  IL_0815: ldarg.0
+  IL_0816: ldc.i4.m1
+  IL_0817: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_081c: ldloc.1
+  IL_081d: ldfld System.Boolean MulliganManager::friendlyPlayerGoesFirst
+  IL_0822: brtrue IL_0a31
+  IL_0827: ldloc.1
+  IL_0828: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_082d: ldc.i4.0
+  IL_082e: blt IL_0a89
+  IL_0833: ldloc.1
+  IL_0834: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_0839: ldloc.1
+  IL_083a: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_083f: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_0844: bge IL_0a89
+  IL_0849: ldarg.0
+  IL_084a: ldloc.1
+  IL_084b: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_0850: ldloc.1
+  IL_0851: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_0856: callvirt !0 System.Collections.Generic.List`1<Card>::get_Item(System.Int32)
+  IL_085b: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0860: stfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_0865: ldc.i4.3
+  IL_0866: newarr UnityEngine.Vector3
+  IL_086b: stloc.s V_13
+  IL_086d: ldloc.s V_13
+  IL_086f: ldc.i4.0
+  IL_0870: ldarg.0
+  IL_0871: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_0876: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_087b: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0880: stelem.any UnityEngine.Vector3
+  IL_0885: ldloc.s V_13
+  IL_0887: ldc.i4.1
+  IL_0888: ldarg.0
+  IL_0889: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_088e: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0893: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0898: ldfld System.Single UnityEngine.Vector3::x
+  IL_089d: ldarg.0
+  IL_089e: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_08a3: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_08a8: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_08ad: ldfld System.Single UnityEngine.Vector3::y
+  IL_08b2: ldc.r4 3.6
+  IL_08b7: add
+  IL_08b8: ldarg.0
+  IL_08b9: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_08be: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_08c3: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_08c8: ldfld System.Single UnityEngine.Vector3::z
+  IL_08cd: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_08d2: stelem.any UnityEngine.Vector3
+  IL_08d7: ldloc.s V_13
+  IL_08d9: ldc.i4.2
+  IL_08da: ldarg.0
+  IL_08db: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<leftSideOfZone>5__4
+  IL_08e0: ldarg.0
+  IL_08e1: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<xOffset>5__10
+  IL_08e6: add
+  IL_08e7: ldloc.1
+  IL_08e8: ldfld ZoneHand MulliganManager::friendlySideHandZone
+  IL_08ed: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_08f2: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_08f7: ldfld System.Single UnityEngine.Vector3::y
+  IL_08fc: ldarg.0
+  IL_08fd: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<cardHeightOffset>5__8
+  IL_0902: add
+  IL_0903: ldarg.0
+  IL_0904: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<cardZpos>5__9
+  IL_0909: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_090e: stelem.any UnityEngine.Vector3
+  IL_0913: call iTweenManager iTweenManager::Get()
+  IL_0918: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_091d: stloc.s V_14
+  IL_091f: ldloc.s V_14
+  IL_0921: ldstr "path"
+  IL_0926: ldloc.s V_13
+  IL_0928: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_092d: ldloc.s V_14
+  IL_092f: ldstr "time"
+  IL_0934: ldsfld System.Single MulliganManager::ANIMATION_TIME_DEAL_CARD
+  IL_0939: box System.Single
+  IL_093e: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0943: ldloc.s V_14
+  IL_0945: ldstr "easetype"
+  IL_094a: ldc.i4.s 33
+  IL_094c: box iTween/EaseType
+  IL_0951: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0956: ldarg.0
+  IL_0957: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_095c: ldloc.s V_14
+  IL_095e: call System.Void iTween::MoveTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_0963: ldarg.0
+  IL_0964: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_0969: ldsfld PlatformDependentValue`1<UnityEngine.Vector3> MulliganManager::FRIENDLY_PLAYER_CARD_SCALE
+  IL_096e: call T PlatformDependentValue`1<UnityEngine.Vector3>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_0973: ldsfld System.Single MulliganManager::ANIMATION_TIME_DEAL_CARD
+  IL_0978: call System.Void iTween::ScaleTo(UnityEngine.GameObject,UnityEngine.Vector3,System.Single)
+  IL_097d: call iTweenManager iTweenManager::Get()
+  IL_0982: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0987: stloc.s V_15
+  IL_0989: ldloc.s V_15
+  IL_098b: ldstr "rotation"
+  IL_0990: ldc.r4 0
+  IL_0995: ldc.r4 0
+  IL_099a: ldc.r4 0
+  IL_099f: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_09a4: box UnityEngine.Vector3
+  IL_09a9: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_09ae: ldloc.s V_15
+  IL_09b0: ldstr "time"
+  IL_09b5: ldsfld System.Single MulliganManager::ANIMATION_TIME_DEAL_CARD
+  IL_09ba: box System.Single
+  IL_09bf: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_09c4: ldloc.s V_15
+  IL_09c6: ldstr "delay"
+  IL_09cb: ldsfld System.Single MulliganManager::ANIMATION_TIME_DEAL_CARD
+  IL_09d0: ldc.r4 8
+  IL_09d5: div
+  IL_09d6: box System.Single
+  IL_09db: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_09e0: ldarg.0
+  IL_09e1: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_09e6: ldloc.s V_15
+  IL_09e8: call System.Void iTween::RotateTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_09ed: ldarg.0
+  IL_09ee: ldc.r4 0.04
+  IL_09f3: newobj System.Void UnityEngine.WaitForSeconds::.ctor(System.Single)
+  IL_09f8: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_09fd: ldarg.0
+  IL_09fe: ldc.i4.s 13
+  IL_0a00: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0a05: ldc.i4.1
+  IL_0a06: ret
+  IL_0a07: ldarg.0
+  IL_0a08: ldc.i4.m1
+  IL_0a09: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0a0e: call SoundManager SoundManager::Get()
+  IL_0a13: ldstr "FX_GameStart20_CardDealSingle.prefab:0da693603ca05d846b9cfe26e9f0e3c7"
+  IL_0a18: call AssetReference AssetReference::op_Implicit(System.String)
+  IL_0a1d: ldarg.0
+  IL_0a1e: ldfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_0a23: callvirt System.Void SoundManager::LoadAndPlay(AssetReference,UnityEngine.GameObject)
+  IL_0a28: ldarg.0
+  IL_0a29: ldnull
+  IL_0a2a: stfld UnityEngine.GameObject MulliganManager/<DealStartingCards>d__193::<topCard>5__12
+  IL_0a2f: br.s IL_0a89
+  IL_0a31: ldloc.1
+  IL_0a32: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingOppCards
+  IL_0a37: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_0a3c: ldc.i4.0
+  IL_0a3d: ble.s IL_0a89
+  IL_0a3f: ldloc.1
+  IL_0a40: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_0a45: ldc.i4.0
+  IL_0a46: blt.s IL_0a89
+  IL_0a48: ldloc.1
+  IL_0a49: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_0a4e: ldloc.1
+  IL_0a4f: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingOppCards
+  IL_0a54: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_0a59: bge.s IL_0a89
+  IL_0a5b: ldloc.1
+  IL_0a5c: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_0a61: ldc.i4.0
+  IL_0a62: blt.s IL_0a7b
+  IL_0a64: ldloc.1
+  IL_0a65: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingOppCards
+  IL_0a6a: ldloc.1
+  IL_0a6b: ldfld System.Int32 MulliganManager::m_bonusCardIndex
+  IL_0a70: callvirt !0 System.Collections.Generic.List`1<Card>::get_Item(System.Int32)
+  IL_0a75: ldc.i4.0
+  IL_0a76: callvirt System.Void Card::SetDoNotSort(System.Boolean)
+  IL_0a7b: ldloc.1
+  IL_0a7c: ldfld ZoneHand MulliganManager::opposingSideHandZone
+  IL_0a81: ldnull
+  IL_0a82: ldc.i4.1
+  IL_0a83: ldc.i4.4
+  IL_0a84: callvirt System.Void ZoneHand::UpdateLayout(Card,System.Boolean,System.Int32)
+  IL_0a89: ldarg.0
+  IL_0a8a: ldloc.1
+  IL_0a8b: call GameState GameState::Get()
+  IL_0a90: callvirt GameEntity GameState::GetGameEntity()
+  IL_0a95: callvirt System.Collections.IEnumerator GameEntity::DoActionsAfterDealingBonusCard()
+  IL_0a9a: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_0a9f: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0aa4: ldarg.0
+  IL_0aa5: ldc.i4.s 14
+  IL_0aa7: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0aac: ldc.i4.1
+  IL_0aad: ret
+  IL_0aae: ldarg.0
+  IL_0aaf: ldc.i4.m1
+  IL_0ab0: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0ab5: ldarg.0
+  IL_0ab6: ldc.r4 1.75
+  IL_0abb: newobj System.Void UnityEngine.WaitForSeconds::.ctor(System.Single)
+  IL_0ac0: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0ac5: ldarg.0
+  IL_0ac6: ldc.i4.s 15
+  IL_0ac8: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0acd: ldc.i4.1
+  IL_0ace: ret
+  IL_0acf: ldarg.0
+  IL_0ad0: ldc.i4.m1
+  IL_0ad1: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0ad6: br.s IL_0af0
+  IL_0ad8: ldarg.0
+  IL_0ad9: ldnull
+  IL_0ada: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0adf: ldarg.0
+  IL_0ae0: ldc.i4.s 16
+  IL_0ae2: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0ae7: ldc.i4.1
+  IL_0ae8: ret
+  IL_0ae9: ldarg.0
+  IL_0aea: ldc.i4.m1
+  IL_0aeb: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0af0: call GameState GameState::Get()
+  IL_0af5: callvirt System.Boolean GameState::IsBusy()
+  IL_0afa: brtrue.s IL_0ad8
+  IL_0afc: ldarg.0
+  IL_0afd: ldloc.1
+  IL_0afe: call GameState GameState::Get()
+  IL_0b03: callvirt GameEntity GameState::GetGameEntity()
+  IL_0b08: callvirt System.Collections.IEnumerator GameEntity::DoActionsBeforeSpreadingMulliganCards()
+  IL_0b0d: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_0b12: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0b17: ldarg.0
+  IL_0b18: ldc.i4.s 17
+  IL_0b1a: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0b1f: ldc.i4.1
+  IL_0b20: ret
+  IL_0b21: ldarg.0
+  IL_0b22: ldc.i4.m1
+  IL_0b23: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0b28: ldloc.1
+  IL_0b29: ldfld System.Boolean MulliganManager::friendlyPlayerGoesFirst
+  IL_0b2e: brfalse IL_0c30
+  IL_0b33: ldloc.1
+  IL_0b34: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_0b39: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_0b3e: ldc.i4.0
+  IL_0b3f: ble IL_0c30
+  IL_0b44: ldarg.0
+  IL_0b45: ldc.r4 0
+  IL_0b4a: stfld System.Single MulliganManager/<DealStartingCards>d__193::<xOffset>5__10
+  IL_0b4f: ldloc.1
+  IL_0b50: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_0b55: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_0b5a: ldc.i4.1
+  IL_0b5b: sub
+  IL_0b5c: stloc.s V_16
+  IL_0b5e: br IL_0c28
+  IL_0b63: ldloc.1
+  IL_0b64: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_0b69: ldloc.s V_16
+  IL_0b6b: callvirt !0 System.Collections.Generic.List`1<Card>::get_Item(System.Int32)
+  IL_0b70: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+  IL_0b75: dup
+  IL_0b76: call System.Void iTween::Stop(UnityEngine.GameObject)
+  IL_0b7b: call iTweenManager iTweenManager::Get()
+  IL_0b80: callvirt System.Collections.Hashtable iTweenManager::GetTweenHashTable()
+  IL_0b85: stloc.s V_17
+  IL_0b87: ldloc.s V_17
+  IL_0b89: ldstr "position"
+  IL_0b8e: ldarg.0
+  IL_0b8f: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<rightSideOfZone>5__5
+  IL_0b94: ldarg.0
+  IL_0b95: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<spaceForEachCard>5__2
+  IL_0b9a: sub
+  IL_0b9b: ldarg.0
+  IL_0b9c: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<xOffset>5__10
+  IL_0ba1: sub
+  IL_0ba2: ldarg.0
+  IL_0ba3: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<spaceForEachCard>5__2
+  IL_0ba8: ldc.r4 2
+  IL_0bad: div
+  IL_0bae: add
+  IL_0baf: ldloc.1
+  IL_0bb0: ldfld ZoneHand MulliganManager::friendlySideHandZone
+  IL_0bb5: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0bba: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0bbf: ldfld System.Single UnityEngine.Vector3::y
+  IL_0bc4: ldarg.0
+  IL_0bc5: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<cardHeightOffset>5__8
+  IL_0bca: add
+  IL_0bcb: ldarg.0
+  IL_0bcc: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<cardZpos>5__9
+  IL_0bd1: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0bd6: box UnityEngine.Vector3
+  IL_0bdb: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0be0: ldloc.s V_17
+  IL_0be2: ldstr "time"
+  IL_0be7: ldc.r4 0.9333333
+  IL_0bec: box System.Single
+  IL_0bf1: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0bf6: ldloc.s V_17
+  IL_0bf8: ldstr "easetype"
+  IL_0bfd: ldc.i4.5
+  IL_0bfe: box iTween/EaseType
+  IL_0c03: callvirt System.Void System.Collections.Hashtable::Add(System.Object,System.Object)
+  IL_0c08: ldloc.s V_17
+  IL_0c0a: call System.Void iTween::MoveTo(UnityEngine.GameObject,System.Collections.Hashtable)
+  IL_0c0f: ldarg.0
+  IL_0c10: ldarg.0
+  IL_0c11: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<xOffset>5__10
+  IL_0c16: ldarg.0
+  IL_0c17: ldfld System.Single MulliganManager/<DealStartingCards>d__193::<spaceForEachCard>5__2
+  IL_0c1c: add
+  IL_0c1d: stfld System.Single MulliganManager/<DealStartingCards>d__193::<xOffset>5__10
+  IL_0c22: ldloc.s V_16
+  IL_0c24: ldc.i4.1
+  IL_0c25: sub
+  IL_0c26: stloc.s V_16
+  IL_0c28: ldloc.s V_16
+  IL_0c2a: ldc.i4.0
+  IL_0c2b: bge IL_0b63
+  IL_0c30: call GameState GameState::Get()
+  IL_0c35: callvirt GameEntity GameState::GetGameEntity()
+  IL_0c3a: ldloc.1
+  IL_0c3b: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_0c40: callvirt System.Void GameEntity::OnMulliganCardsDealt(System.Collections.Generic.List`1<Card>)
+  IL_0c45: ldarg.0
+  IL_0c46: ldc.r4 0.6
+  IL_0c4b: newobj System.Void UnityEngine.WaitForSeconds::.ctor(System.Single)
+  IL_0c50: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0c55: ldarg.0
+  IL_0c56: ldc.i4.s 18
+  IL_0c58: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0c5d: ldc.i4.1
+  IL_0c5e: ret
+  IL_0c5f: ldarg.0
+  IL_0c60: ldc.i4.m1
+  IL_0c61: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0c66: ldarg.0
+  IL_0c67: ldloc.1
+  IL_0c68: call GameState GameState::Get()
+  IL_0c6d: callvirt GameEntity GameState::GetGameEntity()
+  IL_0c72: callvirt System.Collections.IEnumerator GameEntity::DoActionsAfterSpreadingMulliganCards()
+  IL_0c77: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_0c7c: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0c81: ldarg.0
+  IL_0c82: ldc.i4.s 19
+  IL_0c84: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0c89: ldc.i4.1
+  IL_0c8a: ret
+  IL_0c8b: ldarg.0
+  IL_0c8c: ldc.i4.m1
+  IL_0c8d: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0c92: ldloc.1
+  IL_0c93: ldfld System.Boolean MulliganManager::skipCardChoosing
+  IL_0c98: brfalse.s IL_0d01
+  IL_0c9a: call GameState GameState::Get()
+  IL_0c9f: callvirt System.Boolean GameState::IsMulliganPhase()
+  IL_0ca4: brfalse.s IL_0cd8
+  IL_0ca6: call GameState GameState::Get()
+  IL_0cab: callvirt System.Boolean GameState::IsFriendlySidePlayerTurn()
+  IL_0cb0: brfalse.s IL_0cbd
+  IL_0cb2: call TurnStartManager TurnStartManager::Get()
+  IL_0cb7: ldc.i4.0
+  IL_0cb8: callvirt System.Void TurnStartManager::BeginListeningForTurnEvents(System.Boolean)
+  IL_0cbd: ldloc.1
+  IL_0cbe: ldloc.1
+  IL_0cbf: call System.Collections.IEnumerator MulliganManager::WaitForOpponentToFinishMulligan()
+  IL_0cc4: stfld System.Collections.IEnumerator MulliganManager::m_WaitForOpponentToFinishMulligan
+  IL_0cc9: ldloc.1
+  IL_0cca: ldloc.1
+  IL_0ccb: ldfld System.Collections.IEnumerator MulliganManager::m_WaitForOpponentToFinishMulligan
+  IL_0cd0: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_0cd5: pop
+  IL_0cd6: br.s IL_0cff
+  IL_0cd8: ldarg.0
+  IL_0cd9: ldc.r4 2
+  IL_0cde: newobj System.Void UnityEngine.WaitForSeconds::.ctor(System.Single)
+  IL_0ce3: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0ce8: ldarg.0
+  IL_0ce9: ldc.i4.s 20
+  IL_0ceb: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0cf0: ldc.i4.1
+  IL_0cf1: ret
+  IL_0cf2: ldarg.0
+  IL_0cf3: ldc.i4.m1
+  IL_0cf4: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0cf9: ldloc.1
+  IL_0cfa: call System.Void MulliganManager::EndMulligan()
+  IL_0cff: ldc.i4.0
+  IL_0d00: ret
+  IL_0d01: ldloc.1
+  IL_0d02: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_0d07: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Card>::GetEnumerator()
+  IL_0d0c: stloc.s V_6
+  IL_0d0e: br.s IL_0d21
+  IL_0d10: ldloca.s V_6
+  IL_0d12: call !0 System.Collections.Generic.List`1/Enumerator<Card>::get_Current()
+  IL_0d17: callvirt Actor Card::GetActor()
+  IL_0d1c: callvirt System.Void Actor::TurnOnCollider()
+  IL_0d21: ldloca.s V_6
+  IL_0d23: call System.Boolean System.Collections.Generic.List`1/Enumerator<Card>::MoveNext()
+  IL_0d28: brtrue.s IL_0d10
+  IL_0d2a: leave.s IL_0d3a
+  IL_0d2c: ldloca.s V_6
+  IL_0d2e: constrained. System.Collections.Generic.List`1/Enumerator<Card>
+  IL_0d34: callvirt System.Void System.IDisposable::Dispose()
+  IL_0d39: endfinally
+  IL_0d3a: ldloc.1
+  IL_0d3b: call System.Void MulliganManager::CreateBannerIfNeeded()
+  IL_0d40: ldloc.1
+  IL_0d41: call Board Board::Get()
+  IL_0d46: ldstr "ChoiceBanner"
+  IL_0d4b: callvirt UnityEngine.Transform Board::FindBone(System.String)
+  IL_0d50: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0d55: call System.Void MulliganManager::CreateTagConditionalVFXs(UnityEngine.Vector3)
+  IL_0d5a: call GameState GameState::Get()
+  IL_0d5f: callvirt System.Boolean GameState::IsInChoiceMode()
+  IL_0d64: brfalse.s IL_0dd0
+  IL_0d66: ldloc.1
+  IL_0d67: newobj System.Void System.Collections.Generic.List`1<MulliganReplaceLabel>::.ctor()
+  IL_0d6c: stfld System.Collections.Generic.List`1<MulliganReplaceLabel> MulliganManager::m_replaceLabels
+  IL_0d71: ldc.i4.0
+  IL_0d72: stloc.s V_18
+  IL_0d74: br.s IL_0da7
+  IL_0d76: call InputManager InputManager::Get()
+  IL_0d7b: ldloc.1
+  IL_0d7c: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_0d81: ldloc.s V_18
+  IL_0d83: callvirt !0 System.Collections.Generic.List`1<Card>::get_Item(System.Int32)
+  IL_0d88: callvirt Entity Card::GetEntity()
+  IL_0d8d: ldc.i4.1
+  IL_0d8e: ldc.i4.0
+  IL_0d8f: callvirt System.Boolean InputManager::DoNetworkResponse(Entity,System.Boolean,GAME_TAG)
+  IL_0d94: pop
+  IL_0d95: ldloc.1
+  IL_0d96: ldfld System.Collections.Generic.List`1<MulliganReplaceLabel> MulliganManager::m_replaceLabels
+  IL_0d9b: ldnull
+  IL_0d9c: callvirt System.Void System.Collections.Generic.List`1<MulliganReplaceLabel>::Add(!0)
+  IL_0da1: ldloc.s V_18
+  IL_0da3: ldc.i4.1
+  IL_0da4: add
+  IL_0da5: stloc.s V_18
+  IL_0da7: ldloc.s V_18
+  IL_0da9: ldloc.1
+  IL_0daa: ldfld System.Collections.Generic.List`1<Card> MulliganManager::m_startingCards
+  IL_0daf: callvirt System.Int32 System.Collections.Generic.List`1<Card>::get_Count()
+  IL_0db4: blt.s IL_0d76
+  IL_0db6: br.s IL_0dd0
+  IL_0db8: ldarg.0
+  IL_0db9: ldnull
+  IL_0dba: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_0dbf: ldarg.0
+  IL_0dc0: ldc.i4.s 21
+  IL_0dc2: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0dc7: ldc.i4.1
+  IL_0dc8: ret
+  IL_0dc9: ldarg.0
+  IL_0dca: ldc.i4.m1
+  IL_0dcb: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_0dd0: ldloc.1
+  IL_0dd1: ldfld NormalButton MulliganManager::mulliganButton
+  IL_0dd6: ldnull
+  IL_0dd7: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_0ddc: brfalse.s IL_0deb
+  IL_0dde: call GameState GameState::Get()
+  IL_0de3: ldc.i4.5
+  IL_0de4: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_0de9: brfalse.s IL_0db8
+  IL_0deb: call GameState GameState::Get()
+  IL_0df0: ldc.i4.5
+  IL_0df1: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_0df6: brfalse IL_1041
+  IL_0dfb: ldloc.1
+  IL_0dfc: ldfld NormalButton MulliganManager::mulliganButton
+  IL_0e01: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0e06: ldloc.1
+  IL_0e07: ldfld UnityEngine.GameObject MulliganManager::startingHandZone
+  IL_0e0c: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0e11: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0e16: ldfld System.Single UnityEngine.Vector3::x
+  IL_0e1b: ldloc.1
+  IL_0e1c: ldfld ZoneHand MulliganManager::friendlySideHandZone
+  IL_0e21: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0e26: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0e2b: ldfld System.Single UnityEngine.Vector3::y
+  IL_0e30: ldloc.1
+  IL_0e31: ldfld Actor MulliganManager::myHeroCardActor
+  IL_0e36: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0e3b: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0e40: ldfld System.Single UnityEngine.Vector3::z
+  IL_0e45: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0e4a: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_0e4f: ldloc.1
+  IL_0e50: ldfld NormalButton MulliganManager::mulliganButton
+  IL_0e55: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0e5a: ldc.r4 90
+  IL_0e5f: ldc.r4 90
+  IL_0e64: ldc.r4 90
+  IL_0e69: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0e6e: callvirt System.Void UnityEngine.Transform::set_localEulerAngles(UnityEngine.Vector3)
+  IL_0e73: ldloc.1
+  IL_0e74: ldfld NormalButton MulliganManager::mulliganButton
+  IL_0e79: ldc.i4.2
+  IL_0e7a: ldloc.1
+  IL_0e7b: ldftn System.Void MulliganManager::OnMulliganButtonReleased(UIEvent)
+  IL_0e81: newobj System.Void UIEvent/Handler::.ctor(System.Object,System.IntPtr)
+  IL_0e86: callvirt System.Boolean PegUIElement::AddEventListener(UIEventType,UIEvent/Handler)
+  IL_0e8b: pop
+  IL_0e8c: ldloc.1
+  IL_0e8d: ldfld MulliganButton MulliganManager::mulliganButtonWidget
+  IL_0e92: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0e97: ldloc.1
+  IL_0e98: ldfld UnityEngine.GameObject MulliganManager::startingHandZone
+  IL_0e9d: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0ea2: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0ea7: ldfld System.Single UnityEngine.Vector3::x
+  IL_0eac: ldloc.1
+  IL_0ead: ldfld ZoneHand MulliganManager::friendlySideHandZone
+  IL_0eb2: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0eb7: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0ebc: ldfld System.Single UnityEngine.Vector3::y
+  IL_0ec1: ldloc.1
+  IL_0ec2: ldfld Actor MulliganManager::myHeroCardActor
+  IL_0ec7: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0ecc: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0ed1: ldfld System.Single UnityEngine.Vector3::z
+  IL_0ed6: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0edb: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_0ee0: ldloc.1
+  IL_0ee1: ldfld MulliganButton MulliganManager::mulliganButtonWidget
+  IL_0ee6: ldc.i4.2
+  IL_0ee7: ldloc.1
+  IL_0ee8: ldftn System.Void MulliganManager::OnMulliganButtonReleased(UIEvent)
+  IL_0eee: newobj System.Void UIEvent/Handler::.ctor(System.Object,System.IntPtr)
+  IL_0ef3: callvirt System.Boolean MulliganButton::AddEventListener(UIEventType,UIEvent/Handler)
+  IL_0ef8: pop
+  IL_0ef9: ldloc.1
+  IL_0efa: ldfld MulliganButton MulliganManager::mulliganCancelConfirmationButtonWidget
+  IL_0eff: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0f04: ldloc.1
+  IL_0f05: ldfld UnityEngine.GameObject MulliganManager::startingHandZone
+  IL_0f0a: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0f0f: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0f14: ldfld System.Single UnityEngine.Vector3::x
+  IL_0f19: ldc.r4 2
+  IL_0f1e: add
+  IL_0f1f: ldloc.1
+  IL_0f20: ldfld ZoneHand MulliganManager::friendlySideHandZone
+  IL_0f25: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0f2a: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0f2f: ldfld System.Single UnityEngine.Vector3::y
+  IL_0f34: ldloc.1
+  IL_0f35: ldfld Actor MulliganManager::myHeroCardActor
+  IL_0f3a: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0f3f: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0f44: ldfld System.Single UnityEngine.Vector3::z
+  IL_0f49: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0f4e: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_0f53: ldloc.1
+  IL_0f54: ldfld MulliganButton MulliganManager::mulliganCancelConfirmationButtonWidget
+  IL_0f59: ldc.i4.2
+  IL_0f5a: ldloc.1
+  IL_0f5b: ldftn System.Void MulliganManager::OnMulliganCancelConfirmationButtonReleased(UIEvent)
+  IL_0f61: newobj System.Void UIEvent/Handler::.ctor(System.Object,System.IntPtr)
+  IL_0f66: callvirt System.Boolean MulliganButton::AddEventListener(UIEventType,UIEvent/Handler)
+  IL_0f6b: pop
+  IL_0f6c: ldloc.1
+  IL_0f6d: ldloc.1
+  IL_0f6e: ldloc.1
+  IL_0f6f: ldfld NormalButton MulliganManager::mulliganButton
+  IL_0f74: call System.Collections.IEnumerator MulliganManager::WaitAFrameBeforeSendingEventToMulliganButton(NormalButton)
+  IL_0f79: stfld System.Collections.IEnumerator MulliganManager::m_WaitAFrameBeforeSendingEventToMulliganButton
+  IL_0f7e: ldloc.1
+  IL_0f7f: ldloc.1
+  IL_0f80: ldfld System.Collections.IEnumerator MulliganManager::m_WaitAFrameBeforeSendingEventToMulliganButton
+  IL_0f85: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_0f8a: pop
+  IL_0f8b: call GameMgr GameMgr::Get()
+  IL_0f90: callvirt System.Boolean GameMgr::IsSpectator()
+  IL_0f95: brtrue IL_1041
+  IL_0f9a: call Options Options::Get()
+  IL_0f9f: ldc.i4 231
+  IL_0fa4: ldc.i4.0
+  IL_0fa5: callvirt System.Boolean Options::GetBool(Option,System.Boolean)
+  IL_0faa: brtrue IL_1041
+  IL_0faf: call GameState GameState::Get()
+  IL_0fb4: ldc.i4.1
+  IL_0fb5: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_0fba: brtrue IL_1041
+  IL_0fbf: ldstr "MulliganManager.DealStartingCards:"
+  IL_0fc4: ldc.i4 231
+  IL_0fc9: stloc.s V_19
+  IL_0fcb: ldloca.s V_19
+  IL_0fcd: constrained. Option
+  IL_0fd3: callvirt System.String System.Object::ToString()
+  IL_0fd8: call System.String System.String::Concat(System.String,System.String)
+  IL_0fdd: call System.Boolean UserAttentionManager::CanShowAttentionGrabber(System.String)
+  IL_0fe2: brfalse.s IL_1041
+  IL_0fe4: ldloc.1
+  IL_0fe5: call NotificationManager NotificationManager::Get()
+  IL_0fea: ldc.i4.0
+  IL_0feb: ldc.r4 155.3
+  IL_0ff0: ldsfld System.Single NotificationManager::DEPTH
+  IL_0ff5: ldc.r4 34.5
+  IL_0ffa: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0fff: ldstr "VO_INNKEEPER_MULLIGAN_13"
+  IL_1004: call System.String GameStrings::Get(System.String)
+  IL_1009: ldstr "VO_INNKEEPER_MULLIGAN_13.prefab:3ec6b2e741ac16d4ca519bdfd26d10e3"
+  IL_100e: ldc.r4 0
+  IL_1013: ldnull
+  IL_1014: ldc.i4.0
+  IL_1015: ldc.i4.5
+  IL_1016: callvirt Notification NotificationManager::CreateInnkeeperQuote(UserAttentionBlocker,UnityEngine.Vector3,System.String,System.String,System.Single,System.Action`1<System.Int32>,System.Boolean,CanvasAnchor)
+  IL_101b: stfld Notification MulliganManager::innkeeperMulliganDialog
+  IL_1020: call Options Options::Get()
+  IL_1025: ldc.i4 231
+  IL_102a: ldc.i4.1
+  IL_102b: callvirt System.Void Options::SetBool(Option,System.Boolean)
+  IL_1030: ldloc.1
+  IL_1031: ldfld NormalButton MulliganManager::mulliganButton
+  IL_1036: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.Collider>()
+  IL_103b: ldc.i4.0
+  IL_103c: callvirt System.Void UnityEngine.Collider::set_enabled(System.Boolean)
+  IL_1041: call GameState GameState::Get()
+  IL_1046: ldc.i4.1
+  IL_1047: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_104c: brfalse IL_114d
+  IL_1051: br.s IL_106b
+  IL_1053: ldarg.0
+  IL_1054: ldnull
+  IL_1055: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_105a: ldarg.0
+  IL_105b: ldc.i4.s 22
+  IL_105d: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_1062: ldc.i4.1
+  IL_1063: ret
+  IL_1064: ldarg.0
+  IL_1065: ldc.i4.m1
+  IL_1066: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_106b: ldloc.1
+  IL_106c: ldfld NormalButton MulliganManager::m_refreshButton
+  IL_1071: ldnull
+  IL_1072: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+  IL_1077: brfalse.s IL_1086
+  IL_1079: call GameState GameState::Get()
+  IL_107e: ldc.i4.1
+  IL_107f: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_1084: brtrue.s IL_1053
+  IL_1086: ldloc.1
+  IL_1087: ldfld NormalButton MulliganManager::m_refreshButton
+  IL_108c: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_1091: ldloc.1
+  IL_1092: ldfld NormalButton MulliganManager::mulliganButton
+  IL_1097: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_109c: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_10a1: ldfld System.Single UnityEngine.Vector3::x
+  IL_10a6: ldc.r4 2
+  IL_10ab: add
+  IL_10ac: ldloc.1
+  IL_10ad: ldfld NormalButton MulliganManager::mulliganButton
+  IL_10b2: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_10b7: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_10bc: ldfld System.Single UnityEngine.Vector3::y
+  IL_10c1: ldloc.1
+  IL_10c2: ldfld NormalButton MulliganManager::mulliganButton
+  IL_10c7: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_10cc: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_10d1: ldfld System.Single UnityEngine.Vector3::z
+  IL_10d6: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_10db: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_10e0: ldloc.1
+  IL_10e1: ldfld NormalButton MulliganManager::m_refreshButton
+  IL_10e6: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_10eb: ldc.r4 90
+  IL_10f0: ldc.r4 90
+  IL_10f5: ldc.r4 90
+  IL_10fa: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_10ff: callvirt System.Void UnityEngine.Transform::set_localEulerAngles(UnityEngine.Vector3)
+  IL_1104: ldloc.1
+  IL_1105: ldfld NormalButton MulliganManager::m_refreshButton
+  IL_110a: ldc.i4.2
+  IL_110b: ldloc.1
+  IL_110c: ldftn System.Void MulliganManager::OnMulliganRefreshButtonReleased(UIEvent)
+  IL_1112: newobj System.Void UIEvent/Handler::.ctor(System.Object,System.IntPtr)
+  IL_1117: callvirt System.Boolean PegUIElement::AddEventListener(UIEventType,UIEvent/Handler)
+  IL_111c: pop
+  IL_111d: ldloc.1
+  IL_111e: ldloc.1
+  IL_111f: ldloc.1
+  IL_1120: ldfld NormalButton MulliganManager::m_refreshButton
+  IL_1125: call System.Collections.IEnumerator MulliganManager::WaitAFrameBeforeSendingEventToMulliganButton(NormalButton)
+  IL_112a: stfld System.Collections.IEnumerator MulliganManager::m_WaitAFrameBeforeSendingEventToMulliganRefreshButton
+  IL_112f: ldloc.1
+  IL_1130: ldloc.1
+  IL_1131: ldfld System.Collections.IEnumerator MulliganManager::m_WaitAFrameBeforeSendingEventToMulliganRefreshButton
+  IL_1136: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+  IL_113b: pop
+  IL_113c: ldloc.1
+  IL_113d: ldfld NormalButton MulliganManager::m_refreshButton
+  IL_1142: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.Collider>()
+  IL_1147: ldc.i4.1
+  IL_1148: callvirt System.Void UnityEngine.Collider::set_enabled(System.Boolean)
+  IL_114d: call GameState GameState::Get()
+  IL_1152: callvirt GameEntity GameState::GetGameEntity()
+  IL_1157: ldc.i4.1
+  IL_1158: callvirt System.Void GameEntity::StartMulliganSoundtracks(System.Boolean)
+  IL_115d: ldloc.1
+  IL_115e: ldc.i4.1
+  IL_115f: stfld System.Boolean MulliganManager::m_waitingForUserInput
+  IL_1164: br.s IL_117e
+  IL_1166: ldarg.0
+  IL_1167: ldnull
+  IL_1168: stfld System.Object MulliganManager/<DealStartingCards>d__193::<>2__current
+  IL_116d: ldarg.0
+  IL_116e: ldc.i4.s 23
+  IL_1170: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_1175: ldc.i4.1
+  IL_1176: ret
+  IL_1177: ldarg.0
+  IL_1178: ldc.i4.m1
+  IL_1179: stfld System.Int32 MulliganManager/<DealStartingCards>d__193::<>1__state
+  IL_117e: ldloc.1
+  IL_117f: ldfld Notification MulliganManager::innkeeperMulliganDialog
+  IL_1184: ldnull
+  IL_1185: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+  IL_118a: brtrue.s IL_1166
+  IL_118c: call GameState GameState::Get()
+  IL_1191: ldc.i4.5
+  IL_1192: callvirt System.Boolean GameState::GetBooleanGameOption(GameEntityOption)
+  IL_1197: brfalse.s IL_11aa
+  IL_1199: ldloc.1
+  IL_119a: ldfld NormalButton MulliganManager::mulliganButton
+  IL_119f: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.Collider>()
+  IL_11a4: ldc.i4.1
+  IL_11a5: callvirt System.Void UnityEngine.Collider::set_enabled(System.Boolean)
+  IL_11aa: ldloc.1
+  IL_11ab: ldfld System.Boolean MulliganManager::skipCardChoosing
+  IL_11b0: brtrue.s IL_11be
+  IL_11b2: call Cheats Cheats::Get()
+  IL_11b7: callvirt System.Boolean Cheats::ShouldSkipMulligan()
+  IL_11bc: brfalse.s IL_11c5
+  IL_11be: ldloc.1
+  IL_11bf: ldc.i4.0
+  IL_11c0: call System.Void MulliganManager::BeginDealNewCards(System.Boolean)
+  IL_11c5: ldc.i4.0
+  IL_11c6: ret

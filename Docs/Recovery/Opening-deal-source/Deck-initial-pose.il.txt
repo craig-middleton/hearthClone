@@ -1,0 +1,57 @@
+TYPE ZoneDeck
+ FIELD Actor m_ThicknessFull
+ FIELD UnityEngine.Transform m_TicknessFullTopOfDeck
+ FIELD Actor m_Thickness75
+ FIELD UnityEngine.Transform m_Tickness75TopOfDeck
+ FIELD Actor m_Thickness50
+ FIELD UnityEngine.Transform m_Tickness50TopOfDeck
+ FIELD Actor m_Thickness25
+ FIELD UnityEngine.Transform m_Tickness25TopOfDeck
+ FIELD Actor m_Thickness1
+ FIELD UnityEngine.Transform m_Tickness1TopOfDeck
+ FIELD Spell m_DeckFatigueGlow
+ FIELD Spell m_DeckTradeableGlow
+ FIELD Spell m_DeckForgeableGlow
+ FIELD Spell m_DeckPrepareableGlow
+ FIELD DeckCover m_DeckCover
+ FIELD UnityEngine.GameObject m_DeckVisualRootObject
+ FIELD TooltipZone m_deckTooltipZone
+ FIELD TooltipZone m_playerHandTooltipZone
+ FIELD TooltipZone m_playerManaTooltipZone
+ FIELD TooltipZone m_friendlyHandTooltipZone
+ FIELD System.Int32 MAX_THICKNESS_CARD_COUNT = 26
+ FIELD System.Boolean m_suppressEmotes
+ FIELD System.Boolean m_warnedAboutLastCard
+ FIELD System.Boolean m_warnedAboutNoCards
+ FIELD System.Int32 m_numCardAnimating
+ FIELD System.Int32 m_numDefaultHandToDeckAnimation
+ FIELD System.Collections.Generic.Dictionary`2<Actor,UnityEngine.Mesh> m_originalDeckMeshes
+ FIELD System.Boolean m_hasDirtyDeckMeshes
+ METHOD System.Void ZoneDeck::SetCardToInDeckState(Card)
+  LOCAL 0 UnityEngine.Transform
+  IL_0000: ldarg.0
+  IL_0001: call UnityEngine.Transform ZoneDeck::GetTopOfDeckBoneForThickness()
+  IL_0006: stloc.0
+  IL_0007: ldarg.1
+  IL_0008: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_000d: ldc.r4 275
+  IL_0012: ldc.r4 270
+  IL_0017: ldc.r4 0
+  IL_001c: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0021: callvirt System.Void UnityEngine.Transform::set_localEulerAngles(UnityEngine.Vector3)
+  IL_0026: ldarg.1
+  IL_0027: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_002c: ldloc.0
+  IL_002d: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0032: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+  IL_0037: ldarg.1
+  IL_0038: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_003d: ldc.r4 0.88
+  IL_0042: ldc.r4 0.88
+  IL_0047: ldc.r4 0.88
+  IL_004c: newobj System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+  IL_0051: callvirt System.Void UnityEngine.Transform::set_localScale(UnityEngine.Vector3)
+  IL_0056: ldarg.1
+  IL_0057: ldc.i4.0
+  IL_0058: callvirt System.Void Card::EnableTransitioningZones(System.Boolean)
+  IL_005d: ret

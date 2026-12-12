@@ -1,0 +1,41 @@
+TYPE TransformOverride
+ FIELD System.Collections.Generic.List`1<ScreenCategory> m_screenCategory
+ FIELD System.Collections.Generic.List`1<UnityEngine.Vector3> m_localPosition
+ FIELD System.Collections.Generic.List`1<UnityEngine.Vector3> m_localScale
+ FIELD System.Collections.Generic.List`1<UnityEngine.Quaternion> m_localRotation
+ FIELD System.Single testVal
+ METHOD System.Void TransformOverride::Awake()
+  IL_0000: ldarg.0
+  IL_0001: call System.Boolean UnityEngine.Application::IsPlaying(UnityEngine.Object)
+  IL_0006: brfalse.s IL_000e
+  IL_0008: ldarg.0
+  IL_0009: call System.Void TransformOverride::UpdateObject()
+  IL_000e: ret
+ METHOD System.Void TransformOverride::UpdateObject()
+  LOCAL 0 System.Int32
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Collections.Generic.List`1<ScreenCategory> TransformOverride::m_screenCategory
+  IL_0006: call System.Int32 PlatformSettings::GetBestScreenMatch(System.Collections.Generic.List`1<ScreenCategory>)
+  IL_000b: stloc.0
+  IL_000c: ldarg.0
+  IL_000d: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0012: ldarg.0
+  IL_0013: ldfld System.Collections.Generic.List`1<UnityEngine.Vector3> TransformOverride::m_localPosition
+  IL_0018: ldloc.0
+  IL_0019: callvirt !0 System.Collections.Generic.List`1<UnityEngine.Vector3>::get_Item(System.Int32)
+  IL_001e: callvirt System.Void UnityEngine.Transform::set_localPosition(UnityEngine.Vector3)
+  IL_0023: ldarg.0
+  IL_0024: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0029: ldarg.0
+  IL_002a: ldfld System.Collections.Generic.List`1<UnityEngine.Vector3> TransformOverride::m_localScale
+  IL_002f: ldloc.0
+  IL_0030: callvirt !0 System.Collections.Generic.List`1<UnityEngine.Vector3>::get_Item(System.Int32)
+  IL_0035: callvirt System.Void UnityEngine.Transform::set_localScale(UnityEngine.Vector3)
+  IL_003a: ldarg.0
+  IL_003b: call UnityEngine.Transform UnityEngine.Component::get_transform()
+  IL_0040: ldarg.0
+  IL_0041: ldfld System.Collections.Generic.List`1<UnityEngine.Quaternion> TransformOverride::m_localRotation
+  IL_0046: ldloc.0
+  IL_0047: callvirt !0 System.Collections.Generic.List`1<UnityEngine.Quaternion>::get_Item(System.Int32)
+  IL_004c: callvirt System.Void UnityEngine.Transform::set_localRotation(UnityEngine.Quaternion)
+  IL_0051: ret
