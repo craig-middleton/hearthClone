@@ -1,118 +1,106 @@
 # HearthClone — rolling handoff
 
-12 December2026: moving-card dimming repair completed and verified on ULTRA.
-Use git log -1 for containingcheckpoint. Prior verified/pushed baseline ad52ad2.
-Read Docs/Recovery/Moving-card-layering.md for architecture/evidence/limits.
+12 December2026: HIGH visual review completed. This checkpoint records review
+only; production implementation73363c7 remains unchanged. Use git log -1 for the
+containing review commit. Craig asked whether to start a new conversation because
+of context length; answer yes, after this checkpoint is saved/pushed.
 
-## User / effort boundary
+## Next task and effort boundary
 
-Craig confirmed ULTRA and requested fixing moving cards beneath dimming. Done.
-Recommend HIGH for next visualreview and PAUSE for his switch/continue. Agent
-cannot inspect/change effort. No user exact-parity signoff inferred. Original
-laptopassets only, source motion unchanged; compatibility renderer disclosed.
-Broad first TWO PLAYERturns including opponent remain scope. No perlaunch notices
-needed; preserve any liveuser match. This turn began cleanEdit/noactive match.
+Current confirmed setting HIGH. Recommend ULTRA for targeted translucent card-edge
+coverage comparison/correction, and pause for Craig's switch/continue. Agent cannot
+inspect or change effort. No exact-parity signoff inferred. Read
+Docs/Recovery/Moving-card-High-review.md and Moving-card-layering.md first.
 
-## Completed / files
+Do not resume the solved dimming issue from scratch. Review found moving and
+returned cards bright, with no obvious sampled brightness/scale/position snap.
+Next issue is a known technical limitation: straight-alpha shaders can accumulate
+squared edge alpha in a transparent target. Compare direct and captured edges
+with source-supported GPU evidence before changing anything; visual review did
+not establish a new visible defect. No guessed tints, offsets or replacement art.
 
-NativeMovingCardStage.cs owns an isolated moving-card-only HDR/depth-stencil pass
-and premult overlay image above ambient. No board/hero art captured; no new art,
-mesh payload, shader recolouring or inventedmotion. World Canvas retains TMP
-updates/submeshes and stencil/pop masks; GPU keeps perspective-correct UVs.
-CPU screen-vertex projection rejected because TMP can bypass BaseMeshEffect and
-ordinary overlay loses homogeneousW. No original client code executes.
-NativeOpeningCardVisual now uses shared stage fordeal/Coincard;
-NativeCardDrawPresentation uses stage forkept/ordinaryfriendly/opponentdraw.
-Source localposes preserved; capturecamera copies existingcamera plus translation.
-Opening still uses reference-derived mulliganprojector; normaldraw normalcamera.
-Original cameras/sourcecurves/counts/input/rules/settled layout untouched.
+## Actual review / evidence
 
-Layer29, isolated offsets(2000+slot*2000,2000,2000) separatecaptures. Larger24000
-offsets caused~.4pxprecisionerror; reduced rather than looseningnumericoracle.
-Targets followviewport, cap2,236,962pixels each; reused, released onresize/last
-flight/menu/reset. Owned camera/root/composite/display cleaned. NoAudioListener.
-FullHDcolour~16.6MB/stageplusdepth; noaggregateGPUbudget/performancecertificate.
+Seven fresh actual1240x700 normal seeded openings, no gameplay model injection.
+Source motion ran to samples, then TimeScale0 froze capture. First deal1.50859s;
+first kept .47247/.55737s after Confirm; second kept .47884/.55746s; second Coin
+3.03484/3.28331s. All inspected. Not a realtime video or matching-client speed test.
+Last Coin sample includes ordinary opponent activity after opening completion;
+changed board/health/mana is not a handoff failure. Board lights also rise normally.
 
-Ambient scenegraphic moved below both persistenthands, above board/heroHUD;
-prevents brightflight handing back into darkUIcard. Narrow authoringtool
-Tools/InstallMovingCardLayers.cs; canonical InstallOriginalOpening updated to
-reproduce order. No broad art/effects installer rerun. Only savedscene change is
-this siblingorder. Editor-generated whitespace normalized; TimeManager automatic
-serialization migration reverted (clean atturnstart; unrelated tofix).
+Four tracked review images under Docs/Previews: High-review-first-kept-end.png,
+High-review-first-kept-hand.png, High-review-second-coin-end.png,
+High-review-second-coin-hand.png. All seven in local chat outputs. No code/art/
+scene/layout/material change; older numeric suites not unnecessarily rerun.
+Current Console0errors0warnings, HearthstoneTable clean14roots, PlaySTOPPED,
+auto-tickOFF, TimeScale1, temporary1240viewport removed/prior safeFullHD restored.
+No fixture saved or diagnostic clearing; no build/fullmatch/audio/performance claim.
 
-## Actual verification
+## Installed rendering repair (73363c7)
 
-Production compileclean. New VerifyMovingCardProjection PASS9cases:1240x700,
-1200x900,1920x1080 xfront/tilted/back.15,945native/TMP/backvertices independent
-source-worldoracle, UV/UV1/normals/colours/triangles/material/texture intact.
-Camera/sourceprojectionunchanged, noinput, RTresize/release, visibility/alpha/
-root/camera/image/texturecleanup. Finalrun alsoasserts bothhandsaboveambient.
+NativeMovingCardStage owns isolated moving-card-only HDR/depth-stencil capture
+and premult overlay above ambient. No board/hero/background captured, no newart.
+World Canvas retains TMP/submeshes, stencil/pop masks and perspective-correct UVs.
+NativeOpeningCardVisual uses shared stage for deal/Coin-card;
+NativeCardDrawPresentation uses it for kept/friendly/opposing draws. Source poses
+remain local under translated stage; capturecamera copies source plus translation.
+Layer29 and offsets(2000+slot*2000,2000,2000) isolate cameras. Larger offsets caused
+~.4px precision error; reduced instead of weakening the test. Targets follow view,
+cap2,236,962pixels per stage, release on resize/lastflight/menu/reset. FullHD colour
+~16.6MB/stage plus depth; not an aggregate GPU budget or performance certification.
+Ambient scene graphic is below both persistent hands, above board/hero HUD.
+Tools/InstallMovingCardLayers narrow sibling installer; InstallOriginalOpening
+reproduces order. Source camera/framing/curves/input/counts/rules unchanged.
 
-Before final sibling-onlyscene change, full live PASS: VerifyOriginalOpening both
-starters/cancels/pause/clock/identities/counts; VerifyKeptMulliganTransition both
-starters/sourceeasing/endpointcorners/stalecallback; VerifyOriginalDrawAndDecks
-nonblocking/refresh/endpoint/restart/decks; VerifyNativeMulligan;
-VerifyNativeMulliganConfirm; VerifyMulliganProjection6layouts; VerifyMulliganEffects.
-After final siblingchange, VerifyMovingCardProjection and bothstarter
-VerifyKeptMulliganTransition rerun PASS. Tools adapt worldpoints throughcapture
-camera and sourceposes throughroot.localPosition; no easedmotionchange.
+Prior verified checks: VerifyMovingCardProjection9cases/3viewports/15,945 original
+layer/TMP/back vertices; UV/UV1/normals/colours/triangles/materials/textures and
+source cameras unchanged; visibility/input/resize/GPU/root/material cleanup.
+OriginalOpening both starters/cancel/pause/counts/clock; KeptTransition both
+starters/easing/endpoint corners; OriginalDrawAndDecks; NativeMulligan/Confirm;
+MulliganProjection6layouts; MulliganEffects all passed. After final sibling change,
+MovingProjection and KeptTransition reran/pass. Prior pixelproof: toggling ambient
+changed no interiorRGB across three card regions while boardRGB changed.
 
-Pixelproof: pausedactual1240x700secondflip, toggleambientonly:3cardinteriorregions
-RGBdifference exactly0; boardmeanRGBdifference160.25/125.46/75.64. Freshfinal
-normalmodelcaptures inspected: Docs/Previews/Moving-cards-fixed-flip.png,
-Moving-cards-fixed-kept.png, Moving-cards-fixed-Coin-reflow.png. Not a video or
-clientparityscore. Flipframeage3.25275; realkept~.12afterConfirm/reflow~2.6.
-No modelinjection or scene fixture saved.
+## Broader source limits / preserve
 
-An early request toenterPlay duringcompilation timedout; a wronglyearly preview
-hit uninitialized frontend inEdit. Awaited completion then cleanPlay/tests, no
-fixture saved. InitialnewtoolGetMesh API corrected toUnity6zeroarg and copies
-only borrowedmesh forowned destruction. Pipelinehistoricaldiagnostics retained,
-no clearing/filtering. FinalcurrentConsole0errors0warnings, productioncompileclean,
-HearthstoneTable clean14roots, PlaySTOPPED,auto-tickOFF,TimeScale1restored,temporary
-1240size removed/prior safeFullHDrestored. No build/fullmatch/audio listening/
-performance/fullclientcompositorequivalence claimed.
+Original laptop assets/curves/transforms/sounds only. Compatibility rendering
+authorized; do not claim original textures on adapted geometry equal full source
+effects. No full-board image overlays or invented motion. Broad first TWO PLAYER
+turns including intervening opponent turns remain scope. Preserve approved board,
+mana recess, normal camera and settled mulligan framing. Current faces/hand fan
+remain layered UI adapters; exact source hand geometry not certified.
 
-## Next / limits
+Opening baseline ad52ad2 has source initial deal, physical Coin, distinct proven
+GAME_005 Card_Hand_Ability_SummonIn, scaled motion and concurrent kept/Coin waits.
+Source hooks/intro/result-text layout, replacement return/redeal, some audio and
+legacy emitter bindings remain incomplete. Initial flip WAV proof/assets recovered
+but not runtime-bound. Drop TargetAnimUtils nulltarget disables sound receiver;
+do not activate dormant or unproven events. FX_SparksSuckin legacy path and invalid
+TheCoinManaCap slot1 remain skipped. Imported EchoOut .666667/Fade .35 measured;
+original MuscleStop1 legacy timing remains a limit. Ambient fade is an unlit
+multiplier rather than original litboard. Original camera4:3 law remains unproven;
+reference-derived mulligan projector preserved. See Opening-sequence-integration.
 
-HIGH visualreview against suppliedPaladinmulligan reference and originalopening
-references: inspect deal/flip/kept/Coinreflow contrast, translucentrims and handoff
-finish. Pause for switch before dependentreview. Current cards remain native
-layered/flattened UI adapters. Straight-alpha shader edges accumulate squared
-alpha intransparenttarget; premultcomposition may differ at translucent halos.
-Opaqueinteriorinvariance proven; no exacthalo/compositor claim. No sourcecolour/
-curves were tuned for layering. Preserve currentboard/mana/framing and effects.
-
-Broader opening still misses original intro/resulttext font/layout, recovered
-replacementreturn/redeal, someaudio andlegacyemitter bindings. Source Coin initial
-flip/audioevidence and soundassets recovered inpriorcheckpoint but not runtime
-bound. Do not activate unproven Drop soundevents: TargetAnimUtils nulltarget.
-Broken FX_SparksSuckin legacypath and TheCoinManaCap invalidslot1 remain skipped.
-Coin-card exactactor binding isproven; importedEchoOut.666667/Fade.35 is measured
-but originalMuscleStop1 remainslegacytiminglimit. Existing ambientfade isunlit
-multiplier, not original litboard. Sourcefullcamera4:3law remainsunproven;
-reference-derived projector preserved. See Opening-sequence-integration.md.
-
-## Workspace / safety / reproducibility
+## Workspace / reproducibility
 
 Project /home/craig-middleton/Documents/Codex/2026-11-12/if-x20/outputs/HearthClone
 Chat /home/craig-middleton/Documents/Codex/2026-11-28/continue-hearthclone-in-home-craig-middleton
-Unity6000.6.9f1. Tools/editor_api.py privateignoredcredentials; neverprint. Network
-may needrenewal afterpause. SerializeAPI and await allscripts/sessions BEFORE
-nextAPI; oldbatchedPlaycompile request demonstrated why. Runtime tests180s use
-HTTP200+. Don't editAssets duringPlaytests. NevermixedClip.SampleAnimation; no
-original clientassemblies execute. Hubonly launch. Never4KGameView; FullHDsafe.
+Unity6000.6.9f1. Tools/editor_api.py reads private ignored credentials; never print.
+Network may need renewal. Serialize API commands, await entire sessions before
+next API, preserve user live matches. Never edit Assets during running tests.
+Never mixed AnimationClip.SampleAnimation or execute original client assemblies.
+Hub-only Editor launch, no 4K GameView; FullHD fits reported budget.
 
-Tools/InstallMovingCardLayers is narrow idempotentsibling change. SourceCoin/
-mulliganpreparers RESET materialshaders; don'trerunblindly. Existingmulligan
-installorder Confirm/ambient/originalFX/ProjectionLAST stillapplies. Stagefix
-requiresno newinstallerbesidessiblingorder. Localwork/PreviewOriginalOpening
-freezesnormalphases, CleanupOpeningReview restoresTimeScale1/menu,
-RestoreMulliganReferenceSize removesactualtemporaryview. No repeatedsizecreation
-withoutrestore. Externaloriginalsources/Editor unavailablefromGitHubalone.
+Local work/PreviewOriginalOpening.cs now has kept-end/kept-hand/coin-end/coin-hand
+phases and reports actual exitAge/busy flags. It restores starter/Random, not time;
+CleanupOpeningReview restores TimeScale1/menu. RestoreMulliganReferenceSize removes
+actual temporary viewport. Do not repeatedly add sizes without restoring.
+Source art preparation tools reset copied shader bindings: never blindly rerun.
+Canonical mulligan installer order Confirm/ambient/originalFX/ProjectionLAST.
+External originals/Editor are not available through GitHub alone.
 
-Maincommits authorized; overwriteTHISsinglehandoff inSAMEcommit; intendedfiles
-only, verify push. Preserve/excludeunrelated:
+Main commits authorized; overwrite this single handoff in SAME commit. Stage only
+intended paths, verify push. Preserve/exclude unrelated:
 Assets/_Project/RecoveredDecks/Deck_50_mesh.mat
 Assets/_Project/RecoveredDecks/Deck_75_mesh.mat
 Assets/_Recovery.meta

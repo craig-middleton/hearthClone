@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Last updated: 2026-12-12 — Moving-card dimming repaired with isolated card-only capture above ambient; persistent hands also remain above dimming at handoff. Original motion, native layers/TMP/stencil and settled framing preserved. Three-viewport numeric projection, both-starter opening/kept/draw/Confirm/effects checks pass; fresh captures inspected. Recommend High visual review and pause. See HANDOFF.md and Docs/Recovery/Moving-card-layering.md._
+_Last updated: 2026-12-12 — High moving-card review complete: seven fresh phase captures show bright deal/kept/Coin cards and consistent sampled handoffs. No production changes. Implementation73363c7 retained; translucent edge coverage still needs targeted comparison. Recommend Ultra for that investigation. Read HANDOFF.md and Docs/Recovery/Moving-card-High-review.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.

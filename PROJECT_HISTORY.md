@@ -1425,3 +1425,14 @@ captures inspected. Console0errors0warnings, clean14roots, Playoff/autotickoff,
 safeFullHD restored. No build/fullmatch/audio/performance/clientparity claim.
 Offscreen straight-alpha edge coverage remains explicit compatibility limitation.
 Recommend High review/pause. See Moving-card-layering.md and rollingHANDOFF.
+
+
+## 12 December2026 — High moving-card visual review
+
+Seven fresh normal1240x700 phase captures inspected: initial deal, both starters
+before/after kept-card release, Coin near/following its handoff. Bright card fronts
+and persistent hands remain consistent; no obvious sampled brightness/size/position
+snap. Paused phase samples are not real-time video or client parity certification.
+No production changes; implementation73363c7 retained. Next Ultra comparison of
+translucent edge coverage recommended. Clean stopped Editor/14roots/Console0/0,
+auto-tick off, TimeScale1 and safeFullHD restored. See Moving-card-High-review.md.
