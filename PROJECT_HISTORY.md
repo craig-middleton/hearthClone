@@ -1474,3 +1474,22 @@ approval. Full final verification/stopping state is in the containing HANDOFF.
 Craig continued after the Ultra recommendation; actual UI effort is uninspectable.
 High is recommended for the new visual checkpoint. Keep the rolling handoff in the
 same main commit. Four pre-existing unrelated files remain preserved and excluded.
+
+
+## 12 December 2026 — physical Coin occlusion over the fourth mulligan card
+
+Craig's High visual feedback identified an obscured fourth card. Reproduced at
+FullHD in a normal second-player opening. Original shader depth state and640 body
+vertices prove the settled physical Coin is farther than that card; the isolated
+UI surface incorrectly painted it in front. NativeOpeningSequence now puts it
+behind cards after source BonusDealAge4.47, retaining initialflip and restoring
+later Summon order. Confirm does not briefly expose Coin above the kept cards.
+Source motion/poses/scale/camera/model remain unchanged. First branch/reset preserved.
+
+VerifyCoinSurfaceOrder passed all phase/depth/order/reset checks. Actual44,460px
+fourth-card name/details region is identical with correct Coin versus hiddenCoin;
+forcedforeground control changes30,876px, then restored order matches exactly.
+No fixture saved. Source evidence, code boundary and validation limits are in
+Coin-overlap-source.md and Coin-occlusion-fix.md; final regressions in HANDOFF.
+Menu checkpointad7d0df is pushed; this repair is a separate main checkpoint.
+High remains appropriate for review; Ultra next for complex source reconstruction.

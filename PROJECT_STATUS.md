@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Last updated: 2026-12-12 — startup/menu/collection rebuild checkpoint: source hub states/transitions/audio and original collection book/tray geometry installed; saved deck format and repaired match presentation preserved. Full shader/cover/page-turn dependencies remain open. Next: High visual review; see HANDOFF.md and Docs/Recovery/Menu-rebuild.md._
+_Last updated: 2026-12-12 — startup/menu/collection rebuild checkpoint: source hub states/transitions/audio and original collection book/tray geometry installed; saved deck format and repaired match presentation preserved. Physical Coin occlusion over card4 is corrected with source-backed layer order. Full shader/cover/page-turn dependencies remain open. Next: High visual review; see HANDOFF.md and Docs/Recovery/Menu-rebuild.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -202,6 +202,8 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 
 ## Menu and chosen deck
 HearthstoneTable opens through the source closed-box startup into HUB_WITH_DRAWER. NativeMenuPresentation/NativeMenuLibrary evaluate original camera/haze channels, source state bone poses/easing and event sounds; unsupported effects remain explicit gaps. Play and the collection drawer wait for source OPEN completion; return runs source hub motion. NativeCollectionPresentation uses the original CollectionManager/book/page/tray/arrow/button geometry and desktop4x2 layout. Existing native UI cards and projected TMP text remain adapters. Original row mesh/UV/color plus data-bound portrait mesh populate the tray; cover/page-turn capture and advanced class/search/crafting/mode features remain unbound. One saved thirty-card deck retains the exact PlayerPrefs key/JSON/stable asset IDs and validation. Menu/Play Again still reset match presentation and preserve composition. FrontEndController owns data/actions and invalidates canceled transition callbacks; source world roots/cameras are separate and hidden in matches. See [menu rebuild](Docs/Recovery/Menu-rebuild.md).
+
+Physical Coin occlusion: after the source bonus-card launch boundary, the friendly-second Coin surface sits behind the four mulligan cards; initial flip and later Coin-card Summon order are preserved. Source geometry/curves/camera are unchanged. Actual pixel control proves the fourth-card details unobscured; see [Coin layer repair](Docs/Recovery/Coin-occlusion-fix.md).
 
 ## Hero powers and action presentation
 

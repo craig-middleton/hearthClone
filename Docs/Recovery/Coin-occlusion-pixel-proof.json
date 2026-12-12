@@ -1,0 +1,35 @@
+{
+  "region": {
+    "mode": "correct",
+    "x": 1365,
+    "y": 407,
+    "width": 228,
+    "height": 195,
+    "screenWidth": 1920,
+    "screenHeight": 1080
+  },
+  "imageCrop": [
+    1365,
+    478,
+    1593,
+    673
+  ],
+  "results": {
+    "hidden": {
+      "changedPixels": 0,
+      "maxRgbDifference": 0,
+      "pixels": 44460
+    },
+    "foreground": {
+      "changedPixels": 30876,
+      "maxRgbDifference": 245,
+      "pixels": 44460
+    },
+    "restored": {
+      "changedPixels": 0,
+      "maxRgbDifference": 0,
+      "pixels": 44460
+    }
+  },
+  "method": "Actual frozen Game-view screenshots; correct order versus same Coin hidden, temporary foreground sorting control and restored order. No motion or geometry changed."
+}

@@ -40,9 +40,9 @@ public static class VerifyKeptMulliganTransition
             !match.opponentHandDisplay.drawPresentation.IsBusy&&!Field<GameManager>(match,"gameManager").OpponentTurnPendingCompletion,
             "Opening/first draw did not settle");
     }
-    static void Open(EffectTester match,StartingPlayerSelection starter,bool manual)
+    static async Task Open(EffectTester match,StartingPlayerSelection starter,bool manual)
     {
-        match.frontEnd.ShowMenu();match.startingPlayer=starter;match.manualControlMode=manual;match.frontEnd.Play();
+        match.frontEnd.ShowMenu();match.startingPlayer=starter;match.manualControlMode=manual;await Until(()=>match.frontEnd.mainMenu.GetComponent<NativeMenuPresentation>().InputReady,"Hub not ready");match.frontEnd.Play();await Until(()=>!match.frontEnd.gameObject.activeSelf,"Source leave did not complete");
     }
     static int Coins(PlayerHand hand,EffectTester match)=>hand.Hand.Concat(hand.Deck).Count(c=>c.Data==match.coinCard);
     static void DeliverOldCompletion(MulliganController old)
@@ -81,7 +81,7 @@ public static class VerifyKeptMulliganTransition
 
     static async Task Complete(EffectTester match,StartingPlayerSelection starter,List<string> result)
     {
-        Open(match,starter,true);await Ready(match);
+        await Open(match,starter,true);await Ready(match);
         var controller=Controller(match);var one=Hand(match);var two=Hand(match,true);
         int humanCount=starter==StartingPlayerSelection.PlayerOne?3:4;
         Check(one.Hand.Count==humanCount&&two.Hand.Count==7-humanCount,"Three/four-card opening changed");
@@ -140,7 +140,7 @@ public static class VerifyKeptMulliganTransition
     static async Task Cancel(EffectTester match,StartingPlayerSelection starter,List<string> result)
     {
         // Manual=false checks that an AI starter cannot act before completion.
-        Open(match,starter,false);await Ready(match);
+        await Open(match,starter,false);await Ready(match);
         var old=Controller(match);var one=Hand(match);var two=Hand(match,true);
         int oneCount=one.Hand.Count,twoCount=two.Hand.Count,oneDeck=one.Deck.Count,twoDeck=two.Deck.Count;
         match.confirmMulliganButton.onClick.Invoke();
@@ -158,7 +158,7 @@ public static class VerifyKeptMulliganTransition
         DeliverOldCompletion(old);await Frame();
         Check(one.Hand.Count==oneCount&&two.Hand.Count==twoCount&&one.Deck.Count==oneDeck&&two.Deck.Count==twoDeck&&
             Coins(one,match)==oneCoins&&Coins(two,match)==twoCoins,"Cancelled old completion granted Coin/draw or resumed the old match");
-        match.frontEnd.Play();await Frame();var fresh=Controller(match);
+        await Until(()=>match.frontEnd.mainMenu.GetComponent<NativeMenuPresentation>().InputReady,"Hub return did not complete");match.frontEnd.Play();await Until(()=>!match.frontEnd.gameObject.activeSelf,"Source leave did not complete");await Frame();var fresh=Controller(match);
         Check(!ReferenceEquals(old,fresh)&&!fresh.IsConfirming&&!fresh.MulliganComplete&&
             match.mulliganPanel.gameObject.activeInHierarchy&&match.GetComponent<NativeOpeningSequence>().IsDealing&&
             !match.confirmMulliganButton.gameObject.activeInHierarchy,

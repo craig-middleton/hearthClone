@@ -78,9 +78,30 @@ namespace HearthstoneClone.UI
    }
    UpdateSummon();
    if(dealt.Count==0&&coinCard==null){CardStage?.Dispose();CardStage=null;}
+   // The physical Coin settles behind the bonus-card slot before that card
+   // launches. Its original LEqual shaders would be occluded by the nearer card;
+   // separate UI surfaces must preserve that order during this source phase.
+   SetCoinBehindCards(!friendlyFirst&&coin!=null&&coinCard==null&&Deal!=null&&
+    ((Deal.IsRunning&&Deal.Age>=NativeMulliganOpeningDeal.BonusDealAge)||IsFinishing));
    draws.Clear();var camera=layout.boardCamera;
    coin?.Append(camera,draws);summon?.Append(camera,draws);
    if(draws.Count>0)surface.RenderDraws(camera,draws);else surface.gameObject.SetActive(false);
+  }
+  void SetCoinBehindCards(bool behind)
+  {
+   if(surface==null||match==null||match.mulliganPanel==null)return;
+   var panel=match.mulliganPanel;var overlay=surface.transform;
+   if(overlay.parent!=panel.parent)return;
+   if(behind)
+   {
+    if(overlay.GetSiblingIndex()>panel.GetSiblingIndex())overlay.SetSiblingIndex(panel.GetSiblingIndex());
+    return;
+   }
+   // The original foreground surface is also above its moving-card capture.
+   // Restore that complete order for the initial flip and later Summon.
+   var boundary=panel;var display=CardStage?.Display;
+   if(display!=null&&display.transform.parent==overlay.parent&&display.transform.GetSiblingIndex()>boundary.GetSiblingIndex())boundary=display.transform;
+   if(overlay.GetSiblingIndex()<boundary.GetSiblingIndex())overlay.SetSiblingIndex(boundary.GetSiblingIndex());
   }
   void Flip()
   {
@@ -154,6 +175,7 @@ namespace HearthstoneClone.UI
   }
   public void Cancel()
   {
+   SetCoinBehindCards(false);
    if(finish!=null)StopCoroutine(finish);finish=null;IsFinishing=false;Deal?.Cancel();
    foreach(var v in dealt)v.Dispose();dealt.Clear();sourceCards=null;
    coinCard?.Dispose();coinCard=null;coinInstance=null;CardStage?.Dispose();CardStage=null;coin?.Dispose();coin=null;summon?.Dispose();summon=null;
