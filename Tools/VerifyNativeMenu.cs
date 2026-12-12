@@ -23,10 +23,11 @@ public static class VerifyNativeMenu
         await Until(()=>Time.frameCount!=frame,3000,"Editor did not supply a game frame");
     }
     static Task Ready(NativeMenuPresentation menu)=>Until(()=>menu.InputReady&&!menu.IntroPlaying&&!menu.TransitionPlaying,12000,"Original hub never became ready");
-    static void FirstHit(Button button)
+    static void FirstHit(Button button)=>FirstHitAt(button,button.transform.position);
+    static void FirstHitAt(Button button,Vector2 position)
     {
         var hits=new List<RaycastResult>();
-        EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=button.transform.position},hits);
+        EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=position},hits);
         Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<Button>()==button,"Original menu button covered: "+button.name);
     }
     static void CheckSlots(NativeMenuPresentation menu)
@@ -39,6 +40,7 @@ public static class VerifyNativeMenu
             var hi=new Vector2(points.Max(p=>p.x),points.Max(p=>p.y));
             Check(Vector2.Distance((lo+hi)*.5f,slot.hitbox.position)<1,"Original source slot/input projection failed: "+slot.source.name);
             FirstHit(slot.hitbox.GetComponent<Button>());
+            if(slot.label!=null)FirstHitAt(slot.hitbox.GetComponent<Button>(),slot.label.transform.position);
         }
     }
     public static async Task<string> Main()
@@ -105,7 +107,10 @@ public static class VerifyNativeMenu
 
             // Pause before dispatch so the destination cannot complete before we
             // inspect its gate. Source movement resumes only after scaled time.
-            Time.timeScale=0;await Frame();Click(front.chooseDeckButton);
+            Time.timeScale=0;await Frame();
+            var collectionLabel=menu.slots.Single(slot=>slot.hitbox==(RectTransform)front.chooseDeckButton.transform).label;
+            FirstHitAt(front.chooseDeckButton,collectionLabel.transform.position);
+            ExecuteEvents.ExecuteHierarchy(collectionLabel.gameObject,new PointerEventData(EventSystem.current){position=collectionLabel.transform.position,button=PointerEventData.InputButton.Left},ExecuteEvents.pointerClickHandler);
             Check(menu.TransitionPlaying&&!menu.InputReady&&front.mainMenu.activeInHierarchy&&!front.deckScreen.activeSelf,"Choose Deck skipped its source leave phase");
             front.Play();front.ChooseDeck();
             float transitionAge=menu.TransitionTime;await Frame();await Frame();

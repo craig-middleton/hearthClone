@@ -1493,3 +1493,20 @@ No fixture saved. Source evidence, code boundary and validation limits are in
 Coin-overlap-source.md and Coin-occlusion-fix.md; final regressions in HANDOFF.
 Menu checkpointad7d0df is pushed; this repair is a separate main checkpoint.
 High remains appropriate for review; Ultra next for complex source reconstruction.
+
+
+## 12 December 2026 — High frontend review and collection-label input
+
+Nine fresh actual1240x700/1200x900 phase captures reviewed startup, hub, hover,
+leave, collection, return and narrow framing. Found visible My Collection text
+outside its mesh hitbox with raycasts disabled; enabling source-anchored label
+raycasts routes events to its existing parent Button without changing geometry/
+layout/motion. Updated verifier clicks through that label and checks both centres.
+NativeMenu passed FullHD fresh startup and narrow returned hub; FrontEnd exact
+persistence/composition/reset passed. Console0errors0warnings, stopped clean15roots,
+FullHD restored. No match/core/art/scene changes.
+
+Review exposed empty black interior during doors opening/closing, narrow collection
+black gaps, missing original Play selector, blank hub slots and source text/material
+limitations. Source reconstruction is next, with Ultra recommendation/pause. Full
+evidence/limits and representative images: Docs/Recovery/Frontend-High-review.md.

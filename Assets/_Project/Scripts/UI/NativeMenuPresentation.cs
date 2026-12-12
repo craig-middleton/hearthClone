@@ -260,6 +260,9 @@ namespace HearthstoneClone.UI
             if(slot.label!=null)
             {
                 slot.label.enabled=InputReady;
+                // Source-positioned labels can extend beyond the model hitbox.
+                // Their pointer events bubble to the existing parent Button.
+                slot.label.raycastTarget=slot.labelSource!=null;
                 slot.label.rectTransform.anchorMin=Vector2.zero;slot.label.rectTransform.anchorMax=Vector2.one;
                 slot.label.rectTransform.offsetMin=Vector2.zero;slot.label.rectTransform.offsetMax=Vector2.zero;
                 var origin=menuCamera.WorldToScreenPoint(slot.source.transform.position);

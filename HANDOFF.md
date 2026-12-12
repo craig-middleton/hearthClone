@@ -1,135 +1,107 @@
 # HearthClone — rolling handoff
 
-12 December2026: physical Coin/fourth-card occlusion repair following Craig's High
-visual feedback. Use git log -1 for this containing checkpoint. Menu rebuild
-checkpointad7d0df was committed AND verified pushed before this repair. That menu
-work remains installed and is still a source-supported checkpoint, not full parity.
+12 December2026: HIGH frontend review completed and visible collection-label click
+fixed. Use git log -1 for containing checkpoint. Verified pushed baselines:
+ad7d0df menu/collection rebuild, eb46eef physical Coin/card4 occlusion repair.
 
-## Current priority and effort
+## Priority and effort boundary
 
-Craig's startup/intro/main menu/collection/buttons/transitions rebuild still replaces
-the deferred translucent card-edge investigation. The moving-card dimming repair is
-preserved. His new report was Coin obscuring the fourth selectable mulligan card;
-that specific defect is now repaired by compositing order, with no pose/scale/FOV
-or original clip/timing changes.
+Startup/intro/main menu/Play-deck selection/collection/buttons/transitions remain
+Craig's priority, replacing the deferred translucent card-edge investigation.
+High review is now complete. Recommend ULTRA and PAUSE for Craig's switch/continue
+before original scene-content/readiness/aspect reconstruction. Agent cannot inspect
+or change the actual setting. High is appropriate again for visual review after
+that reconstruction; preserve this reminder across compaction.
 
-Craig asked High or Ultra. High was recommended for reproducing/reviewing this
-layering defect; last explicitly confirmed setting remains High, actual UI effort
-uninspectable. Stay on/recommend HIGH for current visual review and small fixes.
-Before complex menu shader/dynamic-cover/page-turn/compositor reconstruction,
-recommend ULTRA, explain why and pause for Craig's switch/continue. Do not drop this
-reminder after compaction. No exact-client visual signoff has been given.
+Read Docs/Recovery/Frontend-High-review.md first. Major findings:
+1. Doors expose an empty black interior during collection leave/return. Destination
+   content currently activates only after leave completes and hides at return entry;
+   source scene readiness/content-under-box and backside/material setup need audit.
+2. Narrow1200x900 collection has large black gaps above/below the book. Existing
+   FOV/Expand adapter is functional, not original aspect/framing approval.
+3. Separate original Play/deck-selection presentation is absent: Play starts the
+   existing saved/random-deck match. TournamentTrayV2 and tournament_screen_select_hero
+   prefabs are source candidates in the complete export, not a proven full screen.
+4. Blank hub slots, small/low drawer text, row portrait contrast, crowded Clear/count
+   footer and unsupported haze/lit/glow/mask/scroll/text metrics remain visible gaps.
 
-## Coin repair / source evidence
+Do not conceal these with invented plates, tints, art offsets or replacement motion.
+At Ultra, first reconstruct original content/backdrop/visibility order through doors,
+then source aspect handling and Play selector dependencies; cover/page turns follow.
+CollectionBookCover remains not located in the current export; no claim absent from
+installation. Original page rig/clips recovered but capture/material pipeline unbound.
 
-A normal seeded second-player opening at actual1920x1080 reproduced a physical Coin
-at(1472.20,526.28) over fourth card centre(1480.18,577.98), obscuring name/details.
-Source body vertices are depth19.321..19.653, while card corners are16.668..16.868;
-original compiled Coin shaders use LEqual. The independent UI target cleared its
-own depth and was painted above the card panel, reversing original occlusion.
+## Small fix completed
 
-NativeOpeningSequence now places only the friendly-second settled physical Coin
-surface behind mulligan cards after source BonusDealAge4.47. The initial elevated
-flip keeps its old order. The lower order persists through kept-card exit to avoid
-a foreground flash at Confirm. Once Coin-card Summon exists, restore above BOTH
-mulligan panel and CardStage.Display, matching the previous stack. First-player
-branch/menu/reset keep the prior order. Relative-order guards prevent frame-to-
-frame sibling oscillation. Geometry, camera, source curves/scales/timing/sounds,
-particles, saved deck and rules are unchanged; Coin is not destroyed/hidden early.
+Visible My Collection text was outside the icon mesh hit rectangle and ignored
+raycasts. At1240x700 label centre(831.21,52.35) missed; model centre(833.58,105.61).
+NativeMenuPresentation now enables raycastTarget for explicitly source-anchored labels.
+Events bubble to the existing parent Button and existing action/transition gates.
+No source pose/geometry/animation/layout/scene/material or saved-deck change.
 
-Read Docs/Recovery/Coin-occlusion-fix.md and Coin-overlap-source.md for source bundle/
-CAB/hash/depth evidence, exact source phase boundary and remaining limits. The
-source audit describes baselinead7d0df; old line references are historical.
+VerifyNativeMenu now checks model AND label raycasts, dispatching collection pointer
+click from the real label through its parent hierarchy. Actual1200x900 after fix:
+label point(804.40,161.95) hits Label; previously none. Normal mesh-contained labels
+retain previous behavior. Production diff is three lines in NativeMenuPresentation.
 
-## Actual verification
+## Actual review / verification
 
-Fresh production compilation passed. VerifyCoinSurfaceOrder passed after final
-foreground-stack correction: initialflip above moving-card capture, settled second
-Coin depth/order, paused stability with unchanged pose/scale/projection, no Confirm
-flash, Summon above its Coin-card capture, menu/GPU reset and first branch unchanged.
+Nine fresh source=screen phase samples:1240x700 startup.7137s, camera3.5144s,
+settledhub5.5054s+drawer1.0003s, hover.1s, leave.2165s, collection;1200x900
+collection, return.2079s and settledhub. Each phase froze scaled time for capture.
+Not realtime video, exact-client speed comparison or physical audio listening.
+Collection preview used five temporary UNSAVED draft cards; no fixture saved.
 
-VerifyOriginalOpening passed both starters' poses/cadence/early-input/pause/source
-Coin geometry/particles/deferred first turn/counts plus both-role mid-deal and post-
-Confirm cancellation, actor/material/GPU cleanup, old callbacks and restart. That
-run preceded the last foreground-boundary refinement; final focused ordering and
-kept transition reruns cover that refinement. VerifyKeptMulliganTransition was
-updated only to wait for async menu ready/leave, with original match assertions
-retained; its final rerun passed both starters, original3/4kept identities, deferred Coin/draw/clock, input/double-confirm guards, source motion/corner endpoints, counts, cancellation, AI withholding, stale callbacks and fresh restart.
+Fresh compile passed. VerifyNativeMenu passed at actual1920x1080 with fresh startup
+clock/pause observed, then1200x900 with startup already complete. Label/model
+raycasts, label-routed click, source motion, leave/pause, direct/conflicting action
+rejection, cancellation and repeated menu/collection/match lifecycle passed.
+VerifyFrontEnd passed save/load/copy/count/removal, exact chosen composition, fresh
+match and exact original PlayerPrefs presence/bytes restoration. Older match suites
+not rerun for a label raycast flag; no Coin/moving/card/core/shared prefab code edit.
+Final ground-truth Console0errors0warnings; historical pipeline errors remain;
+no manual clearing. HearthstoneTable clean15roots, PlaySTOPPED, auto-tickOFF,
+TimeScale1, safeFullHD restored, temporary review sizes removed. No build/full
+manualmatch/performance/current-client pixel equivalence claimed.
 
-Actual four frozen1920x1080 source=screen captures prove card4 details are unaffected
-by the correctly layered Coin. Region x1365/y407/w228/h195 (44,460px): correct Coin
-versus hiddenCoin0changedRGBpx/max0; forced foreground control30,876changed/max245;
-restored order0changed/max0. Temporary Canvas/tint removed, no pose/model injection
-and no fixture saved. Numeric proof: Coin-occlusion-pixel-proof.json. Actual inspected
-fixed capture: Docs/Previews/Mulligan-Coin-fixed.png, with local user-facing copy in
-this chat's outputs. No new art, replacement motion or arbitrary offsets.
+## Preserved opening / deck baseline
 
-Prior menu checkpoint checks still apply: NativeMenu/Collection/FrontEnd source
-clock/pause/direct/conflicting actions, lifecycle, actual card/row/arrow/control
-raycasts at1240x700 and1200x900, original saved preference presence/bytes/exact chosen
-composition. MovingCardProjection9cases/3viewports/15,945vertices passed that batch;
-no projection/brightness production code changed for Coin. Shared TableCard,
-match/card data/core/AI and saved deck format are untouched by this repair.
-No build/full manual match/audio listening/performance/exact-parity claim.
+Coin fixeb46eef keeps friendly-second settled physical Coin behind the fourth card
+from sourceBonusDealAge4.47 through kept exit, then restores above BOTH panel and
+Coin-card capture for Summon. Initialflip/firstbranch/reset unchanged; no pose/scale/
+curve/FOV/motion changes. Independent original shaderLEqual and640vertex depth proof.
+Actual44,460px card4details region: visiblecorrectCoin versus hidden0changed; forced
+foreground30,876changed; restore0. Final focused order and bothstarter kept suites
+passed; bothstarter OriginalOpening passed that repair batch. See Coin-occlusion-fix,
+Coin-overlap-source and its pixel-proof JSON. Do not restart solved dimming work.
 
-## Menu rebuild remains installed / remaining work
+Saved key HearthClone.SelectedDeck.v1/JSON/stable CardData.name IDs/validation and
+composition unchanged. FrontEndController still gates leave completion and cancels
+stale callbacks. Match resets release all existing draw/battle/mulligan/targeting work.
 
-NativeMenuLibrary/Presentation/NativeMenuButton use original closed startup,
-HUB_WITH_DRAWER and OPEN transitions, source camera/haze channels and source sounds.
-Startup ready is a disclosed local adapter after source5.5s spell, not original
-network readiness. FrontEndController gates actions and invalidates canceled
-callbacks; saved key HearthClone.SelectedDeck.v1/JSON/stable IDs/validation retained.
+## Reproducibility / artifacts
 
-Recovered *_cm_* family and complete260-bundle CAB closure;217selected visual assets
-with zero unresolved selected GUIDs. NativeCollectionPresentation uses original
-book/page/tray/row/arrow/buttons and source4x2 slots; native UI cards/TMP remain
-adapters. Separate collection world/camera explicitly hide in matches. See
-Docs/Recovery/Menu-rebuild.md for details and shader/gradient/typography/aspect/
-streaming/mixer gaps. Dynamic CollectionBookCover is not yet located in the export;
-original page-turn capture/material/skin pipeline remains unbound. No invented
-cover/flip motion was added. Empty other hub mode slots have no new routes.
+Docs/Recovery/Frontend-High-review.md has defect priorities/evidence/limits. Four
+tracked representative images: Docs/Previews/Frontend-High-{startup,hub,leave,narrow}.png.
+All nine captures and user-facing Review.md are local chat outputs/Frontend-High-review.
+Source startup/high snapshots and unsaved collection fixture were discarded on stop.
 
-HIGH visual review of menu/collection and this Coin fix is the next useful step.
-ULTRA next for those complex original dependencies. The current mulligan framing
-adapter is explicitly reference-derived4:3, not recovered camera law; don't move
-Coin/card roots or tune scale/FOV to hide the depth issue.
+Original menu/collection evidence and pipelines: Docs/Recovery/Menu-rebuild.md;
+Menu-source-evidence; Assets/_Project/Art/NativeMenu and NativeCollection manifests.
+217selected collection visual assets/zero selected GUID gaps, complete260bundle
+export external at this chat's work/Collection-source/complete/ExportedProject/Assets.
+Read original assemblies only as data via own Mono.Cecil/UnityPy, never execute.
 
-## Files, reproducibility and workspace
-
-Coin production change: Assets/_Project/Scripts/UI/NativeOpeningSequence.cs only.
-Tests: Tools/VerifyCoinSurfaceOrder.cs, VerifyKeptMulliganTransition.cs (menu waits).
-OriginalOpening and moving-card stages/camera/art/materials are preserved.
-
-Menu authoring: PrepareNativeMenu uses external ../../recovery/Box-complete-source;
-PrepareNativeCollection --source needs complete source export. Clean stopped Edit:
-InstallNativeMenu THEN InstallNativeCollection. Do not blindly rerun other art
-preparation tools that reset shader bindings. Canonical mulligan installer order
-still Confirm/ambient/originalFX/ProjectionLAST. Source assemblies are read as data
-through own Mono.Cecil/UnityPy tooling, never executed/imported.
-
-Current complete collection export/copies and scratch review/pixel controls remain
-external under:
-/home/craig-middleton/Documents/Codex/2026-12-12/continue-hearthclone-in-home-craig-middleton/work
-User-facing images in this chat's outputs: Menu-rebuilt.png, Collection-rebuilt.png,
-Mulligan-Coin-overlap.png (before), Mulligan-Coin-fixed.png (after). Collection image
-uses a temporary five-card UNSAVED draft discarded on stop. GitHub alone does not
-supply external originals or access to Craig's Unity Editor.
-
-Unity6000.6.9f1 via Tools/editor_api.py; ignored credential must never be printed.
-Serialize API sessions, preserve user live matches, never edit Assets during tests.
-Hub-only launch, no4KGameView; use safeFullHD. Do not clear diagnostics to claim clean.
+Menu authoring clean stopped Edit: InstallNativeMenu THEN InstallNativeCollection.
+Do not blindly rerun art preparation that resets shader bindings. Mulligan canonical
+order remains Confirm/ambient/originalFX/ProjectionLAST. External originals/Editor
+are not supplied by GitHub alone. Unity6000.6.9f1 via Tools/editor_api.py; never print
+ignored token. Serialize entire API sessions, preserve user live matches, never edit
+Assets during tests; Hub-only launch/no4K GameView.
 
 Main commits authorized: overwrite this HANDOFF in SAME commit, stage only intended
-paths, verify push. Four unrelated files preserved byte-for-byte and excluded:
+paths, verify push. Preserve/exclude four unrelated files (unchanged this review):
 Assets/_Project/RecoveredDecks/Deck_50_mesh.mat
 Assets/_Project/RecoveredDecks/Deck_75_mesh.mat
 Assets/_Recovery.meta
 Docs/Previews/Native-hero-powers-first.png
-
-
-## Final stopped state
-
-HearthstoneTable loaded/active/not dirty,15roots. PlaySTOPPED, auto-tickOFF,
-TimeScale1, safe1920x1080 FullHD. Final Console ground truth0errors0warnings;
-no new warning/error entries in the final ordering/kept run, no diagnostic clearing.
-No fixture saved; no scene/art/material/curve file changes in this Coin repair.
