@@ -19,7 +19,7 @@ namespace HearthstoneClone.UI
             public float[] lightFrom,lightTo;
         }
         [Serializable] public sealed class Transition { public float seconds,delay; public int ease; }
-        [Serializable] public sealed class Transitions { public Transition camera,doors,disk,drawerOpen,drawerClose; }
+        [Serializable] public sealed class Transitions { public Transition camera,doors,disk,drawerOpen,drawerClose; public float collectionReadyDelay; }
         [Serializable] public sealed class Sound { public string name,clipPath; public float volume,delay; public AudioClip clip; }
         public Rig rig;
         public Startup startup;

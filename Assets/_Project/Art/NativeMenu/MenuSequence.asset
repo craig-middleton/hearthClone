@@ -68,6 +68,7 @@ MonoBehaviour:
       seconds: 1
       delay: 0
       ease: 21
+    collectionReadyDelay: 0.15
   sounds:
   - name: DrawerClose/Birth State
     clipPath: Source/box_tray_moves_in.ogg

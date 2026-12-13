@@ -7,6 +7,7 @@ public static class VerifyNativeCollection
  static async Task Frame(){int frame=Time.frameCount;await Until(()=>Time.frameCount!=frame,"No game frames");Canvas.ForceUpdateCanvases();}
  static Button Hit(Button button)
  {
+  Check(button.transform.position.x>=0&&button.transform.position.x<Screen.width&&button.transform.position.y>=0&&button.transform.position.y<Screen.height,"Source control centre outside viewport: "+button.name);
   var hits=new List<RaycastResult>();var pointer=new PointerEventData(EventSystem.current){position=button.transform.position};EventSystem.current.RaycastAll(pointer,hits);
   Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<Button>()==button,"Projected source control covered: "+button.name);return button;
  }

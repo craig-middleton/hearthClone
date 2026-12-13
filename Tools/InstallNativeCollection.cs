@@ -140,7 +140,7 @@ public static class InstallNativeCollection
         foreach(var name in new[]{"CollectionPage","Heading","Rules","DeckPaper","DeckHeader","DeckTitle","Hint"})
         {var t=front.deckScreen.transform.Find(name);if(t!=null)t.gameObject.SetActive(false);}
         var layout=front.collectionGrid.GetComponent<GridLayoutGroup>();if(layout!=null)layout.enabled=false;
-        var native=old!=null?old:front.deckScreen.AddComponent<NativeCollectionPresentation>();native.rowAspect=rowAspect;native.front=front;native.worldRoot=world;native.sourceCamera=camera;native.page=page.transform;native.cardStart=Find(page.transform,"CollectionCardStartPosition").localPosition;
+        var native=old!=null?old:front.deckScreen.AddComponent<NativeCollectionPresentation>();native.rowAspect=rowAspect;native.front=front;native.worldRoot=world;native.backgroundRoot=background;native.sourceCamera=camera;native.page=page.transform;native.cardStart=Find(page.transform,"CollectionCardStartPosition").localPosition;
         Label(front.backButton,"Back");Label(front.saveButton,"Save Deck");Label(front.clearButton,"Clear Deck");Label(front.previousButton,"");Label(front.nextButton,"");
         var list=new List<NativeCollectionPresentation.Binding>();
         list.Add(Bind(Find(manager.transform,"DoneButton").Find("Button"),(RectTransform)front.backButton.transform));

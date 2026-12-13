@@ -1,0 +1,123 @@
+ METHOD UnityEngine.Vector3 BoxCamera::GetCameraPosition(BoxCamera/State)
+  LOCAL 0 UnityEngine.Vector3
+  LOCAL 1 UnityEngine.Vector3
+  LOCAL 2 UnityEngine.Vector3
+  IL_0000: ldsfld PlatformDependentValue`1<System.Boolean> UniversalInputManager::UsePhoneUI
+  IL_0005: call T PlatformDependentValue`1<System.Boolean>::op_Implicit(PlatformDependentValue`1<T>)
+  IL_000a: brfalse IL_0147
+  IL_000f: ldarg.1
+  IL_0010: switch IL_002a,IL_00fc,IL_00b8,IL_0071
+  IL_0025: br IL_00fc
+  IL_002a: ldarg.0
+  IL_002b: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_0030: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedMinAspectRatioBone
+  IL_0035: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_003a: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_003f: stloc.0
+  IL_0040: ldarg.0
+  IL_0041: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_0046: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedBone
+  IL_004b: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0050: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0055: stloc.1
+  IL_0056: ldarg.0
+  IL_0057: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_005c: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedExtraWideAspectRatioBone
+  IL_0061: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0066: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_006b: stloc.2
+  IL_006c: br IL_013e
+  IL_0071: ldarg.0
+  IL_0072: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_0077: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedWithDrawerMinAspectRatioBone
+  IL_007c: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0081: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0086: stloc.0
+  IL_0087: ldarg.0
+  IL_0088: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_008d: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedWithDrawerBone
+  IL_0092: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0097: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_009c: stloc.1
+  IL_009d: ldarg.0
+  IL_009e: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_00a3: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedWithDrawerExtraWideAspectRatioBone
+  IL_00a8: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_00ad: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_00b2: stloc.2
+  IL_00b3: br IL_013e
+  IL_00b8: ldarg.0
+  IL_00b9: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_00be: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedTutorialPreviewRightMinAspectRatioBone
+  IL_00c3: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_00c8: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_00cd: stloc.0
+  IL_00ce: ldarg.0
+  IL_00cf: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_00d4: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedTutorialPreviewRightBone
+  IL_00d9: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_00de: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_00e3: stloc.1
+  IL_00e4: ldarg.0
+  IL_00e5: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_00ea: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedTutorialPreviewRightExtraWideAspectRatioBone
+  IL_00ef: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_00f4: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_00f9: stloc.2
+  IL_00fa: br.s IL_013e
+  IL_00fc: ldarg.0
+  IL_00fd: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_0102: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_OpenedMinAspectRatioBone
+  IL_0107: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_010c: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0111: stloc.0
+  IL_0112: ldarg.0
+  IL_0113: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_0118: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_OpenedBone
+  IL_011d: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0122: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0127: stloc.1
+  IL_0128: ldarg.0
+  IL_0129: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_012e: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_OpenedExtraWideAspectRatioBone
+  IL_0133: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0138: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_013d: stloc.2
+  IL_013e: ldloc.0
+  IL_013f: ldloc.1
+  IL_0140: ldloc.2
+  IL_0141: call UnityEngine.Vector3 TransformUtil::GetAspectRatioDependentPosition(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3)
+  IL_0146: ret
+  IL_0147: ldarg.1
+  IL_0148: switch IL_015f,IL_0175,IL_018b,IL_01a1
+  IL_015d: br.s IL_01b7
+  IL_015f: ldarg.0
+  IL_0160: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_0165: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedBone
+  IL_016a: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_016f: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_0174: ret
+  IL_0175: ldarg.0
+  IL_0176: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_017b: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedTutorialBone
+  IL_0180: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_0185: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_018a: ret
+  IL_018b: ldarg.0
+  IL_018c: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_0191: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedTutorialPreviewRightBone
+  IL_0196: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_019b: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_01a0: ret
+  IL_01a1: ldarg.0
+  IL_01a2: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_01a7: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_ClosedWithDrawerBone
+  IL_01ac: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_01b1: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_01b6: ret
+  IL_01b7: ldarg.0
+  IL_01b8: ldfld BoxCameraStateInfo BoxCamera::m_info
+  IL_01bd: ldfld UnityEngine.GameObject BoxCameraStateInfo::m_OpenedBone
+  IL_01c2: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+  IL_01c7: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+  IL_01cc: ret

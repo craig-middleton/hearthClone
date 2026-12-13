@@ -16,7 +16,9 @@ namespace HearthstoneClone.UI
             public bool hideWhenDisabled;
         }
         public FrontEndController front;
-        public GameObject worldRoot;
+        public GameObject worldRoot,backgroundRoot;
+        bool preview;
+        public bool PreviewVisible=>preview&&worldRoot!=null&&worldRoot.activeInHierarchy;
         public Camera sourceCamera;
         public Transform page;
         public Vector3 cardStart;
@@ -25,14 +27,19 @@ namespace HearthstoneClone.UI
         public int columns=4;
         public float sourceFieldOfView=20.7f;
         public float rowAspect;
-        void OnEnable(){if(worldRoot!=null)worldRoot.SetActive(true);}
-        void OnDisable(){if(worldRoot!=null)worldRoot.SetActive(false);}
+        void OnEnable(){preview=false;if(backgroundRoot!=null)backgroundRoot.SetActive(true);if(worldRoot!=null)worldRoot.SetActive(true);}
+        void OnDisable(){if(!preview&&worldRoot!=null)worldRoot.SetActive(false);}
+        // Only original world geometry is exposed beneath the moving doors.
+        // Overlay cards/text require the still-missing original page compositor.
+        public void BeginPreview()
+        {preview=true;if(backgroundRoot!=null)backgroundRoot.SetActive(false);if(worldRoot!=null)worldRoot.SetActive(true);}
+        public void EndPreview()
+        {preview=false;if(worldRoot!=null)worldRoot.SetActive(isActiveAndEnabled);if(backgroundRoot!=null)backgroundRoot.SetActive(true);}
         void LateUpdate(){RefreshLayout();}
         public void RefreshLayout()
         {
             if(worldRoot==null||sourceCamera==null||page==null||front==null)return;
-            sourceCamera.ResetAspect();float fit=Mathf.Max(1,(16f/9f)/sourceCamera.aspect);
-            sourceCamera.fieldOfView=2*Mathf.Atan(Mathf.Tan(sourceFieldOfView*Mathf.Deg2Rad*.5f)*fit)*Mathf.Rad2Deg;
+            sourceCamera.ResetAspect();sourceCamera.fieldOfView=sourceFieldOfView;
             foreach(var binding in bindings??Array.Empty<Binding>())Project(binding);
             foreach(var row in front.selectedList.GetComponentsInChildren<DeckListEntry>())
             {var element=row.GetComponent<LayoutElement>();float height=front.selectedScroll.viewport.rect.width*rowAspect;if(Mathf.Abs(element.preferredHeight-height)>.01f)element.preferredHeight=height;}

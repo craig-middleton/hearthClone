@@ -447,7 +447,8 @@
       "seconds": 1.0,
       "delay": 0.0,
       "ease": 21
-    }
+    },
+    "collectionReadyDelay": 0.15
   },
   "sounds": [
     {

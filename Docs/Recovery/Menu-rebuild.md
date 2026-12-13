@@ -1,3 +1,6 @@
+> 13 December update: source scene order and desktop camera behavior supersede the
+> original transition/aspect adapter below. See [content handoffs](Menu-content-handoffs.md).
+
 # Startup, hub and collection rebuild — 12 December 2026
 
 Craig's new priority replaces the translucent card-edge investigation. Scope is the

@@ -1510,3 +1510,29 @@ Review exposed empty black interior during doors opening/closing, narrow collect
 black gaps, missing original Play selector, blank hub slots and source text/material
 limitations. Source reconstruction is next, with Ultra recommendation/pause. Full
 evidence/limits and representative images: Docs/Recovery/Frontend-High-review.md.
+
+
+## 13 December 2026 — source collection scene order and desktop camera
+
+Read-only original IL establishes LOADING ignores camera/drawer, waits changed box
+parts, then collection readiness plus source .15s loaded delay precede OPEN. Return
+retains collection until every box effect finishes; hub/collection has no loading
+fade. Reconstructed that ordering with existing original book/page/tray geometry,
+separate preview/background camera ownership and generation cancellation. Hidden
+collection direct actions now reject mutations. A review caught doubled return
+audio from OnEnable plus explicit return; the callback now attaches once.
+
+Source desktop camera stays at20.7FOV and normal bones; alternate aspect bones are
+phone-only. Removed unsupported16:9 Expand FOV from menu/collection. Actual1200x900
+capture now fills vertically while controls remain on screen. No art/curve/pose,
+shared match prefab or core/gameplay change. Final scene edit is one reference;
+installer-generated ID churn was removed before verification.
+
+Handoff tests passed1240x700/1200x900; menu passed narrow then FullHD fresh startup;
+collection bounds/raycasts passed both sizes; exact saved deck/composition/actual
+opening and reset passed. Six frozen phase captures inspected, sampling clock and
+viewport restored. Final clean15roots/stopped/auto-tickoff/Console0errors0warnings.
+Transitional overlay cards/text remain absent pending original page compositor;
+cover, Play selector, footer/text/material/effects still incomplete. See
+Menu-content-handoffs.md and Menu-transition-source for evidence and limits.
+High is next for visual review; Ultra again before dependent source reconstruction.

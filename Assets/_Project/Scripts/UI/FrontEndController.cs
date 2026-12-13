@@ -25,7 +25,9 @@ namespace HearthstoneClone.UI
         List<CardData> collection;
         int page;
         bool initialized;
-        bool leavingMenu;
+        bool leavingMenu,returningMenu;
+        bool DeckInputReady=>initialized&&!leavingMenu&&!returningMenu&&deckScreen.activeInHierarchy;
+        NativeCollectionPresentation CollectionPresentation=>deckScreen.GetComponent<NativeCollectionPresentation>();
         int transitionVersion;
         public bool HasCustomDeck => savedDeck != null;
         public IReadOnlyList<CardData> SavedDeck => savedDeck?.AsReadOnly();
@@ -42,23 +44,31 @@ namespace HearthstoneClone.UI
             chooseDeckButton.onClick.AddListener(ChooseDeck);
             backButton.onClick.AddListener(ShowMenu);
             saveButton.onClick.AddListener(()=>SaveDeck());
-            clearButton.onClick.AddListener(()=>{draft.Clear();Render();});
-            previousButton.onClick.AddListener(()=>{page=Math.Max(0,page-1);RenderLibrary();});
-            nextButton.onClick.AddListener(()=>{page=Math.Min((collection.Count-1)/PageSize,page+1);RenderLibrary();});
+            clearButton.onClick.AddListener(()=>{if(DeckInputReady){draft.Clear();Render();}});
+            previousButton.onClick.AddListener(()=>{if(DeckInputReady){page=Math.Max(0,page-1);RenderLibrary();}});
+            nextButton.onClick.AddListener(()=>{if(DeckInputReady){page=Math.Min((collection.Count-1)/PageSize,page+1);RenderLibrary();}});
             matchMenuButton.onClick.AddListener(ShowMenu);
             ShowMenu();
         }
         public void ShowMenu()
         {
-            // A reset also invalidates a callback already queued by a previous
-            // source transition. Presentation cancellation alone is not authority
-            // to start a match or change the selected screen.
-            transitionVersion++;leavingMenu=false;
-            mainMenu.GetComponent<NativeMenuPresentation>()?.CancelTransition();
+            // Both directions invalidate stale destination callbacks. Retain source
+            // collection geometry until the closing box has finished, as SceneMgr does.
+            int version=++transitionVersion;leavingMenu=false;
+            bool fromCollection=deckScreen.activeInHierarchy;
+            var menu=mainMenu.GetComponent<NativeMenuPresentation>();var native=CollectionPresentation;
+            menu?.CancelTransition();
             tableSurface.SetActive(false); game.CancelPendingInput();game.ResetPresentation();
-            gameObject.SetActive(true);mainMenu.SetActive(true);deckScreen.SetActive(false);
+            gameObject.SetActive(true);
+            if(fromCollection)native?.BeginPreview();else native?.EndPreview();
+            deckScreen.SetActive(false);mainMenu.SetActive(true);returningMenu=fromCollection;
             menuDeckLabel.text=savedDeck==null?"Random deck - 30 cards":"Your chosen deck - 30 cards";
+            if(fromCollection&&menu!=null)
+                menu.ReturnToHub(()=>{if(version==transitionVersion){returningMenu=false;native?.EndPreview();}});
+            else{returningMenu=false;native?.EndPreview();}
         }
+        void OnDisable()
+        {transitionVersion++;leavingMenu=false;returningMenu=false;CollectionPresentation?.EndPreview();}
         public void Play()
         {
             LeaveMenu(()=>
@@ -75,11 +85,11 @@ namespace HearthstoneClone.UI
                 mainMenu.SetActive(false);deckScreen.SetActive(true);page=0;draft.Clear();
                 if(savedDeck!=null)foreach(var card in savedDeck)draft.Add(card);
                 selectedScroll.verticalNormalizedPosition=1;Render();
-            });
+            },()=>CollectionPresentation?.BeginPreview());
         }
-        void LeaveMenu(Action completed)
+        void LeaveMenu(Action completed,Action prepareDestination=null)
         {
-            if(!initialized||leavingMenu||!mainMenu.activeInHierarchy)return;
+            if(!initialized||leavingMenu||returningMenu||!mainMenu.activeInHierarchy)return;
             var presentation=mainMenu.GetComponent<NativeMenuPresentation>();
             if(presentation!=null&&!presentation.InputReady)return;
             int version=++transitionVersion;leavingMenu=true;
@@ -89,13 +99,13 @@ namespace HearthstoneClone.UI
                 leavingMenu=false;completed();
             };
             if(presentation==null)finish();
-            else if(!presentation.TryLeave(finish)&&version==transitionVersion)leavingMenu=false;
+            else if(!presentation.TryLeave(finish,prepareDestination)&&version==transitionVersion)leavingMenu=false;
         }
-        public void AddCard(CardData card){if(draft.Add(card))Render();}
-        public void RemoveCard(CardData card){if(draft.Remove(card))Render();}
+        public void AddCard(CardData card){if(DeckInputReady&&draft.Add(card))Render();}
+        public void RemoveCard(CardData card){if(DeckInputReady&&draft.Remove(card))Render();}
         public bool SaveDeck()
         {
-            if(!DeckSelection.IsValid(draft.Cards,collection,game.copiesPerCard))return false;
+            if(!DeckInputReady||!DeckSelection.IsValid(draft.Cards,collection,game.copiesPerCard))return false;
             savedDeck=draft.Copy();
             PlayerPrefs.SetString(SaveKey,JsonUtility.ToJson(new Saved{cards=savedDeck.Select(c=>c.name).ToArray()}));PlayerPrefs.Save();
             ShowMenu();return true;

@@ -251827,6 +251827,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeCollectionPresentation
   front: {fileID: 970821195}
   worldRoot: {fileID: 1685240450}
+  backgroundRoot: {fileID: 1706906005}
   sourceCamera: {fileID: 1090116676}
   page: {fileID: 1710836878}
   cardStart: {x: 3.638504, y: 0.04998769, z: 1.4686636}

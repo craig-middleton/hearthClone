@@ -30,7 +30,10 @@ namespace HearthstoneClone.UI
         public Vector3 restingCameraPosition=new Vector3(0,31.171715f,-.9112549f);
         public Quaternion restingCameraRotation=new Quaternion(.7071068f,0,0,.7071068f);
         public NativeMenuLibrary library;
-        bool introPlayed,runningIntro,transitionPlaying,leaving;
+        public enum Phase { Startup, Hub, Loading, DestinationReady, Opening, Returning }
+        public Phase CurrentPhase {get;private set;}
+        bool introPlayed,runningIntro,transitionPlaying;
+        float minimumDuration;
         float introTime,transitionTime;
         Action completed;
         AudioSource audioSource;
@@ -71,7 +74,7 @@ namespace HearthstoneClone.UI
         void BeginIntro()
         {
             if(!Application.isPlaying||originalCameraClip==null||menuRoot==null)return;
-            introPlayed=true;introTime=0;runningIntro=true;transitionPlaying=false;completed=null;
+            introPlayed=true;introTime=0;runningIntro=true;transitionPlaying=false;completed=null;CurrentPhase=Phase.Startup;
             if(library!=null)
             {
                 SetClosedStartup();
@@ -137,18 +140,36 @@ namespace HearthstoneClone.UI
             var a=library.startup.lightFrom;var b=library.startup.lightTo;
             if(light!=null&&a?.Length==4&&b?.Length==4)light.color=Color.Lerp(new Color(a[0],a[1],a[2],a[3]),new Color(b[0],b[1],b[2],b[3]),Mathf.Clamp01(age/library.startup.lightFadeSeconds));
         }
-        // Actions complete only after the source OPEN state has reached its poses.
-        public bool TryLeave(Action onCompleted)
+        // SceneMgr keeps the box closed until the destination is ready. Collection
+        // preparation is local/synchronous; the source scene-loaded delay is scaled.
+        public bool TryLeave(Action onCompleted,Action prepareDestination=null)
         {
             if(!InputReady)return false;
-            if(library==null){onCompleted?.Invoke();return true;}
-            completed=onCompleted;BeginState(true);return true;
+            if(library==null){prepareDestination?.Invoke();onCompleted?.Invoke();return true;}
+            if(prepareDestination==null){BeginState(true);completed=onCompleted;return true;}
+            moves.Clear();transitionTime=0;minimumDuration=0;transitionPlaying=true;CurrentPhase=Phase.Loading;
+            RotateTo(At(library.rig.disk),0,library.transitions.disk);PlaySound("DiskLoading");
+            completed=()=>
+            {
+                prepareDestination();
+                moves.Clear();transitionTime=0;minimumDuration=library.transitions.collectionReadyDelay;
+                transitionPlaying=true;CurrentPhase=Phase.DestinationReady;
+                completed=()=>{BeginState(true,true);completed=onCompleted;};
+            };
+            RefreshLayout();return true;
+        }
+        public void ReturnToHub(Action onCompleted)
+        {
+            if(!isActiveAndEnabled||library==null){onCompleted?.Invoke();return;}
+            // OnEnable already starts the return; attach once without replaying audio.
+            if(!transitionPlaying||CurrentPhase!=Phase.Returning)BeginState(false);
+            completed=onCompleted;
         }
         public void CancelTransition()
         {
             completed=null;
             if(runningIntro||!introPlayed||library==null||!gameObject.activeInHierarchy)return;
-            moves.Clear();transitionPlaying=false;leaving=false;
+            moves.Clear();transitionPlaying=false;CurrentPhase=Phase.Hub;
             var r=library.rig;
             At(r.leftDoor).localRotation=Quaternion.identity;At(r.rightDoor).localRotation=Quaternion.identity;
             At(r.disk).localRotation=Quaternion.Euler(0,0,180);
@@ -164,15 +185,17 @@ namespace HearthstoneClone.UI
             for(int i=0;i<3;i++)if(angles[i]>180)angles[i]-=360;
             moves.Add(new Move{target=target,from=angles,to=new Vector3(0,0,z),angular=true,timing=timing});
         }
-        void BeginState(bool open)
+        void BeginState(bool open,bool diskAlreadyLoading=false)
         {
-            moves.Clear();transitionTime=0;transitionPlaying=true;leaving=open;
+            moves.Clear();transitionTime=0;minimumDuration=0;transitionPlaying=true;
+            CurrentPhase=open?Phase.Opening:Phase.Returning;
             var r=library.rig;var t=library.transitions;
             MoveTo(menuCamera.transform,At(open?r.openCamera:r.hubCamera),t.camera);
             RotateTo(At(r.leftDoor),open?-180:0,t.doors);RotateTo(At(r.rightDoor),open?180:0,t.doors);
-            RotateTo(At(r.disk),open?0:180,t.disk);
+            if(!diskAlreadyLoading)RotateTo(At(r.disk),open?0:180,t.disk);
             MoveTo(At(r.drawer),At(open?r.openBoxDrawer:r.openDrawer),open?t.drawerClose:t.drawerOpen);
-            PlaySound(open?"DoorsOpen":"DoorsClose");PlaySound(open?"DrawerClose":"DrawerOpen");PlaySound(open?"DiskLoading":"DiskMainMenu");
+            PlaySound(open?"DoorsOpen":"DoorsClose");PlaySound(open?"DrawerClose":"DrawerOpen");
+            if(!diskAlreadyLoading)PlaySound(open?"DiskLoading":"DiskMainMenu");
             RefreshLayout();
         }
         public void PlaySound(string name)
@@ -216,7 +239,7 @@ namespace HearthstoneClone.UI
             }
             else if(transitionPlaying)
             {
-                transitionTime+=Time.deltaTime;bool done=true;
+                transitionTime+=Time.deltaTime;bool done=transitionTime>=minimumDuration;
                 foreach(var move in moves)
                 {
                     var timing=move.timing;float age=transitionTime-timing.delay;
@@ -229,7 +252,8 @@ namespace HearthstoneClone.UI
                 {
                     moves.Clear();transitionPlaying=false;
                     var action=completed;completed=null;
-                    if(leaving){leaving=false;action?.Invoke();}
+                    if(CurrentPhase==Phase.Returning)CurrentPhase=Phase.Hub;
+                    action?.Invoke();
                 }
             }
             RefreshLayout();
@@ -238,9 +262,9 @@ namespace HearthstoneClone.UI
         {
             if(menuRoot==null||menuCamera==null)return;
             menuCamera.ResetAspect();
-            // Source camera FOV, retaining the existing wide-window fit policy.
-            float fit=Mathf.Max(1,(16f/9f)/menuCamera.aspect);
-            menuCamera.fieldOfView=2*Mathf.Atan(Mathf.Tan(sourceFieldOfView*Mathf.Deg2Rad*.5f)*fit)*Mathf.Rad2Deg;
+            // Desktop BoxCamera uses the ordinary pose bones and serialized FOV.
+            // Alternate aspect bones are gated to the source phone UI path.
+            menuCamera.fieldOfView=sourceFieldOfView;
             foreach(var slot in slots??Array.Empty<Slot>())Place(slot);
             if(deckLabel!=null)deckLabel.gameObject.SetActive(false);
         }

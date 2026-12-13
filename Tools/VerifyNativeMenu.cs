@@ -26,6 +26,7 @@ public static class VerifyNativeMenu
     static void FirstHit(Button button)=>FirstHitAt(button,button.transform.position);
     static void FirstHitAt(Button button,Vector2 position)
     {
+        Check(position.x>=0&&position.x<Screen.width&&position.y>=0&&position.y<Screen.height,"Menu control/label centre outside viewport: "+button.name);
         var hits=new List<RaycastResult>();
         EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=position},hits);
         Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<Button>()==button,"Original menu button covered: "+button.name);
@@ -125,7 +126,7 @@ public static class VerifyNativeMenu
                 cameraMoved|=Vector3.Distance(cameraBefore,menu.menuCamera.transform.localPosition)>.001f;
                 for(int i=0;i<transforms.Length;i++)geometryMoved|=Vector3.Distance(poses[i],transforms[i].localPosition)>.001f||Quaternion.Angle(rotations[i],transforms[i].localRotation)>.01f;
                 return front.deckScreen.activeInHierarchy;
-            },3000,"Choose Deck source leave never completed");
+            },8000,"Choose Deck loading/readiness/OPEN never completed");
             Check(cameraMoved&&geometryMoved,"Source leave did not move both the camera and original menu geometry");
             Check(!front.tableSurface.activeSelf&&!menu.menuRoot.activeInHierarchy&&!menu.menuCamera.isActiveAndEnabled,"Collection retained menu root/camera or conflicting match");
             Click(front.backButton);await Ready(menu);await Frame();
