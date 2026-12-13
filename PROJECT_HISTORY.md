@@ -1536,3 +1536,20 @@ Transitional overlay cards/text remain absent pending original page compositor;
 cover, Play selector, footer/text/material/effects still incomplete. See
 Menu-content-handoffs.md and Menu-transition-source for evidence and limits.
 High is next for visual review; Ultra again before dependent source reconstruction.
+
+
+## 13 December 2026 — High content-handoff visual review
+
+Twelve actual1240x700/1200x900 captures reviewed early/late OPEN, five-card unsaved
+collection, page2, return and hub. Geometry/FOV improvements hold; late OPEN remains
+bare then overlay content appears together, and return removes content immediately.
+Broad rectangular black bands during return were understated by the previous small-
+border wording. Preview arrows also retain stale page2 state until settled Render.
+Footer/row contrast/hub labels and immediate page changes remain gaps.
+
+Live complete-open versus active collection camera projections match at three world
+anchors with0px max error at both sizes; inactive cached-aspect diagnostic discarded.
+Collection bounds/raycasts/navigation/removal/lifecycle/preferences rerun both sizes.
+No production/scene/prefab/asset/motion changes. Next Ultra/pause for original page
+compositor/backdrop/current preview state, then cover/page turns and Play selector.
+Full review/limits: Menu-handoffs-High-review.md.
