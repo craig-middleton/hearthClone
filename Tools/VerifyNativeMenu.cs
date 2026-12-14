@@ -80,6 +80,7 @@ public static class VerifyNativeMenu
                 // Direct calls must be inert just like actual disabled Buttons.
                 front.Play();front.ChooseDeck();
                 Check(!front.tableSurface.activeSelf&&!front.deckScreen.activeSelf,"Direct action bypassed startup gate");
+                await Until(()=>!menu.TavernVisible,10000,"Tavern splash did not finish");
                 float age=menu.IntroTime;
                 await Until(()=>menu.IntroTime>age+.05f||!menu.IntroPlaying,3000,"Startup source clock did not advance");
                 Check(menu.IntroTime>age,"Startup source clock remained stationary");

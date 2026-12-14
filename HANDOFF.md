@@ -1,67 +1,58 @@
 # HearthClone — rolling handoff
 
-14 December 2026 · Opening screen only
+14 December 2026 · Tavern splash only · Use `git log -1` for this checkpoint.
 
-Use `git log -1` for this checkpoint. Baseline 009d496 fixed collection visibility.
-Craig requested Ultra for the opening screen only, paired screenshots, a main
-commit and verified push, then a stop. High is appropriate for visual review.
-Pause before further complex reconstruction and recommend Ultra. Craig controls
-the setting. No further scope is authorised by this checkpoint.
+Craig requested Ultra for step 1 only. Stop after the main push. High is
+appropriate for a later visual review. Recommend Ultra and pause before further
+complex reconstruction. Craig controls the setting. Baseline 4d0bb3a is the
+previous closed-box checkpoint.
 
-## Included here
+## What changed
 
-NativeMenuPresentation temporarily binds 18 renderer slots on the existing
-closed box. NativeMenuLibrary stores the bindings and MenuSequence holds the
-ten startup materials. StartupPaint.shader adapts the original paint, ring and
-frame to this project. The existing scrolling and additive shader implementations
-draw the centre spiral, spotlight haze and two light mote systems. The player now
-reads the clip's _TintColor RGB curves. Back-face culling removes the long panels
-behind the doors. The closed drawer is inactive until the drawer transition.
+The first startup shows the original tavern doors, then fades to the existing
+box. NativeMenuPresentation uses a temporary overlay with the top 1024 × 576
+of TavernDoors.png, centre cropped to fill. It holds the box camera at frame
+zero, blocks menu actions and removes the overlay on fade completion or disable.
+The live box effects can run underneath. No changes to match, mulligan, Coin,
+moving cards, decks, collection or hub content.
 
-On completion or disable the renderer flags, materials and property blocks are
-restored. The hub keeps its previous appearance, so the lighting can change at
-the switch. No changes to camera curves, intro duration, input timing, hub
-content, collection, saved decks, Coin, match or moving-card presentation.
+MenuSequence.asset references the unmodified desktop Texture2D/LoadingScreen.png
+export as TavernDoors.png. Tools/InstallNativeTavern.cs restores that binding
+in clean stopped Edit after InstallNativeMenu and InstallNativeStartup.
+The installed SplashScreen.Job_AnimateStartupSequence waits 2 seconds after
+the logo job. Job_FadeOutSplashscreen uses 0.5 seconds and ease 21. The local
+sequence starts at the hold and uses those timings. The separate logo job,
+two glows, client loading gates and exact scene synchronization are unresolved.
+No evidence of a physical door swing was found in this sequence. No substitute
+motion was added. Desktop export, installed client and work/tavern-il.txt
+remain local. The PNG, importer, binding, scripts and new capture are included.
 
-## Evidence and limits
+## Verification and limits
 
-- Unity Game view, 1240×700. [Before at 0.70 s](Docs/Previews/Opening-0700-before.png)
-  and [after](Docs/Previews/Opening-0700-after.png). [Before at 3.50 s](Docs/Previews/Opening-3500-before.png)
-  and [after](Docs/Previews/Opening-3500-after.png). Captures replayed BeginIntro
-  in Play at fixed steps and froze matching camera times. Particle seeds can vary.
-- Tools/VerifyNativeStartup.cs passed on fresh Play at 1240×700. It checked
-  all bindings, two particle systems, early and late haze values, camera motion,
-  pause, blocked startup actions and restoration of materials, drawer and input
-  at the hub. Zero errors or warnings in the test. Unity stopped on clean
-  HearthstoneTable with 15 roots, auto-tick off, scale 1, capture delta 0.
-  Restoring the previous Game view produced two size reduction warnings.
-- Compatibility lighting uses the original DEFAULT white ambient, key and fill.
-  The backlight object is inactive in the prefab. No substitute lighting or
-  new animation was authored for it. Event-specific dressing, post-processing,
-  client login timing and exact colour response remain unverified. No same-build
-  client frame, standalone build, full gameplay or audio comparison in this pass.
-- For a future authorised review compare the same camera times with a matching
-  client recording. Check lighting at the hub switch before any further work.
-  Collection backdrop bands, page turns and Play selector remain separate.
+- Unity Game view at 1240 × 700 from BeginIntro replay, 0.70 seconds each.
+  [Before](Docs/Previews/Opening-0700-after.png) and [after](Docs/Previews/Tavern-opening.png).
+- Tools/VerifyNativeStartup.cs passed fresh Play through splash framing, pause,
+  blocked actions, fade, overlay removal, 18 box slots, motes, camera, haze
+  and hub input restoration. Two obsolete object lookup diagnostics in the
+  test were corrected and compile checked. VerifyNativeMenu was compile checked
+  only. No standalone build, other aspect ratios, gameplay or matching client
+  capture tested. No errors or warnings in Play. Two warnings after viewport
+  restoration. Stopped clean HearthstoneTable, 15 roots, auto-tick off,
+  capture delta 0, scale 1. Serialize Editor calls and never edit Assets in Play.
+- If requested, compare the door and fade against a same-build reference.
+  Inspect LogoAnimation and the two SplashScreen glow bindings before adding
+  anything. Leave unrelated collection work alone.
 
-## Reproduction and local exclusions
+## Excluded local files
 
-Tools/InstallNativeStartup.cs rebuilds only MenuSequence from existing project
-assets in clean stopped Edit. If rebuilding the whole menu, run it after
-InstallNativeMenu. Do not edit Assets during Play. Serialize Tools/editor_api.py
-calls and never expose credentials. The full external export in recovery/
-Box-complete-source, recovery/box-bundles, and this chat's work/box-fsms.json,
-thebox-il.txt, startup-uniforms and startup-frame are local evidence. GitHub
-alone does not provide the original installation or the Editor.
-
-Excluded local work remains untouched. Preserve ProjectSettings/TimeManager.asset,
-the unfinished SourceCollectionPageTurn.shader and NativeCollectionTurnLibrary.cs
-with their meta files, Tools/InstallNativeCollectionTurns.cs, and these four files.
+Preserve ProjectSettings/TimeManager.asset, SourceCollectionPageTurn.shader
+and NativeCollectionTurnLibrary.cs with their meta files, and
+Tools/InstallNativeCollectionTurns.cs. Also preserve these four exclusions.
 
 - Assets/_Project/RecoveredDecks/Deck_50_mesh.mat
 - Assets/_Project/RecoveredDecks/Deck_75_mesh.mat
 - Assets/_Recovery.meta
 - Docs/Previews/Native-hero-powers-first.png
 
-Overwrite this rolling handoff in the same commit on main. Stage intended
-files only and verify the remote after pushing.
+Overwrite HANDOFF.md in every main commit. Stage intended files only and verify
+the remote after pushing.

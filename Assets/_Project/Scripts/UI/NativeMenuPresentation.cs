@@ -107,6 +107,45 @@ namespace HearthstoneClone.UI
             public bool angular;
             public NativeMenuLibrary.Transition timing;
         }
+        // SplashScreen.Job_AnimateStartupSequence waits two seconds after the logo job.
+        // Job_FadeOutSplashscreen fades the whole splash with iTween ease 21.
+        const float TavernHold=2f,TavernFade=.5f;
+        RawImage tavern;
+        public bool TavernVisible=>tavern!=null;
+        public float TavernTime {get;private set;}
+
+        void ShowTavern()
+        {
+            var canvas=new GameObject("Tavern splash",typeof(Canvas)).GetComponent<Canvas>();
+            canvas.renderMode=RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder=short.MaxValue;
+            tavern=new GameObject("Tavern doors",typeof(RawImage)).GetComponent<RawImage>();
+            var rect=tavern.rectTransform;
+            rect.SetParent(canvas.transform,false);
+            rect.anchorMin=Vector2.zero;
+            rect.anchorMax=Vector2.one;
+            rect.offsetMin=rect.offsetMax=Vector2.zero;
+            tavern.texture=library.tavernDoors;
+            tavern.raycastTarget=false;
+            TavernTime=0;
+            FrameTavern();
+        }
+        void FrameTavern()
+        {
+            // Top 1024 x 576 of LoadingScreen. Exclude the queue signs below it.
+            float aspect=Screen.width/(float)Mathf.Max(1,Screen.height);
+            float width=Mathf.Min(1,aspect*9/16);
+            float height=Mathf.Min(9f/16,width/Mathf.Max(.001f,aspect));
+            tavern.uvRect=new Rect((1-width)*.5f,1-(9f/16+height)*.5f,width,height);
+        }
+        void HideTavern()
+        {
+            if(tavern==null)return;
+            var root=tavern.transform.parent.gameObject;
+            root.SetActive(false);
+            Destroy(root);
+            tavern=null;
+        }
         public bool IntroPlaying=>runningIntro;
         public bool IntroStarted=>introPlayed;
         public float IntroTime=>introTime;
@@ -128,6 +167,7 @@ namespace HearthstoneClone.UI
         void OnDisable()
         {
             completed=null;moves.Clear();runningIntro=false;transitionPlaying=false;
+            HideTavern();
             RestoreStartup();
             if(audioSource!=null)audioSource.Stop();
             if(menuRoot!=null)menuRoot.SetActive(false);
@@ -136,6 +176,8 @@ namespace HearthstoneClone.UI
         {
             if(!Application.isPlaying||originalCameraClip==null||menuRoot==null)return;
             introPlayed=true;introTime=0;runningIntro=true;transitionPlaying=false;completed=null;CurrentPhase=Phase.Startup;
+            HideTavern();
+            if(library!=null&&library.tavernDoors!=null)ShowTavern();
             if(library!=null)
             {
                 SetClosedStartup();
@@ -291,6 +333,15 @@ namespace HearthstoneClone.UI
             if(menuRoot==null||menuCamera==null)return;
             if(runningIntro)
             {
+                if(TavernVisible)
+                {
+                    TavernTime+=Time.deltaTime;
+                    FrameTavern();
+                    tavern.color=new Color(1,1,1,1-Ease((TavernTime-TavernHold)/TavernFade,21));
+                    if(TavernTime>=TavernHold+TavernFade)HideTavern();
+                    // Keep the box camera at the first source frame through the fade.
+                    return;
+                }
                 introTime+=Time.deltaTime;SampleCamera(Mathf.Min(originalCameraClip.length,introTime));
                 if(library!=null){SampleSource(library.Find("StartOfGame_BoxLightHaze"),At(library.rig.haze),introTime);SetLight(introTime);}
                 float duration=library!=null?library.startup.hubSpellSeconds:originalCameraClip.length;

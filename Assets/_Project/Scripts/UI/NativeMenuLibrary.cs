@@ -27,6 +27,7 @@ namespace HearthstoneClone.UI
             public int slot;
             public Material material;
         }
+        public Texture2D tavernDoors;
         public StartupSurface[] startupSurfaces;
         public Rig rig;
         public Startup startup;

@@ -42,6 +42,21 @@ public static class VerifyNativeStartup
         try
         {
             await Until(()=>menu.IntroStarted);
+            Check(menu.TavernVisible&&menu.IntroPlaying&&!menu.InputReady,"Missed tavern splash");
+            Time.timeScale=0;await Frame();
+            var doors=UnityEngine.Object.FindObjectsByType<UnityEngine.UI.RawImage>()
+                .Single(image=>image.texture==library.tavernDoors);
+            var held=menu.TavernTime;
+            front.Play();front.ChooseDeck();await Frame();
+            Check(held==menu.TavernTime&&menu.IntroTime==0&&doors.color.a==1&&!doors.raycastTarget
+                &&doors.uvRect.yMin>=.43749f&&doors.uvRect.yMax<=1.00001f
+                &&!front.deckScreen.activeSelf&&!front.tableSurface.activeSelf,"Tavern framing, pause or input gate failed");
+            Time.timeScale=1;
+            await Until(()=>menu.TavernTime>2.05f);
+            Check(menu.TavernVisible&&doors.color.a>0&&Mathf.Abs(doors.color.a-(2.5f-menu.TavernTime)*2)<.001f,"Tavern fade failed");
+            await Until(()=>!menu.TavernVisible);
+            await Frame();
+            Check(doors==null,"Tavern overlay leaked");
             Check(menu.IntroPlaying&&menu.IntroTime<2.5f,"Missed fresh startup");
             Time.timeScale=0;await Frame();
             var time=menu.IntroTime;var camera=menu.menuCamera.transform.localPosition;
@@ -72,7 +87,7 @@ public static class VerifyNativeStartup
                 Check(At(s.path).GetComponent<Renderer>().sharedMaterials[s.slot]!=s.material,"Startup material leaked at "+s.path);
             haze.GetPropertyBlock(block);
             Check(!haze.enabled&&block.isEmpty&&motes.All(p=>!p.GetComponent<Renderer>().enabled),"Startup effects leaked into hub");
-            return $"Fresh startup at {Screen.width}x{Screen.height}, 18 slots, two mote systems, haze curves, pause, camera, input gates and hub restoration passed";
+            return $"Fresh startup at {Screen.width}x{Screen.height}, tavern splash and fade, 18 slots, two mote systems, haze curves, pause, camera, input gates and hub restoration passed";
         }
         finally{Time.timeScale=scale;}
     }

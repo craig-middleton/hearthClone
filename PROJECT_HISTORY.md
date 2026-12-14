@@ -1585,3 +1585,12 @@ ring quad hidden. No new art or replacement motion.
 Matched 0.70 and 3.50 second Unity captures are in Docs/Previews/Opening-*.
 Fresh startup verification passed, including restoration at the hub. No
 same-version original client screenshot was available for pixel comparison.
+
+### 14 December 2026 — Tavern splash before the closed box
+
+The 4d0bb3a startup began at the wooden box. The supplied LoadingScreen atlas
+contains the earlier doors in its top 1024 × 576. The local SplashScreen
+sequence provided a two-second wait and half-second linear fade. These phases
+now run once before the box camera advances. Logo animation and glow bindings
+remain unresolved. Fresh Unity startup passed through the hub. Compare
+Docs/Previews/Opening-0700-after.png and Docs/Previews/Tavern-opening.png.

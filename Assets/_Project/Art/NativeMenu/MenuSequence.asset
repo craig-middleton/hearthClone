@@ -176,6 +176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6ae6d0da5f52b6248652bbb274db19a, type: 3}
   m_Name: MenuSequence
   m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeMenuLibrary
+  tavernDoors: {fileID: 2800000, guid: 2500bdb3277277c8aac846faba124c0a, type: 3}
   startupSurfaces:
   - path: RootObject/TableTop
     slot: 0
