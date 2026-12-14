@@ -1,5 +1,169 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!21 &-8992276357648906303
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup TheBox_Frame_Shadow
+  m_Shader: {fileID: 4800000, guid: 875fbd1f508732a789cf5883eef4028e, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: a3357fe9f4baae14b93667b1a20520fe, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Opacity: 1
+    m_Colors: []
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-7384603996112763820
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup GenFX_LightMotes2
+  m_Shader: {fileID: 4800000, guid: 02c9dfe89b4a9140aa6d44002a287303, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 28c2d8a64eae94f4eb7796f0f89423d6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 1
+    - _ColorMul: 2
+    - _CoverageDst: 1
+    - _CoverageSrc: 0
+    - _DstBlend: 1
+    - _Intensity: 1
+    - _Kind: 1
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _TintColor: {r: 0.34901962, g: 0.34901962, b: 0.34901962, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-7362875249606067028
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup TheBox_TurnRing
+  m_Shader: {fileID: 4800000, guid: ceb2d32049395e6f580e4ae37302ccf9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _LightTex:
+        m_Texture: {fileID: 2800000, guid: fff503b4130968b4ba5937a82e9e28f7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 32c24c1b471a4674298e1c2788d7f6e6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Frame: 0
+    - _Ring: 1
+    - _RotAngle: 1.7535146
+    - _RotOffsetX: 0
+    - _RotOffsetY: 0
+    - _RotSpeed: 0
+    m_Colors:
+    - _Color: {r: 1, g: 0.9103448, b: 0.75, a: 1}
+    - _Fill: {r: 0.49411765, g: 0.37882358, b: 1.0266666, a: 0.000061035156}
+    - _Key: {r: 1.294902, g: 1.0705882, b: 0.84117645, a: 0.000002388864}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-2742317268972853543
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup TheBox_Frame
+  m_Shader: {fileID: 4800000, guid: ceb2d32049395e6f580e4ae37302ccf9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _LightTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: a3357fe9f4baae14b93667b1a20520fe, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Frame: 1
+    - _Ring: 0
+    - _RotAngle: 0
+    - _RotOffsetX: 0
+    - _RotOffsetY: 0
+    - _RotSpeed: 0
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Fill: {r: 0.49411765, g: 0.37882358, b: 1.0266666, a: 0.000061035156}
+    - _Key: {r: 1.294902, g: 1.0705882, b: 0.84117645, a: 0.000002388864}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12,6 +176,61 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6ae6d0da5f52b6248652bbb274db19a, type: 3}
   m_Name: MenuSequence
   m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeMenuLibrary
+  startupSurfaces:
+  - path: RootObject/TableTop
+    slot: 0
+    material: {fileID: 2892640768881444260}
+  - path: RootObject/TheBox_OuterFrame
+    slot: 0
+    material: {fileID: 3266006040946889204}
+  - path: RootObject/TheBox_OuterFrame/TheBox_OuterFramePanels/TheBox_FrameOuterPanelL_mesh
+    slot: 0
+    material: {fileID: -2742317268972853543}
+  - path: RootObject/TheBox_OuterFrame/TheBox_OuterFramePanels/TheBox_FrameOuterPanelL_mesh/TheBox_FrameOuterPanelLShadow_mesh
+    slot: 0
+    material: {fileID: -8992276357648906303}
+  - path: RootObject/TheBox_OuterFrame/TheBox_OuterFramePanels/TheBox_FrameOuterPanelR_mesh
+    slot: 0
+    material: {fileID: -2742317268972853543}
+  - path: RootObject/TheBox_OuterFrame/TheBox_OuterFramePanels/TheBox_FrameOuterPanelR_mesh/TheBox_FrameOuterPanelRShadow_mesh
+    slot: 0
+    material: {fileID: -8992276357648906303}
+  - path: RootObject/TheBox_Outer/TheBox_CoverLeft_mesh/TheBox_FrameOuterPanelL_mesh
+    slot: 0
+    material: {fileID: -2742317268972853543}
+  - path: RootObject/TheBox_Outer/TheBox_CoverLeft_mesh/TheBox_FrameOuterPanelL_meshCover
+    slot: 0
+    material: {fileID: -2742317268972853543}
+  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_FrameOuterPanelR_mesh
+    slot: 0
+    material: {fileID: -2742317268972853543}
+  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_FrameOuterPanelR_mesh (1)
+    slot: 0
+    material: {fileID: -2742317268972853543}
+  - path: RootObject/TheBox_Outer/TheBox_CoverLeft_mesh
+    slot: 0
+    material: {fileID: 1081590122511424724}
+  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh
+    slot: 0
+    material: {fileID: 1081590122511424724}
+  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh
+    slot: 0
+    material: {fileID: 1081590122511424724}
+  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh
+    slot: 1
+    material: {fileID: 1168184239938521059}
+  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBoxTop_BottomTurnRing_mesh
+    slot: 0
+    material: {fileID: -7362875249606067028}
+  - path: RootObject/TheBox_SpotLightHaze
+    slot: 0
+    material: {fileID: 8057130235557127939}
+  - path: RootObject/FX_LightMotes1
+    slot: 0
+    material: {fileID: 1800708350468328083}
+  - path: RootObject/FX_LightMotes1/FX_LightMotes2
+    slot: 0
+    material: {fileID: -7384603996112763820}
   rig:
     rootObject: RootObject
     leftDoor: RootObject/TheBox_Outer/TheBox_CoverLeft_mesh
@@ -11856,3 +12075,263 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
+--- !u!21 &1081590122511424724
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup TheBox_Top
+  m_Shader: {fileID: 4800000, guid: ceb2d32049395e6f580e4ae37302ccf9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _LightTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 21623c2293f9d9945b113aac0e00c455, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Frame: 0
+    - _Ring: 0
+    - _RotAngle: 0
+    - _RotOffsetX: 0
+    - _RotOffsetY: 0
+    - _RotSpeed: 0
+    m_Colors:
+    - _Color: {r: 0.47058824, g: 0.47058824, b: 0.47058824, a: 1}
+    - _Fill: {r: 0.49411765, g: 0.37882358, b: 1.0266666, a: 0.000061035156}
+    - _Key: {r: 1.294902, g: 1.0705882, b: 0.84117645, a: 0.000002388864}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &1168184239938521059
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup TheBox_Top_HearthGlow
+  m_Shader: {fileID: 4800000, guid: be3ec84310f46183bb3f2c317dfad3dd, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _FxTex:
+        m_Texture: {fileID: 2800000, guid: 05592eb258740ef4a9cb6e9b6183b163, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 21623c2293f9d9945b113aac0e00c455, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _FxIntensity: 3.61
+    - _Intensity: 1
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ScrollX: 0.71
+    - _ScrollY: -0.77
+    m_Colors:
+    - _Color: {r: 0.47058824, g: 0.47058824, b: 0.47058824, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &1800708350468328083
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup GenFX_LightMotes1
+  m_Shader: {fileID: 4800000, guid: 02c9dfe89b4a9140aa6d44002a287303, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: f91edfa37b7d3e84897bd54ea965b7d5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 1
+    - _ColorMul: 2
+    - _CoverageDst: 1
+    - _CoverageSrc: 0
+    - _DstBlend: 1
+    - _Intensity: 1
+    - _Kind: 0
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _TintColor: {r: 0.8980392, g: 0.8980392, b: 0.8980392, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &2892640768881444260
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup FrontScreen_TableTop
+  m_Shader: {fileID: 4800000, guid: ceb2d32049395e6f580e4ae37302ccf9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _LightTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 8f02f00840b492747a06ef3ec3843058, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Frame: 0
+    - _Ring: 0
+    - _RotAngle: 0
+    - _RotOffsetX: 0
+    - _RotOffsetY: 0
+    - _RotSpeed: 0
+    m_Colors:
+    - _Color: {r: 0.5411765, g: 0.5411765, b: 0.5411765, a: 1}
+    - _Fill: {r: 0.49411765, g: 0.37882358, b: 1.0266666, a: 0.000061035156}
+    - _Key: {r: 1.294902, g: 1.0705882, b: 0.84117645, a: 0.000002388864}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &3266006040946889204
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup TheBox_FrameOuter
+  m_Shader: {fileID: 4800000, guid: ceb2d32049395e6f580e4ae37302ccf9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _LightTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: a3357fe9f4baae14b93667b1a20520fe, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Frame: 0
+    - _Ring: 0
+    - _RotAngle: 0
+    - _RotOffsetX: 0
+    - _RotOffsetY: 0
+    - _RotSpeed: 0
+    m_Colors:
+    - _Color: {r: 0.47058824, g: 0.47058824, b: 0.47058824, a: 1}
+    - _Fill: {r: 0.49411765, g: 0.37882358, b: 1.0266666, a: 0.000061035156}
+    - _Key: {r: 1.294902, g: 1.0705882, b: 0.84117645, a: 0.000002388864}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &8057130235557127939
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup SpotLightHaze
+  m_Shader: {fileID: 4800000, guid: 02c9dfe89b4a9140aa6d44002a287303, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 8e0320b1e69cddf469823a9bc5c1c97d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 1
+    - _ColorMul: 2
+    - _CoverageDst: 1
+    - _CoverageSrc: 0
+    - _DstBlend: 1
+    - _Intensity: 1
+    - _Kind: 1
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _TintColor: {r: 0.27450982, g: 0.21951489, b: 0.123798534, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

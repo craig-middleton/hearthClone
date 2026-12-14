@@ -38,7 +38,67 @@ namespace HearthstoneClone.UI
         Action completed;
         AudioSource audioSource;
         readonly List<Move> moves=new List<Move>();
+        readonly List<StartupOverride> startupOverrides=new List<StartupOverride>();
         MaterialPropertyBlock properties;
+        sealed class StartupOverride
+        {
+            public Renderer renderer;
+            public Material[] materials;
+            public bool enabled;
+            public MaterialPropertyBlock block;
+        }
+
+        // Only the closed-box intro owns these bindings. The hub and collection
+        // keep their existing shared materials, input and camera transitions.
+        GameObject startupDrawer;
+        void BindStartup()
+        {
+            RestoreStartup();
+            // BoxDrawer.UpdateState(CLOSED) places and deactivates the drawer.
+            var closed=At(library.rig.drawer).gameObject;
+            if(closed.activeSelf){startupDrawer=closed;closed.SetActive(false);}
+            var fill=At("RootObject/Light_pointFill1");
+            var key=At("RootObject/Light_Spot");
+            foreach(var surface in library.startupSurfaces??Array.Empty<NativeMenuLibrary.StartupSurface>())
+            {
+                var target=At(surface.path);
+                var renderer=target!=null?target.GetComponent<Renderer>():null;
+                if(renderer==null||surface.material==null)continue;
+                var materials=renderer.sharedMaterials;
+                if(surface.slot<0||surface.slot>=materials.Length)continue;
+                if(!startupOverrides.Exists(x=>x.renderer==renderer))
+                {
+                    var original=new MaterialPropertyBlock();
+                    renderer.GetPropertyBlock(original);
+                    startupOverrides.Add(new StartupOverride{renderer=renderer,materials=renderer.sharedMaterials,
+                        enabled=renderer.enabled,block=original});
+                }
+                materials[surface.slot]=surface.material;
+                renderer.sharedMaterials=materials;
+                renderer.enabled=true;
+                if(surface.material.HasProperty("_Fill")&&fill!=null&&key!=null)
+                {
+                    var block=new MaterialPropertyBlock();
+                    renderer.GetPropertyBlock(block);
+                    block.SetVector("_FillPosition",fill.position);
+                    block.SetVector("_KeyPosition",key.position);
+                    renderer.SetPropertyBlock(block);
+                }
+            }
+        }
+        void RestoreStartup()
+        {
+            foreach(var saved in startupOverrides)
+            {
+                if(saved.renderer==null)continue;
+                saved.renderer.sharedMaterials=saved.materials;
+                saved.renderer.enabled=saved.enabled;
+                saved.renderer.SetPropertyBlock(saved.block.isEmpty?null:saved.block);
+            }
+            startupOverrides.Clear();
+            if(startupDrawer!=null)startupDrawer.SetActive(true);
+            startupDrawer=null;
+        }
         sealed class Move
         {
             public Transform target;
@@ -68,6 +128,7 @@ namespace HearthstoneClone.UI
         void OnDisable()
         {
             completed=null;moves.Clear();runningIntro=false;transitionPlaying=false;
+            RestoreStartup();
             if(audioSource!=null)audioSource.Stop();
             if(menuRoot!=null)menuRoot.SetActive(false);
         }
@@ -78,6 +139,7 @@ namespace HearthstoneClone.UI
             if(library!=null)
             {
                 SetClosedStartup();
+                BindStartup();
                 var motes=At(library.rig.motes);
                 if(motes!=null)foreach(var p in motes.GetComponentsInChildren<ParticleSystem>(true))
                 {var main=p.main;main.simulationSpeed=library.startup.particleSpeed;p.Play(false);}
@@ -123,14 +185,16 @@ namespace HearthstoneClone.UI
                 else if(scalar.property=="m_Enabled")
                 {var renderer=target.GetComponent<Renderer>();if(renderer!=null)renderer.enabled=value>.5f;}
                 // Preserve source material channels without mutating shared source assets.
-                else if(scalar.property.StartsWith("material._Color.",StringComparison.Ordinal))
+                else if(scalar.property.StartsWith("material._Color.",StringComparison.Ordinal)||scalar.property.StartsWith("_TintColor.",StringComparison.Ordinal))
                 {
                     var renderer=target.GetComponent<Renderer>();if(renderer==null)continue;
+                    string field=scalar.property.StartsWith("_TintColor.",StringComparison.Ordinal)?"_TintColor":"_Color";
+                    if(!renderer.sharedMaterial.HasProperty(field))continue;
                     if(properties==null)properties=new MaterialPropertyBlock();
                     renderer.GetPropertyBlock(properties);
-                    var color=properties.HasColor("_Color")?properties.GetColor("_Color"):renderer.sharedMaterial.GetColor("_Color");
+                    var color=properties.HasColor(field)?properties.GetColor(field):renderer.sharedMaterial.GetColor(field);
                     char component=scalar.property[scalar.property.Length-1];int index=component=='r'?0:component=='g'?1:component=='b'?2:3;
-                    color[index]=value;properties.SetColor("_Color",color);renderer.SetPropertyBlock(properties);properties.Clear();
+                    color[index]=value;properties.SetColor(field,color);renderer.SetPropertyBlock(properties);properties.Clear();
                 }
             }
         }
@@ -233,6 +297,7 @@ namespace HearthstoneClone.UI
                 if(introTime>=duration)
                 {
                     runningIntro=false;
+                    RestoreStartup();
                     // Local readiness replaces the real client's login/download callback.
                     if(library!=null)BeginState(false);else RestCamera();
                 }

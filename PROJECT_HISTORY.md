@@ -1566,3 +1566,22 @@ the whole projected rectangle fixed the error, including for scrolled rows.
 See the paired Game views in Docs/Previews/Collection-open-{before,after}.png
 and Collection-return-{before,after}.png. Startup graphics and the black bands
 remain unresolved. Craig limited this pass to finishing and verifying the prototype.
+
+## 14 December 2026 — closed-box startup
+
+The original startup camera was playing over dark unlit paint with a disabled
+second disk material, invisible particles and unsampled _TintColor channels.
+TheBox drawer CLOSED branch in BoxDrawer.UpdateState (IL 0015–003c) also
+deactivates the drawer. Back-face culling for Hero/Unlit/Unlit_Texture removed
+the two long inward-facing panels without editing their geometry.
+
+Read-only inspection of the local box shader bundles established the BoxRing
+rotated base UV and luminance-dependent overlay, plus Self-Illumin_Diffuse
+point attenuation and ambient term. StartupPaint uses the two active point
+lights from TheBox LightTable DEFAULT. Existing shader adapters handle the
+authored cloud scroll and particles. Startup_Hub keeps the logo and separate
+ring quad hidden. No new art or replacement motion.
+
+Matched 0.70 and 3.50 second Unity captures are in Docs/Previews/Opening-*.
+Fresh startup verification passed, including restoration at the hub. No
+same-version original client screenshot was available for pixel comparison.

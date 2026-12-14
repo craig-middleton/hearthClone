@@ -21,6 +21,13 @@ namespace HearthstoneClone.UI
         [Serializable] public sealed class Transition { public float seconds,delay; public int ease; }
         [Serializable] public sealed class Transitions { public Transition camera,doors,disk,drawerOpen,drawerClose; public float collectionReadyDelay; }
         [Serializable] public sealed class Sound { public string name,clipPath; public float volume,delay; public AudioClip clip; }
+        [Serializable] public sealed class StartupSurface
+        {
+            public string path;
+            public int slot;
+            public Material material;
+        }
+        public StartupSurface[] startupSurfaces;
         public Rig rig;
         public Startup startup;
         public Transitions transitions;
