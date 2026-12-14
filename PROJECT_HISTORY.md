@@ -1553,3 +1553,16 @@ Collection bounds/raycasts/navigation/removal/lifecycle/preferences rerun both s
 No production/scene/prefab/asset/motion changes. Next Ultra/pause for original page
 compositor/backdrop/current preview state, then cover/page turns and Play selector.
 Full review/limits: Menu-handoffs-High-review.md.
+
+## 14 December 2026 — visible collection through both door transitions
+
+The review at 3bae4b6 caught an empty page until the camera switched. The frontend
+now prepares the correct page, arrows and draft before opening. A depth-tested copy
+of the current cards, text and deck rows stays with the book through the switch and
+return. Original button text anchors keep labels clear of the opaque controls.
+A bounds check exposed a roughly three-pixel tray offset at 1240×700. Measuring
+the whole projected rectangle fixed the error, including for scrolled rows.
+
+See the paired Game views in Docs/Previews/Collection-open-{before,after}.png
+and Collection-return-{before,after}.png. Startup graphics and the black bands
+remain unresolved. Craig limited this pass to finishing and verifying the prototype.

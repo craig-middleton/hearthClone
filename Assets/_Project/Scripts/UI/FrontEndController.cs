@@ -48,6 +48,7 @@ namespace HearthstoneClone.UI
             previousButton.onClick.AddListener(()=>{if(DeckInputReady){page=Math.Max(0,page-1);RenderLibrary();}});
             nextButton.onClick.AddListener(()=>{if(DeckInputReady){page=Math.Min((collection.Count-1)/PageSize,page+1);RenderLibrary();}});
             matchMenuButton.onClick.AddListener(ShowMenu);
+            selectedScroll.onValueChanged.AddListener(_=>CollectionPresentation?.RefreshTray());
             ShowMenu();
         }
         public void ShowMenu()
@@ -81,11 +82,15 @@ namespace HearthstoneClone.UI
         public void ChooseDeck()
         {
             LeaveMenu(()=>
+            {mainMenu.SetActive(false);deckScreen.SetActive(true);},()=>
             {
-                mainMenu.SetActive(false);deckScreen.SetActive(true);page=0;draft.Clear();
+                // Prepare data, layout and source arrows before notifying the box
+                // that its destination is ready. No frame exposes overlay/input.
+                deckScreen.SetActive(true);page=0;draft.Clear();
                 if(savedDeck!=null)foreach(var card in savedDeck)draft.Add(card);
                 selectedScroll.verticalNormalizedPosition=1;Render();
-            },()=>CollectionPresentation?.BeginPreview());
+                CollectionPresentation?.BeginPreview();deckScreen.SetActive(false);
+            });
         }
         void LeaveMenu(Action completed,Action prepareDestination=null)
         {
@@ -98,7 +103,7 @@ namespace HearthstoneClone.UI
                 if(!leavingMenu||version!=transitionVersion||!mainMenu.activeInHierarchy)return;
                 leavingMenu=false;completed();
             };
-            if(presentation==null)finish();
+            if(presentation==null){prepareDestination?.Invoke();finish();}
             else if(!presentation.TryLeave(finish,prepareDestination)&&version==transitionVersion)leavingMenu=false;
         }
         public void AddCard(CardData card){if(DeckInputReady&&draft.Add(card))Render();}
@@ -125,7 +130,17 @@ namespace HearthstoneClone.UI
             catch(ArgumentException){savedDeck=null;}
         }
         static void Clear(Transform parent)
-        {foreach(Transform child in parent){child.gameObject.SetActive(false);Destroy(child.gameObject);}}
+        {
+            // Destroy is deferred. Detach retired rows before the visual copy is
+            // built so a batch edit cannot duplicate every intermediate deck.
+            for(int i=parent.childCount-1;i>=0;i--)
+            {
+                var child=parent.GetChild(i);
+                child.gameObject.SetActive(false);
+                child.SetParent(null,false);
+                Destroy(child.gameObject);
+            }
+        }
         void Render()
         {
             RenderLibrary();Clear(selectedList);
@@ -151,6 +166,7 @@ namespace HearthstoneClone.UI
             }
             pageLabel.text="Page "+(page+1)+" / "+((collection.Count+PageSize-1)/PageSize);
             previousButton.interactable=page>0;nextButton.interactable=(page+1)*PageSize<collection.Count;
+            CollectionPresentation?.InvalidateContent();
         }
     }
 }

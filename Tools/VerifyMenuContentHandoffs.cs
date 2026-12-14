@@ -10,6 +10,14 @@ public static class VerifyMenuContentHandoffs
     static void Preview(FrontEndController front,NativeMenuPresentation menu,NativeCollectionPresentation collection)
     {
         Check(collection.PreviewVisible&&collection.page.gameObject.activeInHierarchy,"Source collection content absent beneath doors");
+        var live=collection.LiveContent;
+        Check(live!=null&&live.activeInHierarchy,"Collection content missing behind doors");
+        var cards=live.GetComponentsInChildren<DeckCollectionEntry>();
+        var expected=front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>(true);
+        Check(cards.Length>0&&cards.Select(e=>e.view.Card.Data).SequenceEqual(expected.Select(e=>e.view.Card.Data)),"Preview cards differ from input page");
+        Check(live.GetComponentsInChildren<DeckListEntry>().Length==front.Draft.Cards.Distinct().Count(),"Preview deck tray is stale");
+        foreach(var b in collection.bindings.Where(b=>b.hideWhenDisabled))
+            Check(b.source.gameObject.activeSelf==b.target.GetComponent<UnityEngine.UI.Button>().interactable,"Preview arrow is stale");
         Check(!front.deckScreen.activeInHierarchy&&!front.tableSurface.activeSelf,"Overlay collection or match exposed during source motion");
         Check(!collection.backgroundRoot.activeSelf&&!collection.sourceCamera.isActiveAndEnabled,"Duplicate collection box/camera exposed");
         Check(menu.menuRoot.activeInHierarchy&&menu.menuCamera.isActiveAndEnabled&&!menu.InputReady,"Transition lost its box/camera/input lock");
@@ -37,25 +45,37 @@ public static class VerifyMenuContentHandoffs
             front.Play();front.ChooseDeck();Preview(front,menu,collection);
             Time.timeScale=1;await Until(()=>menu.CurrentPhase==NativeMenuPresentation.Phase.Opening&&menu.TransitionTime>=.18f,"OPEN not reached");
             Time.timeScale=0;await Frame();Preview(front,menu,collection);float age=menu.TransitionTime;await Frame();Check(menu.TransitionTime==age,"Paused OPEN advanced");
+            var opening=collection.LiveContent;
             Time.timeScale=1;await Until(()=>front.deckScreen.activeInHierarchy,"Collection never settled");await Frame();
+            Check(opening!=null&&collection.LiveContent==opening,"Camera switch replaced the page");
             Check(!collection.PreviewVisible&&collection.backgroundRoot.activeInHierarchy&&!menu.menuRoot.activeInHierarchy,"Settled collection camera handoff failed");
             Check(Mathf.Abs(collection.sourceCamera.fieldOfView-20.7f)<.001f,"Desktop source FOV changed");
+            front.clearButton.onClick.Invoke();
+            front.AddCard(UnityEngine.Object.FindAnyObjectByType<EffectTester>().cardPool[0]);
+            front.nextButton.onClick.Invoke();
+            // Return in the same frame as the draft and page changes.
             front.ShowMenu();Time.timeScale=0;await Frame();Preview(front,menu,collection);await Frame();Preview(front,menu,collection);
-            Time.timeScale=1;await Until(()=>menu.InputReady,"Return never settled");Check(!collection.worldRoot.activeInHierarchy,"Return unloaded collection too late");
+            Time.timeScale=1;await Until(()=>menu.InputReady,"Return never settled");Check(!collection.worldRoot.activeInHierarchy&&collection.LiveContent==null,"Return retained collection content");
             // Cancel once in each entry phase, then cancel an active return. All
             // stale completions must remain inert and release world/camera ownership.
             foreach(var phase in new[]{NativeMenuPresentation.Phase.Loading,NativeMenuPresentation.Phase.DestinationReady,NativeMenuPresentation.Phase.Opening})
             {
-                front.ChooseDeck();await Until(()=>menu.CurrentPhase==phase,"Cancellation phase missed");front.ShowMenu();
+                front.ChooseDeck();await Until(()=>menu.CurrentPhase==phase,"Cancellation phase missed");
+                if(phase!=NativeMenuPresentation.Phase.Loading)
+                {
+                    Preview(front,menu,collection);
+                    Check(!front.previousButton.interactable&&front.Draft.Count==(front.SavedDeck?.Count??0),"Opening reused page two or an unsaved draft");
+                }
+                front.ShowMenu();
                 await Until(()=>menu.InputReady,"Canceled entry not ready");await Task.Delay(1600);
-                Check(front.mainMenu.activeInHierarchy&&!front.deckScreen.activeSelf&&!front.tableSurface.activeSelf&&!collection.worldRoot.activeSelf,"Canceled entry leaked destination");
+                Check(front.mainMenu.activeInHierarchy&&!front.deckScreen.activeSelf&&!front.tableSurface.activeSelf&&!collection.worldRoot.activeSelf&&collection.LiveContent==null,"Canceled entry leaked destination");
             }
             front.ChooseDeck();await Until(()=>front.deckScreen.activeInHierarchy,"Repeat collection failed");front.ShowMenu();
-            front.ShowMenu();await Until(()=>menu.InputReady,"Repeated return failed");Check(!collection.worldRoot.activeSelf,"Repeated return leaked preview");
+            front.ShowMenu();await Until(()=>menu.InputReady,"Repeated return failed");Check(!collection.worldRoot.activeSelf&&collection.LiveContent==null,"Repeated return leaked preview");
             front.ChooseDeck();await Until(()=>menu.CurrentPhase==NativeMenuPresentation.Phase.Opening,"Disable phase missed");
-            front.gameObject.SetActive(false);await Frame();Check(!collection.worldRoot.activeInHierarchy&&!menu.menuRoot.activeInHierarchy,"Disabled frontend leaked detached source roots");front.ShowMenu();await Until(()=>menu.InputReady,"Re-enabled hub failed");
+            front.gameObject.SetActive(false);await Frame();Check(!collection.worldRoot.activeInHierarchy&&!menu.menuRoot.activeInHierarchy&&collection.LiveContent==null,"Disabled frontend leaked detached source roots");front.ShowMenu();await Until(()=>menu.InputReady,"Re-enabled hub failed");
             Check(PlayerPrefs.HasKey(key)==had&&PlayerPrefs.GetString(key,"")==saved,"Handoffs changed saved deck bytes");
-            return "Source LOADING/ready-delay/OPEN/return content order, pause, ignored loading camera/drawer, one source camera/box, hidden overlay/input, mutation gates, cancellation in all entry phases, repeated return, frontend disable cleanup and saved bytes passed at "+Screen.width+"x"+Screen.height;
+            return "Live cards, draft rows, arrow reset, same-page camera switch, LOADING/ready-delay/OPEN/return content order, pause, ignored loading camera/drawer, one source camera/box, hidden overlay/input, mutation gates, cancellation in all entry phases, repeated return, frontend disable cleanup and saved bytes passed at "+Screen.width+"x"+Screen.height;
         }
         finally{Time.timeScale=1;front.ShowMenu();await Until(()=>menu.InputReady,"Cleanup return failed");Time.timeScale=oldScale;}
     }

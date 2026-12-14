@@ -22,15 +22,30 @@ public static class VerifyNativeCollection
    var native=front.deckScreen.GetComponent<NativeCollectionPresentation>();Check(native!=null&&native.sourceCamera.isActiveAndEnabled&&native.worldRoot.activeInHierarchy,"Original collection camera/root inactive");
    Check(!menu.menuRoot.activeInHierarchy&&!menu.menuCamera.isActiveAndEnabled&&!front.tableSurface.activeSelf,"Collection leaked hub or board");
    Check(native.worldRoot.GetComponentsInChildren<AudioListener>(true).Length==0,"Collection duplicated listener");
-   Check(native.worldRoot.GetComponentsInChildren<MonoBehaviour>(true).All(b=>b!=null&&(b is UnityEngine.Rendering.Universal.UniversalAdditionalCameraData)),"Source client behaviour imported");
+   var content=native.LiveContent;
+   Check(content!=null&&content.activeInHierarchy&&front.deckScreen.GetComponent<CanvasGroup>().alpha==0,"Collection must draw only once");
+   Check(native.worldRoot.GetComponentsInChildren<MonoBehaviour>(true).All(b=>b!=null&&(b is UnityEngine.Rendering.Universal.UniversalAdditionalCameraData||b.transform.IsChildOf(content.transform))),"Source client behaviour imported");
+   Check(content.GetComponentsInChildren<Graphic>(true).All(g=>!g.raycastTarget)&&content.GetComponentsInChildren<Selectable>(true).All(b=>!b.enabled)&&content.GetComponentsInChildren<ScrollRect>(true).All(b=>!b.enabled),"World copy has active input");
+   Check(content.GetComponentsInChildren<Canvas>().All(c=>c.renderMode==RenderMode.WorldSpace&&c.worldCamera==native.sourceCamera),"Preview escaped world depth");
+   foreach(var label in new[]{"Back","Clear","Save Deck","Collection"})
+    Check(content.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text==label&&t.mesh.vertexCount>0&&!t.canvasRenderer.cull),"Missing live text "+label);
    Check(native.page.Find("BasePage")!=null&&native.worldRoot.GetComponentsInChildren<Transform>(true).Any(t=>t.name=="BookBack_mesh"),"Source book/page missing");
    Check(!front.collectionGrid.GetComponent<GridLayoutGroup>().enabled,"LayoutGroup clobbers source positions");
    front.clearButton.onClick.Invoke();await Frame();await Frame();
    var entries=front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>();Check(entries.Length==8,"Source desktop page isn't 4x2");
-   foreach(var e in entries)Hit(e.view.button);
-   Hit(front.nextButton);Hit(front.backButton);Hit(front.clearButton);
+   var world=native.LiveContent.GetComponentsInChildren<DeckCollectionEntry>();
+   Check(world.Length==entries.Length,"Wrong live page size");
+   for(int i=0;i<entries.Length;i++)
+   {
+    var e=entries[i];Hit(e.view.button);
+    var p=native.sourceCamera.WorldToScreenPoint(world[i].transform.position);
+    Check(Vector2.Distance(p,e.transform.position)<1&&e.view.Card.Data==world[i].view.Card.Data&&e.copies.text==world[i].copies.text,"Card input and artwork disagree at slot "+i);
+   }
+   Hit(front.nextButton);Hit(front.backButton);Hit(front.clearButton);Hit(front.saveButton);
    Click(entries[0].view.button);await Frame();await Frame();
    var row=front.selectedList.GetComponentsInChildren<DeckListEntry>().Single();Hit(row.button);
+   var visibleRow=native.LiveContent.GetComponentsInChildren<DeckListEntry>().Single();
+   Check(visibleRow.cardName.text==row.cardName.text&&Vector2.Distance(native.sourceCamera.WorldToScreenPoint(visibleRow.transform.position),row.transform.position)<1,"Deck row and input differ "+native.sourceCamera.WorldToScreenPoint(visibleRow.transform.position).ToString("F3")+" vs "+row.transform.position.ToString("F3")+" names "+visibleRow.cardName.text+" / "+row.cardName.text+" content "+native.LiveContent.GetComponentInChildren<ScrollRect>().content.anchoredPosition+" vs "+front.selectedScroll.content.anchoredPosition);
    Check(row.GetComponentsInChildren<NativeTargetPart>().Length==0,"Legacy row geometry overlaps original portrait");
    var bars=row.GetComponentsInChildren<NativeCollectionBar>();Check(bars.Length>0&&bars.All(b=>b.points.Length>0&&b.uv.Length==b.points.Length&&(b.paint!=null||b.artworkSource!=null&&b.artworkSource.sprite!=null)),"Original deck bar mesh/paint missing");
    Check(Mathf.Abs(row.GetComponent<LayoutElement>().preferredHeight-front.selectedScroll.viewport.rect.width*native.rowAspect)<.1f,"Deck row source aspect lost on viewport fit");
@@ -38,9 +53,22 @@ public static class VerifyNativeCollection
    var first=front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First().view.Card.Data;
    Click(front.nextButton);await Frame();await Frame();Check(front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().All(e=>e.view.Card.Data!=first),"Next arrow did not change page");
    Hit(front.previousButton);Click(front.previousButton);await Frame();await Frame();Check(front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First().view.Card.Data==first,"Previous arrow did not restore page");
-   Click(front.backButton);await Until(()=>menu.InputReady,"Source return did not settle");Check(!native.worldRoot.activeInHierarchy&&!native.sourceCamera.isActiveAndEnabled,"Returned hub leaked collection camera/root");
+   // Fill past the viewport, scroll the original input, then remove the
+   // bottom visible row. Scrolling must not rebuild the page or take input.
+   foreach(var card in game.cardPool)front.AddCard(card);
+   await Frame();await Frame();
+   var page=native.LiveContent;var scroll=front.selectedScroll;
+   Check(scroll.content.rect.height>scroll.viewport.rect.height,"Fixture did not overflow tray");
+   scroll.verticalNormalizedPosition=0;await Frame();await Frame();
+   Check(native.LiveContent==page,"Scrolling rebuilt world content");
+   var last=front.selectedList.GetComponentsInChildren<DeckListEntry>().Last();
+   var visibleLast=page.GetComponentsInChildren<DeckListEntry>().Last();
+   Check(Vector2.Distance(native.sourceCamera.WorldToScreenPoint(visibleLast.transform.position),last.transform.position)<1,"Scrolled rows and input differ "+native.sourceCamera.WorldToScreenPoint(visibleLast.transform.position).ToString("F3")+" vs "+last.transform.position.ToString("F3"));
+   int before=front.Draft.Count;Click(last.button);await Frame();Check(front.Draft.Count==before-1,"Clicked scrolled row did not remove card");
+   Click(front.clearButton);await Frame();await Frame();Check(front.Draft.Count==0&&native.LiveContent.GetComponentsInChildren<DeckListEntry>().Length==0,"Clear retained live rows");
+   Click(front.backButton);await Until(()=>menu.InputReady,"Source return did not settle");Check(!native.worldRoot.activeInHierarchy&&!native.sourceCamera.isActiveAndEnabled&&native.LiveContent==null,"Returned hub leaked collection camera/root");
    Check(PlayerPrefs.HasKey(key)==had&&PlayerPrefs.GetString(key,"")==bytes,"Collection navigation rewrote saved deck");
-   return "Source book/page/tray/bar geometry, 4x2 card projection, actual card/row/arrow/back/clear raycasts, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
+   return "Source book/page/tray/bar geometry, 4x2 card projection, live label meshes, card/row/arrow/back/clear/save raycasts, scrolled row alignment and removal, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
   }
   finally{front.ShowMenu();}
  }

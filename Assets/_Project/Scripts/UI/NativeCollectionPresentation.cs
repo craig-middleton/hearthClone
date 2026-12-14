@@ -18,6 +18,8 @@ namespace HearthstoneClone.UI
         public FrontEndController front;
         public GameObject worldRoot,backgroundRoot;
         bool preview;
+        NativeCollectionWorldContent live;
+        public GameObject LiveContent=>live?.Root;
         public bool PreviewVisible=>preview&&worldRoot!=null&&worldRoot.activeInHierarchy;
         public Camera sourceCamera;
         public Transform page;
@@ -27,15 +29,75 @@ namespace HearthstoneClone.UI
         public int columns=4;
         public float sourceFieldOfView=20.7f;
         public float rowAspect;
-        void OnEnable(){preview=false;if(backgroundRoot!=null)backgroundRoot.SetActive(true);if(worldRoot!=null)worldRoot.SetActive(true);}
-        void OnDisable(){if(!preview&&worldRoot!=null)worldRoot.SetActive(false);}
-        // Only original world geometry is exposed beneath the moving doors.
-        // Overlay cards/text require the still-missing original page compositor.
+        bool contentDirty;
+        Vector2Int contentSize;
+
+        void OnEnable()
+        {
+            preview=false;
+            if(backgroundRoot!=null)backgroundRoot.SetActive(true);
+            if(worldRoot!=null)worldRoot.SetActive(true);
+            if(!Application.isPlaying)return;
+            // Keep the original overlay's raycasts, buttons and scroll behaviour.
+            // Only the depth-tested copies draw, including after the camera switch.
+            var inputOnly=GetComponent<CanvasGroup>();
+            if(inputOnly==null)inputOnly=gameObject.AddComponent<CanvasGroup>();
+            inputOnly.alpha=0;
+        }
+
+        void OnDisable()
+        {
+            if(preview)return;
+            ReleaseContent();
+            if(worldRoot!=null)worldRoot.SetActive(false);
+        }
+
         public void BeginPreview()
-        {preview=true;if(backgroundRoot!=null)backgroundRoot.SetActive(false);if(worldRoot!=null)worldRoot.SetActive(true);}
+        {
+            // Flush while the layout and its input canvas are still enabled.
+            UpdateContent();
+            preview=true;
+            if(backgroundRoot!=null)backgroundRoot.SetActive(false);
+            if(worldRoot!=null)worldRoot.SetActive(true);
+        }
+
         public void EndPreview()
-        {preview=false;if(worldRoot!=null)worldRoot.SetActive(isActiveAndEnabled);if(backgroundRoot!=null)backgroundRoot.SetActive(true);}
-        void LateUpdate(){RefreshLayout();}
+        {
+            preview=false;
+            if(!isActiveAndEnabled)ReleaseContent();
+            if(worldRoot!=null)worldRoot.SetActive(isActiveAndEnabled);
+            if(backgroundRoot!=null)backgroundRoot.SetActive(true);
+        }
+
+        void ReleaseContent()
+        {
+            live?.Dispose();
+            live=null;
+            contentDirty=false;
+        }
+
+        void OnDestroy()=>ReleaseContent();
+        public void InvalidateContent()=>contentDirty=true;
+        public void RefreshTray()=>live?.SyncScroll();
+        void LateUpdate()=>UpdateContent();
+
+        void UpdateContent()
+        {
+            var size=new Vector2Int(Screen.width,Screen.height);
+            if(!contentDirty&&live!=null&&size==contentSize)return;
+            RefreshLayout();
+            Canvas.ForceUpdateCanvases();
+            if(live==null)live=new NativeCollectionWorldContent(this);
+            live.Rebuild();
+            contentSize=size;
+            contentDirty=false;
+        }
+
+        // NativeCardLayer's existing actor centre is shared by input and art.
+        public Vector3 SlotPosition(int index)=>cardStart+
+            new Vector3((index%columns-(columns-1)*.5f)*columnSpacing,0,-(index/columns)*rowSpacing)+
+            new Vector3(-.055f,0,.041f)*cardScale;
+
         public void RefreshLayout()
         {
             if(worldRoot==null||sourceCamera==null||page==null||front==null)return;
@@ -47,10 +109,7 @@ namespace HearthstoneClone.UI
             float scale=Mathf.Max(.001f,canvas.scaleFactor);int index=0;
             foreach(var entry in front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>())
             {
-                var point=cardStart+new Vector3((index%columns-(columns-1)*.5f)*columnSpacing,0,-(index/columns)*rowSpacing);
-                // NativeCardLayer's existing adapter centers the original actor at
-                // (-.055,.041); retain that reference while projecting source slots.
-                point+=new Vector3(-.055f,0,.041f)*cardScale;
+                var point=SlotPosition(index);
                 var center=sourceCamera.WorldToScreenPoint(page.TransformPoint(point));
                 var left=sourceCamera.WorldToScreenPoint(page.TransformPoint(point-Vector3.right*(2.17f*cardScale*.5f)));
                 var right=sourceCamera.WorldToScreenPoint(page.TransformPoint(point+Vector3.right*(2.17f*cardScale*.5f)));
