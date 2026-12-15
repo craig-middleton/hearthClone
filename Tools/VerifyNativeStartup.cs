@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using HearthstoneClone.UI;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 public static class VerifyNativeStartup
 {
@@ -44,19 +45,46 @@ public static class VerifyNativeStartup
             await Until(()=>menu.IntroStarted);
             Check(menu.TavernVisible&&menu.IntroPlaying&&!menu.InputReady,"Missed tavern splash");
             Time.timeScale=0;await Frame();
-            var doors=UnityEngine.Object.FindObjectsByType<UnityEngine.UI.RawImage>()
+            var doors=UnityEngine.Object.FindObjectsByType<RawImage>()
                 .Single(image=>image.texture==library.tavernDoors);
+            var images=doors.GetComponentsInChildren<RawImage>();
+            Check(images.Length==6&&images.All(i=>!i.raycastTarget),"Unexpected splash layers or raycasts");
+            var title=images.Single(i=>i.texture==library.tavernTitle);
+            var glows=images.Where(i=>i.material==library.tavernSpirals).OrderBy(i=>i.uvRect.x).ToArray();
+            var lights=images.Where(i=>i.material==library.tavernLight).ToArray();
+            Check(glows.Length==2&&lights.Length==2&&library.tavernSpirals.shader.isSupported
+                &&glows[0].uvRect.xMax==glows[1].uvRect.xMin,"Missing additive layers");
+            Check(title.uvRect.yMin>.55f&&Mathf.Abs(title.rectTransform.sizeDelta.x/Screen.height-1.273932f)<.001f,
+                "English title atlas or camera framing changed");
+            void Sample()
+            {
+                float t=menu.TavernTime,fade=Mathf.Clamp01((3f-t)*2);
+                bool Near(float a,float b)=>Mathf.Abs(a-b)<.001f;
+                Check(Near(title.color.a,Mathf.Pow(Mathf.Clamp01(2*t),3)*fade)
+                    &&Near(doors.color.a,fade)&&lights.All(l=>Near(l.color.a,fade)),"Title or door fade drifted");
+                Check(Near(glows[0].color.a,.4f*Mathf.Max(0,t<1?t:2-t))
+                    &&Near(glows[1].color.a,.4f*Mathf.Max(0,t<2?t-1:3-t)),"Spiral pulse drifted");
+                Check(menu.IntroTime==0&&!menu.InputReady,"Box or input started before splash exit");
+            }
             var held=menu.TavernTime;
+            Sample();
             front.Play();front.ChooseDeck();await Frame();
             Check(held==menu.TavernTime&&menu.IntroTime==0&&doors.color.a==1&&!doors.raycastTarget
                 &&doors.uvRect.yMin>=.43749f&&doors.uvRect.yMax<=1.00001f
                 &&!front.deckScreen.activeSelf&&!front.tableSurface.activeSelf,"Tavern framing, pause or input gate failed");
             Time.timeScale=1;
-            await Until(()=>menu.TavernTime>2.05f);
-            Check(menu.TavernVisible&&doors.color.a>0&&Mathf.Abs(doors.color.a-(2.5f-menu.TavernTime)*2)<.001f,"Tavern fade failed");
+            await Until(()=>menu.TavernTime>=.7f);
+            Sample();
+            Check(glows[0].color.a>glows[1].color.a,"First spiral pulse missing");
+            await Until(()=>menu.TavernTime>=1.8f);
+            Sample();
+            Check(glows[1].color.a>glows[0].color.a,"Second spiral pulse missing");
+            await Until(()=>menu.TavernTime>=2.55f);
+            Check(menu.TavernVisible&&doors.color.a>0&&doors.color.a<1,"Tavern fade missed");
+            Sample();
             await Until(()=>!menu.TavernVisible);
             await Frame();
-            Check(doors==null,"Tavern overlay leaked");
+            Check(images.All(i=>i==null),"Tavern overlay leaked");
             Check(menu.IntroPlaying&&menu.IntroTime<2.5f,"Missed fresh startup");
             Time.timeScale=0;await Frame();
             var time=menu.IntroTime;var camera=menu.menuCamera.transform.localPosition;
@@ -87,7 +115,7 @@ public static class VerifyNativeStartup
                 Check(At(s.path).GetComponent<Renderer>().sharedMaterials[s.slot]!=s.material,"Startup material leaked at "+s.path);
             haze.GetPropertyBlock(block);
             Check(!haze.enabled&&block.isEmpty&&motes.All(p=>!p.GetComponent<Renderer>().enabled),"Startup effects leaked into hub");
-            return $"Fresh startup at {Screen.width}x{Screen.height}, tavern splash and fade, 18 slots, two mote systems, haze curves, pause, camera, input gates and hub restoration passed";
+            return $"Fresh startup at {Screen.width}x{Screen.height}, English title, both spiral pulses, two light planes, fade, 18 slots, two mote systems, haze curves, pause, camera, input gates and hub restoration passed";
         }
         finally{Time.timeScale=scale;}
     }

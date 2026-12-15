@@ -27,7 +27,18 @@ namespace HearthstoneClone.UI
             public int slot;
             public Material material;
         }
-        public Texture2D tavernDoors;
+        [Serializable] public sealed class TavernQuad
+        {
+            // Centre offset and size in frame heights, then texture origin and extent.
+            public Vector4 frame,uv;
+        }
+        [Serializable] public sealed class TavernLayers
+        {
+            public TavernQuad title,blue,cyan,upper,lower;
+        }
+        public Texture2D tavernDoors,tavernTitle;
+        public Material tavernSpirals,tavernLight;
+        public TavernLayers tavernLayers;
         public StartupSurface[] startupSurfaces;
         public Rig rig;
         public Startup startup;

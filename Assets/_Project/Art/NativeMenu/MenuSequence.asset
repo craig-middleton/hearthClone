@@ -119,6 +119,47 @@ Material:
     - _Key: {r: 1.294902, g: 1.0705882, b: 0.84117645, a: 0.000002388864}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!21 &-7111572263621906035
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Tavern LogoGlows
+  m_Shader: {fileID: 4800000, guid: 02c9dfe89b4a9140aa6d44002a287303, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: b832df1ae9e582849b38b6901d5eb324, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 1
+    - _ColorMul: 2
+    - _CoverageDst: 1
+    - _CoverageSrc: 0
+    - _DstBlend: 1
+    - _Intensity: 1
+    - _Kind: 1
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _TintColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!21 &-2742317268972853543
 Material:
   serializedVersion: 8
@@ -177,6 +218,25 @@ MonoBehaviour:
   m_Name: MenuSequence
   m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeMenuLibrary
   tavernDoors: {fileID: 2800000, guid: 2500bdb3277277c8aac846faba124c0a, type: 3}
+  tavernTitle: {fileID: 2800000, guid: 667729a040404400ebb35655ea94de8c, type: 3}
+  tavernSpirals: {fileID: -7111572263621906035}
+  tavernLight: {fileID: 5810311512703826106}
+  tavernLayers:
+    title:
+      frame: {x: 0.00033735, y: -0.0163065, z: 1.2739321, w: 0.60862637}
+      uv: {x: 0.04321286, y: 0.5600586, z: 0.92187506, w: 0.4404297}
+    blue:
+      frame: {x: -0.00382082, y: 0.2872874, z: 0.37659648, w: 0.37601855}
+      uv: {x: 0, y: 0.49926758, z: 0.50146484, w: 0.5007324}
+    cyan:
+      frame: {x: 0.00448615, y: 0.28491274, z: 0.374285, w: 0.37601855}
+      uv: {x: 0.50146484, y: 0.49926758, z: 0.49853516, w: 0.5007324}
+    upper:
+      frame: {x: -0.01179078, y: 0.36329487, z: 1.1552138, w: 0.2715469}
+      uv: {x: 0, y: 0.7651367, z: 1, w: 0.23486328}
+    lower:
+      frame: {x: -0.00532158, y: -0.4421641, z: 1.1552138, w: 0.12353551}
+      uv: {x: 0, y: 0.6582031, z: 1, w: 0.10693359}
   startupSurfaces:
   - path: RootObject/TableTop
     slot: 0
@@ -12293,6 +12353,47 @@ Material:
     - _Color: {r: 0.47058824, g: 0.47058824, b: 0.47058824, a: 1}
     - _Fill: {r: 0.49411765, g: 0.37882358, b: 1.0266666, a: 0.000061035156}
     - _Key: {r: 1.294902, g: 1.0705882, b: 0.84117645, a: 0.000002388864}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &5810311512703826106
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Tavern LoadingScreenGlows
+  m_Shader: {fileID: 4800000, guid: 02c9dfe89b4a9140aa6d44002a287303, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 9c4ac4a4f7da75454b677baf974b8be8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Alpha: 1
+    - _ColorMul: 2
+    - _CoverageDst: 1
+    - _CoverageSrc: 0
+    - _DstBlend: 1
+    - _Intensity: 1
+    - _Kind: 1
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _TintColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!21 &8057130235557127939

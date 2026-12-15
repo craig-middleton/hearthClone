@@ -1594,3 +1594,18 @@ sequence provided a two-second wait and half-second linear fade. These phases
 now run once before the box camera advances. Logo animation and glow bindings
 remain unresolved. Fresh Unity startup passed through the hub. Compare
 Docs/Previews/Opening-0700-after.png and Docs/Previews/Tavern-opening.png.
+
+### 15 December 2026 — English title and tavern lighting
+
+The supplied LogoAnimation and LogoImage prefabs select UI_Logo_enUS_mesh
+and the English region of Logo.png. The title uses the PegUI projection
+centred at z=256 with orthographic size 128. The four emissive quads come
+from SplashScreenV2. Their coordinates are relative to the wide door mesh
+so the existing door crop and the light planes move together. Two materials
+reuse the project's additive shader with per-image alpha.
+
+LogoAnimation.Job_FadeLogoIn supplies a 0.5-second easeInCubic before the
+previous hold. SplashScreen.FadeGlowsIn and FadeGlowInOut supply the two
+one-second linear rises to 0.4 and one-second falls, staggered by one second.
+The local sequence does not wait for client login. Fresh startup and a
+separate 4:3 interruption check passed. See Docs/Previews/Tavern-title-*.png.

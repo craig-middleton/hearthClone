@@ -109,7 +109,9 @@ namespace HearthstoneClone.UI
         }
         // SplashScreen.Job_AnimateStartupSequence waits two seconds after the logo job.
         // Job_FadeOutSplashscreen fades the whole splash with iTween ease 21.
-        const float TavernHold=2f,TavernFade=.5f;
+        const float TitleFade=.5f,TavernHold=2f,TavernFade=.5f;
+        RawImage title,blue,cyan,upper,lower;
+        float TavernFadeStart=>TavernHold+(title!=null?TitleFade:0);
         RawImage tavern;
         public bool TavernVisible=>tavern!=null;
         public float TavernTime {get;private set;}
@@ -127,8 +129,34 @@ namespace HearthstoneClone.UI
             rect.offsetMin=rect.offsetMax=Vector2.zero;
             tavern.texture=library.tavernDoors;
             tavern.raycastTarget=false;
+            var layers=library.tavernLayers;
+            if(layers!=null&&library.tavernTitle!=null&&library.tavernSpirals!=null&&library.tavernLight!=null)
+            {
+                upper=Layer("Upper light",layers.upper,library.tavernLight);
+                lower=Layer("Lower light",layers.lower,library.tavernLight);
+                blue=Layer("Glow1",layers.blue,library.tavernSpirals);
+                cyan=Layer("Glow2",layers.cyan,library.tavernSpirals);
+                title=Layer("English title",layers.title,null);
+            }
             TavernTime=0;
             FrameTavern();
+            SampleTavern();
+        }
+        RawImage Layer(string label,NativeMenuLibrary.TavernQuad quad,Material material)
+        {
+            var image=new GameObject(label,typeof(RawImage)).GetComponent<RawImage>();
+            image.rectTransform.SetParent(tavern.transform,false);
+            image.raycastTarget=false;
+            image.texture=material!=null?material.mainTexture:library.tavernTitle;
+            image.material=material;
+            var uv=quad.uv;
+            image.uvRect=new Rect(uv.x,uv.y,uv.z,uv.w);
+            return image;
+        }
+        static void PlaceLayer(RawImage image,Vector4 frame,float height)
+        {
+            image.rectTransform.anchoredPosition=new Vector2(frame.x,frame.y)*height;
+            image.rectTransform.sizeDelta=new Vector2(frame.z,frame.w)*height;
         }
         void FrameTavern()
         {
@@ -137,6 +165,31 @@ namespace HearthstoneClone.UI
             float width=Mathf.Min(1,aspect*9/16);
             float height=Mathf.Min(9f/16,width/Mathf.Max(.001f,aspect));
             tavern.uvRect=new Rect((1-width)*.5f,1-(9f/16+height)*.5f,width,height);
+            if(title==null)return;
+            // The lights share the door crop. The title uses the independent PegUI camera.
+            float doorHeight=Screen.height*(9f/16)/height;
+            var layers=library.tavernLayers;
+            PlaceLayer(upper,layers.upper.frame,doorHeight);
+            PlaceLayer(lower,layers.lower.frame,doorHeight);
+            PlaceLayer(blue,layers.blue.frame,doorHeight);
+            PlaceLayer(cyan,layers.cyan.frame,doorHeight);
+            PlaceLayer(title,layers.title.frame,Screen.height);
+        }
+        static Color Tint(float alpha)=>new Color(1,1,1,alpha);
+        void SampleTavern()
+        {
+            float fade=1-Mathf.Clamp01((TavernTime-TavernFadeStart)/TavernFade);
+            tavern.color=Tint(fade);
+            if(title==null)return;
+            // LogoAnimation.Job_FadeLogoIn uses iTween easeInCubic. Both exits are linear.
+            float t=Mathf.Clamp01(TavernTime/TitleFade);
+            title.color=Tint(t*t*t*fade);
+            upper.color=lower.color=Tint(fade);
+            // SplashScreen.FadeGlowInOut drives _TintColor.a from 0 to .4 to 0.
+            // The second pulse begins one second later. FadeTo takes over at exit.
+            float age=Mathf.Min(TavernTime,TavernFadeStart);
+            blue.color=Tint(.4f*Mathf.Clamp01(1-Mathf.Abs(age-1))*fade);
+            cyan.color=Tint(.4f*Mathf.Clamp01(1-Mathf.Abs(age-2))*fade);
         }
         void HideTavern()
         {
@@ -144,7 +197,7 @@ namespace HearthstoneClone.UI
             var root=tavern.transform.parent.gameObject;
             root.SetActive(false);
             Destroy(root);
-            tavern=null;
+            tavern=title=blue=cyan=upper=lower=null;
         }
         public bool IntroPlaying=>runningIntro;
         public bool IntroStarted=>introPlayed;
@@ -337,8 +390,8 @@ namespace HearthstoneClone.UI
                 {
                     TavernTime+=Time.deltaTime;
                     FrameTavern();
-                    tavern.color=new Color(1,1,1,1-Ease((TavernTime-TavernHold)/TavernFade,21));
-                    if(TavernTime>=TavernHold+TavernFade)HideTavern();
+                    SampleTavern();
+                    if(TavernTime>=TavernFadeStart+TavernFade)HideTavern();
                     // Keep the box camera at the first source frame through the fade.
                     return;
                 }
