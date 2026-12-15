@@ -49,13 +49,15 @@ public static class VerifyNativeStartup
                 .Single(image=>image.texture==library.tavernDoors);
             var images=doors.GetComponentsInChildren<RawImage>();
             Check(images.Length==6&&images.All(i=>!i.raycastTarget),"Unexpected splash layers or raycasts");
+            Check(AssetDatabase.GetAssetPath(library.tavernTitle)=="Assets/_Project/Art/NativeMenu/TavernTitleMidGold.png",
+                "Expected the approved mid-gold HearthClone title");
             var title=images.Single(i=>i.texture==library.tavernTitle);
             var glows=images.Where(i=>i.material==library.tavernSpirals).OrderBy(i=>i.uvRect.x).ToArray();
             var lights=images.Where(i=>i.material==library.tavernLight).ToArray();
             Check(glows.Length==2&&lights.Length==2&&library.tavernSpirals.shader.isSupported
                 &&glows[0].uvRect.xMax==glows[1].uvRect.xMin,"Missing additive layers");
             Check(title.uvRect.yMin>.55f&&Mathf.Abs(title.rectTransform.sizeDelta.x/Screen.height-1.273932f)<.001f,
-                "English title atlas or camera framing changed");
+                "HearthClone title atlas or camera framing changed");
             void Sample()
             {
                 float t=menu.TavernTime,fade=Mathf.Clamp01((3f-t)*2);
@@ -115,7 +117,7 @@ public static class VerifyNativeStartup
                 Check(At(s.path).GetComponent<Renderer>().sharedMaterials[s.slot]!=s.material,"Startup material leaked at "+s.path);
             haze.GetPropertyBlock(block);
             Check(!haze.enabled&&block.isEmpty&&motes.All(p=>!p.GetComponent<Renderer>().enabled),"Startup effects leaked into hub");
-            return $"Fresh startup at {Screen.width}x{Screen.height}, English title, both spiral pulses, two light planes, fade, 18 slots, two mote systems, haze curves, pause, camera, input gates and hub restoration passed";
+            return $"Fresh startup at {Screen.width}x{Screen.height}, mid-gold HearthClone title, both spiral pulses, two light planes, fade, 18 slots, two mote systems, haze curves, pause, camera, input gates and hub restoration passed";
         }
         finally{Time.timeScale=scale;}
     }

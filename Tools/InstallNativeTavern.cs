@@ -39,7 +39,8 @@ public static class InstallNativeTavern
         var shader=Shader.Find("HearthClone/Original Mulligan Particles");
         if(shader==null||ShaderUtil.ShaderHasError(shader))throw new Exception("Missing additive shader");
         var doors=Atlas("Doors",1024);
-        var title=Atlas("Title",1024);
+        // Keep the approved title separate from the recovered TavernTitle.png.
+        var title=Atlas("TitleMidGold",1024);
         var spirals=Atlas("Spirals",128);
         var light=Atlas("Light",128);
         var library=AssetDatabase.LoadAssetAtPath<NativeMenuLibrary>(Sequence);
@@ -67,6 +68,6 @@ public static class InstallNativeTavern
         library.tavernLight=Additive("Tavern LoadingScreenGlows",light,new Color(.5f,.5f,.5f,.5f));
         EditorUtility.SetDirty(library);
         AssetDatabase.SaveAssetIfDirty(library);
-        return "Bound doors, English title, two spiral pulses and both light planes to "+library.name;
+        return "Bound doors, mid-gold HearthClone title, two spiral pulses and both light planes to "+library.name;
     }
 }

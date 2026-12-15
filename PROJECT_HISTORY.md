@@ -1609,3 +1609,18 @@ previous hold. SplashScreen.FadeGlowsIn and FadeGlowInOut supply the two
 one-second linear rises to 0.4 and one-second falls, staggered by one second.
 The local sequence does not wait for client login. Fresh startup and a
 separate 4:3 interruption check passed. See Docs/Previews/Tavern-title-*.png.
+
+### 15 December 2026 — Mid-gold HearthClone lettering and local Game view
+
+Craig approved mid gold for the custom C and L after comparing shades. Their
+artwork and backing were transferred from the approved proof to a transparent
+atlas using the source projection and bilinear sampling. The registration mark
+was omitted. Keeping the original TavernTitle.png separate preserves recovery
+and lets the installer restore the approved version without the external proof.
+The runtime still uses one title layer. See Docs/Previews/HearthClone-mid-gold.png.
+
+The local Game view was back on 4K UHD. Unity reported 128 MB and repeatedly
+clamped the target to 1121.736 × 630.9764. Selected Full HD before temporary
+captures and saved the fitted Game view locally. Fresh startup passed at
+1240 × 700 and 1920 × 1080. Full HD was unclamped with zero warnings after
+restoration. No changes to game resolution, graphics quality or log filtering.
