@@ -38,9 +38,10 @@ namespace HearthstoneClone.UI
         Action completed;
         AudioSource audioSource;
         readonly List<Move> moves=new List<Move>();
-        readonly List<StartupOverride> startupOverrides=new List<StartupOverride>();
+        readonly List<SurfaceOverride> boxOverrides=new List<SurfaceOverride>();
+        readonly List<SurfaceOverride> introOverrides=new List<SurfaceOverride>();
         MaterialPropertyBlock properties;
-        sealed class StartupOverride
+        sealed class SurfaceOverride
         {
             public Renderer renderer;
             public Material[] materials;
@@ -48,15 +49,18 @@ namespace HearthstoneClone.UI
             public MaterialPropertyBlock block;
         }
 
-        // Only the closed-box intro owns these bindings. The hub and collection
-        // keep their existing shared materials, input and camera transitions.
+        // The closed box and hub share the same paint and rotating disk. Only
+        // the intro's light effects and drawer visibility end at the handoff.
         GameObject startupDrawer;
-        void BindStartup()
+        void BindBox(bool intro)
         {
-            RestoreStartup();
-            // BoxDrawer.UpdateState(CLOSED) places and deactivates the drawer.
-            var closed=At(library.rig.drawer).gameObject;
-            if(closed.activeSelf){startupDrawer=closed;closed.SetActive(false);}
+            RestoreBox();
+            if(intro)
+            {
+                var closed=At(library.rig.drawer).gameObject;
+                if(closed.activeSelf){startupDrawer=closed;closed.SetActive(false);}
+            }
+            var haze=At(library.rig.haze);
             var fill=At("RootObject/Light_pointFill1");
             var key=At("RootObject/Light_Spot");
             foreach(var surface in library.startupSurfaces??Array.Empty<NativeMenuLibrary.StartupSurface>())
@@ -64,13 +68,16 @@ namespace HearthstoneClone.UI
                 var target=At(surface.path);
                 var renderer=target!=null?target.GetComponent<Renderer>():null;
                 if(renderer==null||surface.material==null)continue;
+                bool introOnly=target==haze||renderer is ParticleSystemRenderer;
+                if(introOnly&&!intro)continue;
+                var overrides=introOnly?introOverrides:boxOverrides;
                 var materials=renderer.sharedMaterials;
                 if(surface.slot<0||surface.slot>=materials.Length)continue;
-                if(!startupOverrides.Exists(x=>x.renderer==renderer))
+                if(!overrides.Exists(x=>x.renderer==renderer))
                 {
                     var original=new MaterialPropertyBlock();
                     renderer.GetPropertyBlock(original);
-                    startupOverrides.Add(new StartupOverride{renderer=renderer,materials=renderer.sharedMaterials,
+                    overrides.Add(new SurfaceOverride{renderer=renderer,materials=renderer.sharedMaterials,
                         enabled=renderer.enabled,block=original});
                 }
                 materials[surface.slot]=surface.material;
@@ -86,16 +93,25 @@ namespace HearthstoneClone.UI
                 }
             }
         }
-        void RestoreStartup()
+        static void RestoreSurfaces(List<SurfaceOverride> overrides)
         {
-            foreach(var saved in startupOverrides)
+            foreach(var saved in overrides)
             {
                 if(saved.renderer==null)continue;
                 saved.renderer.sharedMaterials=saved.materials;
                 saved.renderer.enabled=saved.enabled;
                 saved.renderer.SetPropertyBlock(saved.block.isEmpty?null:saved.block);
             }
-            startupOverrides.Clear();
+            overrides.Clear();
+        }
+        void RestoreBox()
+        {
+            EndIntroEffects();
+            RestoreSurfaces(boxOverrides);
+        }
+        void EndIntroEffects()
+        {
+            RestoreSurfaces(introOverrides);
             if(startupDrawer!=null)startupDrawer.SetActive(true);
             startupDrawer=null;
         }
@@ -214,14 +230,14 @@ namespace HearthstoneClone.UI
             menuRoot.SetActive(true);menuCamera.enabled=true;
             if(!Application.isPlaying){RestCamera();return;}
             if(!introPlayed)BeginIntro();
-            else if(library!=null)BeginState(false);
+            else if(library!=null){BindBox(false);BeginState(false);}
             else RestCamera();
         }
         void OnDisable()
         {
             completed=null;moves.Clear();runningIntro=false;transitionPlaying=false;
             HideTavern();
-            RestoreStartup();
+            RestoreBox();
             if(audioSource!=null)audioSource.Stop();
             if(menuRoot!=null)menuRoot.SetActive(false);
         }
@@ -234,7 +250,7 @@ namespace HearthstoneClone.UI
             if(library!=null)
             {
                 SetClosedStartup();
-                BindStartup();
+                BindBox(true);
                 var motes=At(library.rig.motes);
                 if(motes!=null)foreach(var p in motes.GetComponentsInChildren<ParticleSystem>(true))
                 {var main=p.main;main.simulationSpeed=library.startup.particleSpeed;p.Play(false);}
@@ -401,7 +417,7 @@ namespace HearthstoneClone.UI
                 if(introTime>=duration)
                 {
                     runningIntro=false;
-                    RestoreStartup();
+                    EndIntroEffects();
                     // Local readiness replaces the real client's login/download callback.
                     if(library!=null)BeginState(false);else RestCamera();
                 }

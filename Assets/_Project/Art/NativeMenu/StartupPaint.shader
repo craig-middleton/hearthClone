@@ -23,6 +23,7 @@ Shader "HearthClone/Startup/Box Paint"
             #pragma vertex Vert
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "BoxColor.hlsl"
 
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             TEXTURE2D(_LightTex); SAMPLER(sampler_LightTex);
@@ -41,7 +42,8 @@ Shader "HearthClone/Startup/Box Paint"
                 o.normal=TransformObjectToWorldNormal(v.normal);
                 o.uv.xy=TRANSFORM_TEX(v.uv,_MainTex);
                 o.uv.zw=v.uv;
-                o.tint=v.color*_Color;
+                o.tint=BoxSourceColor(_Color);
+                if(_Frame>0 || _Ring>0)o.tint*=v.color;
                 if(_Ring>0)
                 {
                     float s,c;
@@ -58,23 +60,23 @@ Shader "HearthClone/Startup/Box Paint"
             }
             float4 Frag(Varying i):SV_Target
             {
-                float4 paint=SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,i.uv.xy);
-                if(_Frame>0)return paint*i.tint;
+                float4 paint=BoxSourceColor(SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,i.uv.xy));
+                if(_Frame>0)return BoxOutputColor(paint*i.tint);
                 if(_Ring>0)
                 {
                     // BoxRing rotates the base UV only. The light texture selects
                     // the overlay branch by luminance, not per colour channel.
-                    float4 light=SAMPLE_TEXTURE2D(_LightTex,sampler_LightTex,i.uv.zw);
+                    float4 light=BoxSourceColor(SAMPLE_TEXTURE2D(_LightTex,sampler_LightTex,i.uv.zw));
                     float4 base=paint*i.tint;
-                    return dot(light.rgb,float3(.30,.59,.11))<.5 ?
-                        2*base*light : 1-2*(1-base)*(1-light);
+                    return BoxOutputColor(dot(light.rgb,float3(.30,.59,.11))<.5 ?
+                        2*base*light : 1-2*(1-base)*(1-light));
                 }
                 // Self-Illumin_Diffuse with DEFAULT white ambient, zero direct
                 // intensity and _LightingBlend=0. No scene-wide lighting edits.
                 float3 n=normalize(i.normal);
                 float3 lit=PointDiffuse(_FillPosition-i.world,n,_Fill)
                           +PointDiffuse(_KeyPosition-i.world,n,_Key);
-                return float4(paint.rgb*_Color.rgb*(2+lit),1);
+                return BoxOutputColor(float4(paint.rgb*i.tint.rgb*(2+lit),1));
             }
             ENDHLSL
         }

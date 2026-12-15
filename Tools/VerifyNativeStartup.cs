@@ -101,7 +101,19 @@ public static class VerifyNativeStartup
                 Check(r.enabled&&r.sharedMaterials[s.slot]==s.material,"Wrong startup slot at "+s.path);
             }
             var glow=slots.Single(s=>s.slot==1).material;
-            Check(glow.GetTexture("_FxTex")!=null&&glow.GetFloat("_FxIntensity")>0,"No disk cloud texture or intensity");
+            Check(glow.shader.name=="HearthClone/Startup/Box Spiral"&&glow.shader.isSupported
+                &&glow.GetTexture("_FxTex")!=null&&Mathf.Approximately(glow.GetFloat("_FxIntensity"),3.61f),
+                "Missing source spiral shader, cloud or intensity");
+            var shared=slots.Where(s=>s.path!=rig.haze&&s.path!=rig.motes&&!s.path.StartsWith(rig.motes+"/")).ToArray();
+            Check(shared.Length==15,"Incomplete box surfaces");
+            void CheckBox()
+            {
+                foreach(var s in shared)
+                {
+                    var renderer=At(s.path).GetComponent<Renderer>();
+                    Check(renderer.enabled&&renderer.sharedMaterials[s.slot]==s.material,"Lost box lighting at "+s.path);
+                }
+            }
             var motes=At(rig.motes).GetComponentsInChildren<ParticleSystem>();
             Check(motes.Length==2&&motes.All(p=>p.isPlaying&&Mathf.Approximately(p.main.simulationSpeed,library.startup.particleSpeed)),"Mote playback missing");
             front.Play();front.ChooseDeck();await Frame();
@@ -110,14 +122,16 @@ public static class VerifyNativeStartup
             await Until(()=>menu.IntroTime>=3.5f);
             Check(menu.IntroPlaying&&ReadTint().r<initial.r&&menu.menuCamera.transform.localPosition!=camera,"Camera or fade failed");
             Check(motes.Sum(p=>p.particleCount)>0,"No particles simulated");
+            await Until(()=>!menu.IntroPlaying);
+            Check(menu.CurrentPhase==NativeMenuPresentation.Phase.Returning&&!menu.InputReady,"Missed drawer handoff");
+            CheckBox();
             await Until(()=>menu.InputReady);
             Check(menu.CurrentPhase==NativeMenuPresentation.Phase.Hub&&At(rig.drawer).gameObject.activeInHierarchy,"Hub drawer did not return");
             Check(front.playButton.interactable&&front.chooseDeckButton.interactable,"Hub input stayed locked");
-            foreach(var s in slots)
-                Check(At(s.path).GetComponent<Renderer>().sharedMaterials[s.slot]!=s.material,"Startup material leaked at "+s.path);
+            CheckBox();
             haze.GetPropertyBlock(block);
             Check(!haze.enabled&&block.isEmpty&&motes.All(p=>!p.GetComponent<Renderer>().enabled),"Startup effects leaked into hub");
-            return $"Fresh startup at {Screen.width}x{Screen.height}, mid-gold HearthClone title, both spiral pulses, two light planes, fade, 18 slots, two mote systems, haze curves, pause, camera, input gates and hub restoration passed";
+            return $"Fresh startup at {Screen.width}x{Screen.height}, mid-gold HearthClone title, both spiral pulses, two light planes, fade, 18 slots, two mote systems, haze curves, pause, camera, input gates and continuous box lighting through drawer and hub passed";
         }
         finally{Time.timeScale=scale;}
     }

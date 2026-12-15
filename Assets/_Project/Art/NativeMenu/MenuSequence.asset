@@ -12189,7 +12189,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Startup TheBox_Top_HearthGlow
-  m_Shader: {fileID: 4800000, guid: be3ec84310f46183bb3f2c317dfad3dd, type: 3}
+  m_Shader: {fileID: 4800000, guid: 97176c640875393a1bed781672fd4ab3, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

@@ -14,7 +14,7 @@ public static class InstallNativeStartup
     const string Paint="HearthClone/Startup/Box Paint";
     const string Additive="HearthClone/Original Mulligan Particles";
     const string Shadow="HearthClone/Compatibility/Source White Neutral Shadow";
-    const string Scroll="HearthClone/Original Mulligan Banner Glow";
+    const string Scroll="HearthClone/Startup/Box Spiral";
 
     static void Texture(Material from,Material to,string key)
     {
