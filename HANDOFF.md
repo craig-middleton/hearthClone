@@ -1,48 +1,70 @@
 # HearthClone — rolling handoff
 
-16 December 2026. Step 3 only. Use `git log -1` for this checkpoint on main.
-Previous baseline 7c0525f. Craig requested Ultra for this work and a stop
-after the push. Recommend High for visual review of the three rows.
-Pause before any further complex recovery and recommend Ultra. Craig
-controls the setting. Overwrite this file in every main commit.
+16 December 2026. Classic main menu box and drawer only. Use `git log -1`
+for this checkpoint on main. Previous baseline c4b4928. Craig switched to
+Ultra for the rebuild. Stop after the push. Recommend **High** for visual
+review, then pause and recommend Ultra before any complex reconstruction.
+Craig controls the setting. Replace this document in every main commit.
 
 ## What changed
 
-NativeMenuPresentation.BindModeLabels restores Battlegrounds, Arena and
-Modes on the existing disk meshes. Each uses the original Text anchor and
-rectangle under its own visual. The label template comes from the first
-row's Belwe font and outlined material. No new art, motion or scene install.
-All three captions follow hub readiness, stay outside the two interactive
-slots and have no raycasts, game modes or navigation. English only.
-The lettering matches the existing Play label via TextMeshPro. Original
-client text colour and rasterization parity are unverified. The blue disk
-inset, drawer, splash, Play, Collection, match and saves are unchanged.
+Craig's 600px-Main_menu.jpg replaces the modern hub as the visual target.
+The disk now reads Play, Solo Adventures, The Arena and Tavern Brawl on
+four original light faces. The V2 drawer includes Open Packs, zero counter
+and My Collection with the existing Shop coin and QuestLog medallion beside it.
+Only Play and My Collection have actions. The other controls and count are
+presentation only. Existing game logic, saves, scene and deck editor untouched.
 
-## Checked in Unity
+- Tools/PrepareNativeMenu.py and SourceManifest.json record the additional
+  original V2 prefab, three meshes and the separate desktop PC atlas. The
+  prefab and meshes are from Box-complete-source, shared mesh bundle. The
+  matching button UVs use TheBox_Catchup_PC from the desktop Texture2D export.
+  These five files and their metadata are included. The complete source
+  dumps, reference JPEG and Unity installation are external.
+- Tools/InstallNativeStartup.cs updates MenuSequence in clean Edit mode.
+  It bakes the collection face vertices and binds the tray, coin, disk
+  materials, source enabled colour and a menu-local Belwe outline preset.
+  NativeMenuPresentation.BindClassicHub and BindClassicDrawer mount the
+  meshes on the existing drawer, disable the duplicate controls and move
+  the collection click area. The original camera and movement curves remain.
+  This change required no scene reinstall.
+- The earlier captions use the supplied screenshot as the English wording
+  reference. Lettering, framing and medallion placement are visual fits.
+  The compatibility lighting is brighter than the JPEG, and the background
+  cloth and small details differ. No screenshot texture is used in game.
 
-- Fresh Play at 1920 × 1080 passed Tools/VerifyNativeStartup.cs and,
-  in a separate run, the expanded Tools/VerifyNativeMenu.cs including
-  captions, input gates, pause, collection/back, cancel and match entry/return.
-  The latter also passed from an already open hub.
-- Checked before/after at 1920 × 1080, 1240 × 700 and 1200 × 900. The
-  settled captures differ only in the three lettering areas. See
-  [the comparison](Docs/Previews/Menu-rows-comparison.png). Full frames
-  are external in this chat's outputs/Menu-rows. The supplied box export,
-  installed English tables, source analysis and Unity are local.
-- Restored the Full HD view and clock. Unity stopped clean on HearthstoneTable,
-  15 roots, auto tick off and zero warnings or errors. No standalone build,
-  full match or saved deck round-trip test in this step.
+## Verification and limits
+
+- In a separate output directory, the preparation script resolved 149
+  assets with no missing references. The five new assets and metadata
+  matched exactly. All 144 prior source records were preserved.
+- Fresh Play at 1920 × 1080 passed Tools/VerifyNativeStartup.cs and a
+  separate Tools/VerifyNativeMenu.cs run. Checked 27 startup slots, 24
+  retained surfaces, the disk text during the drawer bounce, input gates,
+  both sides of the new target, retired target, cancellation, collection
+  and match entry and return. The menu verifier also passed at 1200 × 750.
+- Tools/VerifyMenuContentHandoffs.cs passed at 1920 × 1080 including
+  repeated returns, transition phases, cleanup and unchanged saved bytes.
+  No full match, standalone build or game service integration tested.
+- [Before and after](Docs/Previews/Classic-box-comparison.png) shows
+  1200 × 750 live Game View captures. Local frames and transition samples
+  are in this chat's outputs/Classic-box. Also checked Full HD and 1200 × 900.
+  Restored the prior viewport and clock. Unity stopped on a clean
+  HearthstoneTable with 15 roots, auto tick off, no warnings or errors.
 
 ## Next boundary
 
-Stop for Craig's review. If requested later, the drawer Pack and Collection
-faces and shadows still need separate attention in Tools/InstallNativeMenu.cs
-and TheBox. No drawer work or new mode actions in this commit.
+Wait for Craig's High visual review of the classic box. Compare disk and
+drawer placement against the supplied reference and review the opening
+and return at normal speed. See NativeMenuPresentation.cs and
+Tools/InstallNativeStartup.cs if a specific correction is requested.
+No new modes or other frontend work started.
 
-## Excluded work
+## Excluded local work
 
-Preserve all 11 local files outside the commit. These are Deck_25_mesh.mat,
-Deck_50_mesh.mat and Deck_75_mesh.mat in RecoveredDecks, Assets/_Recovery.meta,
-Docs/Previews/Native-hero-powers-first.png, ProjectSettings/TimeManager.asset,
-SourceCollectionPageTurn.shader and NativeCollectionTurnLibrary.cs with
-their meta files, and Tools/InstallNativeCollectionTurns.cs.
+All 11 pre-existing files remain outside this checkpoint. Preserve
+Deck_25_mesh.mat, Deck_50_mesh.mat and Deck_75_mesh.mat under RecoveredDecks,
+Assets/_Recovery.meta, ProjectSettings/TimeManager.asset,
+Docs/Previews/Native-hero-powers-first.png, SourceCollectionPageTurn.shader
+and its meta, NativeCollectionTurnLibrary.cs and its meta, and
+Tools/InstallNativeCollectionTurns.cs. Their SHA-256 checks passed.

@@ -171,7 +171,7 @@ public static class InstallNativeMenu
         var disk=Find(root.transform,"TheBox_CenterDisk_mesh");
         var play=disk.Find("FirstButton/TournamentButton_Visual").GetComponent<Renderer>();
         var choose=Find(root.transform,"CollectionButton").GetComponent<Renderer>();
-        native.slots=new[]{Bind(front.playButton,play,"Hearthstone"),Bind(front.chooseDeckButton,choose,"My Collection")};
+        native.slots=new[]{Bind(front.playButton,play,"Play"),Bind(front.chooseDeckButton,choose,"My Collection")};
         foreach(var item in new[]{(button:front.playButton,source:"FirstButton",visual:play.transform,large:true),(button:front.chooseDeckButton,source:"ButtonCollection",visual:choose.transform.parent,large:false)})
         {
             var input=item.button.GetComponent<NativeMenuButton>()??item.button.gameObject.AddComponent<NativeMenuButton>();

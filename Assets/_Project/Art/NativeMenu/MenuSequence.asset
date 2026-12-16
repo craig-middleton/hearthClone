@@ -119,6 +119,51 @@ Material:
     - _Key: {r: 1.294902, g: 1.0705882, b: 0.84117645, a: 0.000002388864}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!21 &-7280985592493856420
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup TheBox_TrayPacksCardsV2
+  m_Shader: {fileID: 4800000, guid: ceb2d32049395e6f580e4ae37302ccf9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _LightTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 712897b2c2612942901955851f10d770, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Frame: 0
+    - _Ring: 0
+    - _RotAngle: 0
+    - _RotOffsetX: 0
+    - _RotOffsetY: 0
+    - _RotSpeed: 0
+    m_Colors:
+    - _Color: {r: 0.47058824, g: 0.47058824, b: 0.47058824, a: 1}
+    - _Fill: {r: 0.49411765, g: 0.37882358, b: 1.0266666, a: 0.000061035156}
+    - _Key: {r: 1.294902, g: 1.0705882, b: 0.84117645, a: 0.000002388864}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!21 &-7111572263621906035
 Material:
   serializedVersion: 8
@@ -158,6 +203,51 @@ Material:
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _TintColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-6945936251373081670
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Startup StoreCoin
+  m_Shader: {fileID: 4800000, guid: ceb2d32049395e6f580e4ae37302ccf9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _LightTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 6dadc91fc9fb3fc468ea4a951289d7a9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Frame: 0
+    - _Ring: 0
+    - _RotAngle: 0
+    - _RotOffsetX: 0
+    - _RotOffsetY: 0
+    - _RotSpeed: 0
+    m_Colors:
+    - _Color: {r: 0.49803922, g: 0.49803922, b: 0.49803922, a: 1}
+    - _Fill: {r: 0.49411765, g: 0.37882358, b: 1.0266666, a: 0.000061035156}
+    - _Key: {r: 1.294902, g: 1.0705882, b: 0.84117645, a: 0.000002388864}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!43 &-4061512694634910273
@@ -339,6 +429,75 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!21 &-2955057400078907397
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Classic drawer lettering
+  m_Shader: {fileID: 4800000, guid: fe393ace9b354375a9cb14cdbbc28be4, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - OUTLINE_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: -343487556474398069, guid: 5da9c756aa3b58560bd4884756031383, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _FaceDilate: 0.22
+    - _GradientScale: 10
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineWidth: 0.33
+    - _PerspectiveFilter: 0.875
+    - _ScaleRatioA: 0.9
+    - _ScaleRatioB: 1
+    - _ScaleRatioC: 0.73125
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 1024
+    - _TextureWidth: 1024
+    - _UnderlayDilate: 0.35
+    - _UnderlayOffsetX: 0
+    - _UnderlayOffsetY: -0.35
+    - _UnderlaySoftness: 0.3
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _OutlineColor: {r: 0.04, g: 0.018, b: 0.004, a: 1}
+    - _UnderlayColor: {r: 0, g: 0, b: 0, a: 0.9}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!21 &-2742317268972853543
 Material:
   serializedVersion: 8
@@ -453,10 +612,34 @@ MonoBehaviour:
   - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh
     slot: 0
     material: {fileID: 1081590122511424724}
-  - path: RootObject/TheBox_Drawer/PC_Drawer
+  - path: RootObject/TheBox_Drawer/TheBox_TrayPacksCardsV2
+    slot: 0
+    material: {fileID: -7280985592493856420}
+  - path: RootObject/TheBox_Drawer/TheBox_TrayPacksCardsV2/Tray_Button_OpenPacks_mesh
+    slot: 0
+    material: {fileID: -7280985592493856420}
+  - path: RootObject/TheBox_Drawer/TheBox_TrayPacksCardsV2/Tray_Button_Collection_mesh
+    slot: 0
+    material: {fileID: -7280985592493856420}
+  - path: RootObject/TheBox_Drawer/TheBox_TrayPacksCardsV2/PackCount_mesh
+    slot: 0
+    material: {fileID: -7280985592493856420}
+  - path: RootObject/TheBox_Drawer/BoxButtonParent/Box_Button_Store/ButtonStore
+    slot: 0
+    material: {fileID: -6945936251373081670}
+  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh
     slot: 0
     material: {fileID: 1081590122511424724}
-  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh
+  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/FirstButton/TournamentButton_Visual
+    slot: 0
+    material: {fileID: 1081590122511424724}
+  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/SecondButton/SecondButton_Visual/Mesh
+    slot: 0
+    material: {fileID: 1081590122511424724}
+  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/ThirdButton/ThirdButton_Visual/Mesh
+    slot: 0
+    material: {fileID: 1081590122511424724}
+  - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh/FourthButton/FourthButton_Visual/ButtonMesh
     slot: 0
     material: {fileID: 1081590122511424724}
   - path: RootObject/TheBox_Outer/TheBox_CoverRight_mesh/TheBox_CenterDisk/TheBox_CenterDisk_mesh
@@ -475,6 +658,60 @@ MonoBehaviour:
     slot: 0
     material: {fileID: -7384603996112763820}
   diskRecess: {fileID: -4061512694634910273}
+  classicTray: {fileID: 1709254077376921, guid: 9b0553c0e1f236241bdc2ef3462182ed, type: 3}
+  classicCollectionPoints:
+  - {x: -2.1163957, y: -0.07507524, z: 0.62643003}
+  - {x: -2.0307863, y: 0.07507524, z: -0.84061575}
+  - {x: -2.116803, y: -0.07507524, z: -0.8390498}
+  - {x: -2.0291321, y: 0.07507524, z: 0.5271306}
+  - {x: -2.0522587, y: -0.07507524, z: 0.7261987}
+  - {x: -2.0093443, y: 0.07507524, z: -0.84100676}
+  - {x: -1.9905727, y: 0.07507524, z: 0.59680796}
+  - {x: -1.9833715, y: -0.07507524, z: 0.7950864}
+  - {x: -2.0073793, y: 0.07507524, z: 0.502378}
+  - {x: -1.9809959, y: 0.00061848614, z: -0.8415227}
+  - {x: -1.9307125, y: 0.07507524, z: 0.659677}
+  - {x: -1.9026067, y: -0.07507524, z: 0.8449702}
+  - {x: -1.9751956, y: 0.07507524, z: 0.56455374}
+  - {x: -1.9786203, y: 0.00061848614, z: 0.4696517}
+  - {x: -1.9609597, y: 0.00061848614, z: -0.84483767}
+  - {x: -1.8664973, y: 0.07507524, z: 0.6809745}
+  - {x: -1.9175856, y: 0.07507524, z: 0.6259227}
+  - {x: -1.9548662, y: 0.00061848614, z: 0.52191114}
+  - {x: -1.9586282, y: 0.00061848614, z: 0.465302}
+  - {x: 1.8616765, y: 0.07507524, z: 0.6809745}
+  - {x: 1.9338944, y: -0.07507524, z: 0.8449702}
+  - {x: 2.0146592, y: -0.07507524, z: 0.79983664}
+  - {x: 1.9168642, y: 0.07507524, z: 0.64787817}
+  - {x: 2.0811713, y: -0.07507524, z: 0.7523284}
+  - {x: 1.843674, y: 0.07507524, z: 0.6400943}
+  - {x: -1.857496, y: 0.07507524, z: 0.6400943}
+  - {x: -1.9002311, y: 0.00061848614, z: 0.58129644}
+  - {x: 1.9653213, y: 0.07507524, z: 0.6033788}
+  - {x: 2.116803, y: -0.07507524, z: 0.6739383}
+  - {x: 1.8924859, y: 0.07507524, z: 0.6099982}
+  - {x: 1.8198736, y: 0.00061848614, z: 0.58604765}
+  - {x: 1.9964397, y: 0.07507524, z: 0.5295024}
+  - {x: 2.1144273, y: -0.07507524, z: -0.83921385}
+  - {x: 1.9879515, y: 0.07507524, z: -0.8407607}
+  - {x: 1.9364426, y: 0.07507524, z: 0.5662484}
+  - {x: 1.9664357, y: 0.07507524, z: 0.49349737}
+  - {x: 1.9564235, y: 0.07507524, z: -0.84114695}
+  - {x: 1.860256, y: 0.00061848614, z: 0.5599179}
+  - {x: 1.9267681, y: 0.00061848614, z: 0.44589663}
+  - {x: 1.9147413, y: 0.00061848614, z: -0.8416562}
+  - {x: 1.8982627, y: 0.00061848614, z: 0.51715994}
+  - {x: 1.9067318, y: 0.00061848614, z: 0.44213533}
+  - {x: 1.8949273, y: 0.00061848614, z: -0.8449702}
+  - {x: 1.8809917, y: 0.00061848614, z: 0.50648546}
+  - {x: 1.8471115, y: 0.00061848614, z: 0.5446019}
+  - {x: -1.9379823, y: 0.00061848614, z: 0.5107236}
+  - {x: 1.8139675, y: 0.00061848614, z: 0.5660472}
+  - {x: -1.8907669, y: 0.00061848614, z: 0.56204367}
+  - {x: -1.8447282, y: 0.00061848614, z: 0.5660472}
+  - {x: -1.8455961, y: 0.00061848614, z: 0.58604765}
+  modeTextColor: {r: 0.25490198, g: 0.1882353, b: 0.09411765, a: 1}
+  trayLettering: {fileID: -2955057400078907397}
   rig:
     rootObject: RootObject
     leftDoor: RootObject/TheBox_Outer/TheBox_CoverLeft_mesh

@@ -41,6 +41,10 @@ namespace HearthstoneClone.UI
         public TavernLayers tavernLayers;
         public StartupSurface[] startupSurfaces;
         public Mesh diskRecess;
+        public GameObject classicTray;
+        public Vector3[] classicCollectionPoints;
+        public Color modeTextColor;
+        public Material trayLettering;
         public Rig rig;
         public Startup startup;
         public Transitions transitions;

@@ -1661,3 +1661,27 @@ rows consistent and left the interactive buttons alone. The new captions
 do not receive pointer events. The verifier checks their original faces,
 alignment, visibility, single-line fit and absence of button bindings.
 See [matched Full HD crops](Docs/Previews/Menu-rows-comparison.png).
+
+## 16 December 2026 — Classic box and lower drawer
+
+Craig chose the older four English names and the complete drawer in
+600px-Main_menu.jpg. The modern English string table described above targets
+another version. The reference supplied the names and layout measurements.
+It is never displayed in the game.
+
+TheBox_TrayPacksCardsV2 and its three additional meshes came from the supplied
+Box-complete-source export, essential_base_global_shared-mesh-0.unity3d.
+The earlier PackCount mesh is already in the project. The normal top atlas
+samples blue fabric across V2's button UVs. TheBox_Catchup_PC from the
+desktop Texture2D export contains the matching two button faces there.
+The source manifest includes the five original files. A separate extraction
+reproduced them and their metadata exactly, with the same 144 prior records.
+
+TheBox_Top paint on all four disk faces and the source enabled colour
+restore the cream and brown contrast. The original Belwe atlas serves both
+the disk and the outlined lower captions. The drawer material settings,
+text offsets and medallion placements are visual fits to the reference.
+The position of the source drawer bone still follows the installed motion.
+Disk lettering can appear before the drawer bounce ends, while clicks stay
+locked. No offline Shop, packs, quest or alternate mode behaviour was added.
+See [the 16:10 Unity comparison](Docs/Previews/Classic-box-comparison.png).

@@ -19,7 +19,8 @@ for m in (P/'Assets').rglob('*.meta'):
  if q and D not in m.parents:existing[q[1]]=m.with_suffix('')
 base=S/'AssetBundles/essential_base_box_global-prefab-0.unity3d'
 clips=['StartOfGame_BoxCameraPerspective','StartOfGame_BoxLightHaze','StartOfGame_BoxLightHazeHold','StartOfGame_BoxOpen','StartOfGame_BoxClose','TheBox_FakeShadowFadeIn','TheBox_FakeShadowFadeOut','TheBox_Dark','TheBoxFrame_Dark','TavernBrawl_ButtonRollover']
-seeds=[base/'TheBox.prefab']+[next(S.rglob(n+'.anim')) for n in clips]
+classic=S/'AssetBundles/essential_base_global_shared-mesh-0.unity3d/TheBox_TrayPacksCardsV2.prefab'
+seeds=[base/'TheBox.prefab',classic]+[next(S.rglob(n+'.anim')) for n in clips]
 # Read source behaviour as data only. Do not import or invoke original scripts.
 source_text=(base/'TheBox.prefab').read_text()
 blocks=re.findall(r'--- !u!(\d+) &(-?\d+)\n(.*?)(?=--- !u!|\Z)',source_text,re.S)
@@ -121,6 +122,18 @@ while queue:
  else:shutil.copyfile(f,target)
  shutil.copyfile(str(f)+'.meta',str(target)+'.meta')
  records.append({'source':str(f.relative_to(S)),'asset':str(target.relative_to(P)),'guid':guid,'sha256':hashlib.sha256(original).hexdigest()})
+# The desktop export contains the V2 faces on an alternate PC atlas. This is
+# a separate checked-in input, not a dependency of the modern TheBox material.
+atlas=D/'Source/TheBox_Catchup_PC.png'
+atlas_meta=atlas.with_suffix('.png.meta')
+if not atlas.exists():
+ shutil.copyfile(Path.home()/'Desktop/Hearthstone Export/Texture2D'/atlas.name,atlas)
+if not atlas_meta.exists():
+ meta=(D/'Source/21623c22_TheBox_Top.png.meta').read_text()
+ meta=re.sub(r'(?m)^guid: .*$', 'guid: 712897b2c2612942901955851f10d770',meta)
+ atlas_meta.write_text(re.sub(r'(?m)^  assetBundleName:.*$', '  assetBundleName:',meta))
+records.append({'source':'Hearthstone Export/Texture2D/'+atlas.name,'asset':str(atlas.relative_to(P)),
+ 'guid':re.search(r'^guid: (\w+)',atlas_meta.read_text(),re.M)[1],'sha256':hashlib.sha256(atlas.read_bytes()).hexdigest()})
 (D/'SourceManifest.json').write_text(json.dumps({'seeds':[str(f.relative_to(S)) for f in seeds],'files':records,'unresolved':sorted(missing),'note':'Original source meshes/UVs/transforms/paint, camera/haze/hover/open-close/shadow clips and enabled menu-event audio. Client code, colliders, listeners and Animation/Animator removed; original ParticleSystems retained with playOnAwake off. Material copies preserve any existing compatible bindings. Shader, source readiness and full mixer parity remain explicit integration limits.'},indent=2)+'\n')
 def asset_path(source):
  guid=re.search(r'^guid: (\w+)',Path(str(source)+'.meta').read_text(),re.M)[1]

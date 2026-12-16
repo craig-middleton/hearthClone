@@ -1,6 +1,7 @@
 {
   "seeds": [
     "AssetBundles/essential_base_box_global-prefab-0.unity3d/TheBox.prefab",
+    "AssetBundles/essential_base_global_shared-mesh-0.unity3d/TheBox_TrayPacksCardsV2.prefab",
     "AssetBundles/essential_base_qualityhigh_box_global-content-0.unity3d/StartOfGame_BoxCameraPerspective.anim",
     "AssetBundles/essential_base_box_global-prefab-0.unity3d/StartOfGame_BoxLightHaze.anim",
     "AssetBundles/essential_base_box_global-prefab-0.unity3d/StartOfGame_BoxLightHazeHold.anim",
@@ -888,6 +889,36 @@
       "asset": "Assets/_Project/Art/NativeMenu/Source/27742b13_BarBackground.png",
       "guid": "27742b1340849af459b60306ad750cc4",
       "sha256": "692a464ef7028caed422501e7fab1c827e7e9826c2a7ae5a3b18a948e68b781d"
+    },
+    {
+      "source": "AssetBundles/essential_base_global_shared-mesh-0.unity3d/TheBox_TrayPacksCardsV2.prefab",
+      "asset": "Assets/_Project/Art/NativeMenu/Source/TheBox_TrayPacksCardsV2.prefab",
+      "guid": "9b0553c0e1f236241bdc2ef3462182ed",
+      "sha256": "ae1d055cbb3895540fae94b385b83c57e3b38b4f25f0db4e728c617efea0e442"
+    },
+    {
+      "source": "AssetBundles/essential_base_global_shared-mesh-0.unity3d/Tray_Button_OpenPacks_mesh.asset",
+      "asset": "Assets/_Project/Art/NativeMenu/Source/a28ff46b_Tray_Button_OpenPacks_mesh.asset",
+      "guid": "a28ff46ba570b5e4c8c1461354ec68f8",
+      "sha256": "74d799f691020c4bd507fc6af2fbc7c1b2595b93305a5333dd854ab8705597bf"
+    },
+    {
+      "source": "AssetBundles/essential_base_global_shared-mesh-0.unity3d/Tray_PacksCards_mesh.asset",
+      "asset": "Assets/_Project/Art/NativeMenu/Source/c851f3e3_Tray_PacksCards_mesh.asset",
+      "guid": "c851f3e3bb8db6041bd737362bd9c12b",
+      "sha256": "5f851ad8d92d1927af6e349674d82b04c0715e2ad9edd0f8ee9b051fef448cf7"
+    },
+    {
+      "source": "AssetBundles/essential_base_global_shared-mesh-0.unity3d/Tray_Button_Collection_mesh.asset",
+      "asset": "Assets/_Project/Art/NativeMenu/Source/ec7fd958_Tray_Button_Collection_mesh.asset",
+      "guid": "ec7fd9584f762af4685fcc385b1a6f47",
+      "sha256": "59ba3bd481886b7e848857f3443e4786d6333cfd420eda9a744359d10e88f6c0"
+    },
+    {
+      "source": "Hearthstone Export/Texture2D/TheBox_Catchup_PC.png",
+      "asset": "Assets/_Project/Art/NativeMenu/Source/TheBox_Catchup_PC.png",
+      "guid": "712897b2c2612942901955851f10d770",
+      "sha256": "712897b2c2612942901955851f10d770fa53ebd22c9f9b68f6e2890d68a77cc9"
     }
   ],
   "unresolved": [],

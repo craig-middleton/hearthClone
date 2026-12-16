@@ -94,7 +94,7 @@ public static class VerifyNativeStartup
             Check(!menu.InputReady&&!front.playButton.interactable&&!front.chooseDeckButton.interactable,"Input unlocked early");
             Check(!At(rig.drawer).gameObject.activeSelf&&!At(rig.logo).gameObject.activeSelf,"Closed state incorrect");
             var slots=library.startupSurfaces;
-            Check(slots.Length==19&&slots.All(s=>s.material!=null&&s.material.mainTexture!=null),"Incomplete startup bindings");
+            Check(slots.Length==27&&slots.All(s=>s.material!=null&&s.material.mainTexture!=null),"Incomplete startup bindings");
             foreach(var s in slots)
             {
                 var r=At(s.path).GetComponent<Renderer>();
@@ -105,10 +105,11 @@ public static class VerifyNativeStartup
                 &&glow.GetTexture("_FxTex")!=null&&Mathf.Approximately(glow.GetFloat("_FxIntensity"),3.61f),
                 "Missing source spiral shader, cloud or intensity");
             var shared=slots.Where(s=>s.path!=rig.haze&&s.path!=rig.motes&&!s.path.StartsWith(rig.motes+"/")).ToArray();
-            Check(shared.Length==16,"Incomplete box surfaces");
-            var tray=At(rig.drawer+"/PC_Drawer").GetComponent<Renderer>();
-            Check(tray.sharedMaterial==At(rig.rightDoor).GetComponent<Renderer>().sharedMaterial,
-                "Desktop tray lost its lid paint");
+            Check(shared.Length==24,"Incomplete box surfaces");
+            var tray=At(rig.drawer+"/"+library.classicTray.name).GetComponent<Renderer>();
+            Check(tray.sharedMaterial.mainTexture.name=="TheBox_Catchup_PC"&&
+                tray.GetComponentsInChildren<Renderer>(true).Count(r=>r.sharedMaterial==tray.sharedMaterial)==4,
+                "Missing classic tray atlas, counter or face");
             Check(library.diskRecess!=null&&library.diskRecess.vertexCount==4,"Missing tabletop inset");
             void CheckBox()
             {
@@ -129,6 +130,10 @@ public static class VerifyNativeStartup
             await Until(()=>!menu.IntroPlaying);
             Check(menu.CurrentPhase==NativeMenuPresentation.Phase.Returning&&!menu.InputReady,"Missed drawer handoff");
             CheckBox();
+            await Until(()=>menu.TransitionTime>=.4f);
+            Check(menu.slots.Single(s=>s.source.name=="TournamentButton_Visual").label.isActiveAndEnabled&&
+                !front.playButton.interactable&&!front.chooseDeckButton.interactable,
+                "Disk lettering or input gate incorrect during the drawer bounce");
             var table=At(rig.rootObject+"/TableTop");
             var inset=table.GetComponentsInChildren<MeshFilter>().Single(f=>f.sharedMesh==library.diskRecess);
             Check(inset.gameObject.layer==table.gameObject.layer&&inset.GetComponent<MeshRenderer>().sharedMaterial==
@@ -139,13 +144,19 @@ public static class VerifyNativeStartup
             Check((At(rig.drawer).position-At(rig.openDrawer).position).sqrMagnitude<.00001f
                 &&tray.gameObject.activeInHierarchy&&!At(rig.drawer+"/Mobile_Drawer").gameObject.activeInHierarchy,
                 "Desktop drawer did not settle on its source bone");
-            Check(!At(rig.drawer+"/BoxButtonParent/Box_Button_Packs/ButtonPacks/PackCount_mesh").gameObject.activeInHierarchy,
-                "Empty pack counter is visible");
+            Check(!At(rig.drawer+"/PC_Drawer").gameObject.activeSelf&&
+                !At(rig.drawer+"/BoxButtonParent/Box_Button_Packs").gameObject.activeSelf&&
+                !At(rig.drawer+"/BoxButtonParent/Box_Button_Collection").gameObject.activeSelf,
+                "Duplicate modern drawer, buttons or badge");
+            Check(tray.transform.Find("PackCount_mesh").gameObject.activeInHierarchy&&
+                At(rig.drawer+"/QuestLogButton/QuestLogButton/pPlane1").gameObject.activeInHierarchy&&
+                At(rig.drawer+"/BoxButtonParent/Box_Button_Store/ButtonStore").gameObject.activeInHierarchy,
+                "Missing classic badge, quest or shop");
             Check(front.playButton.interactable&&front.chooseDeckButton.interactable,"Hub input stayed locked");
             CheckBox();
             haze.GetPropertyBlock(block);
             Check(!haze.enabled&&block.isEmpty&&motes.All(p=>!p.GetComponent<Renderer>().enabled),"Startup effects leaked into hub");
-            return $"Fresh startup at {Screen.width}x{Screen.height}, mid-gold HearthClone title, both spiral pulses, two light planes, fade, 19 slots, tabletop inset, desktop drawer pose and zero-pack state, two mote systems, haze curves, pause, camera, input gates and continuous box lighting through drawer and hub passed";
+            return $"Fresh startup at {Screen.width}x{Screen.height}, mid-gold HearthClone title, both spiral pulses, two light planes, fade, 27 slots, tabletop inset, classic tray pose, medallions, zero counter and disk caption timing, two mote systems, haze curves, pause, camera, input gates and continuous box lighting through drawer and hub passed";
         }
         finally{Time.timeScale=scale;}
     }

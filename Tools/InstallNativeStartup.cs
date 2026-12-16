@@ -54,21 +54,59 @@ public static class InstallNativeStartup
         return mesh;
     }
 
+    // Fit the recovered Belwe glyphs to the high-contrast white captions in
+    // the classic reference. Keep this preset local to the drawer.
+    static void TrayLettering(NativeMenuLibrary library)
+    {
+        var source=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/RecoveredInterface/Proof/BelweOutlined.mat");
+        if(source==null)throw new Exception("Missing Belwe outline material");
+        var mat=library.trayLettering;
+        if(mat==null)
+        {
+            mat=new Material(source){name="Classic drawer lettering"};
+            AssetDatabase.AddObjectToAsset(mat,library);
+            library.trayLettering=mat;
+        }
+        else mat.CopyPropertiesFromMaterial(source);
+        mat.SetFloat("_FaceDilate",.22f);
+        mat.SetFloat("_OutlineWidth",.33f);
+        mat.SetColor("_OutlineColor",new Color(.04f,.018f,.004f,1));
+        mat.EnableKeyword("UNDERLAY_ON");
+        mat.SetFloat("_UnderlayDilate",.35f);
+        mat.SetFloat("_UnderlaySoftness",.3f);
+        mat.SetFloat("_UnderlayOffsetY",-.35f);
+        mat.SetColor("_UnderlayColor",new Color(0,0,0,.9f));
+        EditorUtility.SetDirty(mat);
+    }
+
     public static string Main()
     {
         if(EditorApplication.isPlaying||SceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit required");
         var library=AssetDatabase.LoadAssetAtPath<NativeMenuLibrary>(Sequence);
         var box=AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"Source/TheBox.prefab");
+        var tray=AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"Source/TheBox_TrayPacksCardsV2.prefab");
+        var atlas=AssetDatabase.LoadAssetAtPath<Texture2D>(Folder+"Source/TheBox_Catchup_PC.png");
+        if(tray==null||atlas==null)throw new Exception("Missing classic drawer sources");
+        var trayPath=library.rig.drawer+"/"+tray.name;
+        library.classicTray=tray;
+        // The original meshes are not CPU-readable in the player.
+        library.classicCollectionPoints=tray.transform.Find("Tray_Button_Collection_mesh")
+            .GetComponent<MeshFilter>().sharedMesh.vertices;
+        if(library.classicCollectionPoints.Length==0)throw new Exception("Missing collection face geometry");
+        library.modeTextColor=new Color(65/255f,48/255f,24/255f); // TheBox.m_EnabledColor
+        TrayLettering(library);
         var bindings=new List<NativeMenuLibrary.StartupSurface>();
         var materials=AssetDatabase.LoadAllAssetsAtPath(Sequence).OfType<Material>().ToDictionary(m=>m.name);
         void Bind(string path,int slot,string expected,string shaderName,params string[] floats)
         {
-            var renderer=box.transform.Find(path).GetComponent<Renderer>();
+            bool classic=path==trayPath||path.StartsWith(trayPath+"/",StringComparison.Ordinal);
+            var target=path==trayPath?tray.transform:classic?tray.transform.Find(path.Substring(trayPath.Length+1)):box.transform.Find(path);
+            var renderer=target.GetComponent<Renderer>();
             var original=renderer.sharedMaterials[slot];
             if(!renderer.enabled||original==null||original.name!=expected)throw new Exception("Source mismatch at "+path);
             var shader=Shader.Find(shaderName);
             if(shader==null||ShaderUtil.ShaderHasError(shader))throw new Exception("Missing or broken shader "+shaderName);
-            string name="Startup "+expected;
+            string name="Startup "+(classic?tray.name:expected);
             if(!materials.TryGetValue(name,out var mat))
             {
                 mat=new Material(shader){name=name};
@@ -77,6 +115,8 @@ public static class InstallNativeStartup
             }
             mat.shader=shader;
             Texture(original,mat,"_MainTex");
+            // The current default atlas has blue felt where V2 samples its two faces.
+            if(classic)mat.mainTexture=atlas;
             if(shaderName!=Shadow)mat.SetColor("_Color",SourceMaterialProperties.Color(original,"_Color"));
             foreach(var key in floats)mat.SetFloat(key,SourceMaterialProperties.Float(original,key));
             if(shaderName==Paint)
@@ -124,11 +164,18 @@ public static class InstallNativeStartup
         Bind(r.rightDoor+"/TheBox_FrameOuterPanelR_mesh (1)",0,"TheBox_Frame",Paint);
         Bind(r.leftDoor,0,"TheBox_Top",Paint);
         Bind(r.rightDoor,0,"TheBox_Top",Paint);
-        // Box.ApplyBoxDressingMaterials shares TheBox_Top with GetDrawerMesh on PC.
-        Bind(r.drawer+"/PC_Drawer",0,"TheBox_Top",Paint);
+        Bind(trayPath,0,"TheBox_Top",Paint);
+        Bind(trayPath+"/Tray_Button_OpenPacks_mesh",0,"TheBox_Top",Paint);
+        Bind(trayPath+"/Tray_Button_Collection_mesh",0,"TheBox_Top",Paint);
+        Bind(trayPath+"/PackCount_mesh",0,"TheBox_Top",Paint);
+        Bind(r.drawer+"/BoxButtonParent/Box_Button_Store/ButtonStore",0,"StoreCoin",Paint);
         library.diskRecess=DiskRecess(library,box.transform.Find(r.rootObject+"/TableTop"));
         string disk=r.disk+"/TheBox_CenterDisk_mesh";
         Bind(disk,0,"TheBox_Top",Paint);
+        Bind(disk+"/FirstButton/TournamentButton_Visual",0,"TheBox_Top",Paint);
+        Bind(disk+"/SecondButton/SecondButton_Visual/Mesh",0,"TheBox_Top",Paint);
+        Bind(disk+"/ThirdButton/ThirdButton_Visual/Mesh",0,"TheBox_Top",Paint);
+        Bind(disk+"/FourthButton/FourthButton_Visual/ButtonMesh",0,"TheBox_Top",Paint);
         Bind(disk,1,"TheBox_Top_HearthGlow",Scroll,"_Intensity","_FxIntensity","_ScaleX","_ScaleY","_ScrollX","_ScrollY");
         Bind(r.disk+"/TheBoxTop_BottomTurnRing_mesh",0,"TheBox_TurnRing",Paint,"_RotAngle","_RotSpeed","_RotOffsetX","_RotOffsetY");
         Bind(r.haze,0,"SpotLightHaze",Additive);

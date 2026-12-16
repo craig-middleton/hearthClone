@@ -37,8 +37,10 @@ public static class VerifyNativeMenu
         var disk=menu.menuRoot.transform.Find(menu.library.rig.disk+"/TheBox_CenterDisk_mesh");
         var play=menu.slots.Single(s=>s.source.name=="TournamentButton_Visual");
         var labels=menu.GetComponentsInChildren<TMP_Text>(true);
-        foreach(var (button,caption,mesh) in new[]{("SecondButton","Battlegrounds","Mesh"),
-            ("ThirdButton","Arena","Mesh"),("FourthButton","Modes","ButtonMesh")})
+        Check(play.label.text=="Play"&&play.label.color==menu.library.modeTextColor&&
+            play.label.isActiveAndEnabled==visible,"Classic Play text, tint or visibility mismatch");
+        foreach(var (button,caption,mesh) in new[]{("SecondButton","Solo Adventures","Mesh"),
+            ("ThirdButton","The Arena","Mesh"),("FourthButton","Tavern Brawl","ButtonMesh")})
         {
             var visual=disk.Find(button+"/"+button+"_Visual");
             var label=labels.Single(l=>l.name==button+" Label");
@@ -58,10 +60,37 @@ public static class VerifyNativeMenu
                 "Caption wrapped or clipped for "+caption);
         }
     }
+    static void CheckDrawer(NativeMenuPresentation menu)
+    {
+        var collection=menu.slots.Single(s=>s.source.name=="Tray_Button_Collection_mesh");
+        var action=collection.hitbox.GetComponent<Button>();
+        Check(collection.label.text=="My Collection"&&collection.label.isActiveAndEnabled&&
+            collection.label.fontSharedMaterial==menu.library.trayLettering,"Classic collection label missing");
+        foreach(float x in new[]{-.35f,.35f})
+            FirstHitAt(action,collection.hitbox.TransformPoint(new Vector3(x*collection.hitbox.rect.width,0)));
+        // Previous tucked-away label at (415, 319) in the 600 x 375 framing.
+        var oldPoint=new Vector2(Screen.width*.5f+.306f*Screen.height,.15f*Screen.height);
+        var hits=new List<RaycastResult>();
+        EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=oldPoint},hits);
+        Check(!hits.Any(h=>h.gameObject.GetComponentInParent<Button>()==action),"Old collection target is still live");
+        var labels=menu.GetComponentsInChildren<TMP_Text>(true);
+        foreach(var caption in new[]{"Shop","Open\nPacks","0"})
+        {
+            var label=labels.Single(l=>l.text==caption);
+            label.ForceMeshUpdate();
+            Check(label.isActiveAndEnabled&&!label.raycastTarget&&label.GetComponentInParent<Button>()==null&&
+                label.fontSharedMaterial==menu.library.trayLettering&&!label.isTextTruncated,
+                "Missing, clipped or interactive drawer caption "+caption);
+            hits.Clear();
+            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=label.transform.position},hits);
+            Check(!hits.Any(h=>h.gameObject.GetComponentInParent<Button>()!=null),"Drawer caption activates a button "+caption);
+        }
+    }
     static void CheckSlots(NativeMenuPresentation menu)
     {
         menu.RefreshLayout();
         CheckModeLabels(menu,true);
+        CheckDrawer(menu);
         foreach(var slot in menu.slots)
         {
             var points=slot.sourcePoints.Select(p=>menu.menuCamera.WorldToScreenPoint(slot.source.transform.TransformPoint(p))).ToArray();
@@ -180,7 +209,7 @@ public static class VerifyNativeMenu
             front.ShowMenu();await Ready(menu);await Frame();CheckSlots(menu);
             Check(!menu.IntroPlaying&&!menu.TransitionPlaying,"Returned hub retained a source sequence");
             Check(runtimeMeshErrors.Count==0,"Native menu accessed non-readable runtime mesh data: "+string.Join("; ",runtimeMeshErrors));
-            return "Original hierarchy/library, three non-interactive source captions, source slot projection/raycasts, camera/audio isolation, scaled leave/pause, direct/conflicting action gates, source camera/geometry transition, collection/back, cancellation and repeated match/menu lifecycle passed. Startup movement/pause "+(startupSampled?"observed in this run.":"was not sampled because startup had already completed; run from fresh Play for that coverage.")+" Visual shader/audio parity is separate.";
+            return "Original hierarchy/library, classic captions and tray, source slot projection/raycasts including retired collection target, camera/audio isolation, scaled leave/pause, direct/conflicting action gates, source camera/geometry transition, collection/back, cancellation and repeated match/menu lifecycle passed. Startup movement/pause "+(startupSampled?"observed in this run.":"was not sampled because startup had already completed; run from fresh Play for that coverage.")+" Visual shader/audio parity is separate.";
         }
         finally
         {

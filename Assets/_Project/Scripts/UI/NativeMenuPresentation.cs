@@ -23,9 +23,11 @@ namespace HearthstoneClone.UI
         public AnimationClip originalCameraClip;
         public Channel[] cameraChannels;
         public Slot[] slots;
+        Slot diskSlot;
         // The lower disk rows have source meshes and captions, but no offline actions.
         // Keep them out of slots, which controls button routing and raycasts.
         readonly List<(Transform anchor,Vector2 size,TMP_Text label)> modeLabels=new();
+        readonly List<(Transform anchor,TMP_Text label)> trayLabels=new();
         public RectTransform deckLabel;
         public Transform drawer;
         public Vector3 drawerOpenPosition;
@@ -52,7 +54,7 @@ namespace HearthstoneClone.UI
             public MaterialPropertyBlock block;
         }
 
-        GameObject diskRecess,emptyPackBadge;
+        GameObject diskRecess;
 
         // The closed box and hub share the same paint and rotating disk. Only
         // the intro's light effects and drawer visibility end at the handoff.
@@ -64,13 +66,6 @@ namespace HearthstoneClone.UI
             {
                 var closed=At(library.rig.drawer).gameObject;
                 if(closed.activeSelf){startupDrawer=closed;closed.SetActive(false);}
-            }
-            // PackOpeningButton.SetPackCount hides the frame at zero packs.
-            var badge=At(library.rig.drawer+"/BoxButtonParent/Box_Button_Packs/ButtonPacks/PackCount_mesh");
-            if(badge!=null&&badge.gameObject.activeSelf)
-            {
-                emptyPackBadge=badge.gameObject;
-                emptyPackBadge.SetActive(false);
             }
             var haze=At(library.rig.haze);
             var fill=At("RootObject/Light_pointFill1");
@@ -148,8 +143,6 @@ namespace HearthstoneClone.UI
             RestoreSurfaces(introOverrides);
             ShowDrawer();
             RestoreSurfaces(boxOverrides);
-            if(emptyPackBadge!=null)emptyPackBadge.SetActive(true);
-            emptyPackBadge=null;
             HideDiskRecess();
             if(diskRecess!=null)Destroy(diskRecess);
             diskRecess=null;
@@ -273,7 +266,7 @@ namespace HearthstoneClone.UI
             if(menuRoot==null||menuCamera==null)return;
             menuRoot.SetActive(true);menuCamera.enabled=true;
             if(!Application.isPlaying){RestCamera();return;}
-            BindModeLabels();
+            BindClassicHub();
             if(!introPlayed)BeginIntro();
             else if(library!=null){BindBox(false);BeginState(false);}
             else RestCamera();
@@ -283,6 +276,7 @@ namespace HearthstoneClone.UI
             completed=null;moves.Clear();runningIntro=false;transitionPlaying=false;
             HideTavern();
             foreach(var row in modeLabels)row.label.enabled=false;
+            foreach(var row in trayLabels)row.label.enabled=false;
             RestoreBox();
             if(audioSource!=null)audioSource.Stop();
             if(menuRoot!=null)menuRoot.SetActive(false);
@@ -495,33 +489,108 @@ namespace HearthstoneClone.UI
             }
             RefreshLayout();
         }
-        void BindModeLabels()
+        // The supplied classic layout uses the original V2 drawer and earlier
+        // English captions on the same rotating disk. Bind once per menu.
+        void BindClassicHub()
         {
             if(modeLabels.Count!=0||library==null||slots==null)return;
             var play=Array.Find(slots,s=>s.source!=null&&s.source.name=="TournamentButton_Visual");
-            if(play?.label==null)return;
+            var collection=Array.Find(slots,s=>s.source!=null&&s.source.name=="CollectionButton");
+            if(play?.label==null||collection?.label==null)return;
             var disk=At(library.rig.disk+"/TheBox_CenterDisk_mesh");
+            diskSlot=play;
+            var tray=BindClassicDrawer(collection);
+            var shop=drawer.Find("BoxButtonParent/Box_Button_Store/ButtonStore");
+            AddCaption(shop,"Shop",29.5f,-8).rectTransform.localRotation=Quaternion.Euler(0,0,8);
+            AddCaption(tray.Find("Tray_Button_OpenPacks_mesh"),"Open\nPacks",29.5f,11).lineSpacing=-18;
+            AddCaption(tray.Find("PackCount_mesh"),"0",24,0);
 
-            // Box.SetupButtonText (enUS) and each TheBox m_TextMesh rectangle.
-            Add("SecondButton","Battlegrounds",9.81f); // GLUE_BACON
-            Add("ThirdButton","Arena",9.77f);         // GLOBAL_ARENA
-            Add("FourthButton","Modes",6.8f);         // GLUE_GAME_MODES
+            play.label.text="Play";
+            play.label.fontSharedMaterial=play.label.font.material;
+            play.label.color=library.modeTextColor;
+            SetType(play.label,29.5f);
+            AddMode("SecondButton","Solo Adventures",9.81f);
+            AddMode("ThirdButton","The Arena",9.77f);
+            AddMode("FourthButton","Tavern Brawl",6.8f);
 
-            void Add(string button,string caption,float width)
+            void AddMode(string button,string caption,float width)
             {
                 var anchor=disk.Find(button+"/"+button+"_Visual/Text");
                 if(anchor==null)throw new InvalidOperationException("Missing menu text anchor for "+button);
-                // Copy only the existing Belwe label, never the Play button or its callbacks.
-                var label=Instantiate(play.label,play.hitbox.parent,false);
-                label.name=button+" Label";
-                label.enabled=false;
-                label.raycastTarget=false;
-                label.enableAutoSizing=false;
-                label.fontSize=play.label.fontSizeMax;
-                label.textWrappingMode=TextWrappingModes.NoWrap;
-                label.text=caption;
+                var label=CopyLabel(play,button+" Label",caption);
                 modeLabels.Add((anchor,new Vector2(width,1.15f),label));
             }
+            TMP_Text AddCaption(Transform anchor,string caption,float size,float lift)
+            {
+                var label=CopyLabel(collection,anchor.name+" Label",caption);
+                SetType(label,size,lift);
+                var rect=label.rectTransform;
+                rect.anchorMin=rect.anchorMax=new Vector2(.5f,.5f);
+                rect.sizeDelta=new Vector2(160,100);
+                trayLabels.Add((anchor,label));
+                return label;
+            }
+        }
+        static void SetType(TMP_Text label,float size,float lift=0)
+        {
+            // Centre on the painted face without displacing the projected hitbox.
+            label.margin=new Vector4(0,0,0,lift*2);
+            label.enableAutoSizing=false;
+            label.fontSize=size;
+            label.textWrappingMode=TextWrappingModes.NoWrap;
+        }
+        static TMP_Text CopyLabel(Slot slot,string name,string text)
+        {
+            var label=Instantiate(slot.label,slot.hitbox.parent,false);
+            label.name=name;
+            label.enabled=false;
+            label.raycastTarget=false;
+            label.text=text;
+            return label;
+        }
+        Transform BindClassicDrawer(Slot collection)
+        {
+            var source=library.classicTray;
+            var tray=Instantiate(source,drawer,false).transform;
+            tray.name=source.name;
+            var modern=drawer.Find("PC_Drawer");
+            // V2 has its own woodwork, pack counter and original button meshes.
+            // Preserve its child poses and the desktop drawer travel/scale.
+            tray.localPosition=new Vector3(.12f,0,.08f);
+            tray.localRotation=Quaternion.identity;
+            tray.localScale=modern.localScale;
+            foreach(var face in tray.GetComponentsInChildren<MeshRenderer>())
+            {
+                face.gameObject.layer=modern.gameObject.layer;
+                face.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                face.receiveShadows=false;
+            }
+            modern.gameObject.SetActive(false);
+            var buttons=drawer.Find("BoxButtonParent");
+            buttons.Find("Box_Button_Packs").gameObject.SetActive(false);
+            buttons.Find("Box_Button_Collection").gameObject.SetActive(false);
+
+            // Place the existing coin and quest medallion beside V2, measured
+            // from the supplied 600 x 375 reference in the resting camera.
+            var store=buttons.Find("Box_Button_Store");
+            store.localPosition=new Vector3(7.55f,0,.44f);
+            store.Find("ButtonStore").localScale=Vector3.one*5.68f;
+            var quest=At(library.rig.rootObject+"/QuestLogButton");
+            quest.SetParent(drawer,true);
+            quest.localPosition=new Vector3(4.69f,-.43f,.24f);
+            quest.Find("QuestLogButton").gameObject.SetActive(true);
+            quest.gameObject.SetActive(true);
+
+            var action=tray.Find("Tray_Button_Collection_mesh");
+            collection.source=action.GetComponent<Renderer>();
+            collection.sourcePoints=library.classicCollectionPoints;
+            collection.labelSource=null;
+            collection.label.text="My Collection";
+            collection.label.color=Color.white;
+            collection.label.fontSharedMaterial=library.trayLettering;
+            SetType(collection.label,29.5f,15);
+            collection.hitbox.GetComponent<NativeMenuButton>().visual=action;
+            return tray;
         }
         public void RefreshLayout()
         {
@@ -530,16 +599,29 @@ namespace HearthstoneClone.UI
             // Desktop BoxCamera uses the ordinary pose bones and serialized FOV.
             // Alternate aspect bones are gated to the source phone UI path.
             menuCamera.fieldOfView=sourceFieldOfView;
-            foreach(var slot in slots??Array.Empty<Slot>())Place(slot);
+            // The disk faces the camera before the drawer finishes bouncing.
+            // Show its captions then, with input still gated by the full sequence.
+            bool showDisk=InputReady;
+            if(transitionPlaying&&CurrentPhase==Phase.Returning)
+            {
+                var t=library.transitions;
+                showDisk=transitionTime>=Mathf.Max(t.disk.delay+t.disk.seconds,t.doors.delay+t.doors.seconds);
+            }
+            foreach(var slot in slots??Array.Empty<Slot>())Place(slot,showDisk);
             foreach(var row in modeLabels)
             {
-                row.label.enabled=InputReady;
+                row.label.enabled=showDisk;
                 if(row.label.enabled)
                     ProjectLabel(row.label.rectTransform,row.anchor,row.size,row.label.canvas.rootCanvas);
             }
+            foreach(var row in trayLabels)
+            {
+                row.label.enabled=InputReady;
+                if(row.label.enabled)row.label.rectTransform.position=(Vector2)menuCamera.WorldToScreenPoint(row.anchor.position);
+            }
             if(deckLabel!=null)deckLabel.gameObject.SetActive(false);
         }
-        void Place(Slot slot)
+        void Place(Slot slot,bool showDisk)
         {
             if(slot.source==null||slot.hitbox==null||slot.sourcePoints==null||slot.sourcePoints.Length==0)return;
             var lo=new Vector2(float.PositiveInfinity,float.PositiveInfinity);var hi=new Vector2(float.NegativeInfinity,float.NegativeInfinity);
@@ -554,7 +636,7 @@ namespace HearthstoneClone.UI
             var button=slot.hitbox.GetComponent<Button>();if(button!=null)button.interactable=InputReady;
             if(slot.label!=null)
             {
-                slot.label.enabled=InputReady;
+                slot.label.enabled=slot==diskSlot?showDisk:InputReady;
                 // Source-positioned labels can extend beyond the model hitbox.
                 // Their pointer events bubble to the existing parent Button.
                 slot.label.raycastTarget=slot.labelSource!=null;
