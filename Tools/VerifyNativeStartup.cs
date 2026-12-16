@@ -94,7 +94,7 @@ public static class VerifyNativeStartup
             Check(!menu.InputReady&&!front.playButton.interactable&&!front.chooseDeckButton.interactable,"Input unlocked early");
             Check(!At(rig.drawer).gameObject.activeSelf&&!At(rig.logo).gameObject.activeSelf,"Closed state incorrect");
             var slots=library.startupSurfaces;
-            Check(slots.Length==18&&slots.All(s=>s.material!=null&&s.material.mainTexture!=null),"Incomplete startup bindings");
+            Check(slots.Length==19&&slots.All(s=>s.material!=null&&s.material.mainTexture!=null),"Incomplete startup bindings");
             foreach(var s in slots)
             {
                 var r=At(s.path).GetComponent<Renderer>();
@@ -105,7 +105,11 @@ public static class VerifyNativeStartup
                 &&glow.GetTexture("_FxTex")!=null&&Mathf.Approximately(glow.GetFloat("_FxIntensity"),3.61f),
                 "Missing source spiral shader, cloud or intensity");
             var shared=slots.Where(s=>s.path!=rig.haze&&s.path!=rig.motes&&!s.path.StartsWith(rig.motes+"/")).ToArray();
-            Check(shared.Length==15,"Incomplete box surfaces");
+            Check(shared.Length==16,"Incomplete box surfaces");
+            var tray=At(rig.drawer+"/PC_Drawer").GetComponent<Renderer>();
+            Check(tray.sharedMaterial==At(rig.rightDoor).GetComponent<Renderer>().sharedMaterial,
+                "Desktop tray lost its lid paint");
+            Check(library.diskRecess!=null&&library.diskRecess.vertexCount==4,"Missing tabletop inset");
             void CheckBox()
             {
                 foreach(var s in shared)
@@ -125,13 +129,23 @@ public static class VerifyNativeStartup
             await Until(()=>!menu.IntroPlaying);
             Check(menu.CurrentPhase==NativeMenuPresentation.Phase.Returning&&!menu.InputReady,"Missed drawer handoff");
             CheckBox();
+            var table=At(rig.rootObject+"/TableTop");
+            var inset=table.GetComponentsInChildren<MeshFilter>().Single(f=>f.sharedMesh==library.diskRecess);
+            Check(inset.gameObject.layer==table.gameObject.layer&&inset.GetComponent<MeshRenderer>().sharedMaterial==
+                table.GetComponent<MeshRenderer>().sharedMaterial,"Disk backing lost its tabletop material or camera layer");
             await Until(()=>menu.InputReady);
+            Check(!inset.gameObject.activeInHierarchy,"Disk backing persisted into the settled hub");
             Check(menu.CurrentPhase==NativeMenuPresentation.Phase.Hub&&At(rig.drawer).gameObject.activeInHierarchy,"Hub drawer did not return");
+            Check((At(rig.drawer).position-At(rig.openDrawer).position).sqrMagnitude<.00001f
+                &&tray.gameObject.activeInHierarchy&&!At(rig.drawer+"/Mobile_Drawer").gameObject.activeInHierarchy,
+                "Desktop drawer did not settle on its source bone");
+            Check(!At(rig.drawer+"/BoxButtonParent/Box_Button_Packs/ButtonPacks/PackCount_mesh").gameObject.activeInHierarchy,
+                "Empty pack counter is visible");
             Check(front.playButton.interactable&&front.chooseDeckButton.interactable,"Hub input stayed locked");
             CheckBox();
             haze.GetPropertyBlock(block);
             Check(!haze.enabled&&block.isEmpty&&motes.All(p=>!p.GetComponent<Renderer>().enabled),"Startup effects leaked into hub");
-            return $"Fresh startup at {Screen.width}x{Screen.height}, mid-gold HearthClone title, both spiral pulses, two light planes, fade, 18 slots, two mote systems, haze curves, pause, camera, input gates and continuous box lighting through drawer and hub passed";
+            return $"Fresh startup at {Screen.width}x{Screen.height}, mid-gold HearthClone title, both spiral pulses, two light planes, fade, 19 slots, tabletop inset, desktop drawer pose and zero-pack state, two mote systems, haze curves, pause, camera, input gates and continuous box lighting through drawer and hub passed";
         }
         finally{Time.timeScale=scale;}
     }

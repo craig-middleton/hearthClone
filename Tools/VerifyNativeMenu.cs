@@ -118,12 +118,19 @@ public static class VerifyNativeMenu
             float transitionAge=menu.TransitionTime;await Frame();await Frame();
             Check(Mathf.Abs(menu.TransitionTime-transitionAge)<.00001f&&!front.deckScreen.activeSelf&&!front.tableSurface.activeSelf,"Paused leave advanced or conflicting calls bypassed it");
             var cameraBefore=menu.menuCamera.transform.localPosition;
-            var transforms=menu.menuRoot.GetComponentsInChildren<Transform>(true).Where(t=>t!=menu.menuCamera.transform).ToArray();
+            var inset=menu.menuRoot.GetComponentsInChildren<MeshFilter>().Single(f=>f.sharedMesh==menu.library.diskRecess);
+            Check(menu.CurrentPhase==NativeMenuPresentation.Phase.Loading&&inset.GetComponent<MeshRenderer>().enabled,
+                "Closed loading flip has no backing");
+            // Track persistent source transforms separately from the temporary inset.
+            var transforms=menu.menuRoot.GetComponentsInChildren<Transform>(true)
+                .Where(t=>t!=menu.menuCamera.transform&&t!=inset.transform).ToArray();
             var poses=transforms.Select(t=>t.localPosition).ToArray();var rotations=transforms.Select(t=>t.localRotation).ToArray();
             bool cameraMoved=false,geometryMoved=false;
             Time.timeScale=1;
             await Until(()=>
             {
+                if(menu.CurrentPhase!=NativeMenuPresentation.Phase.Loading)
+                    Check(inset==null||!inset.gameObject.activeInHierarchy,"Backing obscured the collection preview");
                 cameraMoved|=Vector3.Distance(cameraBefore,menu.menuCamera.transform.localPosition)>.001f;
                 for(int i=0;i<transforms.Length;i++)geometryMoved|=Vector3.Distance(poses[i],transforms[i].localPosition)>.001f||Quaternion.Angle(rotations[i],transforms[i].localRotation)>.01f;
                 return front.deckScreen.activeInHierarchy;

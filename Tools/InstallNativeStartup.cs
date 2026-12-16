@@ -27,6 +27,33 @@ public static class InstallNativeStartup
     static Vector4 LightData(float r,float g,float b,float intensity,float range)
         =>new Vector4(r*intensity,g*intensity,b*intensity,1/(range*range));
 
+    // The tabletop is open under the doors for the destination scene. The
+    // offline hub has no scene underneath. Span just the disk with four
+    // existing cloth rim samples, retaining their positions, UVs and normals.
+    static Mesh DiskRecess(NativeMenuLibrary library,Transform table)
+    {
+        var source=table.GetComponent<MeshFilter>().sharedMesh;
+        if(source.name!="TheBox_TableTop_mesh"||source.vertexCount!=889)
+            throw new Exception("Recheck tabletop rim against the recovered mesh");
+        var indices=new[]{1,94,202,210};
+        var positions=source.vertices;
+        var normals=source.normals;
+        var uv=source.uv;
+        var mesh=library.diskRecess;
+        if(mesh==null)
+        {
+            mesh=new Mesh{name="Closed box tabletop inset"};
+            AssetDatabase.AddObjectToAsset(mesh,library);
+        }
+        mesh.Clear();
+        mesh.vertices=indices.Select(i=>positions[i]).ToArray();
+        mesh.normals=indices.Select(i=>normals[i]).ToArray();
+        mesh.uv=indices.Select(i=>uv[i]).ToArray();
+        mesh.triangles=new[]{0,2,1,0,3,2};
+        EditorUtility.SetDirty(mesh);
+        return mesh;
+    }
+
     public static string Main()
     {
         if(EditorApplication.isPlaying||SceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit required");
@@ -97,6 +124,9 @@ public static class InstallNativeStartup
         Bind(r.rightDoor+"/TheBox_FrameOuterPanelR_mesh (1)",0,"TheBox_Frame",Paint);
         Bind(r.leftDoor,0,"TheBox_Top",Paint);
         Bind(r.rightDoor,0,"TheBox_Top",Paint);
+        // Box.ApplyBoxDressingMaterials shares TheBox_Top with GetDrawerMesh on PC.
+        Bind(r.drawer+"/PC_Drawer",0,"TheBox_Top",Paint);
+        library.diskRecess=DiskRecess(library,box.transform.Find(r.rootObject+"/TableTop"));
         string disk=r.disk+"/TheBox_CenterDisk_mesh";
         Bind(disk,0,"TheBox_Top",Paint);
         Bind(disk,1,"TheBox_Top_HearthGlow",Scroll,"_Intensity","_FxIntensity","_ScaleX","_ScaleY","_ScrollX","_ScrollY");

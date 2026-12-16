@@ -49,6 +49,8 @@ namespace HearthstoneClone.UI
             public MaterialPropertyBlock block;
         }
 
+        GameObject diskRecess,emptyPackBadge;
+
         // The closed box and hub share the same paint and rotating disk. Only
         // the intro's light effects and drawer visibility end at the handoff.
         GameObject startupDrawer;
@@ -59,6 +61,13 @@ namespace HearthstoneClone.UI
             {
                 var closed=At(library.rig.drawer).gameObject;
                 if(closed.activeSelf){startupDrawer=closed;closed.SetActive(false);}
+            }
+            // PackOpeningButton.SetPackCount hides the frame at zero packs.
+            var badge=At(library.rig.drawer+"/BoxButtonParent/Box_Button_Packs/ButtonPacks/PackCount_mesh");
+            if(badge!=null&&badge.gameObject.activeSelf)
+            {
+                emptyPackBadge=badge.gameObject;
+                emptyPackBadge.SetActive(false);
             }
             var haze=At(library.rig.haze);
             var fill=At("RootObject/Light_pointFill1");
@@ -93,6 +102,33 @@ namespace HearthstoneClone.UI
                 }
             }
         }
+        void ShowDiskRecess()
+        {
+            // A real scene sits under the doors on collection return. Only
+            // cover the empty aperture for a disk flip with both doors shut.
+            var r=library.rig;
+            if(library.diskRecess==null||At(r.leftDoor).localRotation!=Quaternion.identity||
+                At(r.rightDoor).localRotation!=Quaternion.identity)return;
+            if(diskRecess==null)
+            {
+                var table=At(r.rootObject+"/TableTop").GetComponent<MeshRenderer>();
+                diskRecess=new GameObject(library.diskRecess.name){layer=table.gameObject.layer};
+                diskRecess.transform.SetParent(table.transform,false);
+                diskRecess.AddComponent<MeshFilter>().sharedMesh=library.diskRecess;
+                var renderer=diskRecess.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial=table.sharedMaterial;
+                renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                renderer.receiveShadows=false;
+                var block=new MaterialPropertyBlock();
+                table.GetPropertyBlock(block);
+                renderer.SetPropertyBlock(block);
+            }
+            diskRecess.SetActive(true);
+        }
+        void HideDiskRecess()
+        {
+            if(diskRecess!=null)diskRecess.SetActive(false);
+        }
         static void RestoreSurfaces(List<SurfaceOverride> overrides)
         {
             foreach(var saved in overrides)
@@ -106,12 +142,17 @@ namespace HearthstoneClone.UI
         }
         void RestoreBox()
         {
-            EndIntroEffects();
-            RestoreSurfaces(boxOverrides);
-        }
-        void EndIntroEffects()
-        {
             RestoreSurfaces(introOverrides);
+            ShowDrawer();
+            RestoreSurfaces(boxOverrides);
+            if(emptyPackBadge!=null)emptyPackBadge.SetActive(true);
+            emptyPackBadge=null;
+            HideDiskRecess();
+            if(diskRecess!=null)Destroy(diskRecess);
+            diskRecess=null;
+        }
+        void ShowDrawer()
+        {
             if(startupDrawer!=null)startupDrawer.SetActive(true);
             startupDrawer=null;
         }
@@ -323,6 +364,7 @@ namespace HearthstoneClone.UI
             if(library==null){prepareDestination?.Invoke();onCompleted?.Invoke();return true;}
             if(prepareDestination==null){BeginState(true);completed=onCompleted;return true;}
             moves.Clear();transitionTime=0;minimumDuration=0;transitionPlaying=true;CurrentPhase=Phase.Loading;
+            ShowDiskRecess();
             RotateTo(At(library.rig.disk),0,library.transitions.disk);PlaySound("DiskLoading");
             completed=()=>
             {
@@ -348,12 +390,14 @@ namespace HearthstoneClone.UI
             var r=library.rig;
             At(r.leftDoor).localRotation=Quaternion.identity;At(r.rightDoor).localRotation=Quaternion.identity;
             At(r.disk).localRotation=Quaternion.Euler(0,0,180);
+            HideDiskRecess();
+            ShowDrawer();
             At(r.drawer).position=At(r.openDrawer).position;
             menuCamera.transform.SetPositionAndRotation(At(r.hubCamera).position,At(r.hubCamera).rotation);
             RefreshLayout();
         }
         void MoveTo(Transform target,Transform bone,NativeMenuLibrary.Transition timing)
-        {moves.Add(new Move{target=target,from=target.position,to=bone.position,rotation=bone.rotation,timing=timing});}
+        {moves.Add(new Move{target=target,from=target.position,to=bone.position,rotation=target==menuCamera.transform?bone.rotation:target.rotation,timing=timing});}
         void RotateTo(Transform target,float z,NativeMenuLibrary.Transition timing)
         {
             var angles=target.localEulerAngles;
@@ -365,6 +409,7 @@ namespace HearthstoneClone.UI
             moves.Clear();transitionTime=0;minimumDuration=0;transitionPlaying=true;
             CurrentPhase=open?Phase.Opening:Phase.Returning;
             var r=library.rig;var t=library.transitions;
+            if(!open)ShowDiskRecess();
             MoveTo(menuCamera.transform,At(open?r.openCamera:r.hubCamera),t.camera);
             RotateTo(At(r.leftDoor),open?-180:0,t.doors);RotateTo(At(r.rightDoor),open?180:0,t.doors);
             if(!diskAlreadyLoading)RotateTo(At(r.disk),open?0:180,t.disk);
@@ -417,7 +462,7 @@ namespace HearthstoneClone.UI
                 if(introTime>=duration)
                 {
                     runningIntro=false;
-                    EndIntroEffects();
+                    RestoreSurfaces(introOverrides);
                     // Local readiness replaces the real client's login/download callback.
                     if(library!=null)BeginState(false);else RestCamera();
                 }
@@ -433,8 +478,10 @@ namespace HearthstoneClone.UI
                     if(move.angular)move.target.localRotation=Quaternion.Euler(Vector3.LerpUnclamped(move.from,move.to,t));
                     else {move.target.position=Vector3.LerpUnclamped(move.from,move.to,t);move.target.rotation=move.rotation;}
                 }
+                if(startupDrawer!=null&&transitionTime>library.transitions.drawerOpen.delay)ShowDrawer();
                 if(done)
                 {
+                    HideDiskRecess();
                     moves.Clear();transitionPlaying=false;
                     var action=completed;completed=null;
                     if(CurrentPhase==Phase.Returning)CurrentPhase=Phase.Hub;

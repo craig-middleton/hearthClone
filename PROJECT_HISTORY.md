@@ -1624,3 +1624,23 @@ clamped the target to 1121.736 × 630.9764. Selected Full HD before temporary
 captures and saved the fitted Game view locally. Fresh startup passed at
 1240 × 700 and 1920 × 1080. Full HD was unclamped with zero warnings after
 restoration. No changes to game resolution, graphics quality or log filtering.
+
+### 16 December 2026 — Disk aperture and desktop tray
+
+At 0.20 s the turning disk exposed the camera clear colour through both
+the frame and tabletop. The recovered black quad cannot supply painted
+detail. BoxGlowInside1 has zero intensity and the recovered flash belongs
+to the tutorial. For the offline closed lid, InstallNativeStartup connects
+TheBox_TableTop_mesh rim vertices 1, 94, 202 and 210 across the opening.
+The runtime uses the tabletop's own UVs, normals, material and light block.
+This is a compatibility choice. The collection still needs the opening.
+The fixed-step 1920 × 1080 comparison at 0.20 s went from 57,706 pure-black
+pixels to zero within a 207 px radius around (960, 450).
+
+Box.ApplyBoxDressingMaterials assigns the lid paint to the desktop drawer.
+BoxDrawer moves to the desktop bones by position. The tray now uses that
+paint and its own orientation, and stays hidden at the zero-time handoff.
+The empty PackCount_mesh is hidden following PackOpeningButton.SetPackCount.
+The recovered open bone places the front lip near the bottom of the screen
+at both 16:9 and 4:3. No extra camera or drawer offsets were applied.
+See [matched Unity frames](Docs/Previews/Disk-drawer-comparison.png).

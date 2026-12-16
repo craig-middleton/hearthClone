@@ -40,6 +40,7 @@ namespace HearthstoneClone.UI
         public Material tavernSpirals,tavernLight;
         public TavernLayers tavernLayers;
         public StartupSurface[] startupSurfaces;
+        public Mesh diskRecess;
         public Rig rig;
         public Startup startup;
         public Transitions transitions;
