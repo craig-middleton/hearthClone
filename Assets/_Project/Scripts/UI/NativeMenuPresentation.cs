@@ -23,6 +23,9 @@ namespace HearthstoneClone.UI
         public AnimationClip originalCameraClip;
         public Channel[] cameraChannels;
         public Slot[] slots;
+        // The lower disk rows have source meshes and captions, but no offline actions.
+        // Keep them out of slots, which controls button routing and raycasts.
+        readonly List<(Transform anchor,Vector2 size,TMP_Text label)> modeLabels=new();
         public RectTransform deckLabel;
         public Transform drawer;
         public Vector3 drawerOpenPosition;
@@ -270,6 +273,7 @@ namespace HearthstoneClone.UI
             if(menuRoot==null||menuCamera==null)return;
             menuRoot.SetActive(true);menuCamera.enabled=true;
             if(!Application.isPlaying){RestCamera();return;}
+            BindModeLabels();
             if(!introPlayed)BeginIntro();
             else if(library!=null){BindBox(false);BeginState(false);}
             else RestCamera();
@@ -278,6 +282,7 @@ namespace HearthstoneClone.UI
         {
             completed=null;moves.Clear();runningIntro=false;transitionPlaying=false;
             HideTavern();
+            foreach(var row in modeLabels)row.label.enabled=false;
             RestoreBox();
             if(audioSource!=null)audioSource.Stop();
             if(menuRoot!=null)menuRoot.SetActive(false);
@@ -490,6 +495,34 @@ namespace HearthstoneClone.UI
             }
             RefreshLayout();
         }
+        void BindModeLabels()
+        {
+            if(modeLabels.Count!=0||library==null||slots==null)return;
+            var play=Array.Find(slots,s=>s.source!=null&&s.source.name=="TournamentButton_Visual");
+            if(play?.label==null)return;
+            var disk=At(library.rig.disk+"/TheBox_CenterDisk_mesh");
+
+            // Box.SetupButtonText (enUS) and each TheBox m_TextMesh rectangle.
+            Add("SecondButton","Battlegrounds",9.81f); // GLUE_BACON
+            Add("ThirdButton","Arena",9.77f);         // GLOBAL_ARENA
+            Add("FourthButton","Modes",6.8f);         // GLUE_GAME_MODES
+
+            void Add(string button,string caption,float width)
+            {
+                var anchor=disk.Find(button+"/"+button+"_Visual/Text");
+                if(anchor==null)throw new InvalidOperationException("Missing menu text anchor for "+button);
+                // Copy only the existing Belwe label, never the Play button or its callbacks.
+                var label=Instantiate(play.label,play.hitbox.parent,false);
+                label.name=button+" Label";
+                label.enabled=false;
+                label.raycastTarget=false;
+                label.enableAutoSizing=false;
+                label.fontSize=play.label.fontSizeMax;
+                label.textWrappingMode=TextWrappingModes.NoWrap;
+                label.text=caption;
+                modeLabels.Add((anchor,new Vector2(width,1.15f),label));
+            }
+        }
         public void RefreshLayout()
         {
             if(menuRoot==null||menuCamera==null)return;
@@ -498,6 +531,12 @@ namespace HearthstoneClone.UI
             // Alternate aspect bones are gated to the source phone UI path.
             menuCamera.fieldOfView=sourceFieldOfView;
             foreach(var slot in slots??Array.Empty<Slot>())Place(slot);
+            foreach(var row in modeLabels)
+            {
+                row.label.enabled=InputReady;
+                if(row.label.enabled)
+                    ProjectLabel(row.label.rectTransform,row.anchor,row.size,row.label.canvas.rootCanvas);
+            }
             if(deckLabel!=null)deckLabel.gameObject.SetActive(false);
         }
         void Place(Slot slot)
@@ -526,15 +565,16 @@ namespace HearthstoneClone.UI
                 float angle=Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg;if(angle>90)angle-=180;if(angle< -90)angle+=180;
                 slot.label.rectTransform.localRotation=Quaternion.Euler(0,0,angle);
                 if(slot.labelSource!=null)
-                {
-                    var source=slot.labelSource;var size=slot.labelSourceSize;
-                    slot.label.rectTransform.anchorMin=slot.label.rectTransform.anchorMax=new Vector2(.5f,.5f);
-                    var p0=(Vector2)menuCamera.WorldToScreenPoint(source.TransformPoint(new Vector3(-size.x*.5f,-size.y*.5f,0)));
-                    var p1=(Vector2)menuCamera.WorldToScreenPoint(source.TransformPoint(new Vector3(size.x*.5f,size.y*.5f,0)));
-                    slot.label.rectTransform.position=(p0+p1)*.5f;
-                    slot.label.rectTransform.sizeDelta=new Vector2(Mathf.Abs(p1.x-p0.x),Mathf.Abs(p1.y-p0.y))/Mathf.Max(.001f,canvas!=null?canvas.scaleFactor:1);
-                }
+                    ProjectLabel(slot.label.rectTransform,slot.labelSource,slot.labelSourceSize,canvas);
             }
+        }
+        void ProjectLabel(RectTransform rect,Transform source,Vector2 size,Canvas canvas)
+        {
+            rect.anchorMin=rect.anchorMax=new Vector2(.5f,.5f);
+            var p0=(Vector2)menuCamera.WorldToScreenPoint(source.TransformPoint(new Vector3(-size.x*.5f,-size.y*.5f,0)));
+            var p1=(Vector2)menuCamera.WorldToScreenPoint(source.TransformPoint(new Vector3(size.x*.5f,size.y*.5f,0)));
+            rect.position=(p0+p1)*.5f;
+            rect.sizeDelta=new Vector2(Mathf.Abs(p1.x-p0.x),Mathf.Abs(p1.y-p0.y))/Mathf.Max(.001f,canvas!=null?canvas.scaleFactor:1);
         }
     }
 }

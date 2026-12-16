@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using HearthstoneClone.UI;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -31,9 +32,36 @@ public static class VerifyNativeMenu
         EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=position},hits);
         Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<Button>()==button,"Original menu button covered: "+button.name);
     }
+    static void CheckModeLabels(NativeMenuPresentation menu,bool visible)
+    {
+        var disk=menu.menuRoot.transform.Find(menu.library.rig.disk+"/TheBox_CenterDisk_mesh");
+        var play=menu.slots.Single(s=>s.source.name=="TournamentButton_Visual");
+        var labels=menu.GetComponentsInChildren<TMP_Text>(true);
+        foreach(var (button,caption,mesh) in new[]{("SecondButton","Battlegrounds","Mesh"),
+            ("ThirdButton","Arena","Mesh"),("FourthButton","Modes","ButtonMesh")})
+        {
+            var visual=disk.Find(button+"/"+button+"_Visual");
+            var label=labels.Single(l=>l.name==button+" Label");
+            Check(label.text==caption&&label.isActiveAndEnabled==visible,"Wrong menu caption or visibility for "+button);
+            Check(!label.raycastTarget&&label.GetComponentInParent<Button>()==null,"Unexpected action on "+caption);
+            if(!visible)continue;
+            var face=visual.Find(mesh).GetComponent<MeshRenderer>();
+            Check(face.enabled&&face.gameObject.activeInHierarchy&&face.sharedMaterial==play.source.sharedMaterial,
+                "Original button face missing for "+caption);
+            Check(label.font==play.label.font&&label.fontSharedMaterial==play.label.fontSharedMaterial&&label.color==play.label.color,
+                "Belwe lettering mismatch for "+caption);
+            var target=menu.menuCamera.WorldToScreenPoint(visual.Find("Text").position);
+            Check(Vector2.Distance(target,label.transform.position)<1,"Misplaced "+caption);
+            label.ForceMeshUpdate();
+            Check(label.textInfo.lineCount==1&&label.textInfo.characterCount==caption.Length&&
+                !label.isTextTruncated&&label.textBounds.size.x<=label.rectTransform.rect.width,
+                "Caption wrapped or clipped for "+caption);
+        }
+    }
     static void CheckSlots(NativeMenuPresentation menu)
     {
         menu.RefreshLayout();
+        CheckModeLabels(menu,true);
         foreach(var slot in menu.slots)
         {
             var points=slot.sourcePoints.Select(p=>menu.menuCamera.WorldToScreenPoint(slot.source.transform.TransformPoint(p))).ToArray();
@@ -76,6 +104,7 @@ public static class VerifyNativeMenu
             bool startupCameraMoved=false;
             if(startupSampled)
             {
+                CheckModeLabels(menu,false);
                 Check(!menu.InputReady&&!front.playButton.interactable&&!front.chooseDeckButton.interactable,"Startup enabled hub controls early");
                 // Direct calls must be inert just like actual disabled Buttons.
                 front.Play();front.ChooseDeck();
@@ -115,6 +144,7 @@ public static class VerifyNativeMenu
             ExecuteEvents.ExecuteHierarchy(collectionLabel.gameObject,new PointerEventData(EventSystem.current){position=collectionLabel.transform.position,button=PointerEventData.InputButton.Left},ExecuteEvents.pointerClickHandler);
             Check(menu.TransitionPlaying&&!menu.InputReady&&front.mainMenu.activeInHierarchy&&!front.deckScreen.activeSelf,"Choose Deck skipped its source leave phase");
             front.Play();front.ChooseDeck();
+            CheckModeLabels(menu,false);
             float transitionAge=menu.TransitionTime;await Frame();await Frame();
             Check(Mathf.Abs(menu.TransitionTime-transitionAge)<.00001f&&!front.deckScreen.activeSelf&&!front.tableSurface.activeSelf,"Paused leave advanced or conflicting calls bypassed it");
             var cameraBefore=menu.menuCamera.transform.localPosition;
@@ -150,7 +180,7 @@ public static class VerifyNativeMenu
             front.ShowMenu();await Ready(menu);await Frame();CheckSlots(menu);
             Check(!menu.IntroPlaying&&!menu.TransitionPlaying,"Returned hub retained a source sequence");
             Check(runtimeMeshErrors.Count==0,"Native menu accessed non-readable runtime mesh data: "+string.Join("; ",runtimeMeshErrors));
-            return "Original hierarchy/library, source slot projection/raycasts, camera/audio isolation, scaled leave/pause, direct/conflicting action gates, source camera/geometry transition, collection/back, cancellation and repeated match/menu lifecycle passed. Startup movement/pause "+(startupSampled?"observed in this run.":"was not sampled because startup had already completed; run from fresh Play for that coverage.")+" Visual shader/audio parity is separate.";
+            return "Original hierarchy/library, three non-interactive source captions, source slot projection/raycasts, camera/audio isolation, scaled leave/pause, direct/conflicting action gates, source camera/geometry transition, collection/back, cancellation and repeated match/menu lifecycle passed. Startup movement/pause "+(startupSampled?"observed in this run.":"was not sampled because startup had already completed; run from fresh Play for that coverage.")+" Visual shader/audio parity is separate.";
         }
         finally
         {

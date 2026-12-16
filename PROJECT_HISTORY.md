@@ -1644,3 +1644,20 @@ The empty PackCount_mesh is hidden following PackOpeningButton.SetPackCount.
 The recovered open bone places the front lip near the bottom of the screen
 at both 16:9 and 4:3. No extra camera or drawer offsets were applied.
 See [matched Unity frames](Docs/Previews/Disk-drawer-comparison.png).
+
+### 16 December 2026 — Main menu lettering
+
+The supplied desktop TheBox already draws all four TheBox_Top button faces.
+Box.SetupButtonText maps SecondButton, ThirdButton and FourthButton to
+GLUE_BACON, GLOBAL_ARENA and GLUE_GAME_MODES. The supplied enUS tables
+resolve those to Battlegrounds, Arena and Modes. The original m_TextMesh
+widths are 9.81, 9.77 and 6.8 with a shared height of 1.15. Each anchor
+is under its own button visual, separate from download covers.
+
+Belwe_Outline.ttf in the supplied box export and the project's Belwe.ttf
+have matching glyph and metric tables. Only the font header table differs.
+Using the first row's existing TMP atlas and gold outline kept the four
+rows consistent and left the interactive buttons alone. The new captions
+do not receive pointer events. The verifier checks their original faces,
+alignment, visibility, single-line fit and absence of button bindings.
+See [matched Full HD crops](Docs/Previews/Menu-rows-comparison.png).
