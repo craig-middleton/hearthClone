@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Object=UnityEngine.Object;
@@ -55,8 +56,15 @@ namespace HearthstoneClone.UI
             }
             var front=owner.front;
             var count=Array.Find(owner.bindings,b=>b.target==front.deckCount.rectTransform);
-            var done=Array.Find(owner.bindings,b=>b.target==front.backButton.transform);
+            var save=Array.Find(owner.bindings,b=>b.target==front.saveButton.transform);
+            var back=Array.Find(owner.bindings,b=>b.target==front.backButton.transform);
+            var lettering=front.mainMenu.GetComponent<NativeMenuPresentation>().library.trayLettering;
             var clear=Array.Find(owner.bindings,b=>b.target==front.clearButton.transform);
+            // Repeat the original bracket and face at the projected input
+            // position. No new button graphics or separate event handlers.
+            var bracket=Object.Instantiate(save.source.parent,Root.transform,true);
+            bracket.name="Clear deck frame";
+            bracket.position+=OnPlane(clear.target.position,save.source)-save.source.position;
             foreach(var binding in owner.bindings)
             {
                 var target=binding.target;
@@ -68,21 +76,84 @@ namespace HearthstoneClone.UI
                 // ScrollBounds is an input volume behind the tray shadow. Use the
                 // tray's own text plane for the visible bars and their clip mask.
                 if(tray)anchor=count.source;
-                // Clear uses CountLabelText for its bounds. Its lower edge crosses
-                // the tray bevel, so draw on the adjoining Done button's ink plane.
-                if(target==front.clearButton.transform)anchor=done.source.Find("ButtonText");
+                if(binding==clear)anchor=save.source.Find("ButtonText");
                 var surface=Surface(target,anchor);
-                if(tray)trayContent=surface.GetComponent<ScrollRect>().content;
-                if(binding==count)
+                if(tray)
                 {
-                    // Both source text boxes are upper-centred. Keep the count
-                    // between their anchors so it clears the second line.
+                    var scroll=surface.GetComponent<ScrollRect>();
+                    trayContent=scroll.content;
+                    var panel=(RectTransform)surface.transform;
+                    var name=Caption(panel,"My Deck",new Vector2(.5f,1.071f),21,Ink);
+                    // The nameplate projects above the scrollable tray.
+                    name.transform.position=OnPlane(owner.sourceCamera.WorldToScreenPoint(name.transform.position),
+                        back.source.Find("ButtonText"));
+                    if(front.Draft.Count==0)
+                        Caption(panel,"Choose cards\nfor your deck",new Vector2(.5f,.53f),23,new Color(1,.89f,.68f),lettering);
+                    foreach(var row in scroll.GetComponentsInChildren<DeckListEntry>())
+                    {
+                        foreach(var part in row.GetComponentsInChildren<NativeCollectionBar>())
+                            if(part.artworkSource!=null)part.color=new Color(.58f,.58f,.58f,1);
+                        foreach(var text in new[]{row.cardName,row.mana,row.quantity})
+                        {
+                            text.fontSharedMaterial=lettering;
+                            text.fontSizeMax=20;
+                            text.ForceMeshUpdate();
+                            text.RecalculateClipping();
+                        }
+                    }
+                }
+                else if(binding==count)
+                {
+                    // Centre the count between the two original tray anchors.
                     var position=surface.transform.position;
                     position.z=(count.source.position.z+clear.source.position.z)*.5f;
                     surface.transform.position=position;
+                    surface.GetComponent<TMP_Text>().fontSharedMaterial=lettering;
+                }
+                else if(target==front.backButton.transform||binding==save||binding==clear)
+                {
+                    var text=surface.GetComponentInChildren<TMP_Text>();
+                    text.fontSizeMax=binding==save?18.5f:24;
+                    text.textWrappingMode=TextWrappingModes.NoWrap;
+                    text.color=binding==save&&!front.saveButton.interactable?new Color(.4f,.3f,.2f):Ink;
+                    text.fontSharedMaterial=text.font.material;
+                }
+                else if(target.name=="Heading")
+                {
+                    var heading=surface.GetComponent<TMP_Text>();
+                    heading.margin=new Vector4(0,-48,0,0);
+                    // The copy counters use the bottom of the parchment.
+                    // Keep the page number centred in the book footer below them.
+                    var pageNumber=Caption(heading.rectTransform,front.pageLabel.text,Vector2.one*.5f,
+                        23,new Color(1,.89f,.68f),lettering);
+                    var footer=save.target.position;
+                    footer.x=owner.sourceCamera.WorldToScreenPoint(owner.page.Find("PageCountText").position).x;
+                    pageNumber.transform.position=OnPlane(footer,save.source.Find("ButtonText"));
                 }
             }
             SyncScroll();
+        }
+
+        static readonly Color Ink=new Color(.165f,.094f,.004f);
+
+        TMP_Text Caption(RectTransform parent,string text,Vector2 anchor,float size,Color color,Material material=null)
+        {
+            // Use the existing Belwe glyphs and keep the text under the
+            // depth-tested canvas so the closing doors cover it.
+            var label=Object.Instantiate(owner.front.deckCount,parent,false);
+            label.name=text;
+            label.text=text;
+            label.raycastTarget=false;
+            label.color=color;
+            label.fontSharedMaterial=material!=null?material:label.font.material;
+            label.enableAutoSizing=false;
+            label.fontSize=size;
+            label.alignment=TextAlignmentOptions.Center;
+            var rect=label.rectTransform;
+            rect.anchorMin=rect.anchorMax=anchor;
+            rect.anchoredPosition=Vector2.zero;
+            rect.sizeDelta=new Vector2(210,72);
+            return label;
         }
 
         public void SyncScroll()
@@ -90,26 +161,26 @@ namespace HearthstoneClone.UI
             if(trayContent!=null)trayContent.anchoredPosition=owner.front.selectedScroll.content.anchoredPosition;
         }
 
+        Vector3 OnPlane(Vector2 screen,Transform anchor)
+        {
+            var plane=new Plane(Vector3.up,anchor.position);
+            var ray=owner.sourceCamera.ScreenPointToRay(screen);
+            if(!plane.Raycast(ray,out float distance))throw new InvalidOperationException("Collection plane behind camera");
+            return ray.GetPoint(distance);
+        }
+
         GameObject Surface(RectTransform source,Transform anchor)
         {
             // Preserve the projected hit bounds but place ink on the authored
             // text plane. A button's mesh centre can be inside its opaque face.
-            var camera=owner.sourceCamera;
-            var plane=new Plane(Vector3.up,anchor.position);
-            Vector3 Point(Vector2 screen)
-            {
-                var ray=camera.ScreenPointToRay(screen);
-                if(!plane.Raycast(ray,out float distance))throw new InvalidOperationException("Collection plane behind camera");
-                return ray.GetPoint(distance);
-            }
-            var origin=Point(source.position);
+            var origin=OnPlane(source.position,anchor);
             // Measure across the whole rectangle. A one-pixel ray difference
             // loses precision at the source box's large world coordinates.
             var corners=new Vector3[4];
             source.GetWorldCorners(corners);
-            var bottomLeft=Point(corners[0]);
-            var width=Vector3.Distance(bottomLeft,Point(corners[3]));
-            var height=Vector3.Distance(bottomLeft,Point(corners[1]));
+            var bottomLeft=OnPlane(corners[0],anchor);
+            var width=Vector3.Distance(bottomLeft,OnPlane(corners[3],anchor));
+            var height=Vector3.Distance(bottomLeft,OnPlane(corners[1],anchor));
             var rect=Object.Instantiate(source,Root.transform,false);
             rect.name="Original collection live "+source.name;
             rect.anchorMin=rect.anchorMax=Vector2.one*.5f;

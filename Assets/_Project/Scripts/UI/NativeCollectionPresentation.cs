@@ -38,6 +38,10 @@ namespace HearthstoneClone.UI
             if(backgroundRoot!=null)backgroundRoot.SetActive(true);
             if(worldRoot!=null)worldRoot.SetActive(true);
             if(!Application.isPlaying)return;
+            // The reused crafting button now saves a deck. Its dust bottle
+            // would obscure the adjoining Clear action.
+            var save=Array.Find(bindings,b=>b.target==front.saveButton.transform);
+            save.source.parent.Find("Bottle").gameObject.SetActive(false);
             // Keep the original overlay's raycasts, buttons and scroll behaviour.
             // Only the depth-tested copies draw, including after the camera switch.
             var inputOnly=GetComponent<CanvasGroup>();
@@ -85,6 +89,9 @@ namespace HearthstoneClone.UI
         {
             var size=new Vector2Int(Screen.width,Screen.height);
             if(!contentDirty&&live!=null&&size==contentSize)return;
+            // CanvasScaler applies a new viewport scale just before drawing.
+            // Use that scale for projection before caching the new screen size.
+            if(size!=contentSize)Canvas.ForceUpdateCanvases();
             RefreshLayout();
             Canvas.ForceUpdateCanvases();
             if(live==null)live=new NativeCollectionWorldContent(this);
@@ -103,6 +110,12 @@ namespace HearthstoneClone.UI
             if(worldRoot==null||sourceCamera==null||page==null||front==null)return;
             sourceCamera.ResetAspect();sourceCamera.fieldOfView=sourceFieldOfView;
             foreach(var binding in bindings??Array.Empty<Binding>())Project(binding);
+            // The tray has one count recess. Move the Clear action and its
+            // hit area together onto the book's footer, beside Save Deck.
+            var save=(RectTransform)front.saveButton.transform;
+            var clear=(RectTransform)front.clearButton.transform;
+            clear.sizeDelta=save.sizeDelta;
+            clear.position=save.TransformPoint(Vector3.left*save.rect.width*1.55f);
             foreach(var row in front.selectedList.GetComponentsInChildren<DeckListEntry>())
             {var element=row.GetComponent<LayoutElement>();float height=front.selectedScroll.viewport.rect.width*rowAspect;if(Mathf.Abs(element.preferredHeight-height)>.01f)element.preferredHeight=height;}
             var canvas=front.collectionGrid.GetComponentInParent<Canvas>().rootCanvas;

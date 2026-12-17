@@ -1685,3 +1685,26 @@ The position of the source drawer bone still follows the installed motion.
 Disk lettering can appear before the drawer bounce ends, while clicks stay
 locked. No offline Shop, packs, quest or alternate mode behaviour was added.
 See [the 16:10 Unity comparison](Docs/Previews/Classic-box-comparison.png).
+
+## 17 December 2026 — My Collection presentation
+
+The first page had a grey cast. The compatibility shader multiplied the
+PageA paint by 0.5529412 from Custom/BasePage and discarded its cutoff.
+Use an untinted multiplier and the source alpha threshold of 0.5 for this
+page in Tools/InstallNativeCollection.cs and the corresponding compatibility
+material. This is a visual fit using the same asset. The original shader
+has not been reproduced.
+
+The count recess previously carried the Clear control as a second line.
+It extended into the bottom bevel. A separate instance of the original
+bracket beside Save Deck now follows the projected Clear hit area. Hide
+the crafting bottle, which has no role in deck selection. The deck nameplate
+and list use the existing Belwe lettering. The empty hint disappears on
+the first selection. The page indicator uses the source horizontal anchor
+in the footer, below the per-card copy counters.
+
+Resizing an open collection exposed stale CanvasScaler measurements.
+Refreshing the canvas before projection on a size change fixed the offset
+labels, controls and rows. A 30-card draft at 1920 × 1080 produced the same
+PNG before and after a round trip through 1200 × 900. See the
+[empty and populated comparison](Docs/Previews/My-Collection-comparison.png).

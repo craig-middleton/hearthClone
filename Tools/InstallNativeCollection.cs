@@ -36,10 +36,15 @@ public static class InstallNativeCollection
         else
         {
             Color color=Color.white;try{color=SourceMaterialProperties.Color(source,"_Color");}catch(InvalidOperationException){if(!shader.EndsWith("Unlit_Texture",StringComparison.Ordinal))supported=false;}if(shader.EndsWith("Unlit_Texture",StringComparison.Ordinal))color=Color.white;
+            // Our unlit surface shows PageA directly. Use its painted colour
+            // and cutout rather than darkening it with the BasePage shader tint.
+            bool page=shader=="Custom/BasePage"&&supported;
+            if(page)color=Color.white;
             material.SetColor("_Color",supported?color:Color.clear);
             material.SetTextureScale("_MainTex",SourceMaterialProperties.Scale(source,"_MainTex"));material.SetTextureOffset("_MainTex",SourceMaterialProperties.Offset(source,"_MainTex"));
             material.SetFloat("_SrcBlend",transparent||!supported?5:1);material.SetFloat("_DstBlend",transparent||!supported?10:0);
-            material.SetFloat("_ZWrite",transparent||!supported?0:1);material.SetFloat("_UseAlpha",transparent||!supported?1:0);material.SetFloat("_Cutoff",0);
+            material.SetFloat("_ZWrite",transparent||!supported?0:1);material.SetFloat("_UseAlpha",page||transparent||!supported?1:0);
+            material.SetFloat("_Cutoff",page?SourceMaterialProperties.Float(source,"_Cutoff"):0);
         }
         material.renderQueue=!supported||transparent?3000:shadow?2450:2000;EditorUtility.SetDirty(material);return material;
     }

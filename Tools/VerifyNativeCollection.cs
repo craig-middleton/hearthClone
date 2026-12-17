@@ -27,11 +27,15 @@ public static class VerifyNativeCollection
    Check(native.worldRoot.GetComponentsInChildren<MonoBehaviour>(true).All(b=>b!=null&&(b is UnityEngine.Rendering.Universal.UniversalAdditionalCameraData||b.transform.IsChildOf(content.transform))),"Source client behaviour imported");
    Check(content.GetComponentsInChildren<Graphic>(true).All(g=>!g.raycastTarget)&&content.GetComponentsInChildren<Selectable>(true).All(b=>!b.enabled)&&content.GetComponentsInChildren<ScrollRect>(true).All(b=>!b.enabled),"World copy has active input");
    Check(content.GetComponentsInChildren<Canvas>().All(c=>c.renderMode==RenderMode.WorldSpace&&c.worldCamera==native.sourceCamera),"Preview escaped world depth");
-   foreach(var label in new[]{"Back","Clear","Save Deck","Collection"})
+   foreach(var label in new[]{"Back","Clear","Save Deck","Collection","My Deck",front.pageLabel.text})
     Check(content.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text==label&&t.mesh.vertexCount>0&&!t.canvasRenderer.cull),"Missing live text "+label);
    Check(native.page.Find("BasePage")!=null&&native.worldRoot.GetComponentsInChildren<Transform>(true).Any(t=>t.name=="BookBack_mesh"),"Source book/page missing");
    Check(!front.collectionGrid.GetComponent<GridLayoutGroup>().enabled,"LayoutGroup clobbers source positions");
    front.clearButton.onClick.Invoke();await Frame();await Frame();
+   bool HasHint()=>native.LiveContent.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text=="Choose cards\nfor your deck");
+   Check(HasHint(),"Empty tray instruction missing");
+   var frame=native.LiveContent.transform.Find("Clear deck frame/Button");
+   Check(frame!=null&&Vector2.Distance(native.sourceCamera.WorldToScreenPoint(frame.position),front.clearButton.transform.position)<1,"Clear artwork and button disagree");
    var entries=front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>();Check(entries.Length==8,"Source desktop page isn't 4x2");
    var world=native.LiveContent.GetComponentsInChildren<DeckCollectionEntry>();
    Check(world.Length==entries.Length,"Wrong live page size");
@@ -45,6 +49,7 @@ public static class VerifyNativeCollection
    Click(entries[0].view.button);await Frame();await Frame();
    var row=front.selectedList.GetComponentsInChildren<DeckListEntry>().Single();Hit(row.button);
    var visibleRow=native.LiveContent.GetComponentsInChildren<DeckListEntry>().Single();
+   Check(!HasHint()&&visibleRow.cardName.mesh.vertexCount>0&&!visibleRow.cardName.canvasRenderer.cull,"Populated tray still empty or label hidden");
    Check(visibleRow.cardName.text==row.cardName.text&&Vector2.Distance(native.sourceCamera.WorldToScreenPoint(visibleRow.transform.position),row.transform.position)<1,"Deck row and input differ "+native.sourceCamera.WorldToScreenPoint(visibleRow.transform.position).ToString("F3")+" vs "+row.transform.position.ToString("F3")+" names "+visibleRow.cardName.text+" / "+row.cardName.text+" content "+native.LiveContent.GetComponentInChildren<ScrollRect>().content.anchoredPosition+" vs "+front.selectedScroll.content.anchoredPosition);
    Check(row.GetComponentsInChildren<NativeTargetPart>().Length==0,"Legacy row geometry overlaps original portrait");
    var bars=row.GetComponentsInChildren<NativeCollectionBar>();Check(bars.Length>0&&bars.All(b=>b.points.Length>0&&b.uv.Length==b.points.Length&&(b.paint!=null||b.artworkSource!=null&&b.artworkSource.sprite!=null)),"Original deck bar mesh/paint missing");
@@ -52,6 +57,7 @@ public static class VerifyNativeCollection
    Click(row.button);await Frame();Check(front.Draft.Count==0,"Projected row did not remove a copy");
    var first=front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First().view.Card.Data;
    Click(front.nextButton);await Frame();await Frame();Check(front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().All(e=>e.view.Card.Data!=first),"Next arrow did not change page");
+   Check(native.LiveContent.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text==front.pageLabel.text&&t.text.StartsWith("Page 2 ")),"Page indicator failed to update");
    Hit(front.previousButton);Click(front.previousButton);await Frame();await Frame();Check(front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First().view.Card.Data==first,"Previous arrow did not restore page");
    // Fill past the viewport, scroll the original input, then remove the
    // bottom visible row. Scrolling must not rebuild the page or take input.
