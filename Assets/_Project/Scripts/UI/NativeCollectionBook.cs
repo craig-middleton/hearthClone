@@ -87,7 +87,9 @@ namespace HearthstoneClone.UI
             var source=template.GetComponent<Renderer>().sharedMaterial;
             socketPaint=new Material(source){mainTexture=Art.socketPaint};
             gemPaint=new Material(source){mainTexture=Art.manaPaint};
-            shadow=new Material(source){renderQueue=2990};
+            // Share the badge's UI queue so the card shadow falls over the
+            // top of the gold rim, following the canvas sibling order.
+            shadow=new Material(source){renderQueue=(int)UnityEngine.Rendering.RenderQueue.Transparent};
             // Recovered shadow masks store coverage in RGB over black.
             shadow.SetFloat("_SrcBlend",(float)UnityEngine.Rendering.BlendMode.Zero);
             shadow.SetFloat("_DstBlend",(float)UnityEngine.Rendering.BlendMode.OneMinusSrcColor);
@@ -309,20 +311,23 @@ namespace HearthstoneClone.UI
             var copies=entry.copies;
             var badge=copies.transform.parent.GetComponent<Image>();
             badge.enabled=false;
-            badge.transform.SetSiblingIndex(1);
+            badge.transform.SetAsFirstSibling();
             var rim=new GameObject("Copy frame",typeof(RectTransform),typeof(RawImage)).GetComponent<RawImage>();
             rim.transform.SetParent(badge.transform,false);
             rim.transform.SetAsFirstSibling();
             rim.texture=Art.copyPaint;
             // Narrow gold frame on the copy-count row of ArrowsCardCounts.
             rim.uvRect=new Rect(.474f,.251f,.308f,.193f);
-            rim.color=new Color(.76f,.67f,.55f);
-            rim.rectTransform.anchoredPosition=new Vector2(0,7);
-            rim.rectTransform.sizeDelta=new Vector2(66,36);
+            rim.color=new Color(.85f,.76f,.61f);
+            rim.rectTransform.anchoredPosition=new Vector2(0,6);
+            rim.rectTransform.sizeDelta=new Vector2(65,39);
             ((RectTransform)badge.transform).anchoredPosition=new Vector2(0,-143);
-            copies.rectTransform.anchoredPosition=new Vector2(0,9);
-            copies.color=new Color(.31f,.23f,.14f);
-            copies.fontSize=24;
+            // The prefab forces bold. Use the regular Belwe glyphs and
+            // centre their visible ink in the exposed part of the frame.
+            copies.fontStyle=FontStyles.Normal;
+            copies.rectTransform.anchoredPosition=new Vector2(0,13.5f);
+            copies.color=new Color32(79,68,54,255);
+            copies.fontSize=24.5f;
         }
 
         public void Dispose()

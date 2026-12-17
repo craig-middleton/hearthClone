@@ -1747,3 +1747,10 @@ The red badges count distinct known cards. Selecting a class or mana twice remov
 that filter. Search matches names and descriptions. Remaining draft copies use
 x2, x1 or x0. All filters reset when reopening. No class restrictions have been
 added to deck composition.
+
+## 17 December 2026 — My Collection copy badges
+
+The inherited bold style crowded the lower edge of each count frame.
+NativeCollectionBook now uses regular Belwe on the visible collection copies.
+The original narrow frame is taller and its top shares the card shadow.
+This only changes presentation. [Before and after](Docs/Previews/Collection-copy-badges.png).

@@ -1,48 +1,37 @@
 # HearthClone — rolling handoff
 
-17 December 2026. Use `git log -1` for this checkpoint on main. Prior baseline
-d5f06f8. Craig requested Ultra for step 1 only. Stop after pushing. Recommend
-High for visual review of the book against the supplied desktop screenshot.
-Wait for Craig before starting another step. Replace this document in every
-main commit.
+17 December 2026. Use `git log -1` for this main checkpoint. Previous baseline
+52c6dc5. Craig requested High for the My Collection copy badges only. Stop
+after the push. Stay on High for visual review or a small positioning fix.
+Recommend Ultra and pause before complex source reconstruction. Replace
+this file in each main commit.
 
 ## Completed
 
-- [My Collection before and after](Docs/Previews/Collection-book.png).
-  NativeCollectionBook activates the original class tabs, header, mana rail,
-  search panel and empty state. Four ManaSort meshes, existing gem and paint,
-  count frames, card shadows and a local page exposure adjustment complete
-  the book pass. The two footer actions are Clear Deck and Save Deck.
-- FrontEndController filters the sorted library by class, 0 through 7+ mana
-  and case-insensitive name or rules text. Click a selected tab or cost again
-  to clear it. The X clears text. Reopening clears filters. The draft and
-  validation still use the full pool. No changes to card data, saved format,
-  match, mulligan, arrows, page turns or door transitions.
-- Tools/InstallCollectionBook.cs binds ten loose assets in HearthstoneTable.
-  Use it after a fresh stage installation. The four meshes match the local
-  Collection-source export byte for byte. Original paint is used with custom
-  compatibility rendering and layout. The supplied reference is not an overlay.
+[Unity comparison](Docs/Previews/Collection-copy-badges.png). In
+NativeCollectionBook.Decorate the existing ArrowsCardCounts rim is taller
+and lighter. Regular Belwe with softer brown ink sits higher inside the
+frame. The local card shadow draws over its upper edge using canvas order.
+The count remains the number of remaining copies in the draft. No changes
+to the shared prefab, deck data, filters, gameplay, arrows or transitions.
 
-## Checks and limits
+## Verification and limits
 
-- Tools/VerifyNativeCollection.cs passed in Unity at 1240 × 700 and 1200 × 900.
-  Covered 12 tab and eight mana targets, combined filters, search and reset,
-  empty state, copies, pagination, tray scrolling and removal, camera cleanup
-  and unchanged saved deck bytes. Additional Full HD captures include a
-  filtered 30-card draft with Save Deck enabled. TMP key events for "frost"
-  found Frostbolt. Reopening returned to page one unfiltered. No write to
-  saved decks, full match test or standalone build in this pass.
-- Unity stopped on clean HearthstoneTable, 15 roots, auto tick off, zero
-  errors and warnings. The full captures in this chat's outputs/Collection-Book,
-  Craig's screenshot, Unity and the complete local export are outside Git.
-- Only seven Mage and four Neutral cards have verified class IDs. All 15
-  unclassified prototypes remain in the unfiltered pool. The red counts use
-  known cards, not account inventory. Other classes show No matches. Four
-  gold cosmetic tabs are visual only. The single-deck editor remains in place.
-  No set picker, crafting, currency bar or multiple-deck browser.
-- Next review the tabs, parchment, copy counts and footer at normal scale.
-  The earlier arrow overlap on page four, page turns and black transition
-  gaps are separate, deferred tasks.
+- Compared page one before and after at 1920 × 1080 against Craig's supplied
+  screenshot normalized to the same size. This is a visual match with a
+  compatibility material. Outside the badge regions, the largest channel
+  difference was one level out of 255 near the heading.
+- Three simulated card clicks in a temporary draft produced x0, x1 and x2.
+  Checked all eight visible labels against the input entries at 1920 × 1080,
+  1240 × 700 and 1200 × 900. No clipping or badge raycast targets. No save,
+  full match test or standalone build. Unity stopped on clean HearthstoneTable,
+  15 roots, auto tick off, zero errors or warnings. Unity, the reference image,
+  complete recovery exports and outputs/Collection-Badges are local.
+- Next, wait for Craig. Previous review identified the page-four left arrow
+  touching the attack rim and the first tab cropped at 4:3. Inspect
+  NativeCollectionPresentation and NativeCollectionBook.Refresh if requested.
+  Class data gaps, multi-deck browsing, page turns and transition gaps remain
+  separate work.
 
 ## Local exclusions
 
