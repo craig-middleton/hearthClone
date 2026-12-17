@@ -281,6 +281,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57e838ac47bcc3cc8b61355af5b57696, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UI::HearthstoneClone.UI.DeckCollectionEntry
+  framePaint:
+  - source: {fileID: 2800000, guid: cb656077310a1e05290b0180c493a6f2, type: 3}
+    collection: {fileID: 2800000, guid: 564ba7156b27b9991b17815eed79b8d5, type: 3}
+  - source: {fileID: 2800000, guid: c3bf307c0bf6af94cb6c2da2d7b9b453, type: 3}
+    collection: {fileID: 2800000, guid: 2b01fa9fc805cd4ab9287481c1d083a7, type: 3}
+  - source: {fileID: 2800000, guid: 02743624ff7adb044a517fe06adaa396, type: 3}
+    collection: {fileID: 2800000, guid: fa3890ceca261d0a198fe24461c4b868, type: 3}
+  - source: {fileID: 2800000, guid: ccc96baba98f5cc43a7f02a65f12cccb, type: 3}
+    collection: {fileID: 2800000, guid: 5035ef2db90b935a0be5dfae1b9c2e52, type: 3}
+  - source: {fileID: 2800000, guid: 4c4260ea8d8413c46875e3a431e54ad0, type: 3}
+    collection: {fileID: 2800000, guid: 12b12fa67a20a521ba91067da2d4e03e, type: 3}
   view: {fileID: 1166465389049614996}
   copies: {fileID: 1205007699554453029}
 --- !u!1001 &7842872574563430283

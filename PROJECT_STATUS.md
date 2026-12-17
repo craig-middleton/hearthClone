@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 17 December 2026 — My Collection has a brighter page, readable deck tray and separate footer controls. See HANDOFF.md for verification limits._
+_Updated 17 December 2026 — My Collection uses original frame and stat paint with preserved mask channels. See HANDOFF.md for verification limits._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -202,6 +202,8 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 
 ## Menu and chosen deck
 The [classic menu](Docs/Previews/Classic-box-comparison.png) follows Craig's supplied 600 × 375 reference. The disk reads Play, Solo Adventures, The Arena and Tavern Brawl in Belwe on the recovered light button faces. NativeMenuPresentation.BindClassicHub projects the captions once the disk and doors settle. BindClassicDrawer mounts the original TheBox_TrayPacksCardsV2 prefab on the existing drawer, uses TheBox_Catchup_PC for the matching faces and positions the existing Shop and QuestLog medallions at the left. The zero counter is visual. Play and My Collection remain the only interactive routes. The latter uses the V2 face vertices baked in Edit mode. Input and drawer captions wait for the complete transition.
+
+[Collection card frames](Docs/Previews/Collection-card-frames.png) use five byte-identical copies of recovered frame, banner, attack and health PNGs. Tools/InstallCollectionCardFrames.cs binds them to DeckCollectionEntry with transparency dilation off, uncompressed colour and trilinear mipmaps. NativeCollectionWorldContent owns local copies of the mesh recipes for the open book and reuses the recovered school plate for spells with a school. Shared card imports and match rendering stay separate.
 
 [My Collection](Docs/Previews/My-Collection-comparison.png) uses the recovered PageA texture at its painted brightness with the original 0.5 cutout. This is an unlit compatibility choice. The deck tray has a My Deck title, an empty hint and outlined Belwe labels over shaded portraits. The page number sits below the copy counts. Clear has its own copy of the original button frame beside Save Deck. NativeCollectionPresentation synchronizes the canvas scale before projecting resized targets and NativeCollectionWorldContent places the visible copies in world space. Deck storage, validation, card data and match presentation are unchanged.
 

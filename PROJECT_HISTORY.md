@@ -1708,3 +1708,12 @@ Refreshing the canvas before projection on a size change fixed the offset
 labels, controls and rows. A 30-card draft at 1920 × 1080 produced the same
 PNG before and after a round trip through 1200 × 900. See the
 [empty and populated comparison](Docs/Previews/My-Collection-comparison.png).
+
+## 17 December 2026 — Collection card frames and stat rims
+
+The metallic sword and health rim were present in the original RGB data.
+Unity's alpha-as-transparency import extended the colour under the effect
+mask, visibly smearing gold across the sword. A live original-RGB test
+confirmed the cause. Dedicated imports keep the mask and filter the atlas
+at book scale. The spell frame now uses the existing school submeshes and
+anchor where applicable. See [the Unity comparison](Docs/Previews/Collection-card-frames.png).

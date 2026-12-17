@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using HearthstoneClone.Cards;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,9 +36,61 @@ namespace HearthstoneClone.UI
             }
         }
 
+        // Each open book owns one copy per source library, shared by all
+        // its pages. Never replace the paint used by the hand or mulligan.
+        readonly Dictionary<NativeCardLibrary,NativeCardLibrary> bookLibraries=new();
+        NativeCardLibrary BookLibrary(NativeCardLibrary source,DeckCollectionEntry.Paint[] paint)
+        {
+            if(bookLibraries.TryGetValue(source,out var copy))return copy;
+            copy=Object.Instantiate(source);
+            copy.name=source.name+" (collection)";
+            bookLibraries.Add(source,copy);
+            Replace(copy.minion);
+            Replace(copy.spell);
+            return copy;
+
+            void Replace(NativeCardMesh[] meshes)
+            {
+                foreach(var mesh in meshes)
+                    if(mesh.role==NativeCardRole.Paint)
+                        foreach(var item in paint)
+                            if(mesh.paint==item.source){mesh.paint=item.collection;break;}
+            }
+        }
+
+        void BindFrame(DeckCollectionEntry entry)
+        {
+            var face=entry.view.nativeFace;
+            if(face==null||entry.framePaint==null||entry.framePaint.Length==0)return;
+            var card=entry.view.Card.Data;
+            NativeCardStudy.Entry school=null;
+            if(card.cardType==CardType.Spell&&card.spellSchool!=SpellSchool.None&&face.study!=null)
+            {
+                // The recovered school plaque has its own two submeshes and
+                // RaceUberText anchor. Retain this card's text and material.
+                school=Array.Find(face.study.entries,e=>e.useOriginalSchoolAnchor);
+                if(school!=null)
+                    foreach(var label in face.labels)
+                        if(label.role==NativeCardRole.School)label.text.rectTransform.anchoredPosition=school.schoolPosition;
+            }
+            foreach(var layer in face.GetComponentsInChildren<NativeCardLayer>())
+            {
+                var mesh=layer.Definition;
+                if(mesh.role!=NativeCardRole.Paint)continue;
+                var source=layer.library;
+                if(school!=null&&mesh.source.Contains("/Description_mesh ["))
+                    source=school.library;
+                var book=BookLibrary(source,entry.framePaint);
+                if((layer.spell?book.spell:book.minion)[layer.layerIndex].paint==mesh.paint)continue;
+                layer.library=book;
+                layer.SetVerticesDirty();
+                layer.SetMaterialDirty();
+            }
+        }
+
         public void Rebuild()
         {
-            Dispose();
+            ReleasePage();
             Root=new GameObject("Owned original collection live content");
             Root.transform.SetParent(owner.worldRoot.transform,false);
             int index=0;
@@ -45,6 +99,7 @@ namespace HearthstoneClone.UI
                 var clone=Object.Instantiate(entry,owner.page,false);
                 clone.name="Original collection card "+index;
                 clone.view.SetCard(entry.view.Card,canDragPredicate:()=>false);
+                BindFrame(clone);
                 var rect=(RectTransform)clone.transform;
                 rect.anchorMin=rect.anchorMax=rect.pivot=Vector2.one*.5f;
                 rect.sizeDelta=new Vector2(180,270);
@@ -192,6 +247,13 @@ namespace HearthstoneClone.UI
         }
 
         public void Dispose()
+        {
+            ReleasePage();
+            foreach(var copy in bookLibraries.Values)Object.Destroy(copy);
+            bookLibraries.Clear();
+        }
+
+        void ReleasePage()
         {
             trayContent=null;
             if(Root==null)return;
