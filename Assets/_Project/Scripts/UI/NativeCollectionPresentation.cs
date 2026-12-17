@@ -29,6 +29,13 @@ namespace HearthstoneClone.UI
         public int columns=4;
         public float sourceFieldOfView=20.7f;
         public float rowAspect;
+        [Serializable] public sealed class BookArt
+        {
+            public Mesh manaSingle,manaBase,manaCenter,manaEnd,manaGem;
+            public Texture2D manaPaint,socketPaint,copyPaint,minionShadow,spellShadow;
+        }
+        public BookArt bookArt;
+        internal NativeCollectionBook Book { get; private set; }
         bool contentDirty;
         Vector2Int contentSize;
 
@@ -42,6 +49,7 @@ namespace HearthstoneClone.UI
             // would obscure the adjoining Clear action.
             var save=Array.Find(bindings,b=>b.target==front.saveButton.transform);
             save.source.parent.Find("Bottle").gameObject.SetActive(false);
+            if(Book==null)Book=new NativeCollectionBook(this);
             // Keep the original overlay's raycasts, buttons and scroll behaviour.
             // Only the depth-tested copies draw, including after the camera switch.
             var inputOnly=GetComponent<CanvasGroup>();
@@ -80,7 +88,11 @@ namespace HearthstoneClone.UI
             contentDirty=false;
         }
 
-        void OnDestroy()=>ReleaseContent();
+        void OnDestroy()
+        {
+            ReleaseContent();
+            Book?.Dispose();
+        }
         public void InvalidateContent()=>contentDirty=true;
         public void RefreshTray()=>live?.SyncScroll();
         void LateUpdate()=>UpdateContent();
@@ -112,6 +124,7 @@ namespace HearthstoneClone.UI
             foreach(var binding in bindings??Array.Empty<Binding>())Project(binding);
             // The tray has one count recess. Move the Clear action and its
             // hit area together onto the book's footer, beside Save Deck.
+            Book?.Refresh();
             var save=(RectTransform)front.saveButton.transform;
             var clear=(RectTransform)front.clearButton.transform;
             clear.sizeDelta=save.sizeDelta;

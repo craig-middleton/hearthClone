@@ -1717,3 +1717,33 @@ mask, visibly smearing gold across the sword. A live original-RGB test
 confirmed the cause. Dedicated imports keep the mask and filter the atlas
 at book scale. The spell frame now uses the existing school submeshes and
 anchor where applicable. See [the Unity comparison](Docs/Previews/Collection-card-frames.png).
+
+## 17 December 2026 — Collection book and filters
+
+Craig supplied a desktop collection screenshot and requested the book detailing,
+class tabs and filters only. Keep Clear Deck and Save Deck in the footer. See
+the [before and after Unity captures](Docs/Previews/Collection-book.png).
+The screenshot guided alignment and exposure. It is not part of the renderer.
+
+The existing stage contained the class tab template, cosmetic tabs, both footer
+rails, the search clear mark and the empty-result art. Its header had zero
+alpha in the generic particle adapter. NativeCollectionBook uses per-renderer
+properties to select the original header cell and icon UVs, restore the header
+opacity and match the parchment lighting. The 12 tabs use the original
+ClassTab scales. The 1080-high reference projection fits the two deck actions
+by moving both rails into the unused set-selector space. Search uses TMP on
+the settled input canvas. The book owns the other labels in world space.
+
+Four ManaSort meshes and metadata came from the existing local Collection-source
+export under initial_base_global-1982ed8a-mesh-0.unity3d. The meshes match the
+export byte for byte. ManaSortSingle and ManaSortDynamic supplied the socket
+and gem poses. The collection reuses the project's ManaGem, DeckTray_CardBars,
+GenFX_Gem_Mana_D, ArrowsCardCounts and two hand shadow masks. After a fresh
+stage install, run Tools/InstallCollectionBook.cs in clean Edit mode to bind
+the loose references. No export or client assembly is needed at runtime.
+
+Class assignment follows the identified source IDs in Current-card-parity-source.md.
+The red badges count distinct known cards. Selecting a class or mana twice removes
+that filter. Search matches names and descriptions. Remaining draft copies use
+x2, x1 or x0. All filters reset when reopening. No class restrictions have been
+added to deck composition.

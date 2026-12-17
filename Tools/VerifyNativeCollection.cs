@@ -12,6 +12,45 @@ public static class VerifyNativeCollection
   Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<Button>()==button,"Projected source control covered: "+button.name);return button;
  }
  static void Click(Button button){Hit(button);ExecuteEvents.Execute(button.gameObject,new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left},ExecuteEvents.pointerClickHandler);}
+ static async Task CheckFilters(FrontEndController front,NativeCollectionPresentation native)
+ {
+  Button Control(string name)=>front.deckScreen.transform.Find(name).GetComponent<Button>();
+  DeckCollectionEntry[] Cards()=>front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>();
+  async Task Settle(){await Frame();await Frame();}
+  var field=front.deckScreen.GetComponentInChildren<TMPro.TMP_InputField>();
+  Check(field!=null&&field.text==""&&front.ResultCount==26,"Collection did not open unfiltered");
+  foreach(var name in new[]{"Death Knight","Demon Hunter","Druid","Hunter","Mage","Paladin","Priest","Rogue","Shaman","Warlock","Warrior","Neutral"})
+   Hit(Control("Class "+name));
+  foreach(var cost in new[]{"0","1","2","3","4","5","6","7+"})Hit(Control("Mana "+cost));
+  var hits=new List<RaycastResult>();
+  EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=field.transform.position},hits);
+  Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<TMPro.TMP_InputField>()==field,"Search covered");
+  Click(front.nextButton);await Settle();
+  Click(Control("Class Mage"));await Settle();
+  Check(Cards().Length==7&&!front.previousButton.interactable&&!front.nextButton.interactable,"Class did not reset pagination");
+  Check(native.LiveContent.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text=="Mage"),"Mage heading missing");
+  Click(Control("Mana 2"));await Settle();
+  Check(Cards().Length==2&&Cards().All(e=>e.view.Card.Data.manaCost==2),"Mage + cost intersection");
+  field.text="  FREEZE it  ";await Settle();
+  Check(Cards().Single().view.Card.Data.sourceCardId=="CS2_024","Rules text did not match");
+  field.text="FrOsTbOlT";await Settle();
+  Check(Cards().Single().view.Card.Data.sourceCardId=="CS2_024","Name search failed");
+  Click(Cards().Single().view.button);await Settle();
+  Check(front.Draft.Count==1&&Cards().Single().copies.text=="x1","Remaining copy count failed");
+  Click(Control("Clear search"));await Settle();
+  Check(field.text==""&&Cards().Length==2,"Search reset disturbed class or mana");
+  Click(Control("Class Neutral"));await Settle();
+  Check(front.ResultCount==0&&Cards().Length==0&&!front.previousButton.interactable&&!front.nextButton.interactable&&
+   native.page.Find("NoMatchFound").gameObject.activeInHierarchy&&front.Draft.Count==1,"Empty state or draft failed");
+  Click(Control("Mana 2"));await Settle();
+  Check(Cards().Length==4&&!native.page.Find("NoMatchFound").gameObject.activeInHierarchy,"Neutral cards not restored");
+  Click(Control("Class Neutral"));await Settle();
+  Click(Control("Mana 7+"));await Settle();
+  Check(Cards().Length==2&&Cards().All(e=>e.view.Card.Data.manaCost>=7),"7+ filter failed");
+  Click(Control("Mana 7+"));await Settle();
+  Click(front.clearButton);await Settle();
+  Check(front.Draft.Count==0&&front.ResultCount==26&&Cards().Length==8,"Clearing draft after filtering failed");
+ }
  static async Task<string> AtCurrentViewport()
  {
   Check(EditorApplication.isPlaying,"Play required");const string key="HearthClone.SelectedDeck.v1";bool had=PlayerPrefs.HasKey(key);string bytes=PlayerPrefs.GetString(key,"");
@@ -27,7 +66,7 @@ public static class VerifyNativeCollection
    Check(native.worldRoot.GetComponentsInChildren<MonoBehaviour>(true).All(b=>b!=null&&(b is UnityEngine.Rendering.Universal.UniversalAdditionalCameraData||b.transform.IsChildOf(content.transform))),"Source client behaviour imported");
    Check(content.GetComponentsInChildren<Graphic>(true).All(g=>!g.raycastTarget)&&content.GetComponentsInChildren<Selectable>(true).All(b=>!b.enabled)&&content.GetComponentsInChildren<ScrollRect>(true).All(b=>!b.enabled),"World copy has active input");
    Check(content.GetComponentsInChildren<Canvas>().All(c=>c.renderMode==RenderMode.WorldSpace&&c.worldCamera==native.sourceCamera),"Preview escaped world depth");
-   foreach(var label in new[]{"Back","Clear","Save Deck","Collection","My Deck",front.pageLabel.text})
+   foreach(var label in new[]{"Back","Clear Deck","Save Deck","Collection","My Deck",front.pageLabel.text})
     Check(content.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text==label&&t.mesh.vertexCount>0&&!t.canvasRenderer.cull),"Missing live text "+label);
    Check(native.page.Find("BasePage")!=null&&native.worldRoot.GetComponentsInChildren<Transform>(true).Any(t=>t.name=="BookBack_mesh"),"Source book/page missing");
    Check(!front.collectionGrid.GetComponent<GridLayoutGroup>().enabled,"LayoutGroup clobbers source positions");
@@ -59,6 +98,7 @@ public static class VerifyNativeCollection
    Click(front.nextButton);await Frame();await Frame();Check(front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().All(e=>e.view.Card.Data!=first),"Next arrow did not change page");
    Check(native.LiveContent.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text==front.pageLabel.text&&t.text.StartsWith("Page 2 ")),"Page indicator failed to update");
    Hit(front.previousButton);Click(front.previousButton);await Frame();await Frame();Check(front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First().view.Card.Data==first,"Previous arrow did not restore page");
+   await CheckFilters(front,native);
    // Fill past the viewport, scroll the original input, then remove the
    // bottom visible row. Scrolling must not rebuild the page or take input.
    foreach(var card in game.cardPool)front.AddCard(card);
@@ -74,7 +114,7 @@ public static class VerifyNativeCollection
    Click(front.clearButton);await Frame();await Frame();Check(front.Draft.Count==0&&native.LiveContent.GetComponentsInChildren<DeckListEntry>().Length==0,"Clear retained live rows");
    Click(front.backButton);await Until(()=>menu.InputReady,"Source return did not settle");Check(!native.worldRoot.activeInHierarchy&&!native.sourceCamera.isActiveAndEnabled&&native.LiveContent==null,"Returned hub leaked collection camera/root");
    Check(PlayerPrefs.HasKey(key)==had&&PlayerPrefs.GetString(key,"")==bytes,"Collection navigation rewrote saved deck");
-   return "Source book/page/tray/bar geometry, 4x2 card projection, live label meshes, card/row/arrow/back/clear/save raycasts, scrolled row alignment and removal, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
+   return "Class, mana, search, empty state, remaining copies, draft isolation, source book/page/tray/bar geometry, 4x2 card projection, live label meshes, card/row/arrow/back/clear/save raycasts, scrolled row alignment and removal, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
   }
   finally{front.ShowMenu();}
  }

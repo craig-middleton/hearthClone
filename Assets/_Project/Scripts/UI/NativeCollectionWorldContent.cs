@@ -100,6 +100,7 @@ namespace HearthstoneClone.UI
                 clone.name="Original collection card "+index;
                 clone.view.SetCard(entry.view.Card,canDragPredicate:()=>false);
                 BindFrame(clone);
+                owner.Book.Decorate(clone);
                 var rect=(RectTransform)clone.transform;
                 rect.anchorMin=rect.anchorMax=rect.pivot=Vector2.one*.5f;
                 rect.sizeDelta=new Vector2(180,270);
@@ -109,6 +110,7 @@ namespace HearthstoneClone.UI
                 rect.SetParent(Root.transform,true);
                 MakeVisual(clone.gameObject);
             }
+            owner.Book.DrawLabels(Root.transform);
             var front=owner.front;
             var count=Array.Find(owner.bindings,b=>b.target==front.deckCount.rectTransform);
             var save=Array.Find(owner.bindings,b=>b.target==front.saveButton.transform);
@@ -168,7 +170,8 @@ namespace HearthstoneClone.UI
                 else if(target==front.backButton.transform||binding==save||binding==clear)
                 {
                     var text=surface.GetComponentInChildren<TMP_Text>();
-                    text.fontSizeMax=binding==save?18.5f:24;
+                    if(binding==clear)text.text="Clear Deck";
+                    text.fontSizeMax=binding==save||binding==clear?18.5f:24;
                     text.textWrappingMode=TextWrappingModes.NoWrap;
                     text.color=binding==save&&!front.saveButton.interactable?new Color(.4f,.3f,.2f):Ink;
                     text.fontSharedMaterial=text.font.material;
@@ -176,14 +179,12 @@ namespace HearthstoneClone.UI
                 else if(target.name=="Heading")
                 {
                     var heading=surface.GetComponent<TMP_Text>();
-                    heading.margin=new Vector4(0,-48,0,0);
-                    // The copy counters use the bottom of the parchment.
-                    // Keep the page number centred in the book footer below them.
-                    var pageNumber=Caption(heading.rectTransform,front.pageLabel.text,Vector2.one*.5f,
-                        23,new Color(1,.89f,.68f),lettering);
-                    var footer=save.target.position;
-                    footer.x=owner.sourceCamera.WorldToScreenPoint(owner.page.Find("PageCountText").position).x;
-                    pageNumber.transform.position=OnPlane(footer,save.source.Find("ButtonText"));
+                    heading.text=owner.Book.Title;
+                    heading.fontSizeMax=30;
+                    heading.margin=new Vector4(0,-52,0,0);
+                    // The original footer now holds the cost and search controls.
+                    var pageNumber=Caption(heading.rectTransform,front.pageLabel.text,Vector2.one*.5f,21,Ink);
+                    pageNumber.transform.position=owner.page.Find("PageCountText").position;
                 }
             }
             SyncScroll();

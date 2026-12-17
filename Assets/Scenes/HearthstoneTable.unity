@@ -252088,6 +252088,17 @@ MonoBehaviour:
   columns: 4
   sourceFieldOfView: 20.7
   rowAspect: 0.16378725
+  bookArt:
+    manaSingle: {fileID: 4300000, guid: f706d5e10ee0a9d459da2e790bb262fc, type: 2}
+    manaBase: {fileID: 4300000, guid: 825cbdf72b45997498017d1dcd9473b4, type: 2}
+    manaCenter: {fileID: 4300000, guid: 53a1d28f3928d8c448de52f57cbd86f7, type: 2}
+    manaEnd: {fileID: 4300000, guid: 095fe7d0236b94b42b8964f30ec3af04, type: 2}
+    manaGem: {fileID: 4300000, guid: e8305d52bec20c8479ff8a82f8d86350, type: 2}
+    manaPaint: {fileID: 2800000, guid: b22c27333d4246341a0ca6eab0b97433, type: 3}
+    socketPaint: {fileID: 2800000, guid: b517bded74d51644aab6612b991eb7db, type: 3}
+    copyPaint: {fileID: 2800000, guid: c9975b1b4707faf4b96348b31281974c, type: 3}
+    minionShadow: {fileID: 2800000, guid: 2ceae9298e1af4d42a0ba914c1a6a6e5, type: 3}
+    spellShadow: {fileID: 2800000, guid: 728c247b60ca48740908e2f96dd828b9, type: 3}
 --- !u!1 &2015774064
 GameObject:
   m_ObjectHideFlags: 0

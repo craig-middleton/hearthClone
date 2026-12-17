@@ -23,6 +23,7 @@ namespace HearthstoneClone.UI
         DeckSelection draft;
         List<CardData> savedDeck;
         List<CardData> collection;
+        List<CardData> results;
         int page;
         bool initialized;
         bool leavingMenu,returningMenu;
@@ -32,12 +33,17 @@ namespace HearthstoneClone.UI
         public bool HasCustomDeck => savedDeck != null;
         public IReadOnlyList<CardData> SavedDeck => savedDeck?.AsReadOnly();
         public DeckSelection Draft => draft;
+        public int ClassFilter { get; private set; } = -1;
+        public int ManaFilter { get; private set; } = -1;
+        public string SearchFilter { get; private set; } = "";
+        public int ResultCount => results?.Count ?? 0;
         [Serializable] class Saved { public string[] cards; }
 
         public void Initialize(EffectTester owner)
         {
             if(initialized)return;initialized=true;game=owner;
             collection=game.cardPool.Where(c=>c!=null).OrderBy(c=>c.manaCost).ThenBy(c=>c.cardName,StringComparer.Ordinal).ToList();
+            results=collection;
             draft=new DeckSelection(collection,game.copiesPerCard);
             LoadDeck();
             playButton.onClick.AddListener(Play);
@@ -46,7 +52,7 @@ namespace HearthstoneClone.UI
             saveButton.onClick.AddListener(()=>SaveDeck());
             clearButton.onClick.AddListener(()=>{if(DeckInputReady){draft.Clear();Render();}});
             previousButton.onClick.AddListener(()=>{if(DeckInputReady){page=Math.Max(0,page-1);RenderLibrary();}});
-            nextButton.onClick.AddListener(()=>{if(DeckInputReady){page=Math.Min((collection.Count-1)/PageSize,page+1);RenderLibrary();}});
+            nextButton.onClick.AddListener(()=>{if(DeckInputReady&&(page+1)*PageSize<ResultCount){page++;RenderLibrary();}});
             matchMenuButton.onClick.AddListener(ShowMenu);
             selectedScroll.onValueChanged.AddListener(_=>CollectionPresentation?.RefreshTray());
             ShowMenu();
@@ -86,7 +92,8 @@ namespace HearthstoneClone.UI
             {
                 // Prepare data, layout and source arrows before notifying the box
                 // that its destination is ready. No frame exposes overlay/input.
-                deckScreen.SetActive(true);page=0;draft.Clear();
+                SetFilters(-1,-1,"");
+                deckScreen.SetActive(true);draft.Clear();
                 if(savedDeck!=null)foreach(var card in savedDeck)draft.Add(card);
                 selectedScroll.verticalNormalizedPosition=1;Render();
                 CollectionPresentation?.BeginPreview();deckScreen.SetActive(false);
@@ -153,19 +160,68 @@ namespace HearthstoneClone.UI
             deckCount.text=draft.Count+" / 30";saveButton.interactable=draft.Complete;
             deckHint.text=draft.Complete?"Deck complete. Save it to play.":"Click a card to add it. Click a deck row to remove a copy.";
         }
+        // Indices follow the recovered class tabs. Only the collectible IDs
+        // identified in Current-card-parity-source.md have known classes.
+        // Unmapped prototypes remain visible under All.
+        static int CollectionClass(CardData card) => card.sourceCardId switch
+        {
+            "CS2_024" or "CS2_025" or "CS2_028" or "CS2_029" or
+                "CS2_032" or "EX1_275" or "RLK_843" => 4, // Mage
+            "CS2_231" or "EX1_405" or "CS2_125" or "CS2_124" => 11, // Neutral
+            _ => -1
+        };
+
+        public int ClassCount(int index)
+        {
+            if(collection==null)return 0;
+            return index==-1?collection.Count:collection.Count(card=>CollectionClass(card)==index);
+        }
+
+        public void FilterCollection(int classIndex,int mana,string query)
+        {
+            if(!DeckInputReady||classIndex < -1||classIndex > 11||mana < -1||mana > 7)return;
+            query??="";
+            if(classIndex==ClassFilter&&mana==ManaFilter&&query==SearchFilter)return;
+            SetFilters(classIndex,mana,query);
+            RenderLibrary();
+        }
+
+        void SetFilters(int classIndex,int mana,string query)
+        {
+            ClassFilter=classIndex;
+            ManaFilter=mana;
+            SearchFilter=query;
+            page=0;
+            // Filtering only affects the book. Draft limits and saved decks
+            // continue to use the complete pool, including hidden cards.
+            string term=query.Trim();
+            results=collection.Where(card=>
+                (classIndex==-1||CollectionClass(card)==classIndex)&&
+                (mana==-1||Math.Min(7,card.manaCost)==mana)&&
+                (term.Length==0||MatchesSearch(card,term))).ToList();
+        }
+
+        static bool MatchesSearch(CardData card,string term)
+        {
+            if((card.cardName??"").IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0)return true;
+            // Match the visible rules text even across a bold keyword or line break.
+            string rules=(card.description??"").Replace("<b>","").Replace("</b>","").Replace('\n',' ');
+            return rules.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0;
+        }
+
         void RenderLibrary()
         {
             Clear(collectionGrid);
-            foreach(var card in collection.Skip(page*PageSize).Take(PageSize))
+            foreach(var card in results.Skip(page*PageSize).Take(PageSize))
             {
                 var entry=Instantiate(collectionEntryPrefab,collectionGrid);
                 entry.view.SetCard(new CardInstance(card),canDragPredicate:()=>false);
                 entry.view.button.onClick.AddListener(()=>AddCard(card));
                 entry.view.button.interactable=draft.CanAdd(card);
-                entry.copies.text=draft.CountOf(card)+" / "+game.copiesPerCard;
+                entry.copies.text="x"+(game.copiesPerCard-draft.CountOf(card));
             }
-            pageLabel.text="Page "+(page+1)+" / "+((collection.Count+PageSize-1)/PageSize);
-            previousButton.interactable=page>0;nextButton.interactable=(page+1)*PageSize<collection.Count;
+            pageLabel.text="Page "+(page+1)+" / "+Math.Max(1,(ResultCount+PageSize-1)/PageSize);
+            previousButton.interactable=page>0;nextButton.interactable=(page+1)*PageSize<ResultCount;
             CollectionPresentation?.InvalidateContent();
         }
     }
