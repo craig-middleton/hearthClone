@@ -1754,3 +1754,12 @@ The inherited bold style crowded the lower edge of each count frame.
 NativeCollectionBook now uses regular Belwe on the visible collection copies.
 The original narrow frame is taller and its top shares the card shadow.
 This only changes presentation. [Before and after](Docs/Previews/Collection-copy-badges.png).
+
+## 18 December 2026 — My Collection navigation
+
+The original arrow anchors put the left arrow against Ancient Colossus's
+attack icon. PlaceArrow derives the vertical midpoint from both rows of
+slots even when the lower row is empty. Project uses the scaled geometry
+for input. The class strip previously started six reference units outside
+a 4:3 viewport. The inset now comes from the spare space between tabs and
+also applies to their click targets. [Unity comparison](Docs/Previews/Collection-navigation.png).

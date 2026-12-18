@@ -144,16 +144,31 @@ namespace HearthstoneClone.UI
                 index++;
             }
         }
+        void PlaceArrow(Transform arrow)
+        {
+            // Keep the source bone's horizontal position and depth. Centre the
+            // painted arrow between rows even on a partially filled last page.
+            var upper=sourceCamera.WorldToScreenPoint(page.TransformPoint(SlotPosition(0)));
+            var lower=sourceCamera.WorldToScreenPoint(page.TransformPoint(SlotPosition(columns)));
+            var anchor=sourceCamera.WorldToScreenPoint(arrow.parent.position);
+            anchor.y=(upper.y+lower.y)*.5f;
+            arrow.position=sourceCamera.ScreenToWorldPoint(anchor);
+            arrow.localScale=Vector3.one*.70f;
+        }
+
         void Project(Binding b)
         {
             if(b.source==null||b.target==null||b.points==null||b.points.Length==0)return;
             if(b.hideWhenDisabled){var button=b.target.GetComponent<Button>();if(button!=null)b.source.gameObject.SetActive(button.interactable);}
+            bool arrow=b.target==front.previousButton.transform||b.target==front.nextButton.transform;
+            if(arrow&&Application.isPlaying)PlaceArrow(b.source);
             var lo=new Vector2(float.PositiveInfinity,float.PositiveInfinity);var hi=new Vector2(float.NegativeInfinity,float.NegativeInfinity);
             foreach(var p in b.points)
             {var screen=(Vector2)sourceCamera.WorldToScreenPoint(b.source.TransformPoint(p));lo=Vector2.Min(lo,screen);hi=Vector2.Max(hi,screen);}
             b.target.position=(lo+hi)*.5f;
             float scale=b.target.GetComponentInParent<Canvas>().rootCanvas.scaleFactor;
-            b.target.sizeDelta=(hi-lo)/Mathf.Max(.001f,scale);
+            // Exclude the transparent border of the arrow quad from hit testing.
+            b.target.sizeDelta=(hi-lo)*(arrow?.82f:1f)/Mathf.Max(.001f,scale);
         }
     }
 }

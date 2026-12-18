@@ -1,37 +1,40 @@
 # HearthClone — rolling handoff
 
-17 December 2026. Use `git log -1` for this main checkpoint. Previous baseline
-52c6dc5. Craig requested High for the My Collection copy badges only. Stop
-after the push. Stay on High for visual review or a small positioning fix.
-Recommend Ultra and pause before complex source reconstruction. Replace
-this file in each main commit.
+18 December 2026. Use `git log -1` for the containing main checkpoint.
+Previous baseline 4ebad30. Craig requested High for the collection arrows
+and first-tab clipping only. Stop after the push. Stay on High for visual
+review. Recommend Ultra and pause before complex reconstruction. Replace
+this document in every main commit.
 
 ## Completed
 
-[Unity comparison](Docs/Previews/Collection-copy-badges.png). In
-NativeCollectionBook.Decorate the existing ArrowsCardCounts rim is taller
-and lighter. Regular Belwe with softer brown ink sits higher inside the
-frame. The local card shadow draws over its upper edge using canvas order.
-The count remains the number of remaining copies in the draft. No changes
-to the shared prefab, deck data, filters, gameplay, arrows or transitions.
+[Matched Unity crops](Docs/Previews/Collection-navigation.png).
+NativeCollectionPresentation.PlaceArrow centres both existing arrow meshes
+between the projected card rows, including on the two-card final page.
+They retain their bone depth and horizontal position at 70% scale. Project
+excludes the transparent border from the hit targets. NativeCollectionBook
+redistributes the left inset across the class slots at 4:3. The cosmetic
+tabs stay fixed and widescreen retains its original tab spacing. No changes
+to card visuals, counters, deck data, gameplay, transitions or source assets.
 
-## Verification and limits
+## Checks and limits
 
-- Compared page one before and after at 1920 × 1080 against Craig's supplied
-  screenshot normalized to the same size. This is a visual match with a
-  compatibility material. Outside the badge regions, the largest channel
-  difference was one level out of 255 near the heading.
-- Three simulated card clicks in a temporary draft produced x0, x1 and x2.
-  Checked all eight visible labels against the input entries at 1920 × 1080,
-  1240 × 700 and 1200 × 900. No clipping or badge raycast targets. No save,
-  full match test or standalone build. Unity stopped on clean HearthstoneTable,
-  15 roots, auto tick off, zero errors or warnings. Unity, the reference image,
-  complete recovery exports and outputs/Collection-Badges are local.
-- Next, wait for Craig. Previous review identified the page-four left arrow
-  touching the attack rim and the first tab cropped at 4:3. Inspect
-  NativeCollectionPresentation and NativeCollectionBook.Refresh if requested.
-  Class data gaps, multi-deck browsing, page turns and transition gaps remain
-  separate work.
+- Captured page four before and after at 1920 × 1080 and 1200 × 900, both
+  arrows on page two in Full HD and the selected first tab at 4:3. The first
+  tab at 1200 × 900 has 9.3 pixels of clearance normally and 7.6 selected.
+- Local Unity EventSystem probes at both sizes and 1240 × 700 verified
+  forward/back navigation, the first tab near its left edge, the attack
+  area's card target and no additions to the draft. After resizing back to
+  Full HD, the page-four capture matched the initial corrected frame exactly.
+  No deck save, standalone build or full match test. Narrower than 4:3 untested.
+- Unity initially clamped the local 4K Game view. Selected the previously
+  approved Full HD preset for verification. Stopped on clean HearthstoneTable,
+  15 roots, auto tick off, zero errors or warnings. Full captures in the chat's
+  outputs/Collection-Navigation, scratch probes, Unity and recovery exports
+  are local. Only the comparison is tracked.
+- Wait for Craig. For review, inspect both sides of page two, Ancient
+  Colossus on page four and the enlarged first class tab at 4:3. Broader
+  card details, deck browsing, page turns and transition gaps remain deferred.
 
 ## Local exclusions
 

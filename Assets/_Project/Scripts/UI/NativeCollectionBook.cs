@@ -225,12 +225,17 @@ namespace HearthstoneClone.UI
             properties.SetVector("_MainTex_ST",new Vector4(1,1,cell>=8?.5f:0,-(cell%8)/8f));
             header.SetPropertyBlock(properties);
             empty.gameObject.SetActive(front.ResultCount==0);
-            float x=234;
+            // Keep the last tab beside the cosmetic tabs. At 4:3 the viewport
+            // starts at x=240 in this projection, six units inside the first tab.
+            const float start=234;
+            float left=960-540f*Screen.width/Screen.height;
+            float inset=Mathf.Clamp(left+8-start,0,14);
+            float x=start+inset;
             for(int i=0;i<tabs.Length;i++)
             {
                 var t=tabs[i];
                 bool selected=front.ClassFilter==i;
-                float width=selected?94:front.ClassFilter<0?67.5f:65;
+                float width=(selected?94:front.ClassFilter<0?67.5f:65)-inset/tabs.Length;
                 t.localScale=Vector3.one*(selected?.66f:.44f);
                 t.localPosition=Vector3.up*(selected?.1259841f:0);
                 t.position=At(x+width*.5f,selected?38:41,t.position.y);
