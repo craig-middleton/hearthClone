@@ -44,7 +44,18 @@ public static class VerifyNativeCollection
     {
      var text=label.text;
      if(label.role==NativeCardRole.Description)
+     {
       Check(text.fontSharedMaterial==entry.rulesInk&&text.text==(data.description??"")&&!text.isTextOverflowing,"Description mismatch on "+data.cardName);
+      if(text.text.Length==0)continue;
+      string parsed=text.GetParsedText();
+      Check(parsed==text.text.Replace("<b>","").Replace("</b>",""),"Visible rules changed on "+data.cardName);
+      foreach(string ending in new[]{"this turn.","Freeze it.","Freeze them."})
+       if(parsed.EndsWith(ending,StringComparison.Ordinal))
+       {
+        var glyphs=text.textInfo.characterInfo;
+        Check(glyphs[parsed.Length-ending.Length].lineNumber==glyphs[parsed.Length-1].lineNumber,"Split ending on "+data.cardName);
+       }
+     }
      if(label.role==NativeCardRole.Attack||label.role==NativeCardRole.Health)
       Check(text.fontSharedMaterial==entry.statInk&&text.fontSize>=40&&!text.isTextOverflowing&&
        text.text==(label.role==NativeCardRole.Attack?data.attack:data.health).ToString(),"Stat mismatch on "+data.cardName);

@@ -1782,3 +1782,13 @@ texture 3 and initial_base_global-4bbced1c texture 4 respectively.
 The six free BASIC variants have neither marking. The study's generic
 spiral was showing through two of these cards. Unmapped prototypes keep
 plain text panels until their identities can be verified.
+
+## 18 December 2026 — My Collection lettering
+
+[Unity comparison](Docs/Previews/Collection-lettering.png). Stat height was
+already close to the reference, so only the Belwe fill and outline weights
+changed. Wider description boxes alone left a single word on Frostbolt's
+last line. The book now keeps short final phrases together and reduces
+Franklin Gothic's added bold spacing locally. The collection verifier
+compares rendered words with the card descriptions and checks the line
+breaks on Mage Pupil, Frostbolt and Blizzard.

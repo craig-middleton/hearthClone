@@ -141,12 +141,12 @@ public static class InstallCollectionCardFrames
         entry.lichKingMark=Stamp("RLKIcon");
 
         var stat=new Material(AssetDatabase.LoadAssetAtPath<Material>(Source+"Proof/BelweOutlined.mat"));
-        stat.SetFloat("_FaceDilate",.12f);
-        stat.SetFloat("_OutlineWidth",.27f);
+        stat.SetFloat("_FaceDilate",.182f);
+        stat.SetFloat("_OutlineWidth",.25f);
         entry.statInk=Save(stat,"BelweStats.mat");
         var rules=new Material(AssetDatabase.LoadAssetAtPath<Material>(Source+"Proof/FranklinGothicInk.mat"));
-        rules.SetFloat("_FaceDilate",.145f);
-        rules.SetFloat("_WeightBold",.62f);
+        rules.SetFloat("_FaceDilate",.165f);
+        rules.SetFloat("_WeightBold",.68f);
         entry.rulesInk=Save(rules,"FranklinRules.mat");
     }
 

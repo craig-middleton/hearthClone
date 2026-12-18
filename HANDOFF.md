@@ -1,44 +1,38 @@
 # HearthClone — rolling handoff
 
 18 December 2026. Use `git log -1` for the containing main checkpoint.
-Previous baseline 9674efb. Craig requested Ultra for My Collection card
-details only. Stop after push. Recommend High and wait for visual review
-before any more changes. Replace this document in every main commit.
+Previous baseline e83cf5e. Craig requested High for step 1 only, collection
+descriptions and stat weight. Stop after push. Stay on High for visual
+review. Recommend Ultra and pause before step 2, gem lighting and watermark
+contrast, if requested. Replace this document in every main commit.
 
 ## Completed
 
-[Matched Unity captures](Docs/Previews/Collection-card-details.png).
-DeckCollectionEntry fits the recovered Belwe stat and Franklin Gothic rules
-fonts on visible book copies. NativeCollectionWorldContent uses the original
-description UV2 and the set icon for each verified variant. The unassigned
-study spiral and its stripes are gone from Ironfur Grizzly and Fireball.
-Tools/InstallCollectionCardFrames.cs binds the original gem meshes, paints,
-set icons and collection materials to the entry prefab in clean Edit mode.
-No change to TableCard, card data, deck storage, gameplay, mulligan, match
-presentation, menu, copy badges or navigation.
+[Matched Unity crops](Docs/Previews/Collection-lettering.png).
+DeckCollectionEntry.FitLettering and BookRules adjust Franklin Gothic
+spacing and line breaks on visible My Collection copies. The book's
+BelweStats material gives attack and health a heavier white stroke at the
+existing size and anchors. Tools/InstallCollectionCardFrames.cs reproduces
+both materials. Shared fonts, names, card data, search text, mana, rarity,
+watermarks, gameplay, mulligan and deck persistence are unchanged.
 
-## Evidence and limits
+## Checks and limits
 
-- The local desktop Hearthstone Card Database Cards.json and raw CARD_SET
-  table identify four common cards and one rare. Six Basic cards have no
-  gem or stamp. The 15 prototypes without source IDs remain unmarked.
-  The two set icons and rarity atlas byte-match Craig's local recovery
-  export. The PNGs and baked assets are tracked. The database, full export,
-  Unity, scratch probes and chat outputs/Collection-Detail are local only.
-- Compatibility rendering uses the original gem cloud inputs and UVs,
-  with TMP fitting and the existing surface shader. Exact client shader
-  and type layout parity remain unverified. No full match or standalone run.
-- Captured all four pages before and after at 1920 × 1080, the Mage filter
-  and the first page at 1240 × 700 and 1200 × 900. Outside lower card faces
-  only the two animated study mana gems differed between Full HD frames.
-- Tools/VerifyNativeCollection.cs passed all 26 cards at both smaller sizes,
-  including gem order, icon assignment, rules and stat fit, filters, page
-  navigation, draft edits, tray scrolling, input projection and unchanged
-  saved-deck bytes. Unity stopped on clean HearthstoneTable, 15 roots,
-  auto tick off and zero warnings or errors.
-- For High review inspect Wisp and Arcane Bolt on page one, Grizzly on
-  page two and Blizzard on page three. Confirm contrast and spacing against
-  Craig's screenshot. Wait for Craig before expanding scope.
+- Compared e83cf5e and current Game view captures of all four pages and
+  the Mage filter at 1920 × 1080, plus page one at 1240 × 700 and 1200 × 900.
+  Full captures and scratch trials are local in the chat workspace. Only
+  the comparison is committed. No new external assets are required.
+- Tools/VerifyNativeCollection.cs passed on all 26 cards at both smaller
+  sizes. Checks include unchanged parsed wording, no overflow, intact short
+  endings, stats and set assignments, filters, navigation, draft and tray
+  interactions, camera cleanup and byte-identical saved deck. Unity stopped
+  on clean HearthstoneTable with 15 roots, auto tick off, no errors or warnings.
+- The line fitting is tuned for this English card pool and TMP. Other
+  languages, a standalone build and a full match were not tested. The 15
+  prototypes without verified identities still have no gem or set mark.
+- Wait for Craig. Review Shieldbearer and Arcane Bolt on page one, Grizzly
+  on page two, Mage Pupil and Blizzard on page three. Defer edits to gem
+  materials or PrototypeCardSurface until separately requested.
 
 ## Local exclusions
 
