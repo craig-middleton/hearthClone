@@ -12,7 +12,83 @@ namespace HearthstoneClone.UI
             public Texture2D collection;
         }
         public Paint[] framePaint;
+        public NativeCardLibrary rarity;
+        public Material expertMark, lichKingMark, statInk, rulesInk;
         public CardView view;
         public TMP_Text copies;
+
+        void FitLettering()
+        {
+            var face=view.nativeFace;
+            foreach(var label in face.labels)
+            {
+                var text=label.text;
+                if(!text.gameObject.activeInHierarchy)continue;
+                var rect=text.rectTransform;
+                if(label.role==NativeCardRole.Attack||label.role==NativeCardRole.Health)
+                {
+                    // The source UberText box includes much less leading than
+                    // TMP. Give Belwe room to fit without shifting the pivots.
+                    rect.sizeDelta=new Vector2(39,52);
+                    text.fontSize=text.fontSizeMax=42;
+                    text.fontSharedMaterial=statInk;
+                    text.UpdateMeshPadding();
+                }
+                else if(label.role==NativeCardRole.Description)
+                {
+                    bool spell=face.spellFace.activeSelf;
+                    bool plate=spell||face.studyTribe!=null&&face.studyTribe.gameObject.activeSelf;
+                    rect.sizeDelta=spell?new Vector2(111,52):new Vector2(128,55);
+                    rect.anchoredPosition=new Vector2(spell?3.4f:4,plate?-65:-68);
+                    text.fontSize=text.fontSizeMax=15.3f;
+                    text.lineSpacing=-37;
+                    text.characterSpacing=-2.6f;
+                    text.fontSharedMaterial=rulesInk;
+                    text.UpdateMeshPadding();
+                }
+            }
+        }
+
+        // Only the visible book copy calls this. Rarity and set follow the
+        // exact DBF card variant, never its display name or portrait.
+        internal Material BindDetails(NativeCardLayer[] layers)
+        {
+            var face=view.nativeFace;
+            FitLettering();
+            const int frame=0,common=1,rare=2;
+            int gem;
+            Material mark;
+            switch(view.Card.Data.sourceCardId)
+            {
+                case "CS2_231": case "EX1_405": case "EX1_275": gem=common;mark=expertMark;break;
+                case "CS2_028": gem=rare;mark=expertMark;break;
+                case "RLK_843": gem=common;mark=lichKingMark;break;
+                default:return null; // Free Basic cards and unmapped prototype cards.
+            }
+            bool ability=face.spellFace.activeSelf;
+            var parent=(ability?face.spellFace:face.minionFace).transform;
+            // The metal fitting extends under the name ribbon. Only the
+            // stone should be drawn in front of it.
+            var ribbon=System.Array.Find(layers,l=>l.Definition.source.EndsWith("/NameBanner_mesh [0]",System.StringComparison.Ordinal));
+            AddLayer(frame).SetSiblingIndex(ribbon.transform.GetSiblingIndex());
+            AddLayer(gem);
+            return mark;
+
+            RectTransform AddLayer(int index)
+            {
+                var go=new GameObject((ability?rarity.spell:rarity.minion)[index].source,
+                    typeof(RectTransform),typeof(CanvasRenderer),typeof(NativeCardLayer));
+                var rect=(RectTransform)go.transform;
+                rect.SetParent(parent,false);
+                rect.sizeDelta=new Vector2(180,270);
+                var layer=go.GetComponent<NativeCardLayer>();
+                layer.spell=ability;
+                layer.library=rarity;
+                layer.layerIndex=index;
+                layer.material=layer.Definition.sourceMaterial!=null?layer.Definition.sourceMaterial:face.study.baselinePaint;
+                layer.raycastTarget=false;
+                return rect;
+            }
+        }
     }
 }

@@ -1763,3 +1763,22 @@ slots even when the lower row is empty. Project uses the scaled geometry
 for input. The class strip previously started six reference units outside
 a 4:3 viewport. The inset now comes from the spare space between tabs and
 also applies to their click targets. [Unity comparison](Docs/Previews/Collection-navigation.png).
+
+## 18 December 2026 — My Collection card details
+
+[Before and after](Docs/Previews/Collection-card-details.png). The small
+attack and health text came from TMP fitting the original UberText boxes.
+Roomier boxes preserve the gem pivots. The rules keep the original text
+and emphasis with tighter Franklin Gothic spacing. The recovered Ally
+prefab uses the silver fitting from Card_Inhand_Minion_Warlock under the
+ribbon. The corresponding space on Card_Inhand_Generic is empty.
+The original common and rare materials share GenFX_clouds03 and the
+attack gem's scroll settings, with their own tint and atlas offsets.
+
+The local database maps EXPERT1 to HallOfFameIcon (CS2_231, EX1_405,
+EX1_275 common and CS2_028 rare) and RETURN_OF_THE_LICH_KING to RLKIcon
+(RLK_843 common). The original set icons come from essential_base_global
+texture 3 and initial_base_global-4bbced1c texture 4 respectively.
+The six free BASIC variants have neither marking. The study's generic
+spiral was showing through two of these cards. Unmapped prototypes keep
+plain text panels until their identities can be verified.

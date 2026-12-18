@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 17 December 2026 — My Collection has class tabs, mana filters, search and restored book details. See HANDOFF.md for verification limits._
+_Updated 18 December 2026 — My Collection has restored book details and source-verified card markings. See HANDOFF.md for verification limits._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -203,7 +203,7 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 ## Menu and chosen deck
 The [classic menu](Docs/Previews/Classic-box-comparison.png) follows Craig's supplied 600 × 375 reference. The disk reads Play, Solo Adventures, The Arena and Tavern Brawl in Belwe on the recovered light button faces. NativeMenuPresentation.BindClassicHub projects the captions once the disk and doors settle. BindClassicDrawer mounts the original TheBox_TrayPacksCardsV2 prefab on the existing drawer, uses TheBox_Catchup_PC for the matching faces and positions the existing Shop and QuestLog medallions at the left. The zero counter is visual. Play and My Collection remain the only interactive routes. The latter uses the V2 face vertices baked in Edit mode. Input and drawer captions wait for the complete transition.
 
-[Collection card frames](Docs/Previews/Collection-card-frames.png) use five byte-identical copies of recovered frame, banner, attack and health PNGs. Tools/InstallCollectionCardFrames.cs binds them to DeckCollectionEntry with transparency dilation off, uncompressed colour and trilinear mipmaps. NativeCollectionWorldContent owns local copies of the mesh recipes for the open book and reuses the recovered school plate for spells with a school. Shared card imports and match rendering stay separate.
+[Collection card frames](Docs/Previews/Collection-card-frames.png) use five byte-identical copies of recovered frame, banner, attack and health PNGs. Tools/InstallCollectionCardFrames.cs binds them to DeckCollectionEntry with transparency dilation off, uncompressed colour and trilinear mipmaps. NativeCollectionWorldContent owns local copies of the mesh recipes for the open book and reuses the recovered school plate for spells with a school. [Book card details](Docs/Previews/Collection-card-details.png) use collection-only Belwe and Franklin Gothic materials. DeckCollectionEntry binds common or rare meshes and a set mark by sourceCardId on visible copies. NativeCollectionWorldContent supplies the second UV channel for the stamp. Shared card imports and match rendering stay separate.
 
 [My Collection](Docs/Previews/Collection-book.png) uses the recovered PageA cutout, class headers, tabs, copy rims, shadows and search strip. Tools/InstallCollectionBook.cs binds the loose assets after stage installation. NativeCollectionBook projects the class and mana controls and hosts a TMP search field. FrontEndController filters a separate result list by source ID, cost, name and rules. The unfiltered view includes all prototypes. Save Deck and Clear Deck share the footer. The original single-deck tray and validation still use the full pool.
 

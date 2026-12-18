@@ -12,6 +12,49 @@ public static class VerifyNativeCollection
   Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<Button>()==button,"Projected source control covered: "+button.name);return button;
  }
  static void Click(Button button){Hit(button);ExecuteEvents.Execute(button.gameObject,new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left},ExecuteEvents.pointerClickHandler);}
+ static async Task CheckCardDetails(FrontEndController front,NativeCollectionPresentation native)
+ {
+  var seen=new HashSet<string>();
+  int cards=0;
+  for(int page=1;page<=4;page++)
+  {
+   if(page>1){Click(front.nextButton);await Frame();await Frame();}
+   var entries=native.LiveContent.GetComponentsInChildren<DeckCollectionEntry>();
+   foreach(var entry in entries)
+   {
+    cards++;
+    var data=entry.view.Card.Data;
+    var face=entry.view.nativeFace;
+    var layers=face.GetComponentsInChildren<NativeCardLayer>();
+    var gems=layers.Where(l=>l.library==entry.rarity).ToArray();
+    var panel=layers.Single(l=>l.Definition.source.EndsWith("/Description_mesh [0]",StringComparison.Ordinal));
+    string id=data.sourceCardId;
+    bool rare=id=="CS2_028",lich=id=="RLK_843";
+    if(rare||lich||id=="CS2_231"||id=="EX1_405"||id=="EX1_275")
+    {
+     Check(seen.Add(id)&&gems.Length==2&&gems.All(g=>!g.raycastTarget&&!g.canvasRenderer.cull),"Missing, duplicate or interactive rarity on "+id);
+     var ribbon=layers.Single(l=>l.Definition.source.EndsWith("/NameBanner_mesh [0]",StringComparison.Ordinal));
+     Check(gems[0].layerIndex==0&&gems[0].transform.GetSiblingIndex()<ribbon.transform.GetSiblingIndex(),"Rim overlaps ribbon on "+id);
+     Check(gems[1].layerIndex==(rare?2:1)&&gems[1].material.name==(rare?"Rare":"Common"),"Wrong gem on "+id);
+     Check(panel.material.GetTexture("_SecondTex").name==(lich?"RLKIcon":"HallOfFameIcon")&&
+      panel.Definition.secondaryUV.Length==panel.Definition.points.Length,"Wrong set stamp on "+id);
+    }
+    else Check(gems.Length==0&&panel.material==face.study.baselinePaint,"Unverified card decorations on "+data.cardName);
+    foreach(var label in face.labels.Where(l=>l.text.gameObject.activeInHierarchy))
+    {
+     var text=label.text;
+     if(label.role==NativeCardRole.Description)
+      Check(text.fontSharedMaterial==entry.rulesInk&&text.text==(data.description??"")&&!text.isTextOverflowing,"Description mismatch on "+data.cardName);
+     if(label.role==NativeCardRole.Attack||label.role==NativeCardRole.Health)
+      Check(text.fontSharedMaterial==entry.statInk&&text.fontSize>=40&&!text.isTextOverflowing&&
+       text.text==(label.role==NativeCardRole.Attack?data.attack:data.health).ToString(),"Stat mismatch on "+data.cardName);
+    }
+   }
+  }
+  Check(cards==26&&seen.Count==5,"Expected 26 collection cards and five verified set marks");
+  for(int i=0;i<3;i++){Click(front.previousButton);await Frame();await Frame();}
+ }
+
  static async Task CheckFilters(FrontEndController front,NativeCollectionPresentation native)
  {
   Button Control(string name)=>front.deckScreen.transform.Find(name).GetComponent<Button>();
@@ -98,6 +141,7 @@ public static class VerifyNativeCollection
    Click(front.nextButton);await Frame();await Frame();Check(front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().All(e=>e.view.Card.Data!=first),"Next arrow did not change page");
    Check(native.LiveContent.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text==front.pageLabel.text&&t.text.StartsWith("Page 2 ")),"Page indicator failed to update");
    Hit(front.previousButton);Click(front.previousButton);await Frame();await Frame();Check(front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First().view.Card.Data==first,"Previous arrow did not restore page");
+   await CheckCardDetails(front,native);
    await CheckFilters(front,native);
    // Fill past the viewport, scroll the original input, then remove the
    // bottom visible row. Scrolling must not rebuild the page or take input.
@@ -114,7 +158,7 @@ public static class VerifyNativeCollection
    Click(front.clearButton);await Frame();await Frame();Check(front.Draft.Count==0&&native.LiveContent.GetComponentsInChildren<DeckListEntry>().Length==0,"Clear retained live rows");
    Click(front.backButton);await Until(()=>menu.InputReady,"Source return did not settle");Check(!native.worldRoot.activeInHierarchy&&!native.sourceCamera.isActiveAndEnabled&&native.LiveContent==null,"Returned hub leaked collection camera/root");
    Check(PlayerPrefs.HasKey(key)==had&&PlayerPrefs.GetString(key,"")==bytes,"Collection navigation rewrote saved deck");
-   return "Class, mana, search, empty state, remaining copies, draft isolation, source book/page/tray/bar geometry, 4x2 card projection, live label meshes, card/row/arrow/back/clear/save raycasts, scrolled row alignment and removal, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
+   return "26 card details, five verified sets and rarities, class, mana, search, empty state, remaining copies, draft isolation, source book/page/tray/bar geometry, 4x2 card projection, live label meshes, card/row/arrow/back/clear/save raycasts, scrolled row alignment and removal, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
   }
   finally{front.ShowMenu();}
  }

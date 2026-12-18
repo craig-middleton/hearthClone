@@ -63,25 +63,36 @@ namespace HearthstoneClone.UI
             var face=entry.view.nativeFace;
             if(face==null||entry.framePaint==null||entry.framePaint.Length==0)return;
             var card=entry.view.Card.Data;
+            var layers=face.GetComponentsInChildren<NativeCardLayer>();
+            var mark=entry.BindDetails(layers);
             NativeCardStudy.Entry school=null;
             if(card.cardType==CardType.Spell&&card.spellSchool!=SpellSchool.None&&face.study!=null)
             {
                 // The recovered school plaque has its own two submeshes and
-                // RaceUberText anchor. Retain this card's text and material.
+                // RaceUberText anchor. Keep this card's own school text.
                 school=Array.Find(face.study.entries,e=>e.useOriginalSchoolAnchor);
                 if(school!=null)
                     foreach(var label in face.labels)
                         if(label.role==NativeCardRole.School)label.text.rectTransform.anchoredPosition=school.schoolPosition;
             }
-            foreach(var layer in face.GetComponentsInChildren<NativeCardLayer>())
+            foreach(var layer in layers)
             {
                 var mesh=layer.Definition;
                 if(mesh.role!=NativeCardRole.Paint)continue;
                 var source=layer.library;
                 if(school!=null&&mesh.source.Contains("/Description_mesh ["))
                     source=school.library;
+                // Only description submesh zero carries the set stamp.
+                // The study's default spiral is not a card-specific watermark.
+                bool description=mesh.source.EndsWith("/Description_mesh [0]",StringComparison.Ordinal);
+                if(description)
+                {
+                    if(mark!=null&&!layer.spell)
+                        source=Array.Find(face.study.entries,e=>e.card.cardType==CardType.Minion).library;
+                    layer.material=mark!=null?mark:face.study.baselinePaint;
+                }
                 var book=BookLibrary(source,entry.framePaint);
-                if((layer.spell?book.spell:book.minion)[layer.layerIndex].paint==mesh.paint)continue;
+                if(!description&&(layer.spell?book.spell:book.minion)[layer.layerIndex].paint==mesh.paint)continue;
                 layer.library=book;
                 layer.SetVerticesDirty();
                 layer.SetMaterialDirty();
