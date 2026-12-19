@@ -36,7 +36,18 @@ public static class VerifyNativeCollection
      var ribbon=layers.Single(l=>l.Definition.source.EndsWith("/NameBanner_mesh [0]",StringComparison.Ordinal));
      Check(gems[0].layerIndex==0&&gems[0].transform.GetSiblingIndex()<ribbon.transform.GetSiblingIndex(),"Rim overlaps ribbon on "+id);
      Check(gems[1].layerIndex==(rare?2:1)&&gems[1].material.name==(rare?"Rare":"Common"),"Wrong gem on "+id);
-     Check(panel.material.GetTexture("_SecondTex").name==(lich?"RLKIcon":"HallOfFameIcon")&&
+     var gem=gems[1].material;
+     Check(gem.shader.name=="HearthClone/UI/Collection Detail"&&gem.shader.isSupported&&
+      !ShaderUtil.ShaderHasError(gem.shader)&&gem.GetFloat("_SurfaceMode")==2,"Missing collection gem shader on "+id);
+     Check(gem.mainTexture.name=="GenFX_RarityGems"&&gem.mainTexture.mipmapCount==1&&
+      gem.GetTexture("_ScrollingTex").name=="GenFX_clouds03"&&gem.GetFloat("_XSpeed")==5&&gem.GetFloat("_YSpeed")==.2f,
+      "Gem atlas, reflection or source timing changed on "+id);
+     var stones=gems[1].spell?entry.rarity.spell:entry.rarity.minion;
+     Check(gem.mainTextureOffset==(rare?new Vector2(.5f,0):Vector2.zero)&&stones[1].uv.SequenceEqual(stones[2].uv),
+      "Atlas offset leaked into reflection UVs on "+id);
+     var icon=panel.material.GetTexture("_SecondTex");
+     Check(panel.material.shader==gem.shader&&panel.material.GetFloat("_SurfaceMode")==1&&
+      icon.name==(lich?"RLKIcon":"HallOfFameIcon")&&icon.mipmapCount==(lich?9:1)&&
       panel.Definition.secondaryUV.Length==panel.Definition.points.Length,"Wrong set stamp on "+id);
     }
     else Check(gems.Length==0&&panel.material==face.study.baselinePaint,"Unverified card decorations on "+data.cardName);

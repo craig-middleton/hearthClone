@@ -1792,3 +1792,26 @@ last line. The book now keeps short final phrases together and reduces
 Franklin Gothic's added bold spacing locally. The collection verifier
 compares rendered words with the card descriptions and checks the line
 breaks on Mage Pupil, Frostbolt and Blizzard.
+
+## 19 December 2026 — My Collection reflections and stamps
+
+[Matched Unity crops](Docs/Previews/Collection-gem-lighting.png). The local
+Collection-source/bundles-closure/essential_base_global-shader-0.unity3d
+contained the compiled passes. The exported placeholder shader text alone
+did not establish the blend. The DXBC instructions and parameter bindings
+were inspected with the helpers in Tools/PrepareOriginalHighlightEvidence.py.
+
+- Hero/Diffuse/DiffuseAlphaMaskScroller (9099378368919310605) samples the
+  cloud red channel with the original mesh UV, scale and time. Gem alpha
+  masks that sample, with a 1.5 factor and the recovered tint and intensity.
+  Only the atlas sample gets the rare material's 0.5 offset.
+- Custom/Card/Unlit_2Texture2uv (-1982294586754922726) multiplies the
+  secondary paint by its tint and blend intensity, then uses that result's
+  alpha to interpolate between the original and multiplied parchment.
+  The previous full-panel multiply tinted the areas outside the stamp.
+- The collection materials have white global tints and zero lighting blend.
+  The compatibility pass evaluates paint in display space and treats the
+  cloud channel as a scalar in the linear renderer. Applying the display
+  conversion to the cloud too produced an overly broad silver highlight.
+  The original atlas and Hall of Fame icon use a single level. The RLK
+  icon retains nine levels. No source image was edited or added.

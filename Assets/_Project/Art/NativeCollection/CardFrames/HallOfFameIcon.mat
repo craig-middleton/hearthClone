@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: HallOfFameIcon
-  m_Shader: {fileID: 4800000, guid: 8e0035f5a79745a93bb0917402ec1920, type: 3}
+  m_Shader: {fileID: 4800000, guid: 22fb097b2fe8b39f587109e52f76b456, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -42,7 +42,6 @@ Material:
     - _Intensity: 1
     - _ScaleX: 1
     - _ScaleY: 1
-    - _SourceClockEnabled: 1
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
@@ -52,10 +51,7 @@ Material:
     - _XSpeed: 0
     - _YSpeed: 0
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Fade: {r: 1, g: 1, b: 1, a: 1}
-    - _SecondTint: {r: 0.5686275, g: 0.56160855, b: 0.54632837, a: 0.7764706}
-    - _TintColor: {r: 1, g: 1, b: 1, a: 1}
+    - _SecondTint: {r: 0.5686274, g: 0.56160855, b: 0.54632837, a: 0.7764706}
     - _tint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
