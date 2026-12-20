@@ -146,6 +146,7 @@ public static class InstallCollectionDecks
             var empty=Layer(Row(root.transform,"Empty"),trim,1,door,292,126,x:-10);
             // DeckTray_Transparent's linear tint goes through a UI vertex colour.
             empty.color=new Color(.39607844f,.39607844f,.39607844f,1).gamma;
+            empty.material=Load<Material>(Folder+"DeckSlotTrim.mat");
             var asset=PrefabUtility.SaveAsPrefabAsset(root,Prefab);
             Object.DestroyImmediate(root);
             native.deckTiles=asset.GetComponent<RectTransform>();

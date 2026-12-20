@@ -713,7 +713,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5ce06b6f0466f86a5a5e9dc7e7a068, type: 3}
   m_Name:
   m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeCollectionBar
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 8739ae923a4686f51b3729eff2fd5e8d, type: 2}
   m_Color: {r: 0.66223466, g: 0.66223466, b: 0.66223466, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}

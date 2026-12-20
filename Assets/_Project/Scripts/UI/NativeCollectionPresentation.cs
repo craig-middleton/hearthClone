@@ -37,6 +37,8 @@ namespace HearthstoneClone.UI
         public BookArt bookArt;
         public RectTransform deckTiles;
         Transform scrollThumb;
+        Renderer trayShadow;
+        Material originalShadow,browserShadow;
         float scrollTop,scrollBottom;
         internal NativeCollectionBook Book { get; private set; }
         bool contentDirty;
@@ -95,6 +97,8 @@ namespace HearthstoneClone.UI
         {
             ReleaseContent();
             Book?.Dispose();
+            if(trayShadow!=null)trayShadow.sharedMaterial=originalShadow;
+            if(browserShadow!=null)Destroy(browserShadow);
         }
         public void InvalidateContent()=>contentDirty=true;
         public void RefreshTray()
@@ -103,6 +107,10 @@ namespace HearthstoneClone.UI
             if(scrollThumb==null)return;
             var scroll=front.selectedScroll;
             bool overflow=scroll.vertical&&scroll.content.rect.height>scroll.viewport.rect.height+.5f;
+            // The two faces of DeckTrayV3_ScrollBar are the track and its
+            // wooden cover. Use the settled FlipBlank / FlipScroll poses.
+            scrollThumb.parent.localRotation=front.BrowsingDecks&&!overflow
+                ? Quaternion.Euler(0,0,180) : Quaternion.identity;
             scrollThumb.gameObject.SetActive(overflow);
             if(overflow)
             {
@@ -140,10 +148,21 @@ namespace HearthstoneClone.UI
             if(scrollThumb==null)
             {
                 var bounds=Array.Find(bindings,b=>b.target==scroll.transform).source;
-                scrollThumb=bounds.parent.parent.Find("ScrollBar/ScrollBarSliderThumb");
+                var tray=bounds.parent.parent;
+                scrollThumb=tray.Find("ScrollBar/ScrollBarSliderThumb");
                 scrollTop=scrollThumb.localPosition.z;
                 scrollBottom=2*scrollThumb.parent.Find("ScrollTrack").localPosition.z-scrollTop;
+
+                // Draw the original multiply pass after the world-space tiles.
+                // The card editor keeps its original depth and draw order.
+                trayShadow=tray.parent.Find("DeckTrayInnerShadow").GetComponent<Renderer>();
+                originalShadow=trayShadow.sharedMaterial;
+                browserShadow=new Material(originalShadow)
+                {
+                    renderQueue=(int)UnityEngine.Rendering.RenderQueue.Transparent+1
+                };
             }
+            trayShadow.sharedMaterial=browse?browserShadow:originalShadow;
             // In the supplied desktop view the first eight tiles are fully
             // visible, with part of the next empty slot below the tray lip.
             scroll.vertical=!browse||front.DeckCount>=8;

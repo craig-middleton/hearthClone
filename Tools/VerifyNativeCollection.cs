@@ -120,10 +120,17 @@ public static class VerifyNativeCollection
  {
   async Task Settle(){await Frame();await Frame();}
   Button Tile(int i)=>front.selectedList.GetChild(i).GetComponent<Button>();
+  var bounds=native.bindings.Single(b=>b.target==front.selectedScroll.transform).source;
+  var track=bounds.parent.parent.Find("ScrollBar");
+  var shadow=bounds.parent.parent.parent.Find("DeckTrayInnerShadow").GetComponent<Renderer>();
   void Browser()
   {
    Check(front.BrowsingDecks&&front.Draft.Count==0&&!front.saveButton.interactable&&
     !front.clearButton.interactable&&!front.SaveDeck(),"Browsing must never save or clear a deck");
+   bool scrollable=front.DeckCount>=8;
+   Check(track.gameObject.activeInHierarchy&&track.Find("ScrollBarSliderThumb").gameObject.activeSelf==scrollable&&
+    Quaternion.Angle(track.localRotation,scrollable?Quaternion.identity:Quaternion.Euler(0,0,180))<.01f,"Wrong deck tray scroll face");
+   Check(shadow.sharedMaterial.renderQueue>3000,"Deck frame drawn above its shadow");
    var live=native.LiveContent;
    var labels=live.GetComponentsInChildren<TMPro.TMP_Text>();
    foreach(var label in new[]{"My Decks","Decks",front.DeckCount+"/27","Clear Deck","Save Deck","Back"})
@@ -137,7 +144,14 @@ public static class VerifyNativeCollection
     var parts=row.GetComponentsInChildren<NativeCollectionBar>();
     Check(parts.Length==(i<front.DeckCount?3:i==front.DeckCount?2:1)&&parts.All(b=>b.paint!=null&&
      b.uv.Length==b.points.Length&&b.triangles.Length>=6&&!b.canvasRenderer.cull),"Missing deck tile layer "+i);
-    if(i>front.DeckCount){Check(Tile(i)==null,"Empty slot has an action");continue;}
+    if(i>front.DeckCount)
+    {
+     Check(Tile(i)==null,"Empty slot has an action");
+     var shader=parts[0].material.shader;
+     Check(shader.name=="HearthClone/UI/Deck Slot Trim"&&shader.isSupported&&!ShaderUtil.ShaderHasError(shader)&&
+      parts[0].paint.name=="decktraydoor_trim","Missing source slot trim or unsupported shader");
+     continue;
+    }
     var tile=Hit(Tile(i));
     var caption=row.GetComponentInChildren<TMPro.TMP_Text>();
     Check(!caption.isTextOverflowing&&caption.text==tile.name&&
@@ -169,6 +183,8 @@ public static class VerifyNativeCollection
    Click(Tile(0));await Settle();Click(front.clearButton);await Settle();
   }
   Check(!front.BrowsingDecks&&front.Draft.Count==0,"Expected empty editor");
+  Check(shadow.sharedMaterial.renderQueue<3000&&Quaternion.Angle(track.localRotation,Quaternion.identity)<.01f,
+   "Browser shadow or blank track leaked into the editor");
  }
  static async Task<string> AtCurrentViewport()
  {

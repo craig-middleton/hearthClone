@@ -1836,3 +1836,23 @@ export byte for byte. The browser reuses the editor's projected scroll
 area, mask and world canvas so the original doors cover both states.
 Tile proportions follow Craig's screenshot. The game has one player hero,
 so deck names are numbered and all portraits use the existing Mage.
+
+## 20 December 2026 — My Decks lighting, trim and scrollbar
+
+[Before and after in Unity](Docs/Previews/Collection-Deck-Trim.png).
+DeckTrayInnerShadow already held the source multiply pass, but its original
+queue of 2450 applied it before the world-space tiles. A browser-only
+material instance moves it after those tiles. The card editor retains the
+previous material. The existing DeckTrayV3_ScrollBar mesh has two painted
+faces. Hiding the mesh exposed a second groove in the underlying tray.
+Use the local Z rotations at 0.25 seconds in DeckTrayScrollBar_FlipBlank
+and FlipScroll (180 and 0 degrees) to show the right face. The recovery
+evidence is in the local Collection-source complete export under
+initial_base_global-1fbc9c0f-prefab-2.unity3d. This change only selects
+the end poses. It does not add an animation.
+
+DeckSlotTrim.shader narrows the partially transparent edges of the original
+decktraydoor_trim texture in the linear UI renderer. The alpha curve was
+tuned to the supplied screenshot. The texture, tint, UVs, gold frame mesh,
+portrait, and input bounds stay unchanged. Tools/InstallCollectionDecks.cs
+binds the material only to the empty slot when regenerating DeckTiles.
