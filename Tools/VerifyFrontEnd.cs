@@ -50,7 +50,15 @@ public static class VerifyFrontEnd
             }
             Click(ui.chooseDeckButton);
             await Until(()=>ui.deckScreen.activeInHierarchy,"Collection screen did not follow source leave transition");
-            ui.clearButton.onClick.Invoke();await Frame();
+            int initial=ui.DeckCount;
+            var original=ui.SavedDeck?.ToArray();
+            var privateFields=BindingFlags.Instance|BindingFlags.NonPublic;
+            void Reload()=>typeof(FrontEndController).GetMethod("LoadDeck",privateFields).Invoke(ui,null);
+            Check(ui.BrowsingDecks&&!ui.SaveDeck()&&ui.Draft.Count==0,"Expected My Decks first");
+            int index=Math.Min(initial,FrontEndController.DeckLimit-1);
+            if(initial<FrontEndController.DeckLimit)ui.NewDeck();
+            else {ui.EditDeck(index);ui.clearButton.onClick.Invoke();}
+            await Frame();
             Check(ui.deckScreen.activeInHierarchy&&!ui.saveButton.interactable,"Empty deck can be saved");
             var card=ui.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First().view.Card.Data;
             for(int n=0;n<2;n++){var view=ui.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First(v=>v.view.Card.Data==card);Click(view.view.button);await Frame();}
@@ -62,11 +70,44 @@ public static class VerifyFrontEnd
             var chosen=ui.Draft.Copy();Click(ui.saveButton);Check(ui.mainMenu.activeInHierarchy&&ui.HasCustomDeck,"Save did not return to menu");
             await MenuReady(ui);
             string persisted=PlayerPrefs.GetString(key);
-            var privateFields=BindingFlags.Instance|BindingFlags.NonPublic;
-            typeof(FrontEndController).GetField("savedDeck",privateFields).SetValue(ui,null);
-            typeof(FrontEndController).GetMethod("LoadDeck",privateFields).Invoke(ui,null);
+            Reload();
+            int expected=Math.Min(FrontEndController.DeckLimit,initial+1);
+            Check(ui.DeckCount==expected,"Save overwrote another slot");
             Check(ui.SavedDeck!=null&&ui.SavedDeck.Count==30&&chosen.All(c=>ui.SavedDeck.Count(x=>x==c)==chosen.Count(x=>x==c)),"Saved deck did not reload with its exact composition");
             Check(PlayerPrefs.GetString(key)==persisted,"Loading a chosen deck rewrote saved bytes");
+            async Task Reopen()
+            {
+                Click(ui.chooseDeckButton);
+                await Until(()=>ui.deckScreen.activeInHierarchy,"Browser failed to reopen");
+                await Frame();
+                Check(ui.BrowsingDecks&&ui.DeckCount==expected,"Lost deck slots");
+            }
+            await Reopen();
+            if(initial==1&&original!=null)
+            {
+                ui.EditDeck(0);
+                Check(ui.Draft.Cards.SequenceEqual(original),"New Deck changed the existing deck");
+                Click(ui.backButton);await Frame();
+            }
+            ui.EditDeck(index);
+            Check(ui.Draft.Cards.SequenceEqual(chosen),"Reopened wrong tile");
+            var replacement=e.cardPool.First(c=>!chosen.Contains(c));
+            ui.RemoveCard(chosen[0]);ui.AddCard(replacement);
+            chosen=ui.Draft.Copy();
+            Click(ui.saveButton);await MenuReady(ui);
+            Reload();
+            Check(ui.DeckCount==expected&&ui.SavedDeck.SequenceEqual(chosen),"Edit duplicated or lost a slot");
+            if(initial==1&&original!=null)
+            {
+                await Reopen();
+                ui.EditDeck(0);
+                Check(ui.Draft.Cards.SequenceEqual(original),"Editing a second deck changed the first");
+                Click(ui.saveButton);await MenuReady(ui);Reload();
+                Check(ui.SavedDeck.SequenceEqual(original)&&ui.DeckCount==expected,"Failed to select the earlier deck");
+                await Reopen();ui.EditDeck(index);
+                Check(ui.Draft.Cards.SequenceEqual(chosen),"Changing selection reordered the browser");
+                Click(ui.saveButton);await MenuReady(ui);Reload();
+            }
             Check(!e.StartNewGame(chosen.Take(29).ToList()),"Match accepts 29-card custom deck");
             Click(ui.playButton);
             await Until(()=>!ui.gameObject.activeSelf&&ui.tableSurface.activeSelf,"Source Play transition never entered the match");
@@ -82,7 +123,7 @@ public static class VerifyFrontEnd
             ui.ShowMenu();await MenuReady(ui);Click(ui.playButton);
             await Until(()=>!ui.gameObject.activeSelf&&ui.tableSurface.activeSelf,"Repeated Play transition never completed");
             Check(e.faceView.Player.Health==30&&e.mulliganPanel.gameObject.activeSelf,"Play from menu reused a stale match");
-            return new[]{"Menu opens first; source transition gates direct/conflicting actions and reset cancels stale destinations", "Empty/29-card decks rejected; collection clicks add copies; third copies/31st card blocked; deck rows remove one", "Save persists 30 selected IDs without load rewriting; Play uses exact composition and completes the normal opening", "Returning to menu then Play creates a new game; fixture restores exact original preference presence/bytes"};
+            return new[]{"Menu opens first; source transition gates direct/conflicting actions and reset cancels stale destinations", "Empty/29-card decks rejected; collection clicks add copies; third copies/31st card blocked; deck rows remove one", "New Deck, edit, stable slots and selection persist 30 IDs without load rewriting; Play uses exact composition and completes the normal opening", "Returning to menu then Play creates a new game; fixture restores exact original preference presence/bytes"};
         }
         finally
         {

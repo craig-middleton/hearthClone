@@ -35,6 +35,9 @@ namespace HearthstoneClone.UI
             public Texture2D manaPaint,socketPaint,copyPaint,minionShadow,spellShadow;
         }
         public BookArt bookArt;
+        public RectTransform deckTiles;
+        Transform scrollThumb;
+        float scrollTop,scrollBottom;
         internal NativeCollectionBook Book { get; private set; }
         bool contentDirty;
         Vector2Int contentSize;
@@ -94,7 +97,66 @@ namespace HearthstoneClone.UI
             Book?.Dispose();
         }
         public void InvalidateContent()=>contentDirty=true;
-        public void RefreshTray()=>live?.SyncScroll();
+        public void RefreshTray()
+        {
+            live?.SyncScroll();
+            if(scrollThumb==null)return;
+            var scroll=front.selectedScroll;
+            bool overflow=scroll.vertical&&scroll.content.rect.height>scroll.viewport.rect.height+.5f;
+            scrollThumb.gameObject.SetActive(overflow);
+            if(overflow)
+            {
+                var position=scrollThumb.localPosition;
+                position.z=Mathf.Lerp(scrollBottom,scrollTop,scroll.verticalNormalizedPosition);
+                scrollThumb.localPosition=position;
+            }
+        }
+
+        // These are the input rows. Surface() also projects a non-interactive
+        // copy of the same layout onto the original tray beneath the doors.
+        internal void BuildDeckBrowser()
+        {
+            int count=front.DeckCount;
+            int rows=Math.Max(9,Math.Min(count+1,FrontEndController.DeckLimit));
+            for(int i=0;i<rows;i++)
+            {
+                int index=i;
+                bool add=i==count;
+                var template=deckTiles.Find(i<count?"Saved":add?"New":"Empty");
+                var tile=Instantiate(template,front.selectedList,false);
+                if(i>count)continue;
+                tile.name=add?"New Deck":FrontEndController.DeckName(i);
+                tile.GetComponentInChildren<TMPro.TMP_Text>().text=tile.name;
+                var button=tile.GetComponent<Button>();
+                if(add)button.onClick.AddListener(front.NewDeck);
+                else button.onClick.AddListener(()=>front.EditDeck(index));
+            }
+        }
+
+        void LayoutTray()
+        {
+            var scroll=front.selectedScroll;
+            bool browse=front.BrowsingDecks;
+            if(scrollThumb==null)
+            {
+                var bounds=Array.Find(bindings,b=>b.target==scroll.transform).source;
+                scrollThumb=bounds.parent.parent.Find("ScrollBar/ScrollBarSliderThumb");
+                scrollTop=scrollThumb.localPosition.z;
+                scrollBottom=2*scrollThumb.parent.Find("ScrollTrack").localPosition.z-scrollTop;
+            }
+            // In the supplied desktop view the first eight tiles are fully
+            // visible, with part of the next empty slot below the tray lip.
+            scroll.vertical=!browse||front.DeckCount>=8;
+            var layout=scroll.content.GetComponent<VerticalLayoutGroup>();
+            float width=scroll.viewport.rect.width;
+            float pitch=browse?width*136f/325f:width*rowAspect;
+            foreach(RectTransform row in scroll.content)
+            {
+                var element=row.GetComponent<LayoutElement>();
+                float height=browse?pitch-layout.spacing:pitch;
+                if(Mathf.Abs(element.preferredHeight-height)>.01f)element.preferredHeight=height;
+            }
+        }
         void LateUpdate()=>UpdateContent();
 
         void UpdateContent()
@@ -108,6 +170,7 @@ namespace HearthstoneClone.UI
             Canvas.ForceUpdateCanvases();
             if(live==null)live=new NativeCollectionWorldContent(this);
             live.Rebuild();
+            RefreshTray();
             contentSize=size;
             contentDirty=false;
         }
@@ -129,8 +192,7 @@ namespace HearthstoneClone.UI
             var clear=(RectTransform)front.clearButton.transform;
             clear.sizeDelta=save.sizeDelta;
             clear.position=save.TransformPoint(Vector3.left*save.rect.width*1.55f);
-            foreach(var row in front.selectedList.GetComponentsInChildren<DeckListEntry>())
-            {var element=row.GetComponent<LayoutElement>();float height=front.selectedScroll.viewport.rect.width*rowAspect;if(Mathf.Abs(element.preferredHeight-height)>.01f)element.preferredHeight=height;}
+            LayoutTray();
             var canvas=front.collectionGrid.GetComponentInParent<Canvas>().rootCanvas;
             float scale=Mathf.Max(.001f,canvas.scaleFactor);int index=0;
             foreach(var entry in front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>())

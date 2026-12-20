@@ -16,6 +16,11 @@ public static class VerifyMenuContentHandoffs
         var expected=front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>(true);
         Check(cards.Length>0&&cards.Select(e=>e.view.Card.Data).SequenceEqual(expected.Select(e=>e.view.Card.Data)),"Preview cards differ from input page");
         Check(live.GetComponentsInChildren<DeckListEntry>().Length==front.Draft.Cards.Distinct().Count(),"Preview deck tray is stale");
+        if(front.BrowsingDecks)
+        {
+            Check(live.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text=="My Decks"),"Browser preview title missing");
+            Check(live.GetComponentInChildren<UnityEngine.UI.ScrollRect>().content.childCount==front.selectedList.childCount,"Deck preview lost browser tiles");
+        }
         foreach(var b in collection.bindings.Where(b=>b.hideWhenDisabled))
             Check(b.source.gameObject.activeSelf==b.target.GetComponent<UnityEngine.UI.Button>().interactable,"Preview arrow is stale");
         Check(!front.deckScreen.activeInHierarchy&&!front.tableSurface.activeSelf,"Overlay collection or match exposed during source motion");
@@ -50,7 +55,7 @@ public static class VerifyMenuContentHandoffs
             Check(opening!=null&&collection.LiveContent==opening,"Camera switch replaced the page");
             Check(!collection.PreviewVisible&&collection.backgroundRoot.activeInHierarchy&&!menu.menuRoot.activeInHierarchy,"Settled collection camera handoff failed");
             Check(Mathf.Abs(collection.sourceCamera.fieldOfView-20.7f)<.001f,"Desktop source FOV changed");
-            front.clearButton.onClick.Invoke();
+            front.NewDeck();
             front.AddCard(UnityEngine.Object.FindAnyObjectByType<EffectTester>().cardPool[0]);
             front.nextButton.onClick.Invoke();
             // Return in the same frame as the draft and page changes.
@@ -64,7 +69,7 @@ public static class VerifyMenuContentHandoffs
                 if(phase!=NativeMenuPresentation.Phase.Loading)
                 {
                     Preview(front,menu,collection);
-                    Check(!front.previousButton.interactable&&front.Draft.Count==(front.SavedDeck?.Count??0),"Opening reused page two or an unsaved draft");
+                    Check(!front.previousButton.interactable&&front.BrowsingDecks&&front.Draft.Count==0,"Opening reused page two or an unsaved draft");
                 }
                 front.ShowMenu();
                 await Until(()=>menu.InputReady,"Canceled entry not ready");await Task.Delay(1600);

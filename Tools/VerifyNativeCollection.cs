@@ -116,6 +116,60 @@ public static class VerifyNativeCollection
   Click(front.clearButton);await Settle();
   Check(front.Draft.Count==0&&front.ResultCount==26&&Cards().Length==8,"Clearing draft after filtering failed");
  }
+ static async Task CheckBrowser(FrontEndController front,NativeCollectionPresentation native)
+ {
+  async Task Settle(){await Frame();await Frame();}
+  Button Tile(int i)=>front.selectedList.GetChild(i).GetComponent<Button>();
+  void Browser()
+  {
+   Check(front.BrowsingDecks&&front.Draft.Count==0&&!front.saveButton.interactable&&
+    !front.clearButton.interactable&&!front.SaveDeck(),"Browsing must never save or clear a deck");
+   var live=native.LiveContent;
+   var labels=live.GetComponentsInChildren<TMPro.TMP_Text>();
+   foreach(var label in new[]{"My Decks","Decks",front.DeckCount+"/27","Clear Deck","Save Deck","Back"})
+    Check(labels.Any(t=>t.text==label&&t.mesh.vertexCount>0&&!t.canvasRenderer.cull),"Missing browser label "+label);
+   var scroll=live.GetComponentInChildren<ScrollRect>();
+   Check(scroll.content.childCount==front.selectedList.childCount&&scroll.content.childCount>=9&&
+    !scroll.GetComponentsInChildren<DeckListEntry>().Any(),"Missing slots or editor bars leaked through browser");
+   for(int i=0;i<Math.Min(8,scroll.content.childCount);i++)
+   {
+    var row=scroll.content.GetChild(i);
+    var parts=row.GetComponentsInChildren<NativeCollectionBar>();
+    Check(parts.Length==(i<front.DeckCount?3:i==front.DeckCount?2:1)&&parts.All(b=>b.paint!=null&&
+     b.uv.Length==b.points.Length&&b.triangles.Length>=6&&!b.canvasRenderer.cull),"Missing deck tile layer "+i);
+    if(i>front.DeckCount){Check(Tile(i)==null,"Empty slot has an action");continue;}
+    var tile=Hit(Tile(i));
+    var caption=row.GetComponentInChildren<TMPro.TMP_Text>();
+    Check(!caption.isTextOverflowing&&caption.text==tile.name&&
+     Vector2.Distance(native.sourceCamera.WorldToScreenPoint(row.position),tile.transform.position)<1,"Tile hit or text misaligned "+i);
+   }
+  }
+  Browser();
+  if(front.DeckCount>0)
+  {
+   Click(Tile(0));await Settle();
+   Check(!front.BrowsingDecks&&front.Draft.Count==30&&front.saveButton.interactable,"Existing deck not editable");
+   Click(front.clearButton);await Settle();
+   Check(front.Draft.Count==0&&front.SavedDeck.Count==30,"Clear changed saved selection");
+   Click(front.backButton);await Settle();Browser();
+   Click(Tile(0));await Settle();
+   Check(front.Draft.Count==30,"Unsaved clear survived Back");
+   Click(front.backButton);await Settle();
+  }
+  if(front.DeckCount<FrontEndController.DeckLimit)
+  {
+   if(front.DeckCount>=8){front.selectedScroll.verticalNormalizedPosition=0;await Settle();}
+   var create=Tile(front.DeckCount);
+   Check(create.name=="New Deck","Missing New Deck action");
+   Click(create);await Settle();
+  }
+  else
+  {
+   front.NewDeck();Check(front.BrowsingDecks,"Deck limit bypassed");
+   Click(Tile(0));await Settle();Click(front.clearButton);await Settle();
+  }
+  Check(!front.BrowsingDecks&&front.Draft.Count==0,"Expected empty editor");
+ }
  static async Task<string> AtCurrentViewport()
  {
   Check(EditorApplication.isPlaying,"Play required");const string key="HearthClone.SelectedDeck.v1";bool had=PlayerPrefs.HasKey(key);string bytes=PlayerPrefs.GetString(key,"");
@@ -131,6 +185,7 @@ public static class VerifyNativeCollection
    Check(native.worldRoot.GetComponentsInChildren<MonoBehaviour>(true).All(b=>b!=null&&(b is UnityEngine.Rendering.Universal.UniversalAdditionalCameraData||b.transform.IsChildOf(content.transform))),"Source client behaviour imported");
    Check(content.GetComponentsInChildren<Graphic>(true).All(g=>!g.raycastTarget)&&content.GetComponentsInChildren<Selectable>(true).All(b=>!b.enabled)&&content.GetComponentsInChildren<ScrollRect>(true).All(b=>!b.enabled),"World copy has active input");
    Check(content.GetComponentsInChildren<Canvas>().All(c=>c.renderMode==RenderMode.WorldSpace&&c.worldCamera==native.sourceCamera),"Preview escaped world depth");
+   await CheckBrowser(front,native);content=native.LiveContent;
    foreach(var label in new[]{"Back","Clear Deck","Save Deck","Collection","My Deck",front.pageLabel.text})
     Check(content.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text==label&&t.mesh.vertexCount>0&&!t.canvasRenderer.cull),"Missing live text "+label);
    Check(native.page.Find("BasePage")!=null&&native.worldRoot.GetComponentsInChildren<Transform>(true).Any(t=>t.name=="BookBack_mesh"),"Source book/page missing");
@@ -178,9 +233,10 @@ public static class VerifyNativeCollection
    Check(Vector2.Distance(native.sourceCamera.WorldToScreenPoint(visibleLast.transform.position),last.transform.position)<1,"Scrolled rows and input differ "+native.sourceCamera.WorldToScreenPoint(visibleLast.transform.position).ToString("F3")+" vs "+last.transform.position.ToString("F3"));
    int before=front.Draft.Count;Click(last.button);await Frame();Check(front.Draft.Count==before-1,"Clicked scrolled row did not remove card");
    Click(front.clearButton);await Frame();await Frame();Check(front.Draft.Count==0&&native.LiveContent.GetComponentsInChildren<DeckListEntry>().Length==0,"Clear retained live rows");
+   Click(front.backButton);await Frame();await Frame();Check(front.BrowsingDecks,"Expected return to My Decks");
    Click(front.backButton);await Until(()=>menu.InputReady,"Source return did not settle");Check(!native.worldRoot.activeInHierarchy&&!native.sourceCamera.isActiveAndEnabled&&native.LiveContent==null,"Returned hub leaked collection camera/root");
    Check(PlayerPrefs.HasKey(key)==had&&PlayerPrefs.GetString(key,"")==bytes,"Collection navigation rewrote saved deck");
-   return "26 card details, five verified sets and rarities, class, mana, search, empty state, remaining copies, draft isolation, source book/page/tray/bar geometry, 4x2 card projection, live label meshes, card/row/arrow/back/clear/save raycasts, scrolled row alignment and removal, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
+   return "Deck browser tiles, labels, raycasts, editor return, draft cancellation, 26 card details, five verified sets and rarities, class, mana, search, empty state, remaining copies, draft isolation, source book/page/tray/bar geometry, 4x2 card projection, live label meshes, card/row/arrow/back/clear/save raycasts, scrolled row alignment and removal, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
   }
   finally{front.ShowMenu();}
  }

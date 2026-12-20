@@ -1,51 +1,55 @@
 # HearthClone — rolling handoff
 
-19 December 2026. Use `git log -1` for the containing main checkpoint.
-Previous baseline be7b347. Craig requested Ultra for step 2 only, rarity
-gem lighting, reflections and watermark contrast in My Collection. Stop
-after push. Recommend High for visual review. Wait for Craig before further
-work. Replace this document in every main commit.
+20 December 2026. Use `git log -1` for the containing main checkpoint.
+Previous baseline 360c86e. Craig requested Ultra for My Collection step 1
+only. Stop after push. Recommend High for the My Decks visual review and
+wait for Craig before further changes. Replace this file in every main commit.
 
 ## Completed
 
-[Unity before and after](Docs/Previews/Collection-gem-lighting.png).
-The four card detail materials in Art/NativeCollection/CardFrames now use
-CollectionDetail.shader. The stone and its reflection use independent UVs.
-The set stamp uses the original icon alpha, leaving unmarked parchment
-untinted. Tools/InstallCollectionCardFrames.cs reproduces the UVs,
-material inputs and sampler choices. No shared shader, font, card data,
-match, mulligan, deck or menu changes.
+[Unity before and after](Docs/Previews/Collection-My-Decks.png). My Collection
+opens My Decks with the real deck count, gold portrait tiles, New Deck and
+empty slots. Selecting a tile edits a draft. Clear Deck clears only the draft.
+Back discards it and returns to the browser. Save Deck stores and selects the
+30 cards for Play and returns to the hub. Existing single-deck saves still
+load without rewriting. New decks append up to the reference limit of 27.
+
+FrontEndController owns navigation and persistence. NativeCollectionPresentation
+and NativeCollectionWorldContent share the projected tray. DeckTiles.prefab
+uses original mesh data, the existing Mage portrait, button and lettering,
+and three PNGs from the local export. Tools/InstallCollectionDecks.cs can
+rebuild it with the external AssetBundles folder described in PROJECT_HISTORY.
+HearthstoneTable has one new prefab reference. No gameplay, card, opening,
+mulligan, class, search or filter changes.
 
 ## Verification and limits
 
-- Captured pages 1–3 and the Mage filter at 1920 × 1080 with the existing
-  30-card deck. Matched cloud phases on temporary instances in Play mode,
-  including two times for Wisp and Blizzard. Page one also checked at
-  1240 × 700 and 1200 × 900. Pixel differences stayed within the five
-  marked cards' gems and description panels. Three live Mage captures
-  confirmed moving reflections with the normal clock.
-- Tools/VerifyNativeCollection.cs passed all 26 cards at both smaller
-  sizes, including set and shader bindings, UVs, source speeds, text,
-  filters, navigation, draft, scrolling and unchanged saved-deck bytes.
-  Compiled the installer and ran the detail bake separately to preserve
-  local lettering edits. Unity stopped on clean HearthstoneTable, 15
-  roots, auto tick off, zero warnings or errors. No standalone or match run.
-- The local recovery export, editor, scratch probes and full captures in
-  chat outputs/Collection-Polish stay external. The shader uses recovered
-  operations adapted to Unity's linear renderer. Exact client colour
-  conversion is unverified. Six Basic cards and 15 unmapped prototypes
-  still have no markings.
-- For High review check Wisp's silver highlight, the stamp under
-  Shieldbearer's Taunt, Arcane Bolt's faint helm and Blizzard's blue
-  reflection. Compare both animation phases before tuning further.
+- VerifyNativeCollection passed at 1240 × 700 and 1200 × 900. Verified tile
+  alignment and raycasts, empty slots, editor navigation, cancellation,
+  copies, bars, scrolling, filters and all 26 cards. VerifyMenuContentHandoffs
+  passed at 1920 × 1080 including the door and camera transitions.
+- VerifyFrontEnd passed including a second deck, editing, reloading, switching
+  both ways, exact selected match composition and a fresh second opening.
+  Allow at least 100 seconds for this fixture. It restores PlayerPrefs in
+  finally. Verified the original single 30-card preference byte for byte.
+- Temporary in-memory test covered 0, 8 and 27 decks, scrolling, last-tile
+  input and capacity. No full match, standalone build or physical-input test.
+  Unity stopped in clean HearthstoneTable, 15 roots, auto tick off, original
+  Full HD size restored, Console zero errors and warnings.
+- For High review compare the saved Mage tile, gold outlines, New Deck and
+  count with Craig's screenshot. All decks use the project's one player
+  portrait and automatic names. Renaming, deleting and a class picker are
+  outside this pass. This is a compatibility projection. Exact original
+  lighting and animations are unverified. No invented motion.
+- Full captures in the chat's outputs/My-Decks, temporary probes, Unity
+  installation and recovery export remain external. The tracked comparison
+  and baked assets are in this commit. Verify remote status with Git.
 
 ## Local exclusions
 
-Preserve the existing BelweStats.mat and FranklinRules.mat edits including
-TMP scale ratios. These are also excluded from the step 2 checkpoint.
-
-Preserve the other 12 unrelated files. MenuSequence.asset, Deck_25_mesh.mat,
-Deck_50_mesh.mat, Deck_75_mesh.mat, Assets/_Recovery.meta, ProjectSettings/
-TimeManager.asset, Docs/Previews/Native-hero-powers-first.png,
-SourceCollectionPageTurn.shader and meta, NativeCollectionTurnLibrary.cs
-and meta, and Tools/InstallNativeCollectionTurns.cs remain outside this commit.
+Preserve 14 unrelated files. BelweStats.mat, FranklinRules.mat,
+MenuSequence.asset, Deck_25_mesh.mat, Deck_50_mesh.mat, Deck_75_mesh.mat,
+Assets/_Recovery.meta, ProjectSettings/TimeManager.asset,
+Docs/Previews/Native-hero-powers-first.png, SourceCollectionPageTurn.shader
+and meta, NativeCollectionTurnLibrary.cs and meta, and
+Tools/InstallNativeCollectionTurns.cs remain outside the commit.

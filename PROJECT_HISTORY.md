@@ -1815,3 +1815,24 @@ were inspected with the helpers in Tools/PrepareOriginalHighlightEvidence.py.
   conversion to the cloud too produced an overly broad silver highlight.
   The original atlas and Hall of Fame icon use a single level. The RLK
   icon retains nine levels. No source image was edited or added.
+
+## 20 December 2026 — My Decks in My Collection
+
+[Unity before and after](Docs/Previews/Collection-My-Decks.png). The old entry
+path put the saved 30 straight into the draft, so the book showed depleted
+copies. Browsing now leaves the draft empty. A tile loads a copy, New Deck
+or a book card starts a fresh draft, and Save Deck commits and selects one
+slot. The existing single-deck file loads as slot zero without a rewrite.
+The other slots are stored in order around the selected index. When a
+payload cannot be loaded completely, the next explicit save also preserves
+the original string under HearthClone.SelectedDeck.v1.recovery.
+
+Tools/InstallCollectionDecks.cs takes the AssetBundles directory from the
+local Collection-source/complete/ExportedProject/Assets export. It bakes
+the Desktop DeckTraySection frame, hero UV transform, name gradient and
+door trim into NativeCollectionBar layers. It also uses the existing
+Button_NewDeck meshes and texture. The three added PNGs match the local
+export byte for byte. The browser reuses the editor's projected scroll
+area, mask and world canvas so the original doors cover both states.
+Tile proportions follow Craig's screenshot. The game has one player hero,
+so deck names are numbered and all portraits use the existing Mage.

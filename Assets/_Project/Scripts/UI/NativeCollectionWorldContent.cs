@@ -151,10 +151,12 @@ namespace HearthstoneClone.UI
                     var scroll=surface.GetComponent<ScrollRect>();
                     trayContent=scroll.content;
                     var panel=(RectTransform)surface.transform;
-                    var name=Caption(panel,"My Deck",new Vector2(.5f,1.071f),21,Ink);
+                    var name=Caption(panel,front.BrowsingDecks?"My Decks":"My Deck",new Vector2(.5f,1.075f),front.BrowsingDecks?24:21,Ink);
+                    if(front.BrowsingDecks)name.fontStyle=FontStyles.Normal;
                     // The nameplate projects above the scrollable tray.
                     name.transform.position=OnPlane(owner.sourceCamera.WorldToScreenPoint(name.transform.position),
                         back.source.Find("ButtonText"));
+                    if(front.BrowsingDecks)continue;
                     if(front.Draft.Count==0)
                         Caption(panel,"Choose cards\nfor your deck",new Vector2(.5f,.53f),23,new Color(1,.89f,.68f),lettering);
                     foreach(var row in scroll.GetComponentsInChildren<DeckListEntry>())
@@ -176,7 +178,18 @@ namespace HearthstoneClone.UI
                     var position=surface.transform.position;
                     position.z=(count.source.position.z+clear.source.position.z)*.5f;
                     surface.transform.position=position;
-                    surface.GetComponent<TMP_Text>().fontSharedMaterial=lettering;
+                    var number=surface.GetComponent<TMP_Text>();
+                    number.fontSharedMaterial=lettering;
+                    if(front.BrowsingDecks)
+                    {
+                        number.fontStyle=FontStyles.Normal;
+                        number.enableAutoSizing=false;
+                        number.fontSize=25;
+                        number.rectTransform.position=count.source.position;
+                        var decks=Caption(number.rectTransform,"Decks",Vector2.one*.5f,14,Color.white,lettering);
+                        decks.fontStyle=FontStyles.Normal;
+                        decks.rectTransform.position=clear.source.position;
+                    }
                 }
                 else if(target==front.backButton.transform||binding==save||binding==clear)
                 {
@@ -184,7 +197,7 @@ namespace HearthstoneClone.UI
                     if(binding==clear)text.text="Clear Deck";
                     text.fontSizeMax=binding==save||binding==clear?18.5f:24;
                     text.textWrappingMode=TextWrappingModes.NoWrap;
-                    text.color=binding==save&&!front.saveButton.interactable?new Color(.4f,.3f,.2f):Ink;
+                    text.color=(binding==save||binding==clear)&&!target.GetComponent<Button>().interactable?new Color(.4f,.3f,.2f):Ink;
                     text.fontSharedMaterial=text.font.material;
                 }
                 else if(target.name=="Heading")

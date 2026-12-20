@@ -252099,6 +252099,7 @@ MonoBehaviour:
     copyPaint: {fileID: 2800000, guid: c9975b1b4707faf4b96348b31281974c, type: 3}
     minionShadow: {fileID: 2800000, guid: 2ceae9298e1af4d42a0ba914c1a6a6e5, type: 3}
     spellShadow: {fileID: 2800000, guid: 728c247b60ca48740908e2f96dd828b9, type: 3}
+  deckTiles: {fileID: 4294712278480217843, guid: 676893c8621e9f26a91f0bca4d478d5d, type: 3}
 --- !u!1 &2015774064
 GameObject:
   m_ObjectHideFlags: 0
