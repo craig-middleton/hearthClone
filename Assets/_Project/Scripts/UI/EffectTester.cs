@@ -56,6 +56,7 @@ namespace HearthstoneClone.UI
         public bool TurnTimeExpired => TurnTimerActive && turnClock.Expired;
         public int TimedTurnNumber => turnManager != null ? turnManager.TurnNumber : 0;
         public event System.Action TurnTimerElapsed;
+        public event System.Action MatchReset;
         private bool InputBlocked => PresentationBusy || TurnTimeExpired ||
             (gameManager!=null&&gameManager.OpponentTurnPendingCompletion);
         public bool IsOpponentTurn => turnManager!=null&&turnManager.CurrentPlayer==playerTwo;
@@ -257,6 +258,8 @@ namespace HearthstoneClone.UI
         private void BeginNewGame()
         {
             StopTurnClock();CancelPendingInput();ResetPresentation();
+            // Restore the old match before setting the new owners and mulligan visibility.
+            MatchReset?.Invoke();
             openingCoinGranted=false;
             if (cardPool == null || cardPool.Count == 0)
             {
@@ -391,7 +394,7 @@ namespace HearthstoneClone.UI
                 aiController.AttackResolved+=(attacker,target)=>{battleEffects.PlayAttack(attacker,target);RefreshBoardDisplay();Canvas.ForceUpdateCanvases();};
                 gameManager.HeroPowerUsed+=(caster,kind,target)=>battleEffects.PlayPower(caster,kind,target,caster==playerOne?heroPowerButton.transform:opponentHeroPowerButton.transform);
                 playerOneHand.CardResolved+=(card,target)=>battleEffects.PlaySpell(card.Data,playerOne,target);
-                playerTwoHand.CardResolved+=(card,target)=>{battleEffects.PlaySpell(card.Data,playerTwo,target);RefreshBoardDisplay();Canvas.ForceUpdateCanvases();};
+                playerTwoHand.CardResolved+=(card,target)=>battleEffects.PlaySpell(card.Data,playerTwo,target);
             }
 
             if (areaSpellAnimator != null)
@@ -400,6 +403,11 @@ namespace HearthstoneClone.UI
                 playerOneHand.CardPlayed += (card, affected) => areaSpellAnimator.PlayCast(card.Data, playerOne, affected);
                 playerTwoHand.CardPlayed += (card, affected) => areaSpellAnimator.PlayCast(card.Data, playerTwo, affected);
             }
+
+            // CardResolved precedes CardPlayed. Capture lethal views in PlayCast first,
+            // then publish the refreshed board before the AI chooses its next action.
+            if (battleEffects != null)
+                playerTwoHand.CardPlayed += (_, _) => { RefreshBoardDisplay(); Canvas.ForceUpdateCanvases(); };
 
             // Tears down whatever MinionViews the previous game's BoardDisplay still holds and
             // re-renders against the now-empty BoardMinions, so a restart's mulligan screen

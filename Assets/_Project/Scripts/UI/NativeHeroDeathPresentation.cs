@@ -38,6 +38,7 @@ namespace HearthstoneClone.UI
         void OnEnable()
         {
             if(match==null)return;
+            match.MatchReset += ResetForMatch;
             ResetEffects();
             slots.Add(new Slot{face=match.faceView,power=match.heroPowerButton,labels=playerLabels});
             slots.Add(new Slot{face=match.opponentFaceView,power=match.opponentHeroPowerButton,labels=opponentLabels});
@@ -45,6 +46,7 @@ namespace HearthstoneClone.UI
         void ResetSlot(Slot s)
         {
             if(s.group!=null)s.group.alpha=s.originalAlpha;
+            s.group=null;
             if(s.labels!=null&&s.labelAlphas!=null)for(int i=0;i<s.labels.Length;i++)if(s.labels[i]!=null)s.labels[i].alpha=s.labelAlphas[i];
             s.labelAlphas=null;
             if(s.power!=null&&s.exploded)s.power.gameObject.SetActive(s.powerWasActive);
@@ -53,19 +55,32 @@ namespace HearthstoneClone.UI
             if(s.materials!=null)foreach(var m in s.materials)if(m!=null)Destroy(m);
             s.stage=null;s.materials=null;s.pending=s.running=s.complete=s.exploded=false;s.clock=0;
         }
-        public void ResetEffects()
+        void ResetForMatch()
         {
-            foreach(var s in slots)ResetSlot(s);slots.Clear();
+            foreach (var s in slots)
+            {
+                ResetSlot(s);
+                s.owner = null;
+            }
             resultReleased=false;ExplosionsStarted=CompletedCount=0;
         }
-        void OnDisable()=>ResetEffects();
+        public void ResetEffects()
+        {
+            ResetForMatch();
+            slots.Clear();
+        }
+        void OnDisable()
+        {
+            if (match != null) match.MatchReset -= ResetForMatch;
+            ResetEffects();
+        }
         void LateUpdate()
         {
             if(library==null||match==null)return;
             if(slots.Any(s=>s.face.Player!=s.owner))
             {
-                foreach(var s in slots){ResetSlot(s);s.owner=s.face.Player;}
-                resultReleased=false;ExplosionsStarted=CompletedCount=0;
+                ResetForMatch();
+                foreach(var s in slots)s.owner=s.face.Player;
             }
             foreach(var s in slots)
             {

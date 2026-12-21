@@ -20,14 +20,14 @@ public static class VerifyNativeTurnTimer
  public static async Task<string> Main()
  {
   var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var p=e.frontEnd.tableSurface.GetComponent<NativeTurnTimerPresentation>();
-  var button=e.endTurnButton.GetComponent<NativeTurnButtonPresentation>();bool manual=e.manualControlMode;
+  var button=e.endTurnButton.GetComponent<NativeTurnButtonPresentation>();bool manual=e.manualControlMode;var starter=e.startingPlayer;
   try
   {
    Check(p!=null&&p.library!=null&&p.library.ropeSeconds==20,"Original timer library absent");
    Check(p.library.rollout.Length==10&&p.library.timeoutButton.Length>0&&Mathf.Abs(p.library.buttonTimeoutDuration-.85f)<.001f,"Source rig/button curves absent");
    e.frontEnd.ShowMenu();await Task.Delay(50);Check(p.Actor==null,"Rope actor leaked into menu");
-   e.manualControlMode=true;e.frontEnd.Play();await Task.Delay(50);Check(p.Actor==null,"Rope visible in mulligan");
-   e.confirmMulliganButton.onClick.Invoke();await Task.Delay(50);Check(!p.RopeVisible,"Rope visible before final20seconds");
+   e.manualControlMode=true;e.startingPlayer=StartingPlayerSelection.PlayerOne;await MatchReadiness.Open(e);Check(p.Actor==null,"Rope visible in mulligan");
+   await MatchReadiness.ConfirmAndSettle(e);await MatchReadiness.EndTurnReady(e);Check(!p.RopeVisible,"Rope visible before final20seconds");
    Seek(e,19.9f);await Until(()=>p.RopeVisible,"Rope failed to start");
    var actor=p.Actor;Check(actor.transform.localPosition==Vector3.zero&&actor.transform.localScale==Vector3.one,"Original actor mapping changed");
    Check(actor.GetComponentsInChildren<MonoBehaviour>(true).Length==0&&actor.GetComponentsInChildren<Collider>(true).Length==0,"Original scripts or blocking colliders imported");
@@ -64,6 +64,6 @@ public static class VerifyNativeTurnTimer
    e.frontEnd.ShowMenu();await Task.Delay(70);Check(p.Actor==null,"Menu retained source actor/materials");
    return "Original10-bone skin/UV2 and safe curves, final20-second visibility, rollout/spiral hide, burn-point/mask agreement, source fuse audio, manual cancel, opponent/friendly expiry distinction, smoke, exactly-once burst, source-duration button timeout/no double flip, next-turn upright return and menu cleanup passed.";
   }
-  finally{e.manualControlMode=manual;e.frontEnd.ShowMenu();}
+  finally{e.startingPlayer=starter;e.manualControlMode=manual;e.frontEnd.ShowMenu();}
  }
 }

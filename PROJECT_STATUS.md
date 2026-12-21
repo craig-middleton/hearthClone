@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 21 December 2026 — Area spell player dependency. See HANDOFF.md for verification limits._
+_Updated 21 December 2026 — Match restart, area hits and timeout effects. See HANDOFF.md for verification limits._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -219,7 +219,7 @@ Jaina's Fireblast costs 2 mana and deals 1 to a chosen living hero or board mini
 
 `NativeDamageSplatPresentation.TryShow` supplies original minion/hero splat geometry, source font, signed amount and source elastic-pop/fade math to four damage routes: attacks/retaliation, targeted spells, Fireblast and area hits. Acceptance snapshots preserve amounts and Actor matrices; lethal snapshots survive refresh. Hero HUD positions use a disclosed board-plane adapter. Source tails last about 3.1s without holding the action stream; ordinary armor absorption still uses the ordinary splat. Poison/critical/alternate-cost selection and server damage-accounting parity remain unsupported. First contact rendered the source stars but number UV transport needs correction; the complete feedback suite remains pending. See [damage-splat evidence](Docs/Recovery/Damage-splat-source-audit.md).
 
-Battle/AoE busy states block new actions; pending AI retains its turn until accepted queues drain, then starts a fresh human clock. Menu/new match clears aiming, snapshots, particles, splats and effect audio. Shared native aiming covers attacks, targeted spell drags and Fireblast with rule-derived valid-target rings and owner-scoped cancel/timeout cleanup. The existing static projected strip/ghost remains an adapter, not recovered dynamic arrow motion. Area VFX retain their existing isolated stages; only their damage feedback now uses source splats. Earlier mechanics/card/AI/placement/flow and two-match checks passed; current feedback/visual/full-match/final Console results await root recording. Fallback effects retain their existing explicit resource ownership. Never save a preview fixture.
+Battle and area effects block new actions. Player Two captures lethal views before board refresh. Area stages use source damage splats. Queued AI actions retain the turn until effects finish, then start a fresh human clock. Timeout sound and smoke finish independently. MatchReset restores defeated heroes before mulligan visibility is applied. Reusing the same board restarts chimney and corner interactions. Shared targeting covers attacks, spell drags and Fireblast with rule-derived rings and owner-scoped cleanup. The static strip and ghost remain compatibility rendering. Never save a preview fixture.
 
 ## Complete source catalogue and match music
 

@@ -18,8 +18,18 @@ namespace HearthstoneClone.UI
   public float BurnProgress{get;private set;}
   public int TimeoutBursts{get;private set;}
   public GameObject Actor=>actor;
-  void OnEnable(){if(match!=null)match.TurnTimerElapsed+=Expire;}
-  void OnDisable(){if(match!=null)match.TurnTimerElapsed-=Expire;Clear();}
+  bool timeoutPlaying;
+  void OnEnable()
+  {
+   if(match==null)return;
+   match.TurnTimerElapsed+=Expire;
+   match.MatchReset+=Clear;
+  }
+  void OnDisable()
+  {
+   if(match!=null){match.TurnTimerElapsed-=Expire;match.MatchReset-=Clear;}
+   Clear();
+  }
   void EnsureActor()
   {
    if(actor!=null)return;
@@ -41,9 +51,18 @@ namespace HearthstoneClone.UI
   }
   void LateUpdate()
   {
-   if(match==null||library==null||!match.TurnTimerActive){Clear();return;}
-   EnsureActor();
+   if(match==null||library==null){Clear();return;}
+   // A queued AI turn stops the decision clock immediately. The timeout one-shots
+   // and AfterSmoke still own the existing actor until their source lifetimes end.
+   if(timeoutPlaying && !sounds.isPlaying && !afterSmoke.IsAlive(true))timeoutPlaying=false;
    float dt=Time.unscaledDeltaTime;
+   if(!match.TurnTimerActive)
+   {
+    if(timeoutPlaying)FadeLoop(dt);
+    else Clear();
+    return;
+   }
+   EnsureActor();
    if(turn!=match.TimedTurnNumber)
    {
     turn=match.TimedTurnNumber;if(showing)CancelRope(.4f);
@@ -73,7 +92,11 @@ namespace HearthstoneClone.UI
     }
     foreach(var material in maskMaterials)if(!material.name.Contains("Spiral"))material.SetFloat("_Xamount",offset);
    }
-   else if(loop.isPlaying)
+   else FadeLoop(dt);
+  }
+  void FadeLoop(float dt)
+  {
+   if(loop.isPlaying)
    {
     loop.volume=Mathf.MoveTowards(loop.volume,0,dt*.4f/Mathf.Max(.001f,fadeDuration));if(loop.volume<=0)loop.Stop();
    }
@@ -84,7 +107,7 @@ namespace HearthstoneClone.UI
    EnsureActor();TimeoutBursts++;CancelRope(.1f);
    if(!match.IsOpponentTurn)match.endTurnButton.GetComponent<NativeTurnButtonPresentation>()?.TimerElapsed(library);
    Sound(library.explodes,1);Sound(library.flips,1);
-   afterSmoke.Play(false);
+   afterSmoke.Play(false);timeoutPlaying=true;
   }
   void CancelRope(float fade)
   {
@@ -97,8 +120,8 @@ namespace HearthstoneClone.UI
   void Sound(AudioClip clip,float volume){if(clip!=null)sounds.PlayOneShot(clip,volume);}
   void Clear()
   {
-   showing=false;burning=false;turn=-1;BurnProgress=0;
-   if(actor!=null){foreach(var m in maskMaterials)Destroy(m);Destroy(actor);actor=null;}
+   timeoutPlaying=false;showing=false;burning=false;turn=-1;BurnProgress=0;
+   if(actor!=null){actor.SetActive(false);foreach(var m in maskMaterials)Destroy(m);Destroy(actor);actor=null;}
   }
   void Apply(NativeTurnTimerLibrary.Track[] tracks,float time)=>NativeTurnTimerLibrary.Apply(tracks,actor.transform,time);
  }

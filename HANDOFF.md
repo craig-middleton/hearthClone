@@ -1,22 +1,27 @@
 # HearthClone — rolling handoff
 
-21 December 2026. Use `git log -1` for this main checkpoint. Previous main was `489387c`. Overwrite this single file in each main commit.
+21 December 2026. Use `git log -1` for this main checkpoint. Previous main was `70f7f95`. Overwrite this single file in each main commit.
 
-## Phase 1 remediation batch 4
+## Phase 1 remediation batch 5
 
-[Review P1.4](Docs/Recovery/Phase-1-code-review.md) and the [roadmap](Docs/ROADMAP.md) guide this checkpoint. A clean build of the prior game with a runtime lookup probe already included URP Particles/Unlit and found it supported here. The suspected shader loss did not reproduce.
+[Review P2.3–P2.5](Docs/Recovery/Phase-1-code-review.md) and the [nine-phase roadmap](Docs/ROADMAP.md) guide this checkpoint. See [history](PROJECT_HISTORY.md) for implementation details.
 
-[AreaSpellAnimator](Assets/_Project/Scripts/UI/AreaSpellAnimator.cs) now takes a serialized URP ParticlesUnlit material from HearthstoneTable. NativeBoardStudy has the same binding to keep the existing component usable. Each scene changed by one reference only. InstallMageSpells assigns it for authoring. Runtime materials keep the existing shader defaults, supplied textures and additive blending. Missing or unsupported dependencies skip the cast effect with a warning. A guarded iterator handles setup and delayed animation failures and releases the cast stage and held views. No rules, deck code, animation timing or new visual assets changed.
+- EffectTester refreshes Player Two's board after area hit capture. The killed minion stays visible for the original damage feedback. Card rules and PlayerHand event order are unchanged.
+- MatchReset restores the previous hero and clears the timer before applying new mulligan visibility. RandomBoardTheme and NativeBoardPresentation restart active corner and chimney interactions on same-board replay.
+- NativeTurnTimerPresentation waits for the accepted timeout sound and smoke independently of the AI queue. Menu disable and replay release the actor. No source timings, scenes, moving-card layers or deck storage changed.
 
 ## Verification and limits
 
-- Unity 6000.6.9f1 built two clean Linux x86-64 players from an isolated export with the HearthstoneTable scene, separate product name and isolated XDG_CONFIG_HOME. No personal deck data was used. The second build report contained both the material and shader. Both players exited 0 on AMD Radeon 860M, OpenGL Core 4.6.
-- [VerifyAreaSpellPlayer](Tools/VerifyAreaSpellPlayer.cs) ran from the scratch Assets folder with the flag and product name in its header. Through the live menu, opening and mulligan it reached manual play. PlayerHand and GameManager resolved Flamestrike, Arcane Explosion, Cone of Cold and Blizzard on both turns with a lethal and a survivor. Checks covered spent mana, card removal, damage, dead removal, transparent particle materials, pixels in each capture, stage cleanup and End Turn through turn 3. A ninth cast with the material deliberately disconnected logged the expected warning and resolved safely before the normal casts.
-- No player exceptions or shader errors. Both players logged a ComputeBuffer disposal warning at shutdown. The build also logged a TextMeshPro shader pragma deprecation. No Vulkan run, autonomous AI, full visual review, installer execution, experimental scene playtest or injected mid-animation exception. A painted capture does not establish lethal feedback on every victim. The batch 2 intermittent manual Player Two End Turn observation did not recur here.
+Unity 6000.6.9f1 ran HearthstoneTable in disposable exports with separate product names and XDG_CONFIG_HOME. No real saved decks or recovery keys were used. The harnesses, builds, diagnostic probes and logs are external to Git.
+
+- VerifyNativeHeroDeath passed after either loss and simultaneous lethal. Both replay and menu re-entry restored chimney smoke and gate state, showed both faces and hid both powers for the new mulligan.
+- VerifyTurnTimer passed mixed lethal/survivor Arcane Explosion casts for the human and actual AI, both lethal holds, two damage numbers per cast, payment, cleanup, timeout sound and smoke across LateUpdate, one handoff and a fresh clock. VerifyNativeTurnTimer passed manual turn expiry, rope, audio, button and cleanup checks. VerifyNativeCombatSnapshots passed.
+- The background Editor sometimes ran at one frame per second. The initial fixed ten-second death waits expired. ResultReady now waits for the actual UI and the tests check completion counts. The first combined run passed five checks and failed a timer assertion assuming two injected updates take under one second. The final focused rerun passed with the actual unscaled deltas. The recurring Unity Search startup exception was separate from gameplay.
+- A clean standalone Linux x86-64 build passed all six checks, exit 0. Scratch copies of the tools used Application.isPlaying for the player. The player ran the earlier timer assertion, while the Editor rerun covered its final revision. The same runtime sources ran in both. The prior ComputeBuffer disposal warning recurred on player shutdown. No full visual review or performance profiling.
 
 ## Next boundary
 
-High was recommended for this batch. The agent cannot inspect the actual setting. Stop here. Recommend **High for Phase 1 batch 5** when Craig resumes. Address P2.3–P2.5 in the review, covering Player Two lethal area feedback (EffectTester and BoardDisplay), restart cleanup (NativeHeroDeathPresentation and EffectTester) and timeout audio/smoke lifetime. Keep the nine phases, original-assets-only rule and Phase 8 visual polish boundary. Preserve the batch 3 deck archive and use isolated preferences for tests.
+Craig requested High for batch 5. The agent cannot inspect the actual setting. Stop here. Recommend **High for Phase 1 batch 6** when Craig resumes. Profile collection rebuilds and match performance per the review, including hand, board and AI refresh, cameras and transient effects. Record reproducible baseline conditions and distinguish Editor throttling from player costs. Reserve optimization for batch 7 and visual polish for Phase 8. Keep original assets and isolated preferences. The earlier intermittent manual Player Two End Turn observation remains unconfirmed.
 
 ## Local exclusions
 

@@ -24,6 +24,24 @@ namespace HearthstoneClone.UI
             if (boardRoot != null) boardRoot.SetActive(false);
         }
 
+        public void ResetInteractions()
+        {
+            if (boardRoot == null) return;
+            // Reuse the normal stop/restore/start hooks without disabling the camera,
+            // the board itself or unrelated match presenters.
+            foreach (var corner in boardRoot.GetComponentsInChildren<NativeCornerInteractions>())
+                Restart(corner);
+            foreach (var chimney in boardRoot.GetComponentsInChildren<NativeChimneyInteraction>())
+                Restart(chimney);
+        }
+
+        static void Restart(MonoBehaviour interaction)
+        {
+            if (!interaction.isActiveAndEnabled) return;
+            interaction.enabled = false;
+            interaction.enabled = true;
+        }
+
         void LateUpdate() => FitCamera();
 
         public void FitCamera()

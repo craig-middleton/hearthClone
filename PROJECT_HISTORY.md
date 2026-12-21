@@ -1892,3 +1892,22 @@ iterator. It releases the cast's held views, overlay, camera and render
 texture after failure or normal completion. A missing particle material
 skips presentation before taking any holds. PlayerHand and the ordering
 of the two sides' callbacks are unchanged. P2.3 remains separate.
+
+## 21 December 2026 — Phase 1 batch 5, match presentation lifetime
+
+PlayerHand still dispatches CardResolved then CardPlayed. Player Two now refreshes
+the board at the end of its CardPlayed handlers. AreaSpellAnimator can hold a
+lethal view and capture both hit positions before the refresh removes dead entries.
+The refreshed board remains available to the next action in the same AI turn.
+
+EffectTester raises MatchReset before applying fresh mulligan visibility.
+NativeHeroDeathPresentation restores the previous hero and labels while keeping
+its face bindings available for replay. NativeBoardPresentation restarts the
+active corner and chimney components through their existing cleanup and startup
+hooks when RandomBoardTheme reuses an enabled board. This avoids toggling
+the whole board, camera or other presenters.
+
+NativeTurnTimerPresentation keeps the timeout actor while its one-shots or
+AfterSmoke are active, even during an AI queue with no running decision clock.
+The fuse loop still fades. Menu disable and match reset dispose of the actor.
+No turn rules, source durations or saved-deck preferences changed.
