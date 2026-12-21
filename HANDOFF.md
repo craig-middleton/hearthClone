@@ -1,24 +1,22 @@
 # HearthClone — rolling handoff
 
-21 December 2026. Use `git log -1` for this main checkpoint. Previous main was `2296e44`. Overwrite this single file in each main commit.
+21 December 2026. Use `git log -1` for this main checkpoint. Previous main was `489387c`. Overwrite this single file in each main commit.
 
-## Phase 1 remediation batch 3
+## Phase 1 remediation batch 4
 
-[Review P1.2](Docs/Recovery/Phase-1-code-review.md) and the [roadmap](Docs/ROADMAP.md) guide this checkpoint. All 26 active collectibles have a unique permanent CardData.deckId and a frozen legacyDeckName, including the 15 unmapped prototypes. Preserve both through renames and future source mapping. The separate Coin is outside the constructed pool. [Project history](PROJECT_HISTORY.md) records the authoring rules.
+[Review P1.4](Docs/Recovery/Phase-1-code-review.md) and the [roadmap](Docs/ROADMAP.md) guide this checkpoint. A clean build of the prior game with a runtime lookup probe already included URP Particles/Unlit and found it supported here. The suspected shader loss did not reproduce.
 
-[DeckArchive](Assets/_Project/Scripts/Cards/DeckArchive.cs) reads the original single and multi-deck formats. [FrontEndController](Assets/_Project/Scripts/UI/FrontEndController.cs) writes `HearthClone.SelectedDeck.v2` only on explicit Save Deck. The v1 key and its recovery value are preserved. v2 records the ordered slots, selected index and permanent IDs. The existing Newtonsoft JSON package is now an explicit dependency at the same version. Unavailable slots retain their data and position. Damaged v2 data gets a separate recovery copy before replacement. Backup choices require explicit selection. A missing selection shows a warning and requires a second Play press for a random deck. Unknown versions are read-only.
+[AreaSpellAnimator](Assets/_Project/Scripts/UI/AreaSpellAnimator.cs) now takes a serialized URP ParticlesUnlit material from HearthstoneTable. NativeBoardStudy has the same binding to keep the existing component usable. Each scene changed by one reference only. InstallMageSpells assigns it for authoring. Runtime materials keep the existing shader defaults, supplied textures and additive blending. Missing or unsupported dependencies skip the cast effect with a warning. A guarded iterator handles setup and delayed animation failures and releases the cast stage and held views. No rules, deck code, animation timing or new visual assets changed.
 
 ## Verification and limits
 
-- Unity 6000.6.9f1 ran HearthstoneTable in a scratch copy with its own product name and preference directory. Craig's personal preference files were never inspected or migrated. The scratch harness, logs and synthetic data are external to Git.
-- [VerifyDeckMigration](Tools/VerifyDeckMigration.cs) passed disposable single, three and 27-slot migration, exact selection/order/copies, last-slot edit, overflow rejection, missing primary, malformed siblings, renamed and duplicate names, ambiguous IDs, restoration after a card returns, future version protection, stale writer rejection, interrupted write, retry and v1/v2 recovery. Static checks confirmed the 26 card assets differ only by their two identity fields.
-- Startup with three synthetic v1 decks selected the middle deck. Browsing, Clear and Back left v2 absent. Saving the third deck through the controller preserved both original v1 strings. A fresh Editor launch selected that third deck from v2 with every slot and ordered card list intact. An interrupted isolated fixture restored the selection.
-- Live checks passed for unavailable tile protection, visible warning, explicit random confirmation, surviving slot selection, multi-deck edits and exact match composition. VerifyFrontEnd passed with empty and seeded stores. VerifyCurrentCardParity and VerifyStartingDecks passed. The latter ran before the final backup lookup and prompt cleanup refinements. The final migration, restart and seeded frontend runs exited successfully.
-- Unity Search again logged a startup indexing exception. No standalone build or full visual review. Batch 2's intermittent manual Player Two End Turn availability remains an observation for batch 5.
+- Unity 6000.6.9f1 built two clean Linux x86-64 players from an isolated export with the HearthstoneTable scene, separate product name and isolated XDG_CONFIG_HOME. No personal deck data was used. The second build report contained both the material and shader. Both players exited 0 on AMD Radeon 860M, OpenGL Core 4.6.
+- [VerifyAreaSpellPlayer](Tools/VerifyAreaSpellPlayer.cs) ran from the scratch Assets folder with the flag and product name in its header. Through the live menu, opening and mulligan it reached manual play. PlayerHand and GameManager resolved Flamestrike, Arcane Explosion, Cone of Cold and Blizzard on both turns with a lethal and a survivor. Checks covered spent mana, card removal, damage, dead removal, transparent particle materials, pixels in each capture, stage cleanup and End Turn through turn 3. A ninth cast with the material deliberately disconnected logged the expected warning and resolved safely before the normal casts.
+- No player exceptions or shader errors. Both players logged a ComputeBuffer disposal warning at shutdown. The build also logged a TextMeshPro shader pragma deprecation. No Vulkan run, autonomous AI, full visual review, installer execution, experimental scene playtest or injected mid-animation exception. A painted capture does not establish lethal feedback on every victim. The batch 2 intermittent manual Player Two End Turn observation did not recur here.
 
 ## Next boundary
 
-Batch 3 was authorised after recommending Ultra. The agent cannot inspect the effort setting. Stop here. Recommend **High for Phase 1 batch 4** when Craig resumes. Read P1.4, inspect AreaSpellAnimator and player shader dependencies, then verify Linux player operation and area effects from both sides in isolation. Defer visual polish to Phase 8 and keep the original-assets-only rules.
+High was recommended for this batch. The agent cannot inspect the actual setting. Stop here. Recommend **High for Phase 1 batch 5** when Craig resumes. Address P2.3–P2.5 in the review, covering Player Two lethal area feedback (EffectTester and BoardDisplay), restart cleanup (NativeHeroDeathPresentation and EffectTester) and timeout audio/smoke lifetime. Keep the nine phases, original-assets-only rule and Phase 8 visual polish boundary. Preserve the batch 3 deck archive and use isolated preferences for tests.
 
 ## Local exclusions
 

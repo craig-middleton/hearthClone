@@ -1877,3 +1877,18 @@ Before replacing a damaged v2 save, the writer preserves the original payload
 under the v2 recovery key or the next free numbered suffix. If the primary
 cannot be parsed, readable backups are offered for explicit selection. See
 Tools/VerifyDeckMigration.cs for disposable migration and retry scenarios.
+
+## 21 December 2026 — Phase 1 batch 4, Linux area spell dependency
+
+The clean Linux x86-64 build of the 489387c game with a lookup probe included
+URP Particles/Unlit and returned a supported shader on OpenGL Core. P1.4 was
+a packaging risk here. HearthstoneTable and NativeBoardStudy now reference
+URP's transparent ParticlesUnlit material directly. InstallMageSpells uses
+the same reference. Creating runtime materials from the referenced shader
+retains the previous alpha blend defaults and leaves the package asset alone.
+
+AreaSpellAnimator advances setup and delayed animation inside a guarded
+iterator. It releases the cast's held views, overlay, camera and render
+texture after failure or normal completion. A missing particle material
+skips presentation before taking any holds. PlayerHand and the ordering
+of the two sides' callbacks are unchanged. P2.3 remains separate.

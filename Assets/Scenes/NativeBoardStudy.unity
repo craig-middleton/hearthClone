@@ -17890,6 +17890,7 @@ MonoBehaviour:
   fireSound: {fileID: 8300000, guid: e10462c57129a476ebb030044b18fe3a, type: 3}
   arcaneSound: {fileID: 8300000, guid: b7bdb0a191bdf858c987be2e3e90fd8b, type: 3}
   frostSound: {fileID: 8300000, guid: 08dcb4cf30697e70bb3237eb785b3aef, type: 3}
+  particleTemplate: {fileID: 2100000, guid: e823cd5b5d27c0f4b8256e7c12ee3e6d, type: 2}
   suppliedGlow: {fileID: 2800000, guid: 52f48cf066766bed88cb69d77a06001e, type: 3}
   suppliedShard: {fileID: 2800000, guid: 6bf00ac0fa53ada20bba2511d76f4a6c, type: 3}
   soundVolume: 0.65

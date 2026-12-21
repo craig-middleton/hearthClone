@@ -23,6 +23,8 @@ namespace HearthstoneClone.UI
         public AudioClip fireSound;
         public AudioClip arcaneSound;
         public AudioClip frostSound;
+        // The serialized URP material keeps the transparent particle variant in player builds.
+        public Material particleTemplate;
         public Texture2D suppliedGlow;
         public Texture2D suppliedShard;
         [Range(0, 1)] public float soundVolume = .65f;
@@ -70,48 +72,46 @@ namespace HearthstoneClone.UI
         public void PlayCast(CardData card, Player caster, IReadOnlyList<Minion> affected)
         {
             if (!(card.onPlayEffect is IAreaDamageEffect area) || affected == null || rendererTemplate == null) return;
-            var targetBoard = caster == board.PlayerOne ? opponentBoard : playerBoard;
-            // Cone of Cold can target either side. Use the actual affected minion's owner.
-            if (affected.Count > 0)
-                targetBoard = board.GetOwnerOf(affected[0]) == board.PlayerOne ? playerBoard : opponentBoard;
-            if (targetBoard == null) return;
-            var bounds = targetBoard.GetPanelScreenBounds();
-            bounds = Rect.MinMaxRect(bounds.xMin - 110, bounds.yMin - 130, bounds.xMax + 110, bounds.yMax + 150);
-            var stage = CreateStage(bounds);
-            if (stage == null) return;
-            var sourceFace = caster == board.PlayerOne ? playerFace : opponentFace;
-            stage.source = sourceFace != null ? (Vector2)sourceFace.transform.position : bounds.center;
-            foreach (var minion in affected)
+            if (!isActiveAndEnabled || rendererTemplate.burstCamera == null || rendererTemplate.displayImage == null) return;
+            var shader = particleTemplate != null ? particleTemplate.shader : null;
+            if (shader == null || !shader.isSupported || shader.name != "Universal Render Pipeline/Particles/Unlit")
             {
-                var viewTransform = targetBoard.GetViewTransform(minion);
-                if (viewTransform == null) continue;
-                var hit = new Hit { minion = minion, display = targetBoard, position = viewTransform.position };
-                Matrix4x4? lastPose=null;
-                hit.actorPose=()=>
-                {
-                    var current=hit.heldView!=null?hit.heldView.transform:hit.display.GetViewTransform(hit.minion);
-                    var native=current!=null?current.GetComponent<NativeMinionPresentation>():null;
-                    if(native!=null&&native.TryGetCardPivot(out _)&&native.actor!=null)lastPose=native.actor.localToWorldMatrix;
-                    return lastPose;
-                };
-                var view = viewTransform.GetComponent<MinionView>();
-                if (minion.IsDead && view != null)
-                {
-                    view.BeginHold(3f);
-                    hit.heldView = view;
-                }
-                hit.actorPose();
-                stage.hits.Add(hit);
+                Debug.LogWarning("Area spell presentation skipped: missing or unsupported particle material.", this);
+                return;
             }
-            stages.Add(stage);
-            StartCoroutine(Animate(stage, card, area.DamageAmount));
+
+            var stage = new CastStage();
+            StartCoroutine(RunCast(stage, Animate(stage, card, caster, affected, area)));
         }
 
-        private CastStage CreateStage(Rect bounds)
+        // Unity advances the iterator again after each delay. Guard both initial setup
+        // and later frames so a failed effect cannot strand holds or block the next turn.
+        private IEnumerator RunCast(CastStage stage, IEnumerator animation)
         {
-            if (rendererTemplate.burstCamera == null || rendererTemplate.displayImage == null) return null;
-            EnsureMaterials();
-            var stage = new CastStage { bounds = bounds, root = new GameObject("AreaSpellStage") };
+            while (true)
+            {
+                try
+                {
+                    if (!animation.MoveNext()) break;
+                }
+                catch (System.Exception error)
+                {
+                    Debug.LogException(error, this);
+                    break;
+                }
+                yield return animation.Current;
+            }
+            if (stages.Remove(stage))
+            {
+                Release(stage);
+                if (stages.Count == 0) Completed?.Invoke();
+            }
+        }
+
+        private void CreateStage(CastStage stage, Rect bounds)
+        {
+            stage.bounds = bounds;
+            stage.root = new GameObject("AreaSpellStage");
             stage.root.SetActive(false);
             var cameraObject = Instantiate(rendererTemplate.burstCamera.gameObject, stage.root.transform);
             stage.camera = cameraObject.GetComponent<Camera>();
@@ -145,11 +145,46 @@ namespace HearthstoneClone.UI
             var effectCanvas = stage.overlay.AddComponent<Canvas>();
             effectCanvas.overrideSorting = true; effectCanvas.sortingOrder = 10;
             stage.root.SetActive(true);
-            return stage;
         }
 
-        private IEnumerator Animate(CastStage stage, CardData card, int damage)
+        private IEnumerator Animate(CastStage stage, CardData card, Player caster,
+            IReadOnlyList<Minion> affected, IAreaDamageEffect area)
         {
+            var targetBoard = caster == board.PlayerOne ? opponentBoard : playerBoard;
+            // Cone of Cold can target either side. Use the actual affected minion's owner.
+            if (affected.Count > 0)
+                targetBoard = board.GetOwnerOf(affected[0]) == board.PlayerOne ? playerBoard : opponentBoard;
+            if (targetBoard == null) yield break;
+            var bounds = targetBoard.GetPanelScreenBounds();
+            bounds = Rect.MinMaxRect(bounds.xMin - 110, bounds.yMin - 130, bounds.xMax + 110, bounds.yMax + 150);
+            EnsureMaterials();
+            stages.Add(stage);
+            CreateStage(stage, bounds);
+            var sourceFace = caster == board.PlayerOne ? playerFace : opponentFace;
+            stage.source = sourceFace != null ? (Vector2)sourceFace.transform.position : bounds.center;
+            foreach (var minion in affected)
+            {
+                var viewTransform = targetBoard.GetViewTransform(minion);
+                if (viewTransform == null) continue;
+                var hit = new Hit { minion = minion, display = targetBoard, position = viewTransform.position };
+                Matrix4x4? lastPose=null;
+                hit.actorPose=()=>
+                {
+                    var current=hit.heldView!=null?hit.heldView.transform:hit.display.GetViewTransform(hit.minion);
+                    var native=current!=null?current.GetComponent<NativeMinionPresentation>():null;
+                    if(native!=null&&native.TryGetCardPivot(out _)&&native.actor!=null)lastPose=native.actor.localToWorldMatrix;
+                    return lastPose;
+                };
+                var view = viewTransform.GetComponent<MinionView>();
+                stage.hits.Add(hit);
+                if (minion.IsDead && view != null)
+                {
+                    hit.heldView = view;
+                    view.BeginHold(3f);
+                }
+                hit.actorPose();
+            }
+            int damage = area.DamageAmount;
             Color color = card.spellSchool == SpellSchool.Fire ? new Color(1, .45f, .06f) :
                 card.spellSchool == SpellSchool.Arcane ? new Color(.7f, .25f, 1) : new Color(.4f, .85f, 1);
             var title = Label(stage, card.cardName.ToUpperInvariant(), stage.bounds.center + Vector2.up * 80, 28, color);
@@ -192,8 +227,6 @@ namespace HearthstoneClone.UI
                 }
                 yield return null;
             }
-            Release(stage); stages.Remove(stage);
-            if(stages.Count==0)Completed?.Invoke();
         }
 
         private TMP_Text Label(CastStage stage, string text, Vector2 screen, float size, Color color)
@@ -211,8 +244,9 @@ namespace HearthstoneClone.UI
         private ParticleSystem Emitter(CastStage stage, string name, Vector2 point, Material material)
         {
             var go = new GameObject(name, typeof(ParticleSystem));
+            go.transform.SetParent(stage.root.transform, false);
             go.layer = rendererTemplate.BurstSpawnPoint.gameObject.layer;
-            go.transform.SetParent(stage.root.transform, false); go.transform.position = stage.World(point);
+            go.transform.position = stage.World(point);
             var ps = go.GetComponent<ParticleSystem>(); ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = ps.main; main.playOnAwake = false; main.loop = false; main.duration = .65f;
             main.startLifetime = new ParticleSystem.MinMaxCurve(.45f, .9f); main.startSpeed = 0;
@@ -297,9 +331,10 @@ namespace HearthstoneClone.UI
 
         private void EnsureMaterials()
         {
-            if (glowMaterial != null) return;
-            glowTexture = suppliedGlow!=null?suppliedGlow:MakeTexture(false); shardTexture = suppliedShard!=null?suppliedShard:MakeTexture(true);
-            glowMaterial = MakeMaterial(glowTexture); shardMaterial = MakeMaterial(shardTexture);
+            if (glowTexture == null) glowTexture = suppliedGlow != null ? suppliedGlow : MakeTexture(false);
+            if (shardTexture == null) shardTexture = suppliedShard != null ? suppliedShard : MakeTexture(true);
+            if (glowMaterial == null) glowMaterial = MakeMaterial(glowTexture);
+            if (shardMaterial == null) shardMaterial = MakeMaterial(shardTexture);
         }
         private static Texture2D MakeTexture(bool shard)
         {
@@ -312,9 +347,11 @@ namespace HearthstoneClone.UI
             }
             texture.Apply(); return texture;
         }
-        private static Material MakeMaterial(Texture texture)
+        private Material MakeMaterial(Texture texture)
         {
-            var material = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
+            // Start from the same shader defaults as before. The package material
+            // itself uses different alpha blending and must remain unmodified.
+            var material = new Material(particleTemplate.shader);
             material.SetTexture("_BaseMap",texture); material.mainTexture=texture;
             material.SetFloat("_Surface",1);material.SetFloat("_SrcBlend",(float)BlendMode.SrcAlpha);material.SetFloat("_DstBlend",(float)BlendMode.One);
             material.SetFloat("_ZWrite",0);material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");material.renderQueue=3000;

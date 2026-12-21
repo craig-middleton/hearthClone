@@ -40,6 +40,8 @@ public static class InstallMageSpells
             e.cardPool.Add(card);
         }
         var animator=e.GetComponent<AreaSpellAnimator>();if(animator==null)animator=e.gameObject.AddComponent<AreaSpellAnimator>();
+        animator.particleTemplate=AssetDatabase.LoadAssetAtPath<Material>(
+            "Packages/com.unity.render-pipelines.universal/Runtime/Materials/ParticlesUnlit.mat");
         animator.rendererTemplate=e.spellAnimationSequencer.burstRenderer;
         animator.font=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/_Project/Art/HearthstoneTable/TableSerif.asset");
         animator.numberMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/HearthstoneTable/OutlinedNumbers.mat");
