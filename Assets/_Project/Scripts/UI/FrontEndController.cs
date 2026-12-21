@@ -11,6 +11,7 @@ namespace HearthstoneClone.UI
     public class FrontEndController : MonoBehaviour
     {
         const string SaveKey = "HearthClone.SelectedDeck.v1";
+        const string RecoveryKey = SaveKey + ".recovery";
         const int PageSize = 8;
         public GameObject mainMenu, deckScreen, tableSurface;
         public Button playButton, chooseDeckButton, backButton, saveButton, clearButton, previousButton, nextButton, matchMenuButton;
@@ -197,10 +198,7 @@ namespace HearthstoneClone.UI
             };
             // Retain the exact payload if a removed card or malformed slot
             // prevented a complete load. Simply browsing never writes preferences.
-            if(unreadableSave!=null)
-                PlayerPrefs.SetString(SaveKey+".recovery",unreadableSave);
-            PlayerPrefs.SetString(SaveKey,JsonUtility.ToJson(file));
-            PlayerPrefs.Save();
+            WriteDeckPreferences(JsonUtility.ToJson(file));
             unreadableSave=null;
             if(index==DeckCount)decks.Add(chosen);
             else decks[index]=chosen;
@@ -209,13 +207,87 @@ namespace HearthstoneClone.UI
             return true;
         }
 
+#if UNITY_EDITOR
+        Dictionary<string, string> verificationPreferences;
+
+        // Keep the override local to this controller and alive across awaited UI work.
+        public async System.Threading.Tasks.Task<T> VerifyWithDeckPreferences<T>(
+            Dictionary<string, string> preferences, Func<Action, System.Threading.Tasks.Task<T>> verify)
+        {
+            if (!initialized || !mainMenu.activeInHierarchy || tableSurface.activeSelf ||
+                leavingMenu || returningMenu || verificationPreferences != null)
+                throw new InvalidOperationException("Deck verification requires an idle main menu.");
+
+            var previousDecks = decks.ToArray();
+            var previousSelection = savedDeck;
+            var previousUnreadableSave = unreadableSave;
+            var previousDraft = draft;
+            int previousEditing = editing;
+            bool previousBrowsing = BrowsingDecks;
+
+            verificationPreferences = preferences ?? throw new ArgumentNullException(nameof(preferences));
+            try
+            {
+                draft = new DeckSelection(collection, game.copiesPerCard);
+                LoadDeck();
+                ShowMenu();
+                return await verify(LoadDeck);
+            }
+            finally
+            {
+                decks.Clear();
+                decks.AddRange(previousDecks);
+                savedDeck = previousSelection;
+                unreadableSave = previousUnreadableSave;
+                draft = previousDraft;
+                editing = previousEditing;
+                BrowsingDecks = previousBrowsing;
+                try
+                {
+                    if (this != null && mainMenu != null && game != null)
+                        ShowMenu();
+                }
+                finally
+                {
+                    verificationPreferences = null;
+                }
+            }
+        }
+#endif
+
+        string ReadDeckPreference()
+        {
+#if UNITY_EDITOR
+            if (verificationPreferences != null)
+                return verificationPreferences.TryGetValue(SaveKey, out var value) ? value : null;
+#endif
+            return PlayerPrefs.HasKey(SaveKey) ? PlayerPrefs.GetString(SaveKey) : null;
+        }
+
+        void WriteDeckPreferences(string payload)
+        {
+#if UNITY_EDITOR
+            if (verificationPreferences != null)
+            {
+                if (unreadableSave != null)
+                    verificationPreferences[RecoveryKey] = unreadableSave;
+                verificationPreferences[SaveKey] = payload;
+                return;
+            }
+#endif
+            if (unreadableSave != null)
+                PlayerPrefs.SetString(RecoveryKey, unreadableSave);
+            PlayerPrefs.SetString(SaveKey, payload);
+            PlayerPrefs.Save();
+        }
+
         void LoadDeck()
         {
             decks.Clear();
             savedDeck=null;
             unreadableSave=null;
-            if(!PlayerPrefs.HasKey(SaveKey))return;
-            unreadableSave=PlayerPrefs.GetString(SaveKey);
+            unreadableSave=ReadDeckPreference();
+            if(unreadableSave==null)return;
             Saved file;
             try{file=JsonUtility.FromJson<Saved>(unreadableSave);}
             catch(ArgumentException){return;}
