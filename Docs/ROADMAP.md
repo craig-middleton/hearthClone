@@ -1,0 +1,43 @@
+# HearthClone development roadmap
+
+Agreed with Craig on 21 December 2026. Use these nine phases as a guide for planning. Craig chooses the scope of each batch. Visual polish is deferred to Phase 8.
+
+Read the [rolling handoff](../HANDOFF.md) for the current task and the [full Phase 1 code review](Recovery/Phase-1-code-review.md) for the evidence behind this plan. The review covers the game at `c020445`.
+
+## The nine phases
+
+| Phase | Goal | What to work towards |
+| --- | --- | --- |
+| 1 | Code review and stability assessment | Review complete. The eight recommended follow-up batches below remain open. Protect saved decks and restore confidence in verification first. |
+| 2 | Proper card database | Give cards stable identities and consistent metadata for class, rarity, set, type, print and rules. Resolve prototypes from evidence, preserve old decks and keep unknown identities explicit. |
+| 3 | Gameplay mechanics and rules expansion | Extend the existing Core, Cards and Effects assemblies. Establish shared action validation, targeting and effect ordering as mechanics grow. Cover human and AI use. |
+| 4 | Heroes, classes and deck management | Make heroes and powers selectable independently of player position. Introduce class-aware deck building when the available card pool supports it. Keep Save Deck and Clear Deck. |
+| 5 | Playable card expansion | Grow the playable pool in tested batches. Check identity, effects, legal targets, collection behaviour and real match use for each batch. |
+| 6 | AI improvements | Improve combined lethal decisions, target choices, trading and mana use. Add reproducible decision scenarios. |
+| 7 | Single-player completion and Linux release | Validate the complete offline experience in a standalone player, including persistence, full matches, rematches, performance and packaging. |
+| 8 | Visual polish and presentation refinement | Revisit deferred presentation issues using original assets and verified source evidence. Preserve approved rendering, geometry and interactions. |
+| 9 | Optional multiplayer | Reassess with Craig after single-player play is stable. Revisit action authority, deterministic simulation and hidden information before networking. |
+
+The current pool has 11 identified cards and 15 prototypes. At two copies each the seven identified Mage and four Neutral cards supply only 22 cards. Strict class enforcement needs sufficient eligible cards for a 30-card deck. Coordinate Phases 4 and 5 accordingly.
+
+## Recommended work after the Phase 1 review
+
+The review itself is complete. The following work is proposed in order. These are follow-up batches within the plan, not additional phases. The effort column is a recommendation. Only Craig can change the setting.
+
+| Batch | Scope | Evidence of completion | Effort |
+| --- | --- | --- | --- |
+| 1 | Isolate frontend verification from real deck saves | Tests use disposable storage throughout, including save, reload and recovery. The real primary and recovery keys remain untouched through success and failure. Production format stays unchanged. | High |
+| 2 | Repair obsolete verification and establish a regression baseline | Shared readiness checks cover menu transitions, both starting players, mulligan, a full match, Play Again and return to menu. Spell expectations match the active assets. Record passes and gaps. | Ultra |
+| 3 | Protect saved decks before database expansion | Versioned migration and permanent identifiers preserve legacy slots, selected deck, exact composition and recoverable data. Test missing, renamed and duplicate names. | Ultra |
+| 4 | Check Linux build and shader availability | Exercise area spells from both sides in a clean standalone player. Keep presentation failure from interrupting rule resolution. | High |
+| 5 | Correct match lifecycle issues | Verify AI area hits, hero powers and corner state after Play Again, and timeout effects in normal AI play. | High |
+| 6 | Profile collection and match performance | Measure frame time, allocation, object creation and camera cost under a repeatable workload. Investigate the collection verification timeout. | High |
+| 7 | Optimise measured bottlenecks | Compare before and after with the same workload. Check hand motion, mulligan, targeting, scrolling and input for regressions. | Ultra |
+| 8 | Safeguard historical tools | Identify superseded tools, validate inputs before writes, limit scene saves and distinguish regeneration from ordinary maintenance. | High |
+
+## Working agreements
+
+- Read [AGENTS.md](../AGENTS.md), [HANDOFF.md](../HANDOFF.md), [PROJECT_STATUS.md](../PROJECT_STATUS.md) and relevant [history](../PROJECT_HISTORY.md) before editing. Review the older [code audit](Recovery/Code-audit.md) alongside the new report.
+- Preserve unrelated edits, saved decks, approved match presentation, mulligan, moving-card layering, native mana recess and working gameplay. Use recovered original assets and disclose missing dependencies. Do not invent replacement art or motion.
+- Keep batches small. Report what was actually verified and what remains uncertain. Avoid unrelated visual reviews and respect Craig's credit budget.
+- For authorised main commits, overwrite the single rolling handoff in the same commit. Stage intended files only and verify the remote after pushing. Stop at the requested boundary.
