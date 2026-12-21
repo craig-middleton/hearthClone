@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: ShieldedGuardian
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: 908ccdb689e8b651293079ea61486a43
+  legacyDeckName: ShieldedGuardian
   cardName: Shielded Guardian
   description: <b>Taunt</b>
   artwork: {fileID: 21300000, guid: 328e391346f6c4a7fbe63946232f61ec, type: 2}

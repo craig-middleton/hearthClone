@@ -29,6 +29,20 @@ namespace HearthstoneClone.UI
         readonly List<(Transform anchor,Vector2 size,TMP_Text label)> modeLabels=new();
         readonly List<(Transform anchor,TMP_Text label)> trayLabels=new();
         public RectTransform deckLabel;
+        bool showDeckWarning;
+
+        internal void SetDeckWarning(bool visible)
+        {
+            showDeckWarning = visible;
+            if (deckLabel == null) return;
+            if (visible)
+            {
+                deckLabel.anchorMin = deckLabel.anchorMax = new Vector2(.5f, 0);
+                deckLabel.anchoredPosition = new Vector2(0, 32);
+            }
+            deckLabel.gameObject.SetActive(visible && InputReady);
+        }
+
         public Transform drawer;
         public Vector3 drawerOpenPosition;
         public float sourceFieldOfView=20.7f;
@@ -619,7 +633,7 @@ namespace HearthstoneClone.UI
                 row.label.enabled=InputReady;
                 if(row.label.enabled)row.label.rectTransform.position=(Vector2)menuCamera.WorldToScreenPoint(row.anchor.position);
             }
-            if(deckLabel!=null)deckLabel.gameObject.SetActive(false);
+            if(deckLabel!=null)deckLabel.gameObject.SetActive(showDeckWarning && InputReady);
         }
         void Place(Slot slot,bool showDisk)
         {

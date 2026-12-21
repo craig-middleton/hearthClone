@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: WolfRider
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: 60f71baedeada1c88bd121cf1d61c888
+  legacyDeckName: WolfRider
   cardName: Wolf Rider
   sourceCardId: CS2_124
   description: <b>Charge</b>

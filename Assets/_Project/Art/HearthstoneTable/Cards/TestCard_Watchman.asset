@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_Watchman
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: 0e31a5bd274baf95999c5260d703a119
+  legacyDeckName: TestCard_Watchman
   cardName: Watchman
   description: 
   artwork: {fileID: 21300000, guid: 35f248f69012ca7b38b5e50d234a6c20, type: 2}

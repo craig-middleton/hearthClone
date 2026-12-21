@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_Frostbolt
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: f9ebf41c66f259521b9649aeba60cf58
+  legacyDeckName: TestCard_Frostbolt
   cardName: Frostbolt
   sourceCardId: CS2_024
   description: Deal 3 damage to a character and <b>Freeze</b> it.

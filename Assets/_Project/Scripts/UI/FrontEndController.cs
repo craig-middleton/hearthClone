@@ -10,8 +10,6 @@ namespace HearthstoneClone.UI
 {
     public class FrontEndController : MonoBehaviour
     {
-        const string SaveKey = "HearthClone.SelectedDeck.v1";
-        const string RecoveryKey = SaveKey + ".recovery";
         const int PageSize = 8;
         public GameObject mainMenu, deckScreen, tableSurface;
         public Button playButton, chooseDeckButton, backButton, saveButton, clearButton, previousButton, nextButton, matchMenuButton;
@@ -22,14 +20,15 @@ namespace HearthstoneClone.UI
         public ScrollRect selectedScroll;
         EffectTester game;
         DeckSelection draft;
-        public const int DeckLimit = 27;
-        readonly List<List<CardData>> decks = new();
-        List<CardData> savedDeck;
+        public const int DeckLimit = DeckArchive.Limit;
+        DeckArchive archive;
         int editing = -1;
-        string unreadableSave;
+        bool confirmRandom;
+        internal bool CanCreateDeck => !archive.ReadOnly && DeckCount < DeckLimit;
+        internal bool DeckAvailable(int index) => index >= 0 && index < DeckCount && archive[index] != null;
         bool HasBrowser => CollectionPresentation!=null&&CollectionPresentation.deckTiles!=null;
         public bool BrowsingDecks { get; private set; }
-        public int DeckCount => decks.Count;
+        public int DeckCount => archive?.Count ?? 0;
         public static string DeckName(int index) => index == 0 ? "Mage Deck" : "Mage Deck " + (index + 1);
         List<CardData> collection;
         List<CardData> results;
@@ -39,21 +38,13 @@ namespace HearthstoneClone.UI
         bool DeckInputReady=>initialized&&!leavingMenu&&!returningMenu&&deckScreen.activeInHierarchy;
         NativeCollectionPresentation CollectionPresentation=>deckScreen.GetComponent<NativeCollectionPresentation>();
         int transitionVersion;
-        public bool HasCustomDeck => savedDeck != null;
-        public IReadOnlyList<CardData> SavedDeck => savedDeck?.AsReadOnly();
+        public bool HasCustomDeck => SavedDeck != null;
+        public IReadOnlyList<CardData> SavedDeck => archive?.Selected;
         public DeckSelection Draft => draft;
         public int ClassFilter { get; private set; } = -1;
         public int ManaFilter { get; private set; } = -1;
         public string SearchFilter { get; private set; } = "";
         public int ResultCount => results?.Count ?? 0;
-        // Keep the active 30 IDs at the original v1 location. A one-deck
-        // save has no other slots and defaults to position zero.
-        [Serializable] class Slot { public string[] cards; }
-        [Serializable] class Saved : Slot
-        {
-            public int selected;
-            public Slot[] others;
-        }
 
         public void Initialize(EffectTester owner)
         {
@@ -90,19 +81,34 @@ namespace HearthstoneClone.UI
             gameObject.SetActive(true);
             if(fromCollection)native?.BeginPreview();else native?.EndPreview();
             deckScreen.SetActive(false);mainMenu.SetActive(true);returningMenu=fromCollection;
-            menuDeckLabel.text=savedDeck==null?"Random deck - 30 cards":"Your chosen deck - 30 cards";
+            confirmRandom = false;
+            menuDeckLabel.text = HasCustomDeck ? "Your chosen deck - 30 cards" : "Random deck - 30 cards";
+            if (archive.SelectionUnavailable)
+                menuDeckLabel.text = archive.ReadOnly ? "Unsupported deck save. Read only." : "Deck unavailable. Check My Collection.";
+            menu?.SetDeckWarning(archive.SelectionUnavailable);
             if(fromCollection&&menu!=null)
                 menu.ReturnToHub(()=>{if(version==transitionVersion){returningMenu=false;native?.EndPreview();}});
             else{returningMenu=false;native?.EndPreview();}
         }
         void OnDisable()
         {transitionVersion++;leavingMenu=false;returningMenu=false;CollectionPresentation?.EndPreview();}
+        void PromptRandomDeck()
+        {
+            menuDeckLabel.text = "Press Play again for a random deck.";
+            confirmRandom = true;
+        }
+
         public void Play()
         {
+            if (archive?.SelectionUnavailable == true && !confirmRandom)
+            {
+                if (CanLeaveMenu()) PromptRandomDeck();
+                return;
+            }
             LeaveMenu(()=>
             {
                 tableSurface.SetActive(true);
-                if(game.StartNewGame(savedDeck)){gameObject.SetActive(false);}
+                if(game.StartNewGame(SavedDeck)){gameObject.SetActive(false);}
                 else{tableSurface.SetActive(false);ShowMenu();}
             });
         }
@@ -116,15 +122,18 @@ namespace HearthstoneClone.UI
                 SetFilters(-1,-1,"");
                 deckScreen.SetActive(true);
                 if(HasBrowser)BrowseDecks();
-                else EditDraft(decks.IndexOf(savedDeck));
+                else EditDraft(archive.SelectedIndex);
                 CollectionPresentation?.BeginPreview();deckScreen.SetActive(false);
             });
         }
+        bool CanLeaveMenu() => initialized && !leavingMenu && !returningMenu && mainMenu.activeInHierarchy &&
+            (mainMenu.GetComponent<NativeMenuPresentation>()?.InputReady ?? true);
+
         void LeaveMenu(Action completed,Action prepareDestination=null)
         {
-            if(!initialized||leavingMenu||returningMenu||!mainMenu.activeInHierarchy)return;
+            if (!CanLeaveMenu()) return;
+            confirmRandom = false;
             var presentation=mainMenu.GetComponent<NativeMenuPresentation>();
-            if(presentation!=null&&!presentation.InputReady)return;
             int version=++transitionVersion;leavingMenu=true;
             Action finish=()=>
             {
@@ -144,13 +153,13 @@ namespace HearthstoneClone.UI
 
         public void EditDeck(int index)
         {
-            if(!DeckInputReady||!BrowsingDecks||index<0||index>=decks.Count)return;
+            if(!DeckInputReady||!BrowsingDecks||!DeckAvailable(index))return;
             EditDraft(index);
         }
 
         public void NewDeck()
         {
-            if(!DeckInputReady||!BrowsingDecks||DeckCount>=DeckLimit)return;
+            if(!DeckInputReady||!BrowsingDecks||!CanCreateDeck)return;
             EditDraft(-1);
         }
 
@@ -159,7 +168,7 @@ namespace HearthstoneClone.UI
             BrowsingDecks=false;
             editing=index;
             draft.Clear();
-            if(index>=0)foreach(var card in decks[index])draft.Add(card);
+            if(index>=0)foreach(var card in archive[index])draft.Add(card);
             if(first!=null)draft.Add(first);
             ResetTray();
         }
@@ -176,7 +185,7 @@ namespace HearthstoneClone.UI
             if(!DeckInputReady||!draft.CanAdd(card))return;
             if(BrowsingDecks)
             {
-                if(DeckCount>=DeckLimit)return;
+                if(!CanCreateDeck)return;
                 EditDraft(-1,card);
             }
             else if(draft.Add(card))Render();
@@ -186,25 +195,26 @@ namespace HearthstoneClone.UI
 
         public bool SaveDeck()
         {
-            if(!DeckInputReady||BrowsingDecks||!DeckSelection.IsValid(draft.Cards,collection,game.copiesPerCard))return false;
-            int index=editing<0?DeckCount:editing;
-            if(index>=DeckLimit)return false;
-            var chosen=draft.Copy();
-            string[] Ids(List<CardData> deck)=>deck.Select(c=>c.name).ToArray();
-            var file=new Saved
+            if (!DeckInputReady || BrowsingDecks || !draft.Complete) return false;
+            bool saved;
+            try
             {
-                cards=Ids(chosen), selected=index,
-                others=decks.Where((_,i)=>i!=index).Select(d=>new Slot{cards=Ids(d)}).ToArray()
-            };
-            // Retain the exact payload if a removed card or malformed slot
-            // prevented a complete load. Simply browsing never writes preferences.
-            WriteDeckPreferences(JsonUtility.ToJson(file));
-            unreadableSave=null;
-            if(index==DeckCount)decks.Add(chosen);
-            else decks[index]=chosen;
-            savedDeck=chosen;
-            ShowMenu();
-            return true;
+                saved = archive.Save(editing < 0 ? DeckCount : editing, draft.Cards);
+            }
+            catch (PlayerPrefsException error)
+            {
+                Debug.LogWarning("Could not persist deck: " + error.Message, this);
+                saved = false;
+            }
+            if (saved)
+            {
+                ShowMenu();
+                return true;
+            }
+            // Keep the draft open on failure. The projected collection copies this label.
+            saveButton.GetComponentInChildren<TMP_Text>().text = "Save failed";
+            CollectionPresentation?.InvalidateContent();
+            return false;
         }
 
 #if UNITY_EDITOR
@@ -218,9 +228,8 @@ namespace HearthstoneClone.UI
                 leavingMenu || returningMenu || verificationPreferences != null)
                 throw new InvalidOperationException("Deck verification requires an idle main menu.");
 
-            var previousDecks = decks.ToArray();
-            var previousSelection = savedDeck;
-            var previousUnreadableSave = unreadableSave;
+            var previousArchive = archive;
+            bool previousConfirmRandom = confirmRandom;
             var previousDraft = draft;
             int previousEditing = editing;
             bool previousBrowsing = BrowsingDecks;
@@ -235,17 +244,17 @@ namespace HearthstoneClone.UI
             }
             finally
             {
-                decks.Clear();
-                decks.AddRange(previousDecks);
-                savedDeck = previousSelection;
-                unreadableSave = previousUnreadableSave;
+                archive = previousArchive;
                 draft = previousDraft;
                 editing = previousEditing;
                 BrowsingDecks = previousBrowsing;
                 try
                 {
                     if (this != null && mainMenu != null && game != null)
+                    {
                         ShowMenu();
+                        if (previousConfirmRandom) PromptRandomDeck();
+                    }
                 }
                 finally
                 {
@@ -255,67 +264,33 @@ namespace HearthstoneClone.UI
         }
 #endif
 
-        string ReadDeckPreference()
+        string ReadDeckPreference(string key)
         {
 #if UNITY_EDITOR
             if (verificationPreferences != null)
-                return verificationPreferences.TryGetValue(SaveKey, out var value) ? value : null;
+                return verificationPreferences.TryGetValue(key, out var value) ? value : null;
 #endif
-            return PlayerPrefs.HasKey(SaveKey) ? PlayerPrefs.GetString(SaveKey) : null;
+            return PlayerPrefs.HasKey(key) ? PlayerPrefs.GetString(key) : null;
         }
 
-        void WriteDeckPreferences(string payload)
+        void WriteDeckPreference(string key, string payload)
         {
 #if UNITY_EDITOR
             if (verificationPreferences != null)
             {
-                if (unreadableSave != null)
-                    verificationPreferences[RecoveryKey] = unreadableSave;
-                verificationPreferences[SaveKey] = payload;
+                verificationPreferences[key] = payload;
                 return;
             }
 #endif
-            if (unreadableSave != null)
-                PlayerPrefs.SetString(RecoveryKey, unreadableSave);
-            PlayerPrefs.SetString(SaveKey, payload);
+            PlayerPrefs.SetString(key, payload);
             PlayerPrefs.Save();
         }
 
         void LoadDeck()
         {
-            decks.Clear();
-            savedDeck=null;
-            unreadableSave=null;
-            unreadableSave=ReadDeckPreference();
-            if(unreadableSave==null)return;
-            Saved file;
-            try{file=JsonUtility.FromJson<Saved>(unreadableSave);}
-            catch(ArgumentException){return;}
-            if(file?.cards==null)return;
-            var byName=collection.ToDictionary(c=>c.name,StringComparer.Ordinal);
-            List<CardData> Read(Slot slot)
-            {
-                if(slot?.cards?.Length!=DeckSelection.DeckSize)return null;
-                var loaded=new List<CardData>();
-                foreach(var id in slot.cards)
-                {
-                    if(id==null||!byName.TryGetValue(id,out var card))return null;
-                    loaded.Add(card);
-                }
-                return DeckSelection.IsValid(loaded,collection,game.copiesPerCard)?loaded:null;
-            }
-            savedDeck=Read(file);
-            foreach(var slot in file.others??Array.Empty<Slot>())
-            {
-                var deck=Read(slot);
-                if(deck!=null)decks.Add(deck);
-            }
-            if(savedDeck!=null)
-            {
-                if(DeckCount==(file.others?.Length??0))unreadableSave=null;
-                decks.Insert(Mathf.Clamp(file.selected,0,DeckCount),savedDeck);
-            }
+            archive = new DeckArchive(collection, game.copiesPerCard, ReadDeckPreference, WriteDeckPreference);
         }
+
         static void Clear(Transform parent)
         {
             // Destroy is deferred. Detach retired rows before the visual copy is
@@ -333,7 +308,8 @@ namespace HearthstoneClone.UI
             RenderLibrary();
             Clear(selectedList);
             clearButton.interactable=!BrowsingDecks&&draft.Count>0;
-            saveButton.interactable=!BrowsingDecks&&draft.Complete;
+            saveButton.interactable = !archive.ReadOnly && !BrowsingDecks && draft.Complete;
+            saveButton.GetComponentInChildren<TMP_Text>().text = archive.ReadOnly ? "Read only" : "Save Deck";
             if(BrowsingDecks)
             {
                 deckCount.text=DeckCount+"/"+DeckLimit;
@@ -407,7 +383,7 @@ namespace HearthstoneClone.UI
                 var entry=Instantiate(collectionEntryPrefab,collectionGrid);
                 entry.view.SetCard(new CardInstance(card),canDragPredicate:()=>false);
                 entry.view.button.onClick.AddListener(()=>AddCard(card));
-                entry.view.button.interactable=BrowsingDecks?DeckCount<DeckLimit:draft.CanAdd(card);
+                entry.view.button.interactable=BrowsingDecks?CanCreateDeck:draft.CanAdd(card);
                 entry.copies.text="x"+(game.copiesPerCard-draft.CountOf(card));
             }
             pageLabel.text="Page "+(page+1)+" / "+Math.Max(1,(ResultCount+PageSize-1)/PageSize);

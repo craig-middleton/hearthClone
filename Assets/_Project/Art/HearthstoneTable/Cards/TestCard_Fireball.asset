@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_Fireball
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: e3e0e00adbadf8a608b8a14585cd50a5
+  legacyDeckName: TestCard_Fireball
   cardName: Fireball
   sourceCardId: CS2_029
   description: Deal 6 damage.

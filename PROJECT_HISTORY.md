@@ -1856,3 +1856,24 @@ decktraydoor_trim texture in the linear UI renderer. The alpha curve was
 tuned to the supplied screenshot. The texture, tint, UVs, gold frame mesh,
 portrait, and input bounds stay unchanged. Tools/InstallCollectionDecks.cs
 binds the material only to the empty slot when regenerating DeckTiles.
+
+## 21 December 2026 — Phase 1 batch 3, deck migration
+
+CardData.deckId was seeded once from each of the 26 playable asset GUIDs.
+Keep it through renames, moves and later source ID corrections. Preserve the
+original asset name in legacyDeckName for v1 resolution, including prototypes.
+Give new collectibles a unique deckId before adding them to the pool. A copied
+asset needs a fresh ID and must not claim the original's legacy name.
+
+DeckArchive reads the active v1 cards and inserts them among the other slots
+at the saved index. The first explicit Save Deck writes version 2 to a new key.
+The old primary and recovery strings remain available. Unresolved legacy slots
+retain their data for later resolution. The loader uses the project's existing
+Newtonsoft JSON package to validate each slot independently. A missing selection
+requires a second Play press for a random deck. An ordinary first run still
+starts a random match on the first press.
+
+Before replacing a damaged v2 save, the writer preserves the original payload
+under the v2 recovery key or the next free numbered suffix. If the primary
+cannot be parsed, readable backups are offered for explicit selection. See
+Tools/VerifyDeckMigration.cs for disposable migration and retry scenarios.

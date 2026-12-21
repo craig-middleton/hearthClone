@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: ConeofCold
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: 0eab61cbc1dc32c4bb7b1d2f27f08c00
+  legacyDeckName: ConeofCold
   cardName: Cone of Cold
   sourceCardId: EX1_275
   description: <b>Freeze</b> a minion and the minions next to it, and deal 1 damage to them.

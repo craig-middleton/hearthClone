@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_RiverCroc
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: 08a61c6f602a6aad195117d738ec06ac
+  legacyDeckName: TestCard_RiverCroc
   cardName: River Crocodile
   description: 
   artwork: {fileID: 21300000, guid: e900276c50dd654d5ab4085f69c377c8, type: 2}

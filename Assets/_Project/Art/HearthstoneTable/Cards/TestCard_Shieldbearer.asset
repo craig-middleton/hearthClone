@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_Shieldbearer
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: bc678929a97af193392ad7f494487f80
+  legacyDeckName: TestCard_Shieldbearer
   cardName: Shieldbearer
   sourceCardId: EX1_405
   description: <b>Taunt</b>

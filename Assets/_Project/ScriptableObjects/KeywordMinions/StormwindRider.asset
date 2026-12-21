@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: StormwindRider
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: b9c2b1fe77034685d9563239ec8d878b
+  legacyDeckName: StormwindRider
   cardName: Stormwind Rider
   description: <b>Charge</b>
   artwork: {fileID: 21300000, guid: e7cefa2f4d1cab9faa6e30e929bff7a5, type: 2}

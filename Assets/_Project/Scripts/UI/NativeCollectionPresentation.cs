@@ -129,13 +129,19 @@ namespace HearthstoneClone.UI
             for(int i=0;i<rows;i++)
             {
                 int index=i;
-                bool add=i==count;
+                bool add=i==count && front.CanCreateDeck;
                 var template=deckTiles.Find(i<count?"Saved":add?"New":"Empty");
                 var tile=Instantiate(template,front.selectedList,false);
-                if(i>count)continue;
-                tile.name=add?"New Deck":FrontEndController.DeckName(i);
+                if(i>=count && !add)continue;
+                bool available = add || front.DeckAvailable(i);
+                tile.name = add ? "New Deck" : available ? FrontEndController.DeckName(i) : "Unavailable";
                 tile.GetComponentInChildren<TMPro.TMP_Text>().text=tile.name;
                 var button=tile.GetComponent<Button>();
+                if (!available)
+                {
+                    button.interactable = false;
+                    continue;
+                }
                 if(add)button.onClick.AddListener(front.NewDeck);
                 else button.onClick.AddListener(()=>front.EditDeck(index));
             }

@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: Flamestrike
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: a503b23677d3ec4e9907d09c86bcf757
+  legacyDeckName: Flamestrike
   cardName: Flamestrike
   sourceCardId: CS2_032
   description: Deal 5 damage to all enemy minions.

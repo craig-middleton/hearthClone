@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_StoneGuardian
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: 8b58af1dc1876d75a817af5164034c92
+  legacyDeckName: TestCard_StoneGuardian
   cardName: Stone Guardian
   description: 
   artwork: {fileID: 21300000, guid: 328e391346f6c4a7fbe63946232f61ec, type: 2}

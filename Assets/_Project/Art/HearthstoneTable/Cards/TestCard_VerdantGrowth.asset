@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_VerdantGrowth
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: 342e832d65be02aad803a40a07f4dd84
+  legacyDeckName: TestCard_VerdantGrowth
   cardName: Verdant Growth
   description: Give a minion +3/+3.
   artwork: {fileID: 21300000, guid: e26548295d98fb4948e8baa5c27084cf, type: 2}

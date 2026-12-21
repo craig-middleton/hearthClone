@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_MagePupil
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: c8b725af26503bdbcbf028a6af6481b1
+  legacyDeckName: TestCard_MagePupil
   cardName: Mage Pupil
   description: Gain 1 Mana this turn.
   artwork: {fileID: 21300000, guid: 2b523417af76af698bae493de586a411, type: 2}

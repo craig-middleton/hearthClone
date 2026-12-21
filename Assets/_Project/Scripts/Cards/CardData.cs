@@ -130,6 +130,13 @@ namespace HearthstoneClone.Cards
     [CreateAssetMenu(fileName = "NewCard", menuName = "Cards/Card Data")]
     public class CardData : ScriptableObject
     {
+        // Seed each permanent deck ID once from its asset GUID and keep the v1 asset name.
+        // Renames, display text changes and source ID corrections must preserve both values.
+        [SerializeField, HideInInspector] string deckId;
+        [SerializeField, HideInInspector] string legacyDeckName;
+        public string DeckId => deckId;
+        public string LegacyDeckName => legacyDeckName;
+
         [Header("Identity")]
         public string cardName;
         // Original stable CardID, independent of translated names or local asset filenames.

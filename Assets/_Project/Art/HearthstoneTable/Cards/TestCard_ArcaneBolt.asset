@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_ArcaneBolt
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: c303905c56b41d1448995ab3a98ea96f
+  legacyDeckName: TestCard_ArcaneBolt
   cardName: Arcane Bolt
   sourceCardId: RLK_843
   description: 'Deal 2 damage.

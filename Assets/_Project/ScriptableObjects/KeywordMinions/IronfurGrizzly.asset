@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: IronfurGrizzly
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: 9afc0c22738ecffd3b386a321522164a
+  legacyDeckName: IronfurGrizzly
   cardName: Ironfur Grizzly
   sourceCardId: CS2_125
   description: <b>Taunt</b>

@@ -24,7 +24,7 @@ public static class VerifyFrontEnd
     public static async Task<string[]> Run(Dictionary<string, string> preferences)
     {
         if(!EditorApplication.isPlaying)throw new Exception("Play mode required");
-        const string key="HearthClone.SelectedDeck.v1";
+        const string key = DeckArchive.CurrentKey;
         var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var ui=e.frontEnd;
         var oldFirst=e.startingPlayer;bool oldManual=e.manualControlMode;
         return await ui.VerifyWithDeckPreferences(preferences, async reload =>

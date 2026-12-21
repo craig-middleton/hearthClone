@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_Boulderfist
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: 074cc6e1a87b97819a3281154b8c5296
+  legacyDeckName: TestCard_Boulderfist
   cardName: Boulderfist
   description: 
   artwork: {fileID: 21300000, guid: 84d755869ecde7123b09040f7743cd54, type: 2}

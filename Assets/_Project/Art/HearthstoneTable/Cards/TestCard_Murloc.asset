@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_Murloc
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: 1ea897791c11a2b5a948fcdd40eb56aa
+  legacyDeckName: TestCard_Murloc
   cardName: Murloc
   description: 
   artwork: {fileID: 21300000, guid: 287e7b4401cfb8dfd87f36901e4dd79c, type: 2}

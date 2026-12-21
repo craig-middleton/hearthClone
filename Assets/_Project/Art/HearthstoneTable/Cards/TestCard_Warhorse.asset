@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_Warhorse
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: ac0a614482f56d2669933d3ef8a841f7
+  legacyDeckName: TestCard_Warhorse
   cardName: Warhorse
   description: 
   artwork: {fileID: 21300000, guid: e7cefa2f4d1cab9faa6e30e929bff7a5, type: 2}

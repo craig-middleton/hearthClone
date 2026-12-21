@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cf6095b2f6aefa88b5b95b06c03ab4f, type: 3}
   m_Name: TestCard_Wisp
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
+  deckId: f50943cea328e13299c7446665bc5f1a
+  legacyDeckName: TestCard_Wisp
   cardName: Wisp
   sourceCardId: CS2_231
   description: 
