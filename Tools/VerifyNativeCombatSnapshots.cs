@@ -36,13 +36,16 @@ public static class VerifyNativeCombatSnapshots
     {
         var match=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
         float previousScale=Time.timeScale;
+        var previousStarter = match.startingPlayer;
+        bool previousManual = match.manualControlMode;
         try
         {
-            match.frontEnd.ShowMenu();match.frontEnd.Play();match.confirmMulliganButton.onClick.Invoke();
-            await Until(()=>!match.ActionEffectsBusy&&!match.handDisplay.drawPresentation.IsBusy,15000,"Opening presentation did not finish");
             // Retain normal scaled time: a throttled background Editor otherwise stretches
             // the original birth/full layout return beyond this fixture's wall-clock waits.
             Time.timeScale=1;
+            match.startingPlayer = StartingPlayerSelection.PlayerOne;
+            match.manualControlMode = true;
+            await MatchReadiness.Begin(match);
             var owner=match.faceView.Player;var enemy=match.opponentFaceView.Player;
             owner.BoardMinions.Clear();enemy.BoardMinions.Clear();
             var art=match.cardPool.First(c=>c.cardType==CardType.Minion&&c.artwork!=null).artwork;
@@ -109,7 +112,12 @@ public static class VerifyNativeCombatSnapshots
         finally
         {
             Time.timeScale=previousScale;
-            if(match!=null&&match.frontEnd!=null)match.frontEnd.ShowMenu();
+            if (match != null)
+            {
+                match.startingPlayer = previousStarter;
+                match.manualControlMode = previousManual;
+                if (match.frontEnd != null) match.frontEnd.ShowMenu();
+            }
         }
     }
 }

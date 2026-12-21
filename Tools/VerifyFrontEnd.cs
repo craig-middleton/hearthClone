@@ -18,9 +18,6 @@ public static class VerifyFrontEnd
             var timer=System.Diagnostics.Stopwatch.StartNew();
             while(!condition()){if(timer.Elapsed.TotalSeconds>20)throw new Exception(message);await Frame();}
         }
-        static Task MenuReady(FrontEndController ui)=>Until(()=>ui.mainMenu.activeInHierarchy&&
-            (ui.mainMenu.GetComponent<NativeMenuPresentation>()?.InputReady??true)&&
-            ui.playButton.interactable&&ui.chooseDeckButton.interactable,"Source hub never became ready");
     static void Click(UnityEngine.UI.Button button)=>ExecuteEvents.Execute(button.gameObject,new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left},ExecuteEvents.pointerClickHandler);
     public static Task<string[]> Main() => Run(new Dictionary<string, string>());
 
@@ -49,7 +46,7 @@ public static class VerifyFrontEnd
             e.startingPlayer=StartingPlayerSelection.PlayerOne;e.manualControlMode=true;
             Check(ui.mainMenu.activeInHierarchy&&!ui.tableSurface.activeSelf,"Project must start at its menu");
             // Original TheBox intro intentionally disables its buttons while opening.
-            await MenuReady(ui);
+            await MatchReadiness.MenuReady(ui);
             var menu=ui.mainMenu.GetComponent<NativeMenuPresentation>();
             if(menu!=null)
             {
@@ -58,8 +55,8 @@ public static class VerifyFrontEnd
                 ui.ChooseDeck();ui.Play();ui.ChooseDeck();
                 await Until(()=>ui.deckScreen.activeInHierarchy,"Choose Deck transition never completed");
                 Check(!ui.tableSurface.activeSelf,"A conflicting direct Play call started a match");
-                ui.ShowMenu();await MenuReady(ui);
-                ui.Play();ui.ShowMenu();await MenuReady(ui);await Frame();
+                ui.ShowMenu();await MatchReadiness.MenuReady(ui);
+                ui.Play();ui.ShowMenu();await MatchReadiness.MenuReady(ui);await Frame();
                 Check(ui.mainMenu.activeInHierarchy&&!ui.deckScreen.activeSelf&&!ui.tableSurface.activeSelf,
                     "Canceled source transition changed screens or started a stale match");
             }
@@ -81,7 +78,7 @@ public static class VerifyFrontEnd
             Check(ui.Draft.Count==30&&ui.saveButton.interactable,"Valid 30-card deck is not saveable");
             ui.AddCard(e.cardPool.Last());Check(ui.Draft.Count==30,"31st card accepted");
             var chosen=ui.Draft.Copy();Click(ui.saveButton);Check(ui.mainMenu.activeInHierarchy&&ui.HasCustomDeck,"Save did not return to menu");
-            await MenuReady(ui);
+            await MatchReadiness.MenuReady(ui);
             string persisted=preferences[key];
             reload();
             int expected=Math.Min(FrontEndController.DeckLimit,initial+1);
@@ -107,7 +104,7 @@ public static class VerifyFrontEnd
             var replacement=e.cardPool.First(c=>!chosen.Contains(c));
             ui.RemoveCard(chosen[0]);ui.AddCard(replacement);
             chosen=ui.Draft.Copy();
-            Click(ui.saveButton);await MenuReady(ui);
+            Click(ui.saveButton);await MatchReadiness.MenuReady(ui);
             reload();
             Check(ui.DeckCount==expected&&ui.SavedDeck.SequenceEqual(chosen),"Edit duplicated or lost a slot");
             if(initial==1&&original!=null)
@@ -115,26 +112,20 @@ public static class VerifyFrontEnd
                 await Reopen();
                 ui.EditDeck(0);
                 Check(ui.Draft.Cards.SequenceEqual(original),"Editing a second deck changed the first");
-                Click(ui.saveButton);await MenuReady(ui);reload();
+                Click(ui.saveButton);await MatchReadiness.MenuReady(ui);reload();
                 Check(ui.SavedDeck.SequenceEqual(original)&&ui.DeckCount==expected,"Failed to select the earlier deck");
                 await Reopen();ui.EditDeck(index);
                 Check(ui.Draft.Cards.SequenceEqual(chosen),"Changing selection reordered the browser");
-                Click(ui.saveButton);await MenuReady(ui);reload();
+                Click(ui.saveButton);await MatchReadiness.MenuReady(ui);reload();
             }
             Check(!e.StartNewGame(chosen.Take(29).ToList()),"Match accepts 29-card custom deck");
-            Click(ui.playButton);
-            await Until(()=>!ui.gameObject.activeSelf&&ui.tableSurface.activeSelf,"Source Play transition never entered the match");
-            Check(!ui.gameObject.activeSelf&&ui.tableSurface.activeSelf&&e.mulliganPanel.gameObject.activeInHierarchy,"Play does not open a fresh mulligan");
-            await Until(()=>e.openingSequence==null||e.openingSequence.SelectionReady,"Opening selection never became ready");
-            e.confirmMulliganButton.onClick.Invoke();
+            await MatchReadiness.Begin(e);
             var flags=BindingFlags.Instance|BindingFlags.NonPublic;
             var hand=(PlayerHand)typeof(EffectTester).GetField("playerOneHand",flags).GetValue(e);
-            await Until(()=>hand.Hand.Count==4&&!e.ActionEffectsBusy,"Kept cards and first turn did not complete");
             var actual=hand.Deck.Concat(hand.Hand).Select(c=>c.Data).ToArray();
             Check(actual.Length==30&&chosen.All(c=>actual.Count(x=>x==c)==chosen.Count(x=>x==c)),"Chosen composition was not used in the real match");
             Check(hand.Hand.Count==4&&e.faceView.Player.Health==30,"New match did not start normally");
-            ui.ShowMenu();await MenuReady(ui);Click(ui.playButton);
-            await Until(()=>!ui.gameObject.activeSelf&&ui.tableSurface.activeSelf,"Repeated Play transition never completed");
+            await MatchReadiness.Open(e);
             Check(e.faceView.Player.Health==30&&e.mulliganPanel.gameObject.activeSelf,"Play from menu reused a stale match");
             return new[]{"Menu opens first; source transition gates direct/conflicting actions and reset cancels stale destinations", "Empty/29-card decks rejected; collection clicks add copies; third copies/31st card blocked; deck rows remove one", "New Deck, edit, stable slots and selection persist 30 IDs without load rewriting; Play uses exact composition and completes the normal opening", "Returning to menu then Play creates a new game; fixture uses disposable preferences and restores the original deck selection"};
         }

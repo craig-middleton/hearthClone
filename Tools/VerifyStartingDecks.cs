@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using System.Threading.Tasks;
 using HearthstoneClone.Cards;
 using HearthstoneClone.Core;
 using HearthstoneClone.UI;
@@ -30,25 +31,49 @@ public static class VerifyStartingDecks
         Check((oneFirst?one:two).CorePlayer.MaxMana==1&&(oneFirst?two:one).CorePlayer.MaxMana==0,"Opening mana did not follow the actual starter");
         return $"starter={(oneFirst?"P1":"P2")}; P1={one.Deck.Count} deck + {one.Hand.Count} hand; P2={two.Deck.Count} deck + {two.Hand.Count} hand; Coin={coinCount}";
     }
-    public static string[] Main()
+    public static async Task<string[]> Main()
     {
-        if(!EditorApplication.isPlaying)throw new InvalidOperationException("Run this in a fresh Play-mode match.");
-        var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
-        bool oldManual=e.manualControlMode;
+        Check(EditorApplication.isPlaying, "Play mode required");
+        var e = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
+        bool oldManual = e.manualControlMode;
+        var oldFirst = e.startingPlayer;
         try
         {
-        e.manualControlMode=true;e.frontEnd.ShowMenu();e.frontEnd.Play();
-        string initialOpening=Counts(e);e.confirmMulliganButton.onClick.Invoke();
-        string turnOne=Counts(e);
-        int previous=e.boardThemes.CurrentIndex;
-        e.playAgainButton.onClick.Invoke();Check(e.mulliganPanel.gameObject.activeSelf,"Restart skipped mulligan");
-        string opening=Counts(e);
-        Check(e.boardThemes.CurrentIndex>=0&&e.boardThemes.CurrentIndex<e.boardThemes.boards.Count,"Restart did not choose a valid board");
-        Check(e.boardThemes.boards.Count(b=>b!=null&&b.activeSelf)==1,"Restart must show exactly one board");
-        if(e.boardThemes.boards.Count>1)Check(e.boardThemes.CurrentIndex!=previous,"Restart did not choose a different board");
-        e.confirmMulliganButton.onClick.Invoke();string restarted=Counts(e);
-        return new[]{"Initial opening: "+initialOpening,"Turn one: "+turnOne,"Restart opening: "+opening,"Restart turn one: "+restarted,"Thirty regular cards per deck plus second player's extra Coin; all60/61 instances distinct; actual starter, copy limits and restart board preserved"};
+            e.manualControlMode = true;
+            e.startingPlayer = StartingPlayerSelection.PlayerOne;
+            await MatchReadiness.Open(e);
+            Check(!e.IsOpponentTurn, "Expected Player One to start");
+            string initialOpening = Counts(e);
+            await MatchReadiness.ConfirmAndSettle(e);
+            string turnOne = Counts(e);
+            int previous = e.boardThemes.CurrentIndex;
+
+            // Stage a result so restart exercises the visible Play Again button.
+            var enemy = e.opponentFaceView.Player;
+            enemy.TakeDamage(enemy.Health + enemy.Armor);
+            var manager = (GameManager)typeof(EffectTester).GetField("gameManager",
+                BindingFlags.Instance | BindingFlags.NonPublic).GetValue(e);
+            manager.AfterGameAction();
+            e.startingPlayer = StartingPlayerSelection.PlayerTwo;
+            await MatchReadiness.PlayAgain(e);
+            Check(e.IsOpponentTurn, "Expected Player Two to start the rematch");
+            string opening = Counts(e);
+            Check(e.boardThemes.CurrentIndex >= 0 && e.boardThemes.CurrentIndex < e.boardThemes.boards.Count,
+                "Restart did not choose a valid board");
+            Check(e.boardThemes.boards.Count(b => b != null && b.activeSelf) == 1, "Restart must show exactly one board");
+            if (e.boardThemes.boards.Count > 1)
+                Check(e.boardThemes.CurrentIndex != previous, "Restart did not choose a different board");
+            await MatchReadiness.ConfirmAndSettle(e);
+            string restarted = Counts(e);
+            return new[] { "Initial opening: " + initialOpening, "Turn one: " + turnOne,
+                "Restart opening: " + opening, "Restart turn one: " + restarted,
+                "Thirty regular cards per deck, second player's extra Coin, distinct instances, copy limits and restart board passed" };
         }
-        finally{e.frontEnd.ShowMenu();e.manualControlMode=oldManual;}
+        finally
+        {
+            e.startingPlayer = oldFirst;
+            e.manualControlMode = oldManual;
+            await MatchReadiness.ReturnToMenu(e);
+        }
     }
 }

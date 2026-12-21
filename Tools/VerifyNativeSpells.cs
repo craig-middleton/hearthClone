@@ -41,13 +41,12 @@ public static class VerifyNativeSpells
  }
  public static async Task<string> Main()
  {
-  await Task.Delay(150);var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
+  var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
   var oldFirst=e.startingPlayer;bool oldManual=e.manualControlMode;
   try
   {
   e.startingPlayer=StartingPlayerSelection.PlayerOne;e.manualControlMode=true;
-  e.frontEnd.ShowMenu();e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();
-  await Until(()=>!e.ActionEffectsBusy&&!e.handDisplay.drawPresentation.IsBusy,10000,"Opening draw did not finish");
+  await MatchReadiness.Begin(e);
   var native=e.battleEffects.originalSpells;Check(native!=null&&native.library.entries.Length==2,"Original spell library not installed");
   foreach(var entry in native.library.entries)
   {
@@ -72,9 +71,18 @@ public static class VerifyNativeSpells
   Check(!e.battleEffects.overlay.GetComponentsInChildren<Transform>().Any(t=>t.name=="CombatSnapshot"),"Lethal original spell left a combat snapshot");
   await Cast(e,"Fireball",new Target(enemy));e.frontEnd.ShowMenu();Check(native.ActiveCount==0,"Menu retained original spell stages");
   Check(!UnityEngine.Object.FindObjectsByType<Camera>().Any(c=>c.name=="Original spell source viewport camera"&&c.enabled),"Menu left capture camera active");
-  e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();Check(native.PlayedCount==0,"New match retained source spell history");
+  await MatchReadiness.Begin(e);
+  Check(native.PlayedCount==0,"New match retained source spell history");
   return "Actual Fireball hero damage and Frostbolt lethal-minion casts, source .4s/ease0 paths, real source geometry/particle paint, exact audio bindings, capture isolation/input, queue release and independent original tails, lethal snapshot/menu/new-game cleanup passed.";
   }
-  finally{e.frontEnd.ShowMenu();e.startingPlayer=oldFirst;e.manualControlMode=oldManual;}
+  finally
+  {
+   if (e != null)
+   {
+    e.startingPlayer = oldFirst;
+    e.manualControlMode = oldManual;
+    if (e.frontEnd != null) e.frontEnd.ShowMenu();
+   }
+  }
  }
 }

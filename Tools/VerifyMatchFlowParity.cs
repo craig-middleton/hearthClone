@@ -27,24 +27,21 @@ public static class VerifyMatchFlowParity
         var wall = System.Diagnostics.Stopwatch.StartNew();
         while (!done()) { if (wall.ElapsedMilliseconds > timeout) throw new Exception(failure); await Task.Delay(20); }
     }
-    static async Task Settle(EffectTester e)
+    static Task Settle(EffectTester e) =>
+        Until(() => MatchReadiness.Idle(e), "Presentation/handoff did not settle");
+
+    static Task Open(EffectTester e, StartingPlayerSelection first, bool manual)
     {
-        await Until(() => !e.ActionEffectsBusy && !Pending(e) &&
-            (e.handDisplay.drawPresentation == null || !e.handDisplay.drawPresentation.IsBusy) &&
-            (e.opponentHandDisplay.drawPresentation == null || !e.opponentHandDisplay.drawPresentation.IsBusy), "Presentation/handoff did not settle");
+        e.startingPlayer = first;
+        e.manualControlMode = manual;
+        return MatchReadiness.Open(e);
     }
-    static async Task ButtonReady(EffectTester e)
-        => await Until(() => !e.endTurnButton.GetComponent<NativeTurnButtonPresentation>().IsTransitioning &&
-            e.endTurnButton.interactable, "Original End Turn transition did not finish");
-    static void Open(EffectTester e, StartingPlayerSelection first, bool manual)
+
+    static Task BeginHumanTurn(EffectTester e, bool manual)
     {
-        e.frontEnd.ShowMenu(); e.startingPlayer = first; e.manualControlMode = manual; e.turnDurationSeconds = 75;
-        e.frontEnd.Play();
-    }
-    static async Task Begin(EffectTester e, StartingPlayerSelection first, bool manual)
-    {
-        Open(e, first, manual); e.confirmMulliganButton.onClick.Invoke();
-        await Settle(e); await ButtonReady(e);
+        e.startingPlayer = StartingPlayerSelection.PlayerOne;
+        e.manualControlMode = manual;
+        return MatchReadiness.Begin(e);
     }
     static int CoinCount(PlayerHand hand, EffectTester e) => hand.Hand.Concat(hand.Deck).Count(c => c.Data == e.coinCard);
     static int RegularCount(PlayerHand hand, EffectTester e) => hand.Hand.Concat(hand.Deck).Count(c => c.Data != e.coinCard);
@@ -53,7 +50,7 @@ public static class VerifyMatchFlowParity
     {
         foreach (var first in new[] { StartingPlayerSelection.PlayerOne, StartingPlayerSelection.PlayerTwo })
         {
-            Open(e, first, true);
+            await Open(e, first, true);
             int openingFrame=Time.frameCount;
             await Until(()=>Time.frameCount!=openingFrame,"Mulligan graphics did not register for raycasts");
             var one = Hand(e); var two = Hand(e, true); bool humanFirst = first == StartingPlayerSelection.PlayerOne;
@@ -68,6 +65,7 @@ public static class VerifyMatchFlowParity
             Canvas.ForceUpdateCanvases();
             var views = e.mulliganPanel.GetComponentsInChildren<CardView>();
             Check(views.Length == (humanFirst ? 3 : 4), "Human mulligan row has the wrong number of actual cards");
+            var dealt = one.Hand.ToArray();
             CardInstance returned = null;
             if (!humanFirst)
             {
@@ -81,30 +79,39 @@ public static class VerifyMatchFlowParity
                     Check(hits.Select(h => h.gameObject.GetComponentInParent<CardView>()).FirstOrDefault(v => v != null) == view,
                         "A four-card mulligan center is not reachable through the real UI raycast");
                 }
-                returned = row[0].Card; row[0].button.onClick.Invoke();
+                returned = row[0].Card;
+                var click = new PointerEventData(EventSystem.current)
+                {
+                    button = PointerEventData.InputButton.Left,
+                    position = row[0].transform.position
+                };
+                Check(ExecuteEvents.Execute(row[0].button.gameObject, click, ExecuteEvents.pointerClickHandler),
+                    "Mulligan card has no pointer handler");
             }
-            e.confirmMulliganButton.onClick.Invoke();
-            await Until(()=>!e.handDisplay.drawPresentation.IsOpeningBusy,"Kept-card opening did not complete");
+            await MatchReadiness.ConfirmAndSettle(e);
             Check(starter.Hand.Count == 4 && second.Hand.Count == 5 && starter.Deck.Count == 26 && second.Deck.Count == 26,
                 "First actual starter draw or separate second-player Coin changed opening counts");
             Check(CoinCount(starter, e) == 0 && CoinCount(second, e) == 1 && RegularCount(one, e) == 30 && RegularCount(two, e) == 30,
                 "Coin replaced a regular card or went to the starting player");
             Check(starter.Hand.Concat(starter.Deck).Count() == 30 && second.Hand.Concat(second.Deck).Count() == 31,
                 "Second player's extra Coin is not a thirty-first total instance");
-            Check(returned == null || !one.Hand.Contains(returned), "Selected human mulligan instance was drawn back as its own replacement");
+            Check(dealt.Where(card => card != returned).All(one.Hand.Contains), "A kept card was lost during mulligan");
+            if (returned != null)
+                Check(!one.Hand.Contains(returned) && one.Deck.Contains(returned),
+                    "The selected copy must return to the deck after drawing a replacement");
             Check(turns.CurrentPlayer == starter.CorePlayer && starter.CorePlayer.MaxMana == 1 && second.CorePlayer.MaxMana == 0,
                 "Confirm changed the forced first turn or gave the nonstarter mana");
-            await Settle(e);
-            results.Add(first + ": 3/4 opening, thirty regular cards each, no mulligan Coin, second-only extra Coin, starter's draw/mana and human replacement passed");
+            results.Add(first + ": 3/4 opening, thirty regular cards each, second-only extra Coin, starter's draw/mana and " +
+                (humanFirst ? "keep-all" : "one human replacement") + " passed");
         }
     }
 
-    static void RandomOpenings(EffectTester e, List<string> results)
+    static async Task RandomOpenings(EffectTester e, List<string> results)
     {
         int oneStarts = 0, twoStarts = 0;
         for (int i = 0; i < 12; i++)
         {
-            Open(e, StartingPlayerSelection.Random, true);
+            await Open(e, StartingPlayerSelection.Random, true);
             var turns = Field<TurnManager>(e, "turnManager");
             bool one = turns.CurrentPlayer == e.faceView.Player;
             Check(one || turns.CurrentPlayer == e.opponentFaceView.Player, "Random start chose a nonmatch player");
@@ -119,7 +126,7 @@ public static class VerifyMatchFlowParity
 
     static async Task AreaDeadline(EffectTester e, List<string> results)
     {
-        await Begin(e, StartingPlayerSelection.PlayerOne, true);
+        await BeginHumanTurn(e, true);
         var owner = e.faceView.Player; var enemy = e.opponentFaceView.Player;
         owner.BoardMinions.Clear(); enemy.BoardMinions.Clear();
         var art = e.cardPool.First(c => c.artwork != null).artwork;
@@ -156,7 +163,7 @@ public static class VerifyMatchFlowParity
 
     static async Task OpponentQueue(EffectTester e, List<string> results)
     {
-        await Begin(e, StartingPlayerSelection.PlayerOne, false);
+        await BeginHumanTurn(e, false);
         var one = e.faceView.Player; var two = e.opponentFaceView.Player;
         one.BoardMinions.Clear(); two.BoardMinions.Clear();
         var art = e.cardPool.First(c => c.artwork != null).artwork;
@@ -171,7 +178,7 @@ public static class VerifyMatchFlowParity
         Field<HearthstoneClone.AI.AIController>(e, "aiController").AttackResolved += accepted;
         try
         {
-            await ButtonReady(e); e.endTurnButton.onClick.Invoke();
+            e.endTurnButton.onClick.Invoke();
             Check(e.TimedTurnNumber == 2 && e.IsOpponentTurn && Pending(e) && !e.TurnTimerActive && e.ActionEffectsBusy,
                 "AI returned human control or started the human clock before accepted VFX completed");
             Check(attacks == 2 && one.Health == health - damage - 3, "AI Fireball/two actual attacks did not resolve in the staged turn");
@@ -194,16 +201,17 @@ public static class VerifyMatchFlowParity
 
     static async Task OpponentFirst(EffectTester e, List<string> results)
     {
-        Open(e, StartingPlayerSelection.PlayerTwo, false);
+        await Open(e, StartingPlayerSelection.PlayerTwo, false);
         var human = Hand(e); var ai = Hand(e, true);
         Check(human.Hand.Count == 4 && ai.Hand.Count == 3, "AI-first mulligan opening is wrong");
-        e.confirmMulliganButton.onClick.Invoke();
+        await MatchReadiness.Confirm(e);
         if (Pending(e)) Check(e.IsOpponentTurn && !e.TurnTimerActive, "AI-first presentation started a human clock");
         await Until(() => !Pending(e) && !e.IsOpponentTurn, "AI-first match never handed control to the human");
         Check(e.TimedTurnNumber == 2 && e.faceView.Player.CurrentMana == 1 && e.opponentFaceView.Player.MaxMana == 1 &&
             human.Hand.Count == 6 && CoinCount(human, e) == 1 && e.TurnTimerActive && e.TurnTimeRemaining > 70,
             "AI-first completion failed the human's four cards + Coin + own-turn draw / mana / timer");
         await Settle(e);
+        await MatchReadiness.EndTurnReady(e);
         results.Add("Normal AI-first turn completes into human turn two with opening four + Coin + first draw, one mana and a fresh timer");
     }
 
@@ -216,10 +224,11 @@ public static class VerifyMatchFlowParity
         var results = new List<string>();
         try
         {
+            e.turnDurationSeconds = 75;
             Check(Mathf.Abs(Time.timeScale - 1) < .0001f, "Run focused flow tests at normal timeScale1");
             Check(new[] { "all", "openings", "random", "area", "ai", "ai-first" }.Contains(scenario), "Unknown flow scenario");
             if (scenario == "all" || scenario == "openings") await Openings(e, results);
-            if (scenario == "all" || scenario == "random") RandomOpenings(e, results);
+            if (scenario == "all" || scenario == "random") await RandomOpenings(e, results);
             if (scenario == "all" || scenario == "area") await AreaDeadline(e, results);
             if (scenario == "all" || scenario == "ai") await OpponentQueue(e, results);
             if (scenario == "all" || scenario == "ai-first") await OpponentFirst(e, results);
@@ -227,8 +236,11 @@ public static class VerifyMatchFlowParity
         }
         finally
         {
-            e.frontEnd.ShowMenu(); e.startingPlayer = oldFirst; e.manualControlMode = oldManual; e.turnDurationSeconds = oldDuration;
+            e.startingPlayer = oldFirst;
+            e.manualControlMode = oldManual;
+            e.turnDurationSeconds = oldDuration;
             UnityEngine.Random.state = oldRandom;
+            await MatchReadiness.ReturnToMenu(e);
         }
     }
 }

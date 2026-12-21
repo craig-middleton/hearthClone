@@ -47,8 +47,8 @@ public static class VerifyTurnTimer
             // exercised separately by VerifyMatchFlowParity.
             e.turnDurationSeconds = 75; e.manualControlMode = true; e.startingPlayer = StartingPlayerSelection.PlayerOne;
             e.frontEnd.ShowMenu(); Tick(e); Check(!e.TurnTimerActive, "Menu clock running");
-            e.frontEnd.Play(); Tick(e); Check(!e.TurnTimerActive, "Mulligan clock running");
-            e.confirmMulliganButton.onClick.Invoke();
+            await MatchReadiness.Open(e); Tick(e); Check(!e.TurnTimerActive, "Mulligan clock running");
+            await MatchReadiness.Confirm(e);
             Check(e.TurnTimerActive && e.TurnTimeRemaining > 74 && !e.TurnTimeExpired, "First turn clock absent");
             await Until(() => !e.handDisplay.drawPresentation.IsBusy, "Opening draw stuck");
 
@@ -92,7 +92,7 @@ public static class VerifyTurnTimer
             // Rules resolve synchronously, but the opponent retains its turn until all
             // accepted presentation completes. No human timer may run in that interval.
             e.frontEnd.ShowMenu(); Tick(e); Check(!e.TurnTimerActive && e.TurnTimeRemaining == 0, "Menu retained timer");
-            e.manualControlMode = false; e.frontEnd.Play(); e.confirmMulliganButton.onClick.Invoke();
+            e.manualControlMode = false; await MatchReadiness.Begin(e);
             Expire(e);
             if(Field<GameManager>(e,"gameManager").OpponentTurnPendingCompletion)
                 Check(e.IsOpponentTurn&&!e.TurnTimerActive&&e.TurnTimeRemaining==0,"Pending AI effects consumed a human deadline");
@@ -100,8 +100,8 @@ public static class VerifyTurnTimer
             Check(e.TimedTurnNumber == 3 && !e.IsOpponentTurn && !e.TurnTimeExpired && e.TurnTimeRemaining > 70, "AI completion inherited or double-consumed the human deadline");
             int turn = e.TimedTurnNumber; e.opponentFaceView.Player.Health = 0; Field<GameManager>(e, "gameManager").AfterGameAction(); Tick(e);
             Check(!e.TurnTimerActive && e.TimedTurnNumber == turn, "Game-over clock still runs");
-            e.playAgainButton.onClick.Invoke(); Tick(e); Check(!e.TurnTimerActive && e.mulliganPanel.gameObject.activeSelf, "Restart skipped fresh inactive mulligan");
-            e.confirmMulliganButton.onClick.Invoke(); Check(e.TimedTurnNumber == 1 && e.TurnTimeRemaining > 74, "Restart retained previous match deadline");
+            await MatchReadiness.PlayAgain(e); Tick(e); Check(!e.TurnTimerActive && e.mulliganPanel.gameObject.activeSelf, "Restart skipped fresh inactive mulligan");
+            await MatchReadiness.Confirm(e); Check(e.TimedTurnNumber == 1 && e.TurnTimeRemaining > 74, "Restart retained previous match deadline");
             return "TurnClock clamp/reset; no menu/mulligan/game-over timer; manual both-player expiry exactly once; pending aim/held card/ghost cancellation; current-damage Fireball deadline lock; deferred AI presentation handoff with no human clock until completion; fresh match reset passed. Production75-second duration unchanged.";
         }
         finally { e.TurnTimerElapsed -= elapsed; e.frontEnd.ShowMenu(); e.manualControlMode = oldManual; e.turnDurationSeconds = oldDuration; e.startingPlayer = oldFirst; }

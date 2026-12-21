@@ -14,22 +14,42 @@ public static class VerifyNativeHeroDeath
  {
   var watch=System.Diagnostics.Stopwatch.StartNew();while(!done()){if(watch.ElapsedMilliseconds>ms)throw new Exception(message);await Task.Delay(20);}
  }
- static async Task<(EffectTester,NativeHeroDeathPresentation)> Start()
+ static async Task<string> WithMatch(Func<EffectTester, NativeHeroDeathPresentation, Task<string>> verify)
  {
-  await Task.Delay(150);var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();e.frontEnd.ShowMenu();await Task.Delay(50);e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();
-  await Until(()=>!e.ActionEffectsBusy&&!e.handDisplay.drawPresentation.IsBusy,10000,"Opening presentation did not finish");
-  var death=UnityEngine.Object.FindAnyObjectByType<NativeHeroDeathPresentation>();Check(death!=null&&death.library!=null,"Original death presenter not installed");
-  Check(death.library.debris.Select(c=>c.path).Distinct().Count()==17,"Original 17-piece motion missing");Check(death.library.crackSound!=null&&death.library.explodeSound!=null,"Source hero crack/explosion sounds absent");return(e,death);
+  var e = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
+  var previousStarter = e.startingPlayer;
+  bool previousManual = e.manualControlMode;
+  try
+  {
+   e.startingPlayer = StartingPlayerSelection.PlayerOne;
+   e.manualControlMode = true;
+   await MatchReadiness.Begin(e);
+   var death = UnityEngine.Object.FindAnyObjectByType<NativeHeroDeathPresentation>();
+   Check(death != null && death.library != null, "Original death presenter not installed");
+   Check(death.library.debris.Select(c => c.path).Distinct().Count() == 17, "Original 17-piece motion missing");
+   Check(death.library.crackSound != null && death.library.explodeSound != null, "Source hero crack/explosion sounds absent");
+   return await verify(e, death);
+  }
+  finally
+  {
+   if (e != null)
+   {
+    e.startingPlayer = previousStarter;
+    e.manualControlMode = previousManual;
+    if (e.frontEnd != null) e.frontEnd.ShowMenu();
+   }
+  }
  }
  static void Resolve(EffectTester e)
  {
   var manager=(GameManager)typeof(EffectTester).GetField("gameManager",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(e);manager.AfterGameAction();
  }
- public static async Task<string> Main()=>await One(false);
- public static async Task<string> Player()=>await One(true);
- static async Task<string> One(bool player)
+ public static Task<string> Main() => WithMatch((e, death) => One(e, death, false));
+ public static Task<string> Player() => WithMatch((e, death) => One(e, death, true));
+ public static Task<string> Both() => WithMatch(Simultaneous);
+ static async Task<string> One(EffectTester e, NativeHeroDeathPresentation d, bool player)
  {
-  var(e,d)=await Start();var face=player?e.faceView:e.opponentFaceView;var labels=player?d.playerLabels:d.opponentLabels;var power=player?e.heroPowerButton:e.opponentHeroPowerButton;
+  var face=player?e.faceView:e.opponentFaceView;var labels=player?d.playerLabels:d.opponentLabels;var power=player?e.heroPowerButton:e.opponentHeroPowerButton;
   face.Player.TakeDamage(face.Player.Health+face.Player.Armor);Resolve(e);
   await Until(()=>d.ActiveEffects.Length==1,1000,"Lethal hero did not start source crack sequence");Check(d.IsBusy&&!e.gameOverText.gameObject.activeSelf&&!e.playAgainButton.gameObject.activeSelf,"Result UI interrupted hero death");
   var crack=face.avatarImage.GetComponentsInChildren<NativeTargetPart>(true).SingleOrDefault(p=>p.name=="Original hero crack geometry");Check(crack!=null&&crack.points.Length>0&&crack.paint==d.library.crackPaint&&!crack.raycastTarget,"Source crack UI topology/paint missing");
@@ -43,17 +63,21 @@ public static class VerifyNativeHeroDeath
   Check(renderers.Where((r,i)=>(r.transform.localPosition-positions[i]).sqrMagnitude>.00001f).Any(),"Original hero fragment curves did not move geometry");
   Check(stage.GetComponentsInChildren<ParticleSystem>(true).Any(p=>p.isPlaying||p.particleCount>0),"Original explosion particles did not play");
   await Until(()=>d.CompletedCount==1&&!d.IsBusy,10000,"Source death sequence never finished");Check(e.gameOverText.gameObject.activeSelf&&e.playAgainButton.gameObject.activeSelf,"Source death finished without releasing result UI");
-  e.playAgainButton.onClick.Invoke();await Task.Delay(150);Check(d.ActiveEffects.Length==0&&d.ExplosionsStarted==0&&d.CompletedCount==0&&labels.All(g=>g.alpha>0),"Play Again retained death state/hidden labels");
-  e.frontEnd.ShowMenu();await Task.Delay(50);Check(d.ActiveEffects.Length==0&&labels.All(g=>g.alpha>0),"Menu left death stages/labels hidden");
-  e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();await Task.Delay(100);Check(!d.IsBusy&&d.ExplosionsStarted==0&&Visible(e.faceView)&&Visible(e.opponentFaceView),"New match retained death state");
+  await MatchReadiness.PlayAgain(e);
+  Check(d.ActiveEffects.Length==0&&d.ExplosionsStarted==0&&d.CompletedCount==0&&labels.All(g=>g.alpha>0),"Play Again retained death state/hidden labels");
+  await MatchReadiness.ReturnToMenu(e);
+  Check(d.ActiveEffects.Length==0&&labels.All(g=>g.alpha>0),"Menu left death stages/labels hidden");
+  await MatchReadiness.Begin(e);
+  Check(!d.IsBusy&&d.ExplosionsStarted==0&&Visible(e.faceView)&&Visible(e.opponentFaceView),"New match retained death state");
   return (player?"Player":"Opponent")+" source crack topology+audio,17-piece explosion motion/paint, native particles, hidden portrait/labels/power, delayed result and menu/new-game cleanup passed.";
  }
- public static async Task<string> Both()
+ static async Task<string> Simultaneous(EffectTester e, NativeHeroDeathPresentation d)
  {
-  var(e,d)=await Start();e.faceView.Player.TakeDamage(100);e.opponentFaceView.Player.TakeDamage(100);Resolve(e);
+  e.faceView.Player.TakeDamage(100);e.opponentFaceView.Player.TakeDamage(100);Resolve(e);
   await Until(()=>d.ExplosionsStarted==2,4000,"Simultaneous lethal did not explode both original heroes");
   Check(!e.gameOverText.gameObject.activeSelf,"Draw label appeared over active death effects");
   await Until(()=>d.CompletedCount==2&&!d.IsBusy,10000,"Double hero death did not finish");Check(e.gameOverText.gameObject.activeSelf&&e.gameOverText.text=="Draw!","Death presentation changed simultaneous-draw result");
-  e.frontEnd.ShowMenu();await Task.Delay(50);Check(d.ActiveEffects.Length==0,"Double hero effects leaked into menu");return "Simultaneous source hero deaths preserve Draw, delayed results and cleanup.";
+  await MatchReadiness.ReturnToMenu(e);
+  Check(d.ActiveEffects.Length==0,"Double hero effects leaked into menu");return "Simultaneous source hero deaths preserve Draw, delayed results and cleanup.";
  }
 }

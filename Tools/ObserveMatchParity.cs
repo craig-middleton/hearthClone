@@ -71,9 +71,7 @@ public static class ObserveMatchParity
     }
     static bool DeathBusy(EffectTester e) => UnityEngine.Object.FindObjectsByType<NativeHeroDeathPresentation>(FindObjectsInactive.Include)
         .Any(p => p.match == e && p.isActiveAndEnabled && p.IsBusy);
-    static bool Idle(EffectTester e) => !e.ActionEffectsBusy && !Field<GameManager>(e, "gameManager").OpponentTurnPendingCompletion && Areas(e) == 0 &&
-        (e.handDisplay.drawPresentation == null || !e.handDisplay.drawPresentation.IsBusy) &&
-        (e.opponentHandDisplay.drawPresentation == null || !e.opponentHandDisplay.drawPresentation.IsBusy) && !DeathBusy(e);
+    static bool Idle(EffectTester e) => MatchReadiness.Idle(e) && Areas(e) == 0 && !DeathBusy(e);
 
     static async Task Until(Func<bool> condition, string message, int seconds = 180)
     {
@@ -271,21 +269,18 @@ public static class ObserveMatchParity
         try
         {
             e.manualControlMode = false;
-            e.frontEnd.ShowMenu();
-            await Until(() => e.frontEnd.playButton.gameObject.activeInHierarchy && e.frontEnd.playButton.IsInteractable(), "Original menu intro did not enable Play", 45);
-            Player previousOne = null;
+            await MatchReadiness.ReturnToMenu(e);
             for (game = 1; game <= games; game++)
             {
                 int seed = 0x48534D + game;
                 UnityEngine.Random.InitState(seed);
                 log("normal start seed=" + seed + ",savedDeck=" + e.frontEnd.HasCustomDeck);
-                Check(Click(game == 1 ? e.frontEnd.playButton : e.playAgainButton), "Normal Play/Play Again button was unavailable");
-                Check(e.mulliganPanel.gameObject.activeInHierarchy, "Normal match did not enter mulligan");
-                Check(previousOne == null || previousOne != e.faceView.Player, "Restart reused the previous player graph");
-                previousOne = e.faceView.Player;
+                if (game == 1) await MatchReadiness.Open(e);
+                else await MatchReadiness.PlayAgain(e);
                 log("opening " + State(e));
                 // Keep the normally dealt hand; no card/deck replacement or extra draws.
-                Check(Click(e.confirmMulliganButton), "Mulligan confirm was unavailable");
+                await MatchReadiness.ConfirmAndSettle(e);
+                await MatchReadiness.EndTurnReady(e);
                 await Settle(e);
                 var wall = System.Diagnostics.Stopwatch.StartNew();
                 while (!Over(e))
@@ -308,8 +303,7 @@ public static class ObserveMatchParity
                     }
                     if (Over(e)) break;
                     if (turns.TurnNumber != beforeTurn) { log("turn advanced during presentation " + State(e)); continue; }
-                    await Until(() => e.endTurnButton.IsInteractable() && !e.endTurnButton.GetComponent<NativeTurnButtonPresentation>().IsTransitioning,
-                        "End Turn never became available", 90);
+                    await MatchReadiness.EndTurnReady(e);
                     log("before real End Turn " + State(e));
                     Check(Click(e.endTurnButton), "End Turn pointer click was rejected");
                     log("after synchronous AI / before queue drain " + State(e));
@@ -317,8 +311,8 @@ public static class ObserveMatchParity
                     await Settle(e);
                     log("after AI queue drain " + State(e));
                 }
-                await Frame(); await Frame();
-                await Until(() => Idle(e) && e.playAgainButton.gameObject.activeInHierarchy && e.playAgainButton.IsInteractable(), "Result/death presentation did not release Play Again");
+                await MatchReadiness.ResultReady(e);
+                Check(Idle(e), "Play Again became available during death or action effects");
                 Validate(e);
                 Check(!Field<GameManager>(e, "gameManager").CanUseHeroPower(e.faceView.Player), "Finished match still permits a hero power");
                 log("normal result " + e.gameOverText.text + " " + State(e));
@@ -333,9 +327,9 @@ public static class ObserveMatchParity
         finally
         {
             Application.logMessageReceived -= turnLog;
-            e.CancelPendingInput(); e.frontEnd.ShowMenu();
             e.manualControlMode = oldManual;
             UnityEngine.Random.state = oldRandom;
+            await MatchReadiness.ReturnToMenu(e);
         }
         await Frame();
         bool clean = !e.ActionEffectsBusy && Areas(e) == 0 &&
