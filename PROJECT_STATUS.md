@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 22 December 2026 — Prototype review. Limits in HANDOFF.md._
+_Updated 22 December 2026 — Replacement design. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -189,7 +189,7 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 
 ## Next Steps (in order)
 1. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Exact correspondence to a current-client capture is unverified. Cover, page turns and the Play selector remain separate. Preserve the Coin, moving-card, match and saved-deck repairs.
-2. Preserve the 15 playable prototypes. Replacement decisions need a deck compatibility plan. The October export cannot establish later balance or format legality.
+2. Keep all 15 prototypes playable. The [replacement design](Docs/Recovery/Phase-2-replacement-design.md) awaits implementation. Recheck live balance later.
 3. Prioritize remaining broad visible original presentation: original dynamic targeting/inspection, hand-play/placement/summon/death/power/area sequences and their real sounds/material dependencies. Preserve the new shared aiming/feedback, approved board, mana recess, deck pockets, typography and working mechanics. Do not replace the missing 6–7 impact with another tier.
 4. Use **High** for review/routine code. Before major source graphics/sequence/shader reconstruction recommend **Ultra**, explain why, pause and wait for Craig to switch and say continue. The agent cannot inspect/change the setting.
 5. Add rules/deck/class management for the agreed subset using original laptop assets. Whole-client omissions are documented honestly, not silently added to this batch. See `NETWORKING_PREP.md` only if networking is explicitly started; recheck its historical inventory first.

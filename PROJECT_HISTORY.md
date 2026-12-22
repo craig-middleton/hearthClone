@@ -1935,3 +1935,9 @@ The new VerifyCardDatabase fixture pins all 26 permanent IDs and frozen aliases 
 ## 22 December 2026 — Phase 2 batch 2, prototype evidence
 
 The [15-card review](Docs/Recovery/Phase-2-prototype-review.md) found no matching collectible names. Murloc matched two noncollectible records only. Ancient Colossus and Shielded Guardian matched the cost, stats and simple abilities of War Golem and Sen'jin Shieldmasta respectively. The names, multiple print choices and unrelated portrait bindings leave the identities unresolved. The review traced all 13 original backing textures and compared the local DBF export with both CSV views. All 15 remain playable with their existing deck identities. This checkpoint changed documentation only.
+
+## 22 December 2026 — Phase 2 batch 3, replacement and saved-deck design
+
+The [proposal](Docs/Recovery/Phase-2-replacement-design.md) keeps published definitions available for saved decks and limits additions and random decks to a separate active list. Each authentic addition gets its own permanent identity. The [15 candidate prints](Docs/Recovery/Phase-2-candidate-evidence.json) preserve the current minion and spell counts. War Golem and Sen'jin Shieldmasta are the suggested first pair. No substitutions are approved by this design.
+
+A disposable Unity Edit mode probe demonstrated both failure modes. An active-only archive lost access to the selected prototype deck. An unrestricted archive allowed retired cards in a new slot. The proposed per-slot limit needs enforcement when saving as well as in the UI. The probe checked the existing archive with synthetic additions and in-memory data. This documentation checkpoint changes no runtime behaviour.
