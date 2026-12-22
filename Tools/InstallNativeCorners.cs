@@ -14,7 +14,7 @@ public static class InstallNativeCorners
  static string Relative(Transform t,Transform root) => AnimationUtility.CalculateTransformPath(t,root);
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit mode required");
+  HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
   var native=UnityEngine.Object.FindObjectsByType<NativeBoardPresentation>(FindObjectsInactive.Include).Single();
   var root=native.boardRoot.transform; // Native board root preserves the original ORG path structure.
@@ -93,7 +93,7 @@ public static class InstallNativeCorners
   runtime.enabled=true;
   foreach(var c in componentMap.Values.OfType<Component>().Append(runtime))if(PrefabUtility.IsPartOfPrefabInstance(c))PrefabUtility.RecordPrefabInstancePropertyModifications(c);
   foreach(var target in map.Values)if(PrefabUtility.IsPartOfPrefabInstance(target.gameObject))PrefabUtility.RecordPrefabInstancePropertyModifications(target.gameObject);
-  EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());AssetDatabase.SaveAssets();
+  EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());HearthSceneAuthoring.Save(EditorSceneManager.GetActiveScene());AssetDatabase.SaveAssets();
   return "Installed six recovered corner machines on native hierarchy, source colliders/particles/clips and sound bindings.";
  }
 }

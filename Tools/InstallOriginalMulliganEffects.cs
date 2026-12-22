@@ -17,7 +17,7 @@ public static class InstallOriginalMulliganEffects
  }
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit required");
+  HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
   foreach(string folder in new[]{Banner,Confirm})
   {Particle(folder+"Source/GenFX_LightMotes1.mat",0);Particle(folder+"Source/GenFX_SmokeFattyAdd.mat",1);Particle(folder+"Source/GenFX_SmokeFatty.mat",2);}
@@ -40,7 +40,7 @@ public static class InstallOriginalMulliganEffects
   var binds=AnimationUtility.GetCurveBindings(clip);
   n.echoAlpha=AnimationUtility.GetEditorCurve(clip,binds.First(b=>b.propertyName.EndsWith("_TintColor.a")));n.echoEnabled=AnimationUtility.GetEditorCurve(clip,binds.First(b=>b.propertyName=="m_Enabled"));
   actor.SetActive(false);foreach(var c in actor.GetComponentsInChildren<Component>(true))if(c!=null&&PrefabUtility.IsPartOfPrefabInstance(c))PrefabUtility.RecordPrefabInstancePropertyModifications(c);
-  EditorSceneManager.MarkSceneDirty(e.gameObject.scene);EditorSceneManager.SaveScene(e.gameObject.scene);
+  EditorSceneManager.MarkSceneDirty(e.gameObject.scene);HearthSceneAuthoring.Save(e.gameObject.scene);
   return "Original banner scrolling mesh+3 native particle systems and Confirm Echo curves/3 native particles installed; current pose/layout preserved, safe source components only.";
  }
 }

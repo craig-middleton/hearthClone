@@ -12,7 +12,6 @@ using UnityEngine;
 public static class InstallNativeAttacks
 {
     const string Folder = "Assets/_Project/Art/NativeAttacks/";
-    const string ScenePath = "Assets/Scenes/HearthstoneTable.unity";
     const string LaunchKey = "FX_Minion_AttackLaunch.wav:84aa8fcefb2bd49459fc5649299b8d17";
 
     static void Check(bool value, string message)
@@ -85,9 +84,7 @@ public static class InstallNativeAttacks
 
     public static string Main()
     {
-        var scene = EditorSceneManager.GetActiveScene();
-        Check(!EditorApplication.isPlaying && !scene.isDirty && scene.path == ScenePath,
-            "Clean HearthstoneTable Edit scene required");
+        var scene = HearthSceneAuthoring.Require();
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         var config = JObject.Parse(File.ReadAllText(Folder + "SourceConfiguration.json"));
         var birth = State(config, 1);
@@ -149,7 +146,7 @@ public static class InstallNativeAttacks
         // Save only the intended library and playable scene, not unrelated dirty assets.
         AssetDatabase.SaveAssetIfDirty(library);
         EditorSceneManager.MarkSceneDirty(scene);
-        Check(EditorSceneManager.SaveScene(scene), "Could not save the native attack scene binding");
+        HearthSceneAuthoring.Save(scene);
         return "Original caster root ReadyAttack/FinishAttack channels baked safely; .53333336s birth event, .12s linear travel, source 1s zone return, .51666665s spell-finish event, -.25 impact offset and exact launch WAV installed. Impact rendering is not installed by this tool.";
     }
 }

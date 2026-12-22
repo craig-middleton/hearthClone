@@ -10,11 +10,12 @@ using UnityEngine.SceneManagement;
 public static class CreateRecoveredBoardProof
 {
     const string Root = "Assets/_Project/RecoveredOrgrimmar";
-    public static string Main()
+    public static string Main(bool regenerate = false)
     {
-        if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play mode first.");
-        if (EditorSceneManager.GetActiveScene().isDirty) throw new InvalidOperationException("Current scene has unsaved changes. Do not overwrite them.");
-        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        HearthSceneAuthoring.Require(HearthSceneAuthoring.BoardProof);
+        if (!regenerate) throw new InvalidOperationException("Regeneration only. Review Tools/README.md before explicitly opting in.");
+        var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/AssetBundles/initial_base_qualityhigh_global-b6b43e63-prefab-0.unity3d/ORG.prefab");
+        if(prefab==null)throw new InvalidOperationException("Recovered ORG prefab did not import.");
         foreach (string guid in AssetDatabase.FindAssets("t:Texture2D",new[]{Root}))
         {
             string path=AssetDatabase.GUIDToAssetPath(guid);var importer=(TextureImporter)AssetImporter.GetAtPath(path);
@@ -45,8 +46,6 @@ public static class CreateRecoveredBoardProof
             material.mainTexture=texture;material.mainTextureScale=scale;material.mainTextureOffset=offset;
             EditorUtility.SetDirty(material);materials.Add(material.name+" -> "+texture.name);
         }
-        var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/AssetBundles/initial_base_qualityhigh_global-b6b43e63-prefab-0.unity3d/ORG.prefab");
-        if(prefab==null)throw new InvalidOperationException("Recovered ORG prefab did not import.");
         var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
         var board=(GameObject)PrefabUtility.InstantiatePrefab(prefab,scene);board.name="Recovered original Orgrimmar";
         var renderers=board.GetComponentsInChildren<Renderer>(true);
@@ -60,7 +59,7 @@ public static class CreateRecoveredBoardProof
         camera.transform.position=new Vector3(-7.795346f,19.597504f,-5.965445f);
         camera.transform.rotation=new Quaternion(.68707883f,0,0,.7265829f);
         // No Canvas, board plate, gameplay bootstrapper, or imported game scripts in this scene.
-        EditorSceneManager.SaveScene(scene,"Assets/Scenes/RecoveredOrgrimmarProof.unity");AssetDatabase.SaveAssets();
+        HearthSceneAuthoring.SaveNewProof(scene, HearthSceneAuthoring.BoardProof);AssetDatabase.SaveAssets();
         Selection.activeGameObject=board;
         if(SceneView.lastActiveSceneView!=null)SceneView.lastActiveSceneView.FrameSelected();
         return "Original ORG proof: "+board.GetComponentsInChildren<Transform>(true).Length+" transforms, "+renderers.Length+" mesh/skinned renderers; materials: "+string.Join("; ",materials)+"; bounds="+bounds;

@@ -12,7 +12,7 @@ public static class InstallNativeHeroPowers
  static NativeHeroPowerPresentation.Curve[] Bake(AnimationClip clip)=>AnimationUtility.GetCurveBindings(clip).Where(b=>b.type==typeof(Transform)||b.propertyName=="m_Enabled").Select(b=>new NativeHeroPowerPresentation.Curve{path=b.path,property=b.propertyName,curve=AnimationUtility.GetEditorCurve(clip,b)}).ToArray();
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit mode required");
+  HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
   var e=UnityEngine.Object.FindObjectsByType<EffectTester>(FindObjectsInactive.Include).Single();
   var board=UnityEngine.Object.FindObjectsByType<NativeBoardPresentation>(FindObjectsInactive.Include).Single();
@@ -63,7 +63,7 @@ public static class InstallNativeHeroPowers
    foreach(var component in actor.GetComponentsInChildren<Component>(true))if(PrefabUtility.IsPartOfPrefabInstance(component))PrefabUtility.RecordPrefabInstancePropertyModifications(component);
   }
   foreach(var component in e.gameObject.scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Component>(true)))if(component!=null&&PrefabUtility.IsPartOfPrefabInstance(component))PrefabUtility.RecordPrefabInstancePropertyModifications(component);
-  AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(e.gameObject.scene);EditorSceneManager.SaveScene(e.gameObject.scene);
+  AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(e.gameObject.scene);HearthSceneAuthoring.Save(e.gameObject.scene);
   return "Two original 3D hero-power actors, source frame/portrait/class submeshes, mana gems, shadow/highlight and used/restore clips installed.";
  }
 }

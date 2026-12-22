@@ -13,7 +13,7 @@ public static class InstallNativeMulligan
  static NativeMulliganArt library;static TMP_FontAsset font;static Material number,opaque;
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit mode required");
+  HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
   library=AssetDatabase.LoadAssetAtPath<NativeMulliganArt>(Folder+"NativeMulligan.asset");
   if(library==null){library=ScriptableObject.CreateInstance<NativeMulliganArt>();AssetDatabase.CreateAsset(library,Folder+"NativeMulligan.asset");}
@@ -54,7 +54,7 @@ public static class InstallNativeMulligan
   Text("Confirm",button.transform,"Confirm",Vector2.zero,new Vector2(170,50),28,Color.white,true);
   heading.SetAsLastSibling();panel.SetAsLastSibling();button.transform.SetAsLastSibling();
   foreach(var root in e.gameObject.scene.GetRootGameObjects())foreach(var c in root.GetComponentsInChildren<Component>(true))if(c!=null&&PrefabUtility.IsPartOfPrefabInstance(c))PrefabUtility.RecordPrefabInstancePropertyModifications(c);
-  AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(e.gameObject.scene);EditorSceneManager.SaveScene(e.gameObject.scene);
+  AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(e.gameObject.scene);HearthSceneAuthoring.Save(e.gameObject.scene);
   return "Native mulligan source StartingHandZone/camera-projected desktop card scale and badge positions installed; source banner/detail bones and typography. Shapes: "+string.Join(",",library.shapes.Select(s=>s.key+"="+s.points.Length+"v "+s.aspect.ToString("F2")));
  }
  static Vector2 Project(Camera camera,RectTransform parent,Vector3 world)

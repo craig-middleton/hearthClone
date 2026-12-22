@@ -10,7 +10,7 @@ public static class InstallNativeManaRig
  const string Folder="Assets/_Project/Art/NativeMana/";
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit mode required");
+  HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
   var e=UnityEngine.Object.FindObjectsByType<EffectTester>(FindObjectsInactive.Include).Single();
   var board=UnityEngine.Object.FindObjectsByType<NativeBoardPresentation>(FindObjectsInactive.Include).Single();
@@ -29,7 +29,7 @@ public static class InstallNativeManaRig
   rack.sourceMesh=AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_Project/RecoveredInterface/AssetBundles/essential_base_qualityhigh_global-content-0.unity3d/ManaGem.asset");
   e.faceView.nativeManaRack=rack;surface.Find("ManaCrystalRow").gameObject.SetActive(false);
   e.handDisplay.handPanel.SetAsLastSibling();e.opponentHandDisplay.handPanel.SetAsLastSibling();
-  EditorUtility.SetDirty(e.faceView);AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(e.gameObject.scene);EditorSceneManager.SaveScene(e.gameObject.scene);
+  EditorUtility.SetDirty(e.faceView);AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(e.gameObject.scene);HearthSceneAuthoring.Save(e.gameObject.scene);
   return "Installed direct native-board resource meshes in the original frame recess; UI tray and crystal overlays disabled. "+library.birth.curves.Length+" birth bindings.";
  }
  static NativeManaClip Clip(string name)

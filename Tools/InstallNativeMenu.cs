@@ -116,19 +116,30 @@ public static class InstallNativeMenu
         library.clips=AssetDatabase.FindAssets("t:AnimationClip",new[]{Folder}).Select(g=>Bake(AssetDatabase.LoadAssetAtPath<AnimationClip>(AssetDatabase.GUIDToAssetPath(g)))).ToArray();
         EditorUtility.SetDirty(library);AssetDatabase.SaveAssetIfDirty(library);return library;
     }
-    public static string Main()
+    public static string Main(bool regenerate = false)
     {
-        if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Clean Edit mode required.");
-        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        HearthSceneAuthoring.Require();
+        if (!regenerate) throw new InvalidOperationException("Regeneration only. Review Tools/README.md before explicitly opting in.");
         config=JsonUtility.FromJson<NativeMenuSourceConfiguration>(File.ReadAllText(Folder+"SourceConfiguration.json"));
         if(config?.materials==null||config.materials.Length==0)throw new Exception("Original menu source material configuration could not be read.");
-        var sourceLibrary=Library();
+        HearthSceneAuthoring.CheckManifest(Folder);
+        var original=AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"Source/TheBox.prefab");
+        if(original==null || config.rig==null || config.sounds==null || config.sounds.Length==0)
+            throw new InvalidDataException("Missing original menu, rig or audio configuration.");
+        foreach(var sound in config.sounds)
+            if(AssetDatabase.LoadAssetAtPath<AudioClip>(AssetPath(sound.clipPath))==null)
+                throw new InvalidDataException("Missing source sound "+sound.clipPath);
+        var cameraClip=AssetDatabase.LoadAssetAtPath<AnimationClip>(Folder+"Source/StartOfGame_BoxCameraPerspective.anim");
+        if(cameraClip==null)throw new InvalidDataException("Missing original camera clip");
+        var cameraChannels=AnimationUtility.GetCurveBindings(cameraClip)
+            .Where(b=>b.type==typeof(Transform)&&string.IsNullOrEmpty(b.path)&&(b.propertyName.StartsWith("m_LocalPosition.",StringComparison.Ordinal)||b.propertyName.StartsWith("m_LocalRotation.",StringComparison.Ordinal)))
+            .Select(b=>new NativeMenuPresentation.Channel{property=b.propertyName,curve=AnimationUtility.GetEditorCurve(cameraClip,b)}).ToArray();
+        if(cameraChannels.Length!=7)throw new InvalidDataException("Original camera transform channels incomplete");
         var game=UnityEngine.Object.FindObjectsByType<EffectTester>(FindObjectsInactive.Include).Single();var front=game.frontEnd;
         var board=UnityEngine.Object.FindObjectsByType<NativeBoardPresentation>(FindObjectsInactive.Include).Single();
         var previous=front.mainMenu.GetComponent<NativeMenuPresentation>();
+        var sourceLibrary=Library();
         if(previous!=null&&previous.menuRoot!=null)UnityEngine.Object.DestroyImmediate(previous.menuRoot);
-        var original=AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"Source/TheBox.prefab");
-        if(original==null)throw new Exception("Run Tools/PrepareNativeMenu.py first.");
         var root=UnityEngine.Object.Instantiate(original);root.name="Original TheBox Menu";root.transform.position=new Vector3(0,0,1200);
         try
         {
@@ -163,11 +174,8 @@ public static class InstallNativeMenu
         native.library=sourceLibrary;
         native.menuRoot=root;native.menuCamera=nativeCamera;native.gameplayCamera=board.boardCamera;
         native.drawer=drawer;native.drawerOpenPosition=drawerBone.localPosition;
-        native.originalCameraClip=AssetDatabase.LoadAssetAtPath<AnimationClip>(Folder+"Source/StartOfGame_BoxCameraPerspective.anim");
-        native.cameraChannels=AnimationUtility.GetCurveBindings(native.originalCameraClip)
-            .Where(b=>b.type==typeof(Transform)&&string.IsNullOrEmpty(b.path)&&(b.propertyName.StartsWith("m_LocalPosition.",StringComparison.Ordinal)||b.propertyName.StartsWith("m_LocalRotation.",StringComparison.Ordinal)))
-            .Select(b=>new NativeMenuPresentation.Channel{property=b.propertyName,curve=AnimationUtility.GetEditorCurve(native.originalCameraClip,b)}).ToArray();
-        if(native.cameraChannels.Length!=7)throw new Exception("Original camera transform channels incomplete: "+native.cameraChannels.Length);
+        native.originalCameraClip=cameraClip;
+        native.cameraChannels=cameraChannels;
         var disk=Find(root.transform,"TheBox_CenterDisk_mesh");
         var play=disk.Find("FirstButton/TournamentButton_Visual").GetComponent<Renderer>();
         var choose=Find(root.transform,"CollectionButton").GetComponent<Renderer>();
@@ -184,7 +192,7 @@ public static class InstallNativeMenu
         nativeCamera.transform.localPosition=native.restingCameraPosition;nativeCamera.transform.localRotation=native.restingCameraRotation;
         front.mainMenu.SetActive(true);front.deckScreen.SetActive(false);front.tableSurface.SetActive(false);root.SetActive(true);
         native.RefreshLayout();
-        EditorUtility.SetDirty(native);AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(game.gameObject.scene);EditorSceneManager.SaveScene(game.gameObject.scene);
+        EditorUtility.SetDirty(native);AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(game.gameObject.scene);HearthSceneAuthoring.Save(game.gameObject.scene);
         return "Original TheBox native menu installed: source chest/table/disk/button/logo geometry, isolated source camera, original startup and hub state transitions and existing Play/Choose Deck actions projected onto original slots. Compatibility unlit/multiply surfaces; unsupported runtime glow/scrolling FX remain disabled.";
         }
         catch

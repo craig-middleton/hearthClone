@@ -200,9 +200,9 @@ Materials and prefabs undergo compatibility and component-processing steps. The 
 
 ### Historical authoring hazards
 
-- [BuildHearthstoneTable](../../Tools/BuildHearthstoneTable.cs#L58-L64) copies TestScene over the production scene during regeneration. [Earlier instructions](../VISUAL_OVERHAUL.md#L51) also warn about this.
-- [InstallFrontEnd](../../Tools/InstallFrontEnd.cs#L33-L37) destroys the existing frontend and [saves all open scenes](../../Tools/InstallFrontEnd.cs#L74-L77). This can overwrite subsequent menu and collection bindings or save unrelated work.
-- [PrepareNativeCollection](../../Tools/PrepareNativeCollection.py#L42-L67) can write in place before reporting unresolved dependencies. [PrepareNativeMenu](../../Tools/PrepareNativeMenu.py#L113-L154) reports missing references without necessarily failing the run.
+- [BuildHearthstoneTable](https://github.com/craig-middleton/hearthClone/blob/c020445/Tools/BuildHearthstoneTable.cs#L58-L64) copies TestScene over the production scene during regeneration. [Earlier instructions](../VISUAL_OVERHAUL.md#L51) also warn about this.
+- [InstallFrontEnd](https://github.com/craig-middleton/hearthClone/blob/c020445/Tools/InstallFrontEnd.cs#L33-L37) destroys the existing frontend and [saves all open scenes](https://github.com/craig-middleton/hearthClone/blob/c020445/Tools/InstallFrontEnd.cs#L74-L77). This can overwrite subsequent menu and collection bindings or save unrelated work.
+- [PrepareNativeCollection](https://github.com/craig-middleton/hearthClone/blob/c020445/Tools/PrepareNativeCollection.py#L42-L67) can write in place before reporting unresolved dependencies. [PrepareNativeMenu](https://github.com/craig-middleton/hearthClone/blob/c020445/Tools/PrepareNativeMenu.py#L113-L154) reports missing references without necessarily failing the run.
 
 Separate historical regeneration utilities from supported maintenance. Validate scene identity, clean state, input dependencies and output paths before writes. Limit saves to the intended scene and flag obsolete instructions. No regeneration tools ran in this review.
 

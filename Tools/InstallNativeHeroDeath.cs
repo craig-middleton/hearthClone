@@ -27,7 +27,7 @@ public static class InstallNativeHeroDeath
  }
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit mode required");
+  HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
   var e=UnityEngine.Object.FindObjectsByType<EffectTester>(FindObjectsInactive.Include).Single();
   var board=UnityEngine.Object.FindObjectsByType<NativeBoardPresentation>(FindObjectsInactive.Include).Single();
@@ -91,7 +91,7 @@ public static class InstallNativeHeroDeath
   var presenter=e.frontEnd.tableSurface.GetComponent<NativeHeroDeathPresentation>();if(presenter==null)presenter=e.frontEnd.tableSurface.AddComponent<NativeHeroDeathPresentation>();
   presenter.playerLabels=Labels(e.faceView);presenter.opponentLabels=Labels(e.opponentFaceView);
   presenter.match=e;presenter.boardCamera=board.boardCamera;presenter.boardRoot=board.boardRoot.transform;presenter.library=library;
-  EditorSceneManager.MarkSceneDirty(e.gameObject.scene);EditorSceneManager.SaveScene(e.gameObject.scene);AssetDatabase.SaveAssets();
+  EditorSceneManager.MarkSceneDirty(e.gameObject.scene);HearthSceneAuthoring.Save(e.gameObject.scene);AssetDatabase.SaveAssets();
   return "Original hero death source crack + 17-piece debris curves + particle modules/light + exact two WAVs + source clocks installed; "+materialCount+" source material slots adapted.";
   }
   finally{if(instance!=null)UnityEngine.Object.DestroyImmediate(instance);}

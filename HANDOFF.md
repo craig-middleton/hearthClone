@@ -1,24 +1,24 @@
 # HearthClone — rolling handoff
 
-22 December 2026. Use `git log -1` for the containing main checkpoint. Previous main was `dd259bd`. Overwrite this file in each main commit.
+22 December 2026. Use `git log -1` for the containing main checkpoint. Previous main was `2b27378`. Overwrite this file in each main commit.
 
-## Phase 1 batch 7 — measured optimisations
+## Phase 1 batch 8 — historical tool safeguards
 
-Read the [comparison and verification report](Docs/Recovery/Phase-1-optimisation.md), [baseline](Docs/Recovery/Phase-1-performance.md) and [nine-phase roadmap](Docs/ROADMAP.md). The report, four summary and object CSVs, updated fixtures and six runtime scripts are part of this checkpoint. Scratch projects, full logs, raw timing samples, builds and local recovery evidence remain outside Git.
+The eight Phase 1 follow-up batches are complete. Read the [tool guide](Tools/README.md), [review](Docs/Recovery/Phase-1-code-review.md#historical-authoring-hazards) and [nine-phase roadmap](Docs/ROADMAP.md). No changes to gameplay, saved-deck storage, scenes, project settings or original artwork. Use the installed game as the baseline. No regeneration needed.
 
-FrontEndController and NativeCollectionWorldContent keep unaffected input and visual rows during edits. NativeCollectionPresentation combines updates and still rebuilds for mode and viewport changes. Up to one extra page of cards is cached until the book closes. HandDisplay checks ordered copies, face data, bindings and fan state before retaining views and still binds active draws. No asset, scene, deck storage, gameplay rule or camera change.
-
-Both isolated Linux development-player runs passed the batch 6 workload. Median add time for card 21 fell from 52.35 / 50.77 ms to 5.99 / 6.04 ms. All 160 repeated add/remove frames stayed under 16.67 ms. Forced full refresh fell from 15.64 / 14.20 ms to 6.06 / 6.11 ms. Caching raises the settled open editor count from 2,768 to 3,487 objects after edits. After closing it fell from 2,000 to 1,600. Page and search spikes remain. Mulligan confirmation and replay still exceeded 16.67 ms in the small samples. No GPU timings, long-term leak test or visual review.
+Ten superseded scripts, including BuildHearthstoneTable and InstallFrontEnd, are preserved under Tools/Historical as text. Tools/editor_api.py refuses their old and archived paths. The 33 remaining scene writers use Assets/_Project/Editor/HearthSceneAuthoring.cs for clean single-scene preflight and checked saves. Proof creation and replacement of the board, menu and collection require explicit opt-in. PrepareNativeMenu.py and PrepareNativeCollection.py now validate by default. Optional candidates are published only to new external directories.
 
 ## Verification and limits
 
-Disposable Unity products and preference directories only. VerifyFrontEnd used in-memory storage. No real primary or recovery save was used. VerifyNativeCollection passed at 1240 × 700 and 1200 × 900. Menu handoffs, frontend save/reload, hand reuse and duplicate order, manual concealment changes, both starters, mulligan, draw continuity, moving-card projection, shared targeting, area input gates, AI-first, combat snapshots and opponent hero death with replay/reset passed. Only scratch copies of VerifySharedTargeting and VerifyOriginalDrawAndDecks used updated MatchReadiness waits.
+Seven Python tests passed, including missing dependencies, late configuration failure, output and interrupted publication checks. The complete local source exports produced 149 menu and 217 collection entries. All 732 asset and metadata files matched. Configuration and manifest content matched after normalizing file and material order. The 12 enabled menu sound events resolved. The built-in lambert2 shader label remains unresolved as before.
 
-One initial hand-only Editor run missed a simulated cancellation. VerifyCardDragInput then passed twice unchanged with the combined code. The known Unity Search startup indexing exception and player ComputeBuffer shutdown warning recurred. Neither player logged a runtime exception. The previous intermittent manual Player Two End Turn observation remains open.
+Unity 6000.6.9f1 compiled all 33 scene writers in a disposable Editor project with isolated preferences. VerifySceneAuthoring passed both manifests, 99 wrong/dirty/additive refusals, save target checks and all five regeneration defaults. The 1,050 monitored files stayed byte-identical. The first fixture run stopped on a mismatched exception type for a rejected target. The refusal is now consistent and the full rerun passed. No successful regeneration, Play mode, visual comparison or personal deck access. Importer and asset writes are not transactional. Other asset-only utilities require individual review. External recovery exports, scratch builds and logs are outside Git.
+
+Prior limits remain in the [batch 7 report](Docs/Recovery/Phase-1-optimisation.md), including page/search spikes, the Unity Search startup exception and ComputeBuffer shutdown warning. The intermittent manual Player Two End Turn observation remains open.
 
 ## Next boundary
 
-Craig requested Ultra for batch 7. The agent cannot inspect or change the setting. Stop here and wait for Craig. Recommend **High for Phase 1 batch 8**. Use the [code review](Docs/Recovery/Phase-1-code-review.md) and [audit](Docs/Recovery/Code-audit.md) to identify superseded scripts in Tools, validate inputs before writes and limit scene saves. Preserve original assets, deck compatibility and the nine phases. Visual polish stays in Phase 8.
+Craig requested High for batch 8. Stop here. Recommend **Ultra for Phase 2 card database design** because permanent IDs, the 15 prototype identities and legacy deck compatibility interact. Wait for Craig before starting or switching. The agent cannot inspect or change the setting. Start with the roadmap, Assets/_Project/Scripts/Cards/CardData.cs, DeckArchive.cs, Tools/VerifyDeckMigration.cs and Docs/Recovery/Current-card-parity-source.md. Preserve recovered original assets and approved presentation. Visual polish stays in Phase 8.
 
 ## Local exclusions
 

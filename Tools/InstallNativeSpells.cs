@@ -38,7 +38,7 @@ public static class InstallNativeSpells
  }
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit mode required");
+  HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
   var data=JsonUtility.FromJson<Data>(File.ReadAllText(F+"SourceConfiguration.json"));
   var library=AssetDatabase.LoadAssetAtPath<NativeSpellLibrary>(F+"NativeSpells.asset");if(library==null){library=ScriptableObject.CreateInstance<NativeSpellLibrary>();AssetDatabase.CreateAsset(library,F+"NativeSpells.asset");}
@@ -93,7 +93,7 @@ public static class InstallNativeSpells
   native.composite=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/HearthstoneTable/SpellLightComposite.mat");effects.originalSpells=native;
   EditorUtility.SetDirty(native);EditorUtility.SetDirty(effects);
   foreach(var c in new Component[]{native,effects})if(PrefabUtility.IsPartOfPrefabInstance(c))PrefabUtility.RecordPrefabInstancePropertyModifications(c);
-  EditorSceneManager.MarkSceneDirty(e.gameObject.scene);EditorSceneManager.SaveScene(e.gameObject.scene);AssetDatabase.SaveAssets();
+  EditorSceneManager.MarkSceneDirty(e.gameObject.scene);HearthSceneAuthoring.Save(e.gameObject.scene);AssetDatabase.SaveAssets();
   return "Original Fireball/Frostbolt missile/impact models, particles, exact sounds, source .4s easeInQuad, flash/light curves and source viewport captures installed.";
  }
 }

@@ -2,7 +2,7 @@
 
 Reads credentials from ignored Library/ at request time; never prints or stores tokens.
 Usage: python3 Tools/editor_api.py "editor status"
-       python3 Tools/editor_api.py "script run" '{"file":"Tools/BuildHearthstoneTable.cs","dry-run":true}'
+       python3 Tools/editor_api.py "script run" '{"file":"Tools/VerifyNativeCollection.cs","dry-run":true}'
 """
 import json,urllib.request,urllib.error,pathlib,sys,time
 PROJECT=pathlib.Path(__file__).resolve().parent.parent
@@ -15,6 +15,11 @@ def request(endpoint,body=None,timeout=65):
   with urllib.request.urlopen(r,timeout=timeout) as x: return json.load(x)
  except urllib.error.HTTPError as e: return json.load(e)
 def command(name,**parameters):
+ if name in ('script run','script eval') and parameters.get('file'):
+  file=(PROJECT/parameters['file']).resolve()
+  archive=PROJECT/'Tools/Historical'
+  if file.is_relative_to(archive) or (file.parent==PROJECT/'Tools' and (archive/(file.name+'.txt')).is_file()):
+   return {'success':False,'error':'Retired historical tool. See Tools/README.md before authoring.'}
  result=request('/api/exec',{'command':name,'parameters':parameters})
  expected={'editor.playmode start':'playing','editor.playmode stop':'stopped'}.get(name)
  if expected and result.get('success'):

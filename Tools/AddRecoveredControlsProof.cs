@@ -20,8 +20,7 @@ public static class AddRecoveredControlsProof
     }
     public static string Main()
     {
-        if (EditorApplication.isPlaying || EditorSceneManager.GetActiveScene().path != "Assets/Scenes/RecoveredInterfaceProof.unity")
-            throw new Exception("Open the isolated interface proof in Edit mode.");
+        HearthSceneAuthoring.Require(HearthSceneAuthoring.CardProof);
         foreach (string name in new[] { "Recovered targeting parts", "Native End Turn study" })
         {
             var old = GameObject.Find(name); if (old != null) UnityEngine.Object.DestroyImmediate(old);
@@ -74,7 +73,7 @@ public static class AddRecoveredControlsProof
         foreach (var component in holder.GetComponentsInChildren<Component>(true))
             if (component != null && PrefabUtility.IsPartOfPrefabInstance(component)) PrefabUtility.RecordPrefabInstancePropertyModifications(component);
         AssetDatabase.SaveAssets();
-        EditorSceneManager.MarkSceneDirty(holder.scene); EditorSceneManager.SaveScene(holder.scene);
+        EditorSceneManager.MarkSceneDirty(holder.scene); HearthSceneAuthoring.Save(holder.scene, HearthSceneAuthoring.CardProof);
         return "Added source targeting head/dashes/hollow ring and native End Turn mesh with original flip/press/turn clips. Play this proof to view the button cycle; no live gameplay changes.";
     }
     static void Part(string name, Transform parent, Mesh mesh, Material material, Vector3 position, Quaternion rotation, float scale)

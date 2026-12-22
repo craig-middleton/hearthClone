@@ -9,26 +9,29 @@ public static class InstallMatchMusic
 {
  public static string Main()
  {
-  if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play mode before installing music");
+  HearthSceneAuthoring.Require();
   var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
-  AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+  if(e==null || e.musicSource==null || e.musicTracks==null)throw new InvalidOperationException("Missing music bindings");
   var paths=Directory.GetFiles("Assets/_Project/Audio/MatchMusic","*.ogg").OrderBy(p=>p).ToArray();
-  e.musicTracks.Clear();
+  var clips=paths.Select(path=>AssetDatabase.LoadAssetAtPath<AudioClip>(path)).ToArray();
+  if(paths.Length!=10 || clips.Any(clip=>clip==null) || clips.Distinct().Count()!=10 ||
+     paths.Any(path=>AssetImporter.GetAtPath(path) is not AudioImporter))
+   throw new InvalidDataException("Expected ten distinct imported music tracks");
+  var imported=new System.Collections.Generic.List<AudioClip>();
   foreach(var path in paths)
   {
-   AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
    var importer=(AudioImporter)AssetImporter.GetAtPath(path);var settings=importer.defaultSampleSettings;
    settings.loadType=AudioClipLoadType.Streaming;settings.compressionFormat=AudioCompressionFormat.Vorbis;settings.quality=.8f;
    importer.defaultSampleSettings=settings;importer.SaveAndReimport();
    var clip=AssetDatabase.LoadAssetAtPath<AudioClip>(path);if(clip==null)throw new Exception("Music import failed: "+path);
-   e.musicTracks.Add(clip);
+   imported.Add(clip);
   }
-  if(e.musicTracks.Count!=10||e.musicTracks.Distinct().Count()!=10)throw new Exception("Expected ten unique songs");
+  e.musicTracks.Clear();e.musicTracks.AddRange(imported);
   e.musicSource.playOnAwake=false;e.musicSource.loop=true;e.musicSource.spatialBlend=0;
   EditorUtility.SetDirty(e);EditorUtility.SetDirty(e.musicSource);
   foreach(var component in e.gameObject.scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Component>(true)))
    if(component!=null&&PrefabUtility.IsPartOfPrefabInstance(component))PrefabUtility.RecordPrefabInstancePropertyModifications(component);
-  EditorSceneManager.MarkSceneDirty(e.gameObject.scene);EditorSceneManager.SaveOpenScenes();AssetDatabase.SaveAssets();
+  EditorSceneManager.MarkSceneDirty(e.gameObject.scene);HearthSceneAuthoring.Save(e.gameObject.scene);
   return "Installed ten native-source music tracks as streaming Vorbis assets";
  }
 }

@@ -18,12 +18,17 @@ public static class CreateRecoveredCardProof
     const string Actors = Bundles + "essential_base_global-prefab-0.unity3d/";
     const string Meshes = Bundles + "essential_base_global-mesh-0.unity3d/";
     const string Fonts = Bundles + "essential_base_global-content-0.unity3d/";
-    const string ScenePath = "Assets/Scenes/RecoveredInterfaceProof.unity";
 
-    public static string Main()
+    public static string Main(bool regenerate = false)
     {
-        if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play mode first.");
-        if (EditorSceneManager.GetActiveScene().isDirty) throw new InvalidOperationException("Save the current scene before creating the source proof.");
+        HearthSceneAuthoring.Require(HearthSceneAuthoring.CardProof);
+        if (!regenerate) throw new InvalidOperationException("Regeneration only. Review Tools/README.md before explicitly opting in.");
+        foreach(var path in new[]{Fonts+"Belwe.ttf",Fonts+"FranklinGothic.ttf",
+            Root+"/SourcePaint/Card_Inhand_Generic.png",Bundles+"essential_base_global-texture-0.unity3d/Card_Inhand_Ability_Mage.png",
+            Actors+"Card_Hand_Ally.prefab",Actors+"Card_Hand_Ability.prefab",
+            "Assets/_Project/ScriptableObjects/KeywordMinions/WolfRider.asset",
+            "Assets/_Project/Art/HearthstoneTable/Cards/TestCard_Fireball.asset"})
+            if(AssetDatabase.LoadMainAssetAtPath(path)==null)throw new InvalidOperationException("Missing proof input "+path);
         // Scene replacement can unload unreferenced ScriptableObjects. Load assets afterwards.
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         Directory.CreateDirectory(Proof); AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
@@ -53,7 +58,7 @@ public static class CreateRecoveredCardProof
         foreach (var component in scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Component>(true)))
             if (component != null && PrefabUtility.IsPartOfPrefabInstance(component))
                 PrefabUtility.RecordPrefabInstancePropertyModifications(component);
-        AssetDatabase.SaveAssets(); EditorSceneManager.SaveScene(scene, ScenePath);
+        AssetDatabase.SaveAssets(); HearthSceneAuthoring.SaveNewProof(scene, HearthSceneAuthoring.CardProof);
         Selection.activeGameObject = ally;
         return "Created isolated original-card proof: native generic minion + Mage spell meshes, exact frame/portrait slots, existing card art/data, genuine Belwe/Franklin text and names baked onto original curved-text meshes. Right-hand space reserved for targeting/button proof. No live game or build settings changed.";
     }

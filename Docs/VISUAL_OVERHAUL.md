@@ -1,8 +1,6 @@
-# HearthstoneTable — current project guide
+# HearthstoneTable — historical visual overhaul
 
-**Active reconstruction:** RecoveredOrgrimmarProof is now a separate scene built from the original board meshes and native camera. It has no complete-board plate or Canvas. Existing HearthstoneTable remains the playable baseline described below, awaiting integration. See [Recovery/README.md](Recovery/README.md).
-
-Open `Assets/Scenes/HearthstoneTable.unity` in Unity 6000.6.9f1. The original `TestScene.unity` is retained. The styled scene is the enabled build scene. Development and smoke tests use the running Editor through Unity Pipeline.
+**Superseded.** This file describes an earlier prototype. The old deck rules, asset choices, setup steps and validation claims are historical. See [current status](../PROJECT_STATUS.md) and the [tool guide](../Tools/README.md) before authoring. The earlier rebuild chain has been retired.
 
 ## Board and live UI
 
@@ -48,15 +46,7 @@ python3 Tools/editor_api.py "script recompile_status"
 
 The helper uses only 127.0.0.1 and reads the local bearer token from ignored Library/ at request time. It never stores or prints credentials. Play-mode start/stop commands wait for the requested state before returning. Wait for compilation to complete before running installers that need newly added fields.
 
-The base `BuildHearthstoneTable.cs` regenerates the styled scene from TestScene and **overwrites manual scene changes**. Commit first and do not use it as an ordinary refresh. If regeneration is necessary, run the installers afterward in this order:
-
-```sh
-python3 Tools/editor_api.py "script run" '{"file":"Tools/InstallMageSpells.cs"}'
-python3 Tools/editor_api.py "script run" '{"file":"Tools/InstallKeywordMinions.cs"}'
-python3 Tools/editor_api.py "script run" '{"file":"Tools/InstallBoardPlates.cs"}'
-```
-
-The installers run outside Play mode. `PreviewMageSpell.cs` is a disposable Play-mode fixture: it replaces the current match's hand/boards to inspect effects and never saves the scene. Stop Play mode afterward to discard it.
+The archived table builder copied TestScene over the playable scene. Its spell, minion and board installers are retired.
 
 ## Verification
 
@@ -73,14 +63,14 @@ The portrait pass is visual-only. Craig subsequently requested autonomous iterat
 
 The upper socket uses a ~172×179 canvas-unit pointed mask, and the lower ~180×188, measured against the actual plates. Health badges use the existing painted texture with a spatial teardrop stencil rather than global colour removal. Digits remain unclipped. Targeting and health-value bindings were checked.
 
-After a full base-scene regeneration, run `Tools/RefineHeroPortraits.cs` with `script run` after the other installers. Incremental board-installer reruns preserve an existing reviewed outline.
+The historical portrait fitting script is retired.
 
 Visual references: Craig's Screenshot From 2026-11-13 13-25-59.png and [Blizzard's official classic gameplay screenshot/article](https://hearthstone.blizzard.com/en-us/news/11347305). Online imagery is reference only; the game artwork used in this portrait pass comes from the supplied Desktop assets.
 
 
 ## Interface refinement (visual-only)
 
-`Tools/RefineTableInterface.cs` runs after `RefineHeroPortraits.cs` outside Play mode. It updates the current styled scene/prefabs without rebuilding TestScene. It is safe to rerun; source exports remain read-only. Run it last after a full regeneration, because the older base and keyword installers restore their original visual defaults.
+The historical interface refinement script is retired.
 
 - `AtlasContour` cuts opaque exported sprites with normalized mesh outlines. Card frames, name scrolls and attack/health/mana gems retain their painted highlights instead of losing pixels to a global colour key. CardView switches its contour for minion, spell and concealed back. Optional fields leave the original scene compatible.
 - Existing neutral creatures use a grey stone frame adapted from the supplied Rogue atlas; the description parchment covers the class emblem. Names are white with a dark outline, descriptions use a clean interior parchment crop, and spell paintings use their own wider shaped window. Costs/stats and drag input retain their original bindings.
@@ -96,7 +86,7 @@ Verification in the running Editor: source and both new shaders compile cleanly;
 
 ## Main menu and deck selection
 
-Craig explicitly added this scope after the visual pass. `Tools/InstallFrontEnd.cs` authors the main menu, collection pages, deck list and board Menu button in the running Editor. It uses only supplied Desktop textures: TheBox_Top, CollectionManagerFrame_Texture, Lettuce_Collections_Page, and the already-imported native tabletop. New art generation/downloads are not used. Run it after the visual installers when regenerating the scene.
+The former InstallFrontEnd tool replaced the frontend hierarchy. It is retired.
 
 Play Game starts a new match. Choose Deck allows choosing exactly 30 cards from the existing pool, with at most two copies each. Click a collection card to add a copy and a deck row to remove one. Save Deck becomes available at 30. Back discards unsaved changes. The choice is saved locally by asset name and validated against the pool/copy limit when loaded and when starting a game. Invalid or absent saved choices fall back to the existing random deck. Coin remains outside the selectable pool, and the opponent's total remains 29 selected plus Coin. No new cards were added.
 
@@ -113,7 +103,7 @@ PlayerHand.CardResolved publishes the successful card and resolved target before
 
 All new textures/audio are copied unchanged from Craig's Desktop export into Art/ActionFX. Examples: ArrowTargetA_D, TargetCursor64, Armor_D, Warrior_power2_D, GenFX_Fireball_1Hot (and Blue), GenFX_Fireball_12, GenFX_ArcaneImpactRunes, GenFX_Slash_01/03, the supplied impact star, and RammingSpeed_Attack_Impact_Sound. Alpha is retained on the cursor/shard where it is actual opacity; RGB light textures use additive composition. Existing card statistics/effects are retained.
 
-After full regeneration, run the authoring tools outside Play mode in this order: BuildHearthstoneTable, InstallMageSpells, InstallKeywordMinions, InstallBoardPlates, RefineHeroPortraits, RefineTableInterface, InstallFrontEnd, InstallBattlePresentation. The last two establish the menu's initial visibility and the final power/animation bindings. If rerunning older visual tools incrementally, activate TableSurface while authoring and reapply the front-end/battle installers last.
+The original regeneration chain predates the approved menu and match presentation. Its scripts are archived.
 
 VerifyPowersAndBattle covers invalid/off-board targets, armor absorption/overflow, aim/cancel spending, face/minion routing, lethal Fireblast, attack/retaliation snapshots, cleanup, the visible opponent power and AI Armor Up. VerifyFrontEnd additionally reloads the saved JSON choice before starting a real game and restores any prior preference. Fresh 30-card starts/restarts, original Mage rules and Charge/Taunt/Freeze/AI checks pass. Live drag checks cover Fireball, Cone of Cold, Flamestrike and an opponent Arcane Explosion. No standalone build/full balance regression is claimed.
 
@@ -128,9 +118,9 @@ Ten songs were sampled once with SystemRandom from the 101 in-game playlist entr
 
 InstallDeckPockets.cs adds upper-right/opponent and lower-right/player recesses, using native ORG_GroundCorners rim/lip crops, a native dark interior crop and classic card backs. It disables the old floating pile and wires both FaceViews to independent counts and shrinking stacks. VerifyDeckPockets.cs checks both counts against their models, a draw on each side and zero-deck stack removal. Fresh starting/restart totals remain P1 26+4 and P2 25+5. Deck-Pockets.png is a disposable mid-game preview, never saved as a match. The pockets are a first visual checkpoint within the broader ongoing pass.
 
-After the previous installers, run InstallMatchMusic and InstallDeckPockets outside Play mode. Native-source files on Desktop remain untouched.
+The old deck pocket installer is retired. Music bindings have a separate maintenance tool.
 
 
 ## Rejected first native mesh study
 
-The first native mesh board reconstruction was rejected visually by Craig and rolled back from the playable scene. NativeBoardStudy.unity is an isolated experiment excluded from builds. RebuildNativeBoard.cs now refuses to run against HearthstoneTable. The playable scene still uses the three previous plates. Exact native hero-tray and board art has been identified, but the reconstruction remains unfinished; see BOARD_RECONSTRUCTION.md for evidence, limitations and the rejected captures. Missing original geometry prevents direct recovery, not custom reconstruction.
+The rejected mesh study is excluded from builds. RebuildNativeBoard is archived.

@@ -94,21 +94,14 @@ available; gameplay still starts through the existing StartNewGame(savedDeck).
 
 ## Reproduction / verification
 
-Tools/PrepareNativeMenu.py targets the existing external Box-complete-source export;
-it preserves existing copied material shader bindings. Tools/PrepareNativeCollection.py
-requires --source pointing at a complete original export. Never execute source
-client assemblies. In clean stopped Edit, compile production, then run
-InstallNativeMenu followed by InstallNativeCollection. Reinstalling the menu alone
-does not rebuild the separate collection background snapshot.
+**Historical reconstruction.** Consult the [tool guide](../../Tools/README.md). Both preparation scripts now validate by default and stage only to new external directories. InstallNativeMenu and InstallNativeCollection are opt-in regeneration operations. They can replace later bindings. The current project already contains the installed assets.
 
 VerifyNativeMenu covers startup clock/pause, source projection and raycasts, leave
 clock/pause, geometry/camera movement, direct/conflicting actions, canceled callbacks,
 menu/collection/match lifetime and no startup replay. VerifyNativeCollection covers
 actual card/row/arrow/back/clear raycasts, original geometry, source row aspect,
 page navigation, listeners/client-script exclusion, camera/root cleanup and unchanged
-saved preferences. VerifyFrontEnd covers save/load exact composition and restores
-exact original preference presence/bytes even on failure. Their actual final run
-results and preservation checks are recorded in HANDOFF.md.
+saved preferences. VerifyFrontEnd now uses disposable in-memory deck preferences throughout save and reload.
 
 Additional limits: the source aspect-dependent alternate camera bones are retained
 but their original interpolation is not bound; the existing Expand/FOV viewport

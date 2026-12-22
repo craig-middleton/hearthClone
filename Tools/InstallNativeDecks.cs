@@ -12,9 +12,8 @@ public static class InstallNativeDecks
  [Serializable]class Data{public Row[] rows;}
  public static string Main()
  {
-  if(EditorApplication.isPlaying)throw new Exception("Edit mode only");
+  var scene = HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-  var scene=EditorSceneManager.GetActiveScene();if(scene.isDirty)throw new Exception("Unsaved scene");
   var e=UnityEngine.Object.FindObjectsByType<EffectTester>(FindObjectsInactive.Include).Single();
   var board=UnityEngine.Object.FindObjectsByType<NativeBoardPresentation>(FindObjectsInactive.Include).Single().boardRoot;
   var old=board.transform.Find("Original deck piles");if(old!=null)UnityEngine.Object.DestroyImmediate(old.gameObject);
@@ -52,7 +51,7 @@ new Row{zone="Zone_Opposing_Deck",mesh="Assets/_Project/RecoveredDecks/Deck_1_me
   }
   // Overlay order: the fan and its hovered cards belong above hero health and power labels.
   e.handDisplay.handPanel.SetAsLastSibling();e.opponentHandDisplay.handPanel.SetAsLastSibling();
-  AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+  AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(scene);HearthSceneAuthoring.Save(scene);
   return "Installed ten source deck meshes at original prefab poses; removed old UI stack/lip/count overlays; raised hand draw order.";
  }
 }

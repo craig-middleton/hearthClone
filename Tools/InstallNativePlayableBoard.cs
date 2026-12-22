@@ -12,25 +12,24 @@ using UnityEngine.UI;
 // Fits existing gameplay views to the recovered source geometry. No game rules change.
 public static class InstallNativePlayableBoard
 {
-    const string GameScene = "Assets/Scenes/HearthstoneTable.unity";
     const string ProofScene = "Assets/Scenes/RecoveredOrgrimmarProof.unity";
 
-    public static string Main()
+    public static string Main(bool regenerate = false)
     {
-        if (EditorApplication.isPlaying) throw new Exception("Stop Play mode before authoring.");
-        if (SceneManager.GetActiveScene().isDirty) throw new Exception("Save existing scene changes first.");
-        var scene = EditorSceneManager.OpenScene(GameScene);
+        var scene = HearthSceneAuthoring.Require();
+        HearthSceneAuthoring.RequireProof(HearthSceneAuthoring.BoardProof);
+        if (!regenerate) throw new InvalidOperationException("Regeneration only. Review Tools/README.md before explicitly opting in.");
         var e = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
         var surface = e.frontEnd.tableSurface.transform;
-        foreach (var root in scene.GetRootGameObjects())
-            if (root.name == "Recovered original Orgrimmar" || root.name == "Main Camera")
-                UnityEngine.Object.DestroyImmediate(root);
-
         // Copy the proven camera/light/render settings through the Editor, retaining
         // every source local transform and leaving the isolated proof on disk intact.
         var proof = EditorSceneManager.OpenScene(ProofScene, OpenSceneMode.Additive);
         var native = proof.GetRootGameObjects().Single(g => g.name == "Recovered original Orgrimmar");
         var camera = proof.GetRootGameObjects().Single(g => g.GetComponent<Camera>() != null).GetComponent<Camera>();
+        foreach (var root in scene.GetRootGameObjects())
+            if (root.name == "Recovered original Orgrimmar" || root.name == "Main Camera")
+                UnityEngine.Object.DestroyImmediate(root);
+
         SceneManager.MoveGameObjectToScene(native, scene);
         SceneManager.MoveGameObjectToScene(camera.gameObject, scene);
         EditorSceneManager.CloseScene(proof, true);
@@ -90,7 +89,7 @@ public static class InstallNativePlayableBoard
             if (component != null && PrefabUtility.IsPartOfPrefabInstance(component))
                 PrefabUtility.RecordPrefabInstancePropertyModifications(component);
         EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene); AssetDatabase.SaveAssets();
+        HearthSceneAuthoring.Save(scene); AssetDatabase.SaveAssets();
         Selection.activeGameObject = native;
         return "Playable Orgrimmar installed: original 121-transform world hierarchy, native camera/shadows, fitted heroes/powers/mana and live recessed decks. Menu starts with board hidden; all new matches use this first board.";
     }

@@ -21,7 +21,8 @@ public static class InstallNativeCards
     static readonly List<NativeCardText> labels=new List<NativeCardText>();
     public static string Main()
     {
-        if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit mode required");
+        HearthSceneAuthoring.Require();
+        HearthSceneAuthoring.RequireProof(HearthSceneAuthoring.CardProof);
         Directory.CreateDirectory(Art+"/Names");AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         // Scene changes can unload unreferenced assets; load every source afterwards.
         var scene=EditorSceneManager.OpenScene("Assets/Scenes/RecoveredInterfaceProof.unity");
@@ -64,7 +65,7 @@ public static class InstallNativeCards
         var game=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
         game.handDisplay.handPanel.GetComponent<HandFanLayout>().liftHeight=230;
         game.opponentHandDisplay.handPanel.GetComponent<HandFanLayout>().liftHeight=340;
-        EditorSceneManager.MarkSceneDirty(match);EditorSceneManager.SaveScene(match);
+        EditorSceneManager.MarkSceneDirty(match);HearthSceneAuthoring.Save(match);
         return "Installed native mesh-layer card faces and source typography on TableCard. Existing hand/drag/mulligan/collection code and face-down backs retained. Names="+library.names.Length;
     }
     static Vector2 Point(GameObject actor,Vector3 world)

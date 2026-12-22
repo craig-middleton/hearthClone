@@ -12,8 +12,8 @@ public static class InstallNativeMatchControls
     static T Load<T>(string name) where T:UnityEngine.Object=>AssetDatabase.FindAssets("t:"+typeof(T).Name,new[]{Root}).Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<T>).First(x=>x!=null&&x.name==name);
     public static string Main()
     {
-        if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit mode required");
-        var scene=EditorSceneManager.OpenScene("Assets/Scenes/HearthstoneTable.unity");
+        var scene = HearthSceneAuthoring.Require();
+        HearthSceneAuthoring.RequireProof(HearthSceneAuthoring.CardProof);
         var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
         var oldModel=scene.GetRootGameObjects().FirstOrDefault(g=>g.name=="Native End Turn model");
         var oldButton=e.endTurnButton.GetComponent<NativeTurnButtonPresentation>();if(oldButton!=null)UnityEngine.Object.DestroyImmediate(oldButton);
@@ -60,7 +60,7 @@ public static class InstallNativeMatchControls
         native.Clear();
         foreach(var c in scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Component>(true)))
             if(c!=null&&PrefabUtility.IsPartOfPrefabInstance(c))PrefabUtility.RecordPrefabInstancePropertyModifications(c);
-        EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+        EditorSceneManager.MarkSceneDirty(scene);HearthSceneAuthoring.Save(scene);
         return "Installed original animated End Turn model and topology/UV-based targeting graphics; gameplay listeners and cancellation preserved.";
     }
     static RectTransform Part(string name,Transform parent,Mesh mesh,Texture texture)

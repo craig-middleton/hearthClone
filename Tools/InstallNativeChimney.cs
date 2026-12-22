@@ -10,7 +10,7 @@ public static class InstallNativeChimney
  const string Folder="Assets/_Project/Art/Chimney/";
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit mode required");
+  HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
   var scene=EditorSceneManager.GetActiveScene();var e=UnityEngine.Object.FindObjectsByType<EffectTester>(FindObjectsInactive.Include).Single();
   var native=UnityEngine.Object.FindObjectsByType<NativeBoardPresentation>(FindObjectsInactive.Include).Single();
@@ -44,7 +44,7 @@ public static class InstallNativeChimney
   hand.anchoredPosition=new Vector2(local.x,hand.anchoredPosition.y);
   PrefabUtility.RecordPrefabInstancePropertyModifications(hand);
   foreach(var component in instance.GetComponentsInChildren<Component>(true))if(component!=null&&PrefabUtility.IsPartOfPrefabInstance(component))PrefabUtility.RecordPrefabInstancePropertyModifications(component);
-  EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();
+  EditorSceneManager.MarkSceneDirty(scene);HearthSceneAuthoring.Save(scene);AssetDatabase.SaveAssets();
   return "Original chimney particles/collider and alternating .2s click states installed; three blacksmith sounds bound; player hand centred x="+hand.anchoredPosition.x;
  }
 }

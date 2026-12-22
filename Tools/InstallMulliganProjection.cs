@@ -9,7 +9,7 @@ public static class InstallMulliganProjection
 {
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit required");
+  HearthSceneAuthoring.Require();
   var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var board=UnityEngine.Object.FindObjectsByType<NativeBoardPresentation>(FindObjectsInactive.Include).Single();
   var projection=e.mulliganPanel.GetComponent<NativeMulliganProjection>();if(projection==null)projection=e.mulliganPanel.gameObject.AddComponent<NativeMulliganProjection>();
   var camera=board.boardRoot.transform.Find("Mulligan reference projection");
@@ -26,7 +26,7 @@ public static class InstallMulliganProjection
   }
   projection.bannerPoints=projection.banner.bodyMesh.vertices;
   projection.headlineCorners=Corners("HeadlineText",1.82f,.24f);projection.captionCorners=Corners("CaptionText",2.68f,.22f);
-  projection.Apply();EditorSceneManager.MarkSceneDirty(e.gameObject.scene);EditorSceneManager.SaveScene(e.gameObject.scene);
+  projection.Apply();EditorSceneManager.MarkSceneDirty(e.gameObject.scene);HearthSceneAuthoring.Save(e.gameObject.scene);
   return "Reference-derived4:3width framing installed for mulligan only. Original geometry/anchors shared across cards/banner/Confirm/effects/input; normal board camera and draw destination unchanged. Not an original runtime camera-law claim.";
  }
 }

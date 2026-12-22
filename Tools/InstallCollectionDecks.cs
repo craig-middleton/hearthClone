@@ -106,9 +106,7 @@ public static class InstallCollectionDecks
 
     public static string Main(string bundles)
     {
-        var scene=EditorSceneManager.GetActiveScene();
-        if(EditorApplication.isPlaying||scene.isDirty||scene.name!="HearthstoneTable")
-            throw new InvalidOperationException("Open clean HearthstoneTable in Edit mode.");
+        var scene = HearthSceneAuthoring.Require();
         var front=Object.FindAnyObjectByType<EffectTester>().frontEnd;
         var native=front.deckScreen.GetComponent<NativeCollectionPresentation>();
         if(!AssetDatabase.IsValidFolder(Folder.TrimEnd('/')))AssetDatabase.CreateFolder(Art.TrimEnd('/'),"DeckBrowser");
@@ -152,7 +150,7 @@ public static class InstallCollectionDecks
             native.deckTiles=asset.GetComponent<RectTransform>();
             EditorUtility.SetDirty(native);
             EditorSceneManager.MarkSceneDirty(scene);
-            if(!EditorSceneManager.SaveScene(scene))throw new IOException("Could not save deck tile binding");
+            HearthSceneAuthoring.Save(scene);
             return Prefab;
         }
         finally

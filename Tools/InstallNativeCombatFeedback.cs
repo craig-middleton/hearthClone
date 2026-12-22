@@ -10,7 +10,6 @@ using UnityEngine.SceneManagement;
 // No broad art installer, source actor instantiation or unrelated asset save.
 public static class InstallNativeCombatFeedback
 {
-    const string ScenePath="Assets/Scenes/HearthstoneTable.unity";
     static void Check(bool value,string message){if(!value)throw new Exception(message);}
     static void Dirty(Component component)
     {
@@ -19,9 +18,7 @@ public static class InstallNativeCombatFeedback
     }
     public static string Main()
     {
-        Check(!EditorApplication.isPlaying,"Edit mode required");
-        var scene=SceneManager.GetSceneByPath(ScenePath);
-        Check(scene.isLoaded&&scene==SceneManager.GetActiveScene()&&!scene.isDirty,"Expected clean active HearthstoneTable; preserve unrelated scene work");
+        var scene = HearthSceneAuthoring.Require();
         var match=UnityEngine.Object.FindObjectsByType<EffectTester>(FindObjectsInactive.Include).Single(e=>e.gameObject.scene==scene);
         var board=UnityEngine.Object.FindObjectsByType<NativeBoardPresentation>(FindObjectsInactive.Include).Single(e=>e.gameObject.scene==scene);
         Check(match.battleEffects!=null&&match.battleEffects.overlay!=null&&match.areaSpellAnimator!=null,"Expected existing combat/area/overlay bindings");
@@ -48,7 +45,7 @@ public static class InstallNativeCombatFeedback
         foreach(var component in new Component[]{impactPresentation,splatPresentation,fx,match.areaSpellAnimator})Dirty(component);
         Check(scene.rootCount==roots,"Feedback authoring introduced an unexpected scene root");
         EditorSceneManager.MarkSceneDirty(scene);
-        Check(EditorSceneManager.SaveScene(scene),"Could not save intended combat feedback bindings");
+        HearthSceneAuthoring.Save(scene);
         return "Original impact/splat libraries bound to existing combat and area presentation; native board/camera/overlay reused, no new scene roots. Missing6–7 impact remains explicit. Shared targeting is composition-wired in code.";
     }
 }

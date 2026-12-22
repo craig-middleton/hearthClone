@@ -51,14 +51,14 @@ For the same installed client: load the 13 files in `ORG-source-bundles.json` in
 
 Run `Tools/PrepareRecoveredOrgrimmar.py EXPORTED_PROJECT_ASSETS_PATH` to copy the sanitized visual dependency closure. It removes nonvisual component documents, verifies referenced visual files, excludes game code/shaders, and records `ORG-import-manifest.json`.
 
-Outside Play mode, run `Tools/CreateRecoveredBoardProof.cs`, followed by `Tools/RefineRecoveredBoardLighting.cs`, through `Tools/editor_api.py`. The first tool creates only the isolated proof scene; the second sets its 3D renderer and material/shadow pass. Do not run these while another scene has unsaved work. `Tools/VerifyRecoveredBoard.cs` checks original hierarchy size, all mesh/UV/index data, skins/bones, 14 clips, active material/texture references, native camera and renderer separation.
+The historical board proof generator and subsequent lighting pass can change shared materials and render settings. See the [tool guide](../../Tools/README.md) for regeneration safeguards. `Tools/VerifyRecoveredBoard.cs` checks original hierarchy size, all mesh/UV/index data, skins/bones, 14 clips, active material/texture references, native camera and renderer separation.
 
 `ORG-recovery-validation.json` records the checkpoint evidence. Existing `VerifyFrontEnd.cs` real-input checks and `VerifyStartingDecks.cs` start/restart checks pass with the added renderer. The build configuration is unchanged. No standalone build or complete automated match is claimed; the first native-board integration is ready for Craig’s playtest.
 
 
 ## Playable integration
 
-Run `Tools/InstallNativePlayableBoard.cs` through the live Editor API outside Play mode, with no unsaved scene edits. It copies the verified proof hierarchy/camera/light settings into HearthstoneTable and saves that scene only. `NativeBoardPresentation` keeps the model in world space and follows menu/match visibility through a single Orgrimmar theme proxy. No complete-board Image or RawImage is present under BoardThemes; background fallback sprites are cleared.
+The opt-in regeneration tool `Tools/InstallNativePlayableBoard.cs` copies the verified proof hierarchy/camera/light settings into HearthstoneTable and saves that scene only. `NativeBoardPresentation` keeps the model in world space and follows menu/match visibility through a single Orgrimmar theme proxy. No complete-board Image or RawImage is present under BoardThemes; background fallback sprites are cleared.
 
 Both hero paintings use a stencil measured from the source backplate vertices. Health/armor, both power disks, End Turn and mana are moved to their native positions. Deck cards are live classic backs clipped inside the real frame wells; fake stone rims/interiors are disabled. The surrounding TableTop alone is widened 30% around its mesh center for wide windows. The hand fan clears the mana counter. Camera FOV follows CanvasScaler Expand at narrow aspects, retaining source vertical FOV at 16:9 and wider. Source mesh files and the isolated proof remain unchanged.
 

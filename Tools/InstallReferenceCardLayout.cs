@@ -15,8 +15,7 @@ public static class InstallReferenceCardLayout
  static void Dirty(Component c){if(PrefabUtility.IsPartOfPrefabInstance(c))PrefabUtility.RecordPrefabInstancePropertyModifications(c);EditorUtility.SetDirty(c);}
  public static string Main()
  {
-  Check(!EditorApplication.isPlaying,"Edit mode required");
-  var scene=SceneManager.GetActiveScene();Check(scene.path=="Assets/Scenes/HearthstoneTable.unity"&&!scene.isDirty,"Expected clean saved HearthstoneTable");
+  var scene = HearthSceneAuthoring.Require();
   var e=UnityEngine.Object.FindObjectsByType<EffectTester>(FindObjectsInactive.Include).Single(x=>x.gameObject.scene==scene);
   var canvas=e.handDisplay.handPanel.GetComponentInParent<Canvas>().rootCanvas;var scaler=canvas.GetComponent<CanvasScaler>();
   var board=canvas.GetComponentInChildren<NativeBoardPresentation>(true);
@@ -29,7 +28,7 @@ public static class InstallReferenceCardLayout
   enemy.anchoredPosition=new Vector2(enemy.anchoredPosition.x,140);
   foreach(var c in new Component[]{scaler,board,friendly,enemy})Dirty(c);
   Check(scene.rootCount==roots,"Unexpected scene root");EditorSceneManager.MarkSceneDirty(scene);
-  Check(EditorSceneManager.SaveScene(scene),"Could not save measured static layout");
+  HearthSceneAuthoring.Save(scene);
   return "Height-matched reference framing, original34.870445FOV retained at narrower aspect, measured friendly/enemy row offsets−50/+140. Source board/card meshes, fonts, mana recess and hand motion unchanged. Green-glow shader reconstruction remains separate.";
  }
 }

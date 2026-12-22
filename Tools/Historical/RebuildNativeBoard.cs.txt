@@ -1,3 +1,4 @@
+#error Retired historical source. See Tools/README.md. Do not execute.
 // Rejected first study, retained for diagnosis. Never run this against the playable scene.
 using System;
 using System.Collections.Generic;

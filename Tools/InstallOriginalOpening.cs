@@ -36,7 +36,7 @@ public static class InstallOriginalOpening
  }
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit required");
+  HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
   Material(Coin+"Source/MulliganCoinDrop1-mat_coin.mat","HearthClone/Original Coin Reflection");
   Material(Coin+"Source/MulliganCoinDrop1-mat_coinGlint_New.mat","HearthClone/Original Coin Glint");
@@ -64,7 +64,7 @@ public static class InstallOriginalOpening
   match.openingSequence=sequence;presentation.openingSequence=sequence;
   sequence.ambientShade=presentation.mulliganShade.GetComponent<Image>();
   presentation.mulliganShade.SetParent(match.mulliganPanel.parent,false);presentation.mulliganShade.SetSiblingIndex(Math.Min(match.handDisplay.handPanel.GetSiblingIndex(),match.opponentHandDisplay.handPanel.GetSiblingIndex()));
-  EditorSceneManager.MarkSceneDirty(match.gameObject.scene);EditorSceneManager.SaveScene(match.gameObject.scene);
+  EditorSceneManager.MarkSceneDirty(match.gameObject.scene);HearthSceneAuthoring.Save(match.gameObject.scene);
   return "Original Coin shader bindings and "+lib.clips.Length+" explicit curve sets prepared: "+string.Join(", ",lib.clips.Select(c=>c.name+"="+c.duration));
  }
 }

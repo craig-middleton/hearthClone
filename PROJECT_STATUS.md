@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 22 December 2026 — Collection and hand refresh. See HANDOFF.md for verification limits._
+_Updated 22 December 2026 — Authoring safeguards. See HANDOFF.md for verification limits._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -234,7 +234,7 @@ Both right-edge decks now sit in the recovered frame’s actual mesh recesses. T
 
 `NativeBoardPresentation` bridges the existing match UI to a separate world-space board root. Menu/deck selection hides the mesh hierarchy; Menu Play and Play Again activate the singleton Orgrimmar proxy. The native camera stays active with one AudioListener and dedicated URP 3D renderer index 1. The default 2D renderer remains index 0 for existing particle captures. Original field/frame/scenery geometry is unchanged; only the surrounding TableTop is widened 30% about its mesh center to fill wide windows. Camera FOV fits the same Expand policy as the CanvasScaler. Hero stencil outlines are measured from the actual projected source mesh. The hand fan is shifted left and narrowed so it clears the native mana socket.
 
-`Tools/InstallNativePlayableBoard.cs` copies settings from the isolated proof scene without saving that proof. It replaces the playable scene’s old plates/camera and saves only HearthstoneTable. It is an authoring tool, not a startup requirement. Preserve the native world root outside the Canvas. The old plate importers/build authoring tools describe historical setups and should not be rerun over this scene.
+[Scene authoring safeguards](Tools/README.md) require a clean, single target scene. InstallNativePlayableBoard is opt-in regeneration from the board proof. Keep the world root outside the Canvas. Earlier plate, base scene and frontend installers are archived. Existing projects need no regeneration.
 
 Earlier board validation covered real menu/deck clicks, draw/empty widgets, repeated board visibility, hero/health/power/End Turn raycasts, camera/socket alignment, keywords/combat cleanup and music. Current opening verification separately establishes 60 regular card instances plus the second player’s extra Coin after mulligan. Current real placement/area-flow fixtures pass. These do not certify exact original area presentation or a standalone build; final ordinary smoke/stopping state is recorded in HANDOFF.
 

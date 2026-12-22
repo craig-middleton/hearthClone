@@ -9,7 +9,7 @@ public static class InstallNativeMana
 {
  public static string Main()
  {
-  if(EditorApplication.isPlaying)throw new Exception("Edit mode only");
+  HearthSceneAuthoring.Require();
   var e=UnityEngine.Object.FindObjectsByType<EffectTester>(FindObjectsInactive.Include).Single();
   const string path="Assets/_Project/Prefabs/HearthstoneTable/TableMana.prefab";
   var p=PrefabUtility.LoadPrefabContents(path);
@@ -26,7 +26,7 @@ public static class InstallNativeMana
   so.ApplyModifiedPropertiesWithoutUndo();
   var surface=e.frontEnd.tableSurface.transform;var row=(RectTransform)surface.Find("ManaCrystalRow");row.sizeDelta=new Vector2(332,40);row.anchoredPosition=new Vector2(556,-458);
   row.GetComponent<HorizontalLayoutGroup>().spacing=2;
-  EditorUtility.SetDirty(e.faceView);EditorSceneManager.MarkSceneDirty(e.gameObject.scene);EditorSceneManager.SaveScene(e.gameObject.scene);AssetDatabase.SaveAssets();
+  EditorUtility.SetDirty(e.faceView);EditorSceneManager.MarkSceneDirty(e.gameObject.scene);HearthSceneAuthoring.Save(e.gameObject.scene);AssetDatabase.SaveAssets();
   return "Original ManaGem geometry and source paint installed in compact tray row; no phone gem contour or shader reconstruction.";
  }
 }

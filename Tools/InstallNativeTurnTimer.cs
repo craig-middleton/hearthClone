@@ -36,7 +36,7 @@ public static class InstallNativeTurnTimer
  }
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit required");
+  HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
   var config=JObject.Parse(File.ReadAllText(Folder+"SourceConfiguration.json"));
   var template=AssetDatabase.LoadAssetAtPath<GameObject>((string)config["sourcePrefab"]);
@@ -102,7 +102,7 @@ public static class InstallNativeTurnTimer
    presentation.match=match;presentation.library=library;presentation.boardRoot=board.boardRoot.transform;
    match.turnDurationSeconds=75;
    if(PrefabUtility.IsPartOfPrefabInstance(match))PrefabUtility.RecordPrefabInstancePropertyModifications(match);
-   EditorUtility.SetDirty(match);EditorSceneManager.MarkSceneDirty(match.gameObject.scene);AssetDatabase.SaveAssets();EditorSceneManager.SaveScene(match.gameObject.scene);
+   EditorUtility.SetDirty(match);EditorSceneManager.MarkSceneDirty(match.gameObject.scene);AssetDatabase.SaveAssets();HearthSceneAuthoring.Save(match.gameObject.scene);
    return "Original skinned TurnTimer rig, safe original rollout curves/controller speeds, source UV2 burn mask, original PS and six standard-mode WAVs installed; 75-second input deadline and final20-second rope phase.";
   }
   finally{if(actor!=null)UnityEngine.Object.DestroyImmediate(actor);}

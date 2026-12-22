@@ -123,11 +123,21 @@ public static class InstallNativeCollection
         return rowAspect;
     }
     static void Stretch(RectTransform rect,Vector2 low,Vector2 high){rect.anchorMin=low;rect.anchorMax=high;rect.offsetMin=Vector2.zero;rect.offsetMax=Vector2.zero;}
-    public static string Main()
+    public static string Main(bool regenerate = false)
     {
-        if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit required");
-        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);config=Newtonsoft.Json.JsonConvert.DeserializeObject<Config>(File.ReadAllText(Folder+"SourceConfiguration.json"));
+        HearthSceneAuthoring.Require();
+        if (!regenerate) throw new InvalidOperationException("Regeneration only. Review Tools/README.md before explicitly opting in.");
+        config=Newtonsoft.Json.JsonConvert.DeserializeObject<Config>(File.ReadAllText(Folder+"SourceConfiguration.json"));
         var front=UnityEngine.Object.FindAnyObjectByType<EffectTester>().frontEnd;var menu=front.mainMenu.GetComponent<NativeMenuPresentation>();
+        HearthSceneAuthoring.CheckManifest(Folder);
+        var managerPrefab=AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"Source/CollectionManager.prefab");
+        if(config?.materials==null || config.materials.Length==0 || string.IsNullOrEmpty(config.scrollBounds?.path) ||
+            managerPrefab==null || managerPrefab.transform.Find(config.scrollBounds.path)==null ||
+            menu==null || menu.menuRoot==null || menu.library==null || menu.library.rig==null)
+            throw new InvalidDataException("Incomplete book configuration, scroll bounds or menu stage");
+        foreach(var path in new[]{Prefabs+"DeckCollectionEntry.prefab",Prefabs+"DeckListEntry.prefab",
+            Folder+"Source/CollectionPage.prefab",Folder+"Source/PagingArrow.prefab",Folder+"Source/DeckCardBarNew.prefab"})
+            if(AssetDatabase.LoadAssetAtPath<GameObject>(path)==null)throw new InvalidDataException("Missing prefab "+path);
         CollectionPrefab();float rowAspect=RowPrefab();
         var old=front.deckScreen.GetComponent<NativeCollectionPresentation>();if(old!=null&&old.worldRoot!=null)UnityEngine.Object.DestroyImmediate(old.worldRoot);
         var world=new GameObject("Original Collection Stage");
@@ -137,7 +147,7 @@ public static class InstallNativeCollection
         background.transform.Find(rig.disk).localRotation=Quaternion.identity;
         background.transform.Find(rig.drawer).position=background.transform.Find(rig.openBoxDrawer).position;
         var camera=background.transform.Find(rig.camera).GetComponent<Camera>();var bone=background.transform.Find(rig.openCamera);camera.transform.SetPositionAndRotation(bone.position,bone.rotation);
-        var manager=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"Source/CollectionManager.prefab"),world.transform);manager.name="CollectionManager";manager.transform.position+=menu.menuRoot.transform.position;Materials(manager);
+        var manager=UnityEngine.Object.Instantiate(managerPrefab,world.transform);manager.name="CollectionManager";manager.transform.position+=menu.menuRoot.transform.position;Materials(manager);
         var pageManager=Find(manager.transform,"CollectionPageManager");var page=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"Source/CollectionPage.prefab"),pageManager,false);page.name="Current source page";page.transform.localPosition=new Vector3(0,.25f,0);Materials(page);
         Hide(manager.transform,"ClassTabContainer","RuneFilterBanner","Search","ManaTabManager","PageTurn","DeckContainer","CardBackContainer","RuneIndicator_DKOnly","ETCCollectionDeckSideboardTray","BeatrixCollectionDeckSideboardTray","KingOfTheUnderbellyCollectionDeckSideboardTray","ZilliaxSideboardDeckTray");
         Hide(page.transform,"HeroSkinsDecor","NoMatchFound","DeckTemplateContainer","OtherSetHint","ManaHint","CraftingHint","TouristHint","CollectionHeroPickerButtons","TouristStamp");
@@ -169,7 +179,7 @@ public static class InstallNativeCollection
         list.Add(new NativeCollectionPresentation.Binding{source=Find(manager.transform,"CountLabelText"),points=new[]{new Vector3(-3.53f,-1.34f,0),new Vector3(3.53f,0,0)},target=(RectTransform)front.clearButton.transform});
         front.pageLabel.gameObject.SetActive(false);front.deckHint.gameObject.SetActive(false);
         native.bindings=list.ToArray();native.RefreshLayout();world.SetActive(false);
-        AssetDatabase.SaveAssets();EditorUtility.SetDirty(native);EditorSceneManager.MarkSceneDirty(front.gameObject.scene);EditorSceneManager.SaveScene(front.gameObject.scene);
+        AssetDatabase.SaveAssets();EditorUtility.SetDirty(native);EditorSceneManager.MarkSceneDirty(front.gameObject.scene);HearthSceneAuthoring.Save(front.gameObject.scene);
         return "Original collection manager/book/page/deck-tray/arrow/button geometry installed; source 4x2 card layout projected onto existing data-bound cards, deck save identity retained. Cover and captured page-turn sequence remain unbound source dependencies.";
     }
 }

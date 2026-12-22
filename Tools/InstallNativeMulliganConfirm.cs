@@ -12,7 +12,7 @@ public static class InstallNativeMulliganConfirm
  const string F="Assets/_Project/Art/NativeMulliganConfirm/";
  public static string Main()
  {
-  if(EditorApplication.isPlaying||EditorSceneManager.GetActiveScene().isDirty)throw new Exception("Clean Edit required");
+  HearthSceneAuthoring.Require();
   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
   var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var board=UnityEngine.Object.FindObjectsByType<NativeBoardPresentation>(FindObjectsInactive.Include).Single();
   var previous=board.boardRoot.transform.Find("Original ordinary mulligan Confirm");if(previous!=null)UnityEngine.Object.DestroyImmediate(previous.gameObject);
@@ -71,7 +71,7 @@ public static class InstallNativeMulliganConfirm
   native.input=button;native.boardCamera=board.boardCamera;native.actor=actor.transform;native.buttonBody=moving;native.mouseOverBone=actor.transform.Find("MouseOverBone");native.body=body;native.glow=glow;native.paint=paintGraphic;native.caption=captionGraphic;native.textAnchor=textAnchor;
   foreach(var t in actor.GetComponentsInChildren<Transform>(true))t.gameObject.layer=board.boardCamera.gameObject.layer;
   foreach(var c in actor.GetComponentsInChildren<Component>(true))if(c!=null&&PrefabUtility.IsPartOfPrefabInstance(c))PrefabUtility.RecordPrefabInstancePropertyModifications(c);
-  actor.SetActive(false);EditorSceneManager.MarkSceneDirty(e.gameObject.scene);EditorSceneManager.SaveScene(e.gameObject.scene);
+  actor.SetActive(false);EditorSceneManager.MarkSceneDirty(e.gameObject.scene);HearthSceneAuthoring.Save(e.gameObject.scene);
   return "Correct ordinary MulliganButton source128vertexbody plus original persistent4vertexGlow, perspective/depth surface, runtimepose/textfont/hoverbone installed; projected sourcecollider input. Birth/particles remain separate.";
  }
  static Material Material(string path,string shaderName)

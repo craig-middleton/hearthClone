@@ -34,15 +34,13 @@ public static class InstallCollectionBook
 
     public static string Main()
     {
-        var scene=EditorSceneManager.GetActiveScene();
-        if(EditorApplication.isPlaying||scene.isDirty||scene.name!="HearthstoneTable")
-            throw new InvalidOperationException("Clean HearthstoneTable in Edit mode required");
+        var scene = HearthSceneAuthoring.Require();
         var front=UnityEngine.Object.FindAnyObjectByType<EffectTester>().frontEnd;
         var owner=front.deckScreen.GetComponent<NativeCollectionPresentation>();
         Bind(owner);
         EditorUtility.SetDirty(owner);
         EditorSceneManager.MarkSceneDirty(scene);
-        if(!EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Book bindings not saved");
+        HearthSceneAuthoring.Save(scene);
         return "Bound original filter meshes, mana paint, count atlas and both card shadows";
     }
 }

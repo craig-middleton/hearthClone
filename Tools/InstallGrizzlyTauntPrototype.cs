@@ -11,8 +11,7 @@ public static class InstallGrizzlyTauntPrototype
     const string Folder = "Assets/_Project/Art/GrizzlyPrototype/";
     public static string Main()
     {
-        if (EditorApplication.isPlaying || EditorSceneManager.GetActiveScene().isDirty)
-            throw new InvalidOperationException("Clean Edit mode required");
+        HearthSceneAuthoring.Require();
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         var data = AssetDatabase.LoadAssetAtPath<CardData>("Assets/_Project/ScriptableObjects/KeywordMinions/IronfurGrizzly.asset");
         var library = AssetDatabase.LoadAssetAtPath<GrizzlyTauntPrototypeLibrary>(Folder + "GrizzlyTaunt.asset");
@@ -49,7 +48,7 @@ public static class InstallGrizzlyTauntPrototype
             board.boardRoot.AddComponent<GrizzlyTauntPrototypeDirector>();
         AssetDatabase.SaveAssets();
         EditorSceneManager.MarkSceneDirty(board.gameObject.scene);
-        EditorSceneManager.SaveScene(board.gameObject.scene);
+        HearthSceneAuthoring.Save(board.gameObject.scene);
         return "Ironfur Grizzly-only original .4833s summon clip + taunt delay/.4s Spring birth + exact up sound installed. Other minions unchanged. Original taunt fade/gleam/particle/death sequence remains incomplete.";
     }
 }
