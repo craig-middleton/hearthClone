@@ -1,0 +1,201 @@
+phase,metric,n,median_ms,p95_ms,max_ms,mean_ms,median_KiB,mean_KiB,collections,over_16.67ms
+add,Rebuild,40,14.113,23.232,24.262,16.336,,,12,14
+add,Render,40,10.618,20.162,22.982,13.113,,,10,9
+add,RenderLibrary,40,6.991,15.455,16.625,9.004,,,8,0
+add,UpdateContent,40,21.942,30.829,32.939,24.427,,,12,40
+add,action,40,10.633,20.198,22.994,13.128,,,10,9
+add,camera/Main Camera,40,0.216,0.278,0.304,0.224,,,0,0
+add,camera/SpellBurstCamera,40,0.310,0.334,0.371,0.311,,,0,0
+add,camera/TheBoxCamera,40,0.309,0.378,0.394,0.318,,,0,0
+add,frame,40,50.771,56.540,58.038,49.409,4953.5,4953.4,22,40
+aiEffects,RefreshAll,9,3.144,5.804,5.804,3.235,,,0,0
+aiEffects,RefreshBoardDisplay,9,0.915,4.676,4.676,1.397,,,0,0
+aiEffects,RefreshHandDisplay,9,1.103,3.403,3.403,1.791,,,0,0
+aiEffects,camera/Main Camera,1642,0.303,0.528,1.107,0.338,,,0,0
+aiEffects,camera/Owned moving-card camera,851,0.094,0.159,0.328,0.104,,,0,0
+aiEffects,camera/SpellBurstCamera,1642,0.126,0.221,0.385,0.139,,,0,0
+aiEffects,camera/SpellCaptureCamera,617,0.086,0.158,0.679,0.096,,,0,0
+aiEffects,frame,1642,6.046,6.537,17.018,6.069,2.9,4.1,3,1
+areaCast,CreateStage,3,0.259,0.540,0.540,0.338,,,0,0
+areaCast,RefreshAll,3,2.275,7.873,7.873,4.058,,,1,0
+areaCast,RefreshBoardDisplay,3,1.214,1.296,1.296,1.207,,,0,0
+areaCast,RefreshHandDisplay,3,0.918,6.597,6.597,2.793,,,1,0
+areaCast,action,3,9.048,10.118,10.118,7.345,,,1,0
+areaCast,camera/Main Camera,3,0.379,0.839,0.839,0.518,,,0,0
+areaCast,camera/SpellBurstCamera,3,0.222,0.226,0.226,0.208,,,0,0
+areaCast,camera/SpellCaptureCamera,3,0.211,1.114,1.114,0.491,,,0,0
+areaCast,frame,3,12.057,15.170,15.170,11.193,375.2,378.0,1,0
+areaEffect,RefreshAll,3,2.158,2.284,2.284,2.198,,,0,0
+areaEffect,RefreshBoardDisplay,3,1.153,1.251,1.251,1.184,,,0,0
+areaEffect,RefreshHandDisplay,3,0.968,0.990,0.990,0.973,,,0,0
+areaEffect,camera/Main Camera,621,0.303,0.519,0.978,0.335,,,0,0
+areaEffect,camera/SpellBurstCamera,621,0.116,0.214,0.359,0.130,,,0,0
+areaEffect,camera/SpellCaptureCamera,618,0.085,0.160,0.275,0.092,,,0,0
+areaEffect,frame,621,6.041,6.477,7.660,6.054,2.8,4.6,0,0
+back,Rebuild,2,9.697,10.556,10.556,9.697,,,0,0
+back,Render,2,8.115,8.213,8.213,8.115,,,0,0
+back,RenderLibrary,2,7.015,7.101,7.101,7.015,,,0,0
+back,UpdateContent,2,14.457,15.373,15.373,14.457,,,0,0
+back,action,2,8.176,8.220,8.220,8.176,,,0,0
+back,camera/Main Camera,2,0.241,0.262,0.262,0.241,,,0,0
+back,camera/SpellBurstCamera,2,0.287,0.287,0.287,0.287,,,0,0
+back,camera/TheBoxCamera,2,0.313,0.319,0.319,0.313,,,0,0
+back,frame,2,32.828,34.223,34.223,32.828,3047.3,3047.3,0,2
+bookIdle,UpdateContent,240,0.000,0.000,0.001,0.000,,,0,0
+bookIdle,camera/Main Camera,240,0.141,0.283,0.449,0.162,,,0,0
+bookIdle,camera/SpellBurstCamera,240,0.121,0.225,0.290,0.138,,,0,0
+bookIdle,camera/TheBoxCamera,240,0.222,0.371,0.605,0.239,,,0,0
+bookIdle,frame,240,6.025,6.574,7.039,6.050,0.6,0.6,0,0
+confirm,RefreshHandDisplay,6,6.056,10.165,10.165,6.566,,,1,0
+confirm,action,3,22.517,25.116,25.116,21.278,,,1,2
+confirm,camera/Main Camera,3,0.316,0.392,0.392,0.341,,,0,0
+confirm,camera/Owned moving-card camera,3,0.235,0.657,0.657,0.374,,,0,0
+confirm,camera/SpellBurstCamera,3,0.296,0.305,0.305,0.290,,,0,0
+confirm,frame,3,31.309,31.986,31.986,28.844,2956.7,2965.5,1,3
+deal,RefreshBoardDisplay,1,0.576,0.576,0.576,0.576,,,0,0
+deal,camera/Main Camera,3531,0.253,0.512,15.327,0.290,,,1,0
+deal,camera/Owned moving-card camera,3367,0.106,0.188,0.479,0.115,,,0,0
+deal,camera/SpellBurstCamera,3531,0.129,0.222,0.370,0.141,,,0,0
+deal,camera/TheBoxCamera,164,0.125,0.228,0.379,0.140,,,0,0
+deal,frame,3531,6.045,6.576,64.306,6.061,7.3,6.3,5,1
+death,RefreshAll,3,2.750,4.177,4.177,3.168,,,0,0
+death,RefreshBoardDisplay,3,0.960,2.405,2.405,1.426,,,0,0
+death,RefreshHandDisplay,3,1.750,1.766,1.766,1.720,,,0,0
+death,camera/Main Camera,2483,0.323,0.652,1.046,0.373,,,0,0
+death,camera/Owned moving-card camera,916,0.104,0.180,0.291,0.114,,,0,0
+death,camera/SpellBurstCamera,2483,0.132,0.223,0.419,0.144,,,0,0
+death,frame,2483,6.042,6.641,16.375,6.057,12.1,11.4,6,0
+endTurn,CreateStage,3,0.159,0.184,0.184,0.159,,,0,0
+endTurn,Ghost,6,0.405,0.896,0.896,0.501,,,0,0
+endTurn,RefreshAll,3,3.309,3.533,3.533,3.330,,,0,0
+endTurn,RefreshBoardDisplay,12,0.856,1.004,1.004,0.880,,,0,0
+endTurn,RefreshHandDisplay,3,2.400,2.560,2.560,2.419,,,0,0
+endTurn,action,3,9.778,14.918,14.918,11.413,,,0,0
+endTurn,camera/Main Camera,3,0.316,0.337,0.337,0.322,,,0,0
+endTurn,camera/Owned moving-card camera,3,0.180,0.197,0.197,0.179,,,0,0
+endTurn,camera/SpellBurstCamera,3,0.258,0.268,0.268,0.260,,,0,0
+endTurn,camera/SpellCaptureCamera,3,0.144,0.222,0.222,0.166,,,0,0
+endTurn,frame,3,13.154,19.134,19.134,15.107,1207.9,1209.1,0,1
+enterCollection,Rebuild,2,14.461,20.577,20.577,14.461,,,1,1
+enterCollection,Render,2,11.407,15.844,15.844,11.407,,,1,0
+enterCollection,RenderLibrary,2,10.703,14.820,14.820,10.703,,,1,0
+enterCollection,UpdateContent,2,33.400,53.442,53.442,33.400,,,1,1
+enterCollection,action,2,0.588,0.967,0.967,0.588,,,0,0
+enterCollection,camera/Main Camera,455,0.148,0.410,0.585,0.193,,,0,0
+enterCollection,camera/SpellBurstCamera,455,0.129,0.285,0.422,0.152,,,0,0
+enterCollection,camera/TheBoxCamera,455,0.220,0.396,0.699,0.240,,,0,0
+enterCollection,frame,455,6.035,6.671,95.137,6.287,0.6,21.3,2,2
+fill,Rebuild,40,12.507,17.772,20.842,12.985,,,6,6
+fill,Render,40,9.657,17.393,22.344,11.106,,,9,5
+fill,RenderLibrary,40,6.977,14.731,14.883,8.905,,,7,0
+fill,UpdateContent,40,18.609,26.789,30.698,19.248,,,6,29
+fill,action,40,9.803,17.406,22.352,11.218,,,10,5
+fill,camera/Main Camera,40,0.217,0.270,0.305,0.223,,,0,0
+fill,camera/SpellBurstCamera,40,0.304,0.326,0.404,0.306,,,0,0
+fill,camera/TheBoxCamera,40,0.308,0.370,0.468,0.311,,,0,0
+fill,frame,40,40.699,52.445,55.711,41.375,3952.0,3953.4,20,40
+intro,camera/Main Camera,1559,0.144,0.401,27.265,0.199,,,0,1
+intro,camera/SpellBurstCamera,1559,0.125,0.245,71.832,0.191,,,0,1
+intro,camera/TheBoxCamera,1559,0.155,0.340,4.548,0.186,,,0,0
+intro,frame,1559,6.038,6.576,162.952,6.170,0.7,1.9,0,2
+leaveCollection,UpdateContent,2,0.000,0.000,0.000,0.000,,,0,0
+leaveCollection,action,2,1.470,1.565,1.565,1.470,,,0,0
+leaveCollection,camera/Main Camera,332,0.141,0.246,0.611,0.152,,,0,0
+leaveCollection,camera/SpellBurstCamera,332,0.124,0.222,0.316,0.136,,,0,0
+leaveCollection,camera/TheBoxCamera,332,0.221,0.350,0.606,0.236,,,0,0
+leaveCollection,frame,332,6.016,6.531,7.059,6.052,0.6,0.7,0,0
+lethal,RefreshAll,3,2.794,2.987,2.987,2.849,,,0,0
+lethal,RefreshBoardDisplay,3,0.912,0.916,0.916,0.912,,,0,0
+lethal,RefreshHandDisplay,3,1.834,1.835,1.835,1.826,,,0,0
+lethal,action,3,3.174,3.550,3.550,3.286,,,0,0
+lethal,camera/Main Camera,3,0.299,0.321,0.321,0.296,,,0,0
+lethal,camera/Owned moving-card camera,3,0.150,0.176,0.176,0.152,,,0,0
+lethal,camera/SpellBurstCamera,3,0.192,0.261,0.261,0.210,,,0,0
+lethal,frame,3,6.944,12.187,12.187,8.613,478.6,482.1,0,0
+matchIdle,camera/Main Camera,360,0.331,0.554,1.063,0.360,,,0,0
+matchIdle,camera/SpellBurstCamera,360,0.121,0.208,0.348,0.132,,,0,0
+matchIdle,frame,360,6.036,6.500,7.393,6.056,2.8,2.8,0,0
+menuIdle,camera/Main Camera,240,0.131,0.258,0.506,0.150,,,0,0
+menuIdle,camera/SpellBurstCamera,240,0.121,0.214,0.392,0.134,,,0,0
+menuIdle,camera/TheBoxCamera,240,0.154,0.275,0.402,0.169,,,0,0
+menuIdle,frame,240,6.035,6.495,6.941,6.052,0.6,0.6,0,0
+newDeck,Rebuild,2,9.382,9.403,9.403,9.382,,,0,0
+newDeck,Render,2,7.950,8.259,8.259,7.950,,,0,0
+newDeck,RenderLibrary,2,7.310,7.470,7.470,7.310,,,0,0
+newDeck,UpdateContent,2,14.071,14.106,14.106,14.071,,,0,0
+newDeck,action,2,8.109,8.573,8.573,8.109,,,0,0
+newDeck,camera/Main Camera,2,0.226,0.261,0.261,0.226,,,0,0
+newDeck,camera/SpellBurstCamera,2,0.314,0.321,0.321,0.314,,,0,0
+newDeck,camera/TheBoxCamera,2,0.340,0.360,0.360,0.340,,,0,0
+newDeck,frame,2,31.551,31.782,31.782,31.551,3012.5,3012.5,0,2
+opening,RefreshAll,9,5.950,16.472,16.472,8.078,,,0,0
+opening,RefreshBoardDisplay,9,0.005,0.007,0.007,0.005,,,0,0
+opening,RefreshHandDisplay,9,5.910,16.087,16.087,7.995,,,0,0
+opening,camera/Main Camera,1724,0.301,0.609,1.223,0.345,,,0,0
+opening,camera/Owned moving-card camera,1227,0.106,0.210,0.409,0.122,,,0,0
+opening,camera/SpellBurstCamera,1724,0.127,0.251,0.585,0.148,,,0,0
+opening,frame,1724,6.042,6.533,48.137,6.071,2.8,9.5,2,3
+page,Rebuild,40,10.206,16.391,20.239,11.019,,,7,2
+page,RenderLibrary,40,7.687,14.299,19.282,9.167,,,5,1
+page,UpdateContent,40,15.152,22.378,25.393,15.990,,,7,13
+page,action,40,7.693,14.303,19.286,9.182,,,5,1
+page,camera/Main Camera,40,0.200,0.277,0.306,0.205,,,0,0
+page,camera/SpellBurstCamera,40,0.312,0.401,0.438,0.323,,,0,0
+page,camera/TheBoxCamera,40,0.296,0.353,0.369,0.295,,,0,0
+page,frame,40,33.707,44.606,48.902,35.121,3026.4,3026.4,16,40
+play,action,1,0.325,0.325,0.325,0.325,,,0,0
+play,camera/Main Camera,1,0.184,0.184,0.184,0.184,,,0,0
+play,camera/SpellBurstCamera,1,0.249,0.249,0.249,0.249,,,0,0
+play,camera/TheBoxCamera,1,0.247,0.247,0.247,0.247,,,0,0
+play,frame,1,1.979,1.979,1.979,1.979,4.9,4.9,0,0
+refresh,RefreshAll,60,7.780,15.813,19.582,9.453,,,9,1
+refresh,RefreshBoardDisplay,60,1.241,2.790,6.205,1.513,,,1,0
+refresh,RefreshHandDisplay,60,6.308,13.440,14.663,7.915,,,8,0
+refresh,action,60,7.780,15.814,19.582,9.453,,,9,1
+refresh,camera/Main Camera,60,0.466,0.592,0.950,0.484,,,0,0
+refresh,camera/SpellBurstCamera,60,0.276,0.339,0.368,0.279,,,0,0
+refresh,frame,60,14.203,24.693,27.812,16.116,1585.3,1585.4,12,21
+remove,Rebuild,40,17.030,23.066,23.593,17.057,,,13,21
+remove,Render,40,10.553,21.668,22.886,12.739,,,7,7
+remove,RenderLibrary,40,6.900,14.773,19.134,8.661,,,5,1
+remove,UpdateContent,40,24.625,31.129,32.246,25.077,,,13,40
+remove,action,40,10.560,21.674,22.891,12.750,,,7,7
+remove,camera/Main Camera,40,0.216,0.285,0.301,0.225,,,0,0
+remove,camera/SpellBurstCamera,40,0.309,0.333,0.380,0.311,,,0,0
+remove,camera/TheBoxCamera,40,0.310,0.365,0.398,0.313,,,0,0
+remove,frame,40,51.341,55.990,62.901,50.252,4849.9,4849.8,21,40
+replay,RefreshBoardDisplay,2,0.133,0.133,0.133,0.133,,,0,0
+replay,action,2,13.012,13.880,13.880,13.012,,,0,0
+replay,camera/Main Camera,2,0.351,0.372,0.372,0.351,,,0,0
+replay,camera/Owned moving-card camera,2,0.186,0.191,0.191,0.186,,,0,0
+replay,camera/SpellBurstCamera,2,0.279,0.288,0.288,0.279,,,0,0
+replay,frame,2,18.152,19.202,19.202,18.152,1636.2,1636.2,0,2
+return,action,1,2.238,2.238,2.238,2.238,,,0,0
+return,camera/Main Camera,166,0.132,0.340,0.486,0.155,,,0,0
+return,camera/SpellBurstCamera,166,0.116,0.202,0.379,0.127,,,0,0
+return,camera/TheBoxCamera,166,0.137,0.294,0.517,0.158,,,0,0
+return,frame,166,6.022,6.647,6.943,6.052,0.7,0.8,0,0
+returnedIdle,camera/Main Camera,120,0.136,0.295,0.468,0.155,,,0,0
+returnedIdle,camera/SpellBurstCamera,120,0.114,0.191,0.271,0.123,,,0,0
+returnedIdle,camera/TheBoxCamera,120,0.137,0.250,0.459,0.157,,,0,0
+returnedIdle,frame,120,6.040,6.504,6.843,6.053,0.7,0.7,0,0
+scroll,UpdateContent,80,0.000,0.001,0.001,0.000,,,0,0
+scroll,action,80,0.020,0.034,0.483,0.027,,,0,0
+scroll,camera/Main Camera,80,0.247,0.444,0.532,0.252,,,0,0
+scroll,camera/SpellBurstCamera,80,0.162,0.312,0.352,0.177,,,0,0
+scroll,camera/TheBoxCamera,80,0.295,0.442,0.520,0.296,,,0,0
+scroll,frame,80,6.053,6.428,6.497,6.032,0.7,0.7,0,0
+search,Rebuild,60,4.770,13.768,17.099,5.493,,,6,1
+search,RenderLibrary,60,4.032,9.974,13.930,3.940,,,5,0
+search,UpdateContent,60,7.429,18.564,21.792,7.968,,,6,7
+search,action,60,4.107,10.075,14.033,4.037,,,5,0
+search,camera/Main Camera,60,0.191,0.245,0.273,0.182,,,0,0
+search,camera/SpellBurstCamera,60,0.268,0.321,0.331,0.250,,,0,0
+search,camera/TheBoxCamera,60,0.260,0.313,0.372,0.249,,,0,0
+search,frame,60,17.636,36.083,43.981,17.772,1241.1,1656.2,16,32
+settle,UpdateContent,56,0.000,0.000,0.001,0.000,,,0,0
+settle,camera/Main Camera,243,0.296,0.492,0.854,0.291,,,0,0
+settle,camera/Owned moving-card camera,60,0.108,0.192,0.232,0.119,,,0,0
+settle,camera/SpellBurstCamera,243,0.141,0.265,0.357,0.160,,,0,0
+settle,camera/TheBoxCamera,96,0.207,0.469,0.677,0.232,,,0,0
+settle,frame,243,5.962,6.482,8.319,5.477,2.7,38.3,4,0

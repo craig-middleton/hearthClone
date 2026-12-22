@@ -1911,3 +1911,7 @@ NativeTurnTimerPresentation keeps the timeout actor while its one-shots or
 AfterSmoke are active, even during an AI queue with no running decision clock.
 The fuse loop still fades. Menu disable and match reset dispose of the actor.
 No turn rules, source durations or saved-deck preferences changed.
+
+## 22 December 2026 — Phase 1 batch 6, performance baseline
+
+The [Linux workload](Tools/Profiling/README.md) isolates its probes and deck preferences in disposable exports. The [report](Docs/Recovery/Phase-1-performance.md) records two development-player runs, a release timing cross-check, Editor collection timing and measurement limits. Repeated deck edits rebuilt both UI hierarchies. Scrolling did not. Use that distinction for batch 7 comparisons. This checkpoint leaves production behaviour unchanged.

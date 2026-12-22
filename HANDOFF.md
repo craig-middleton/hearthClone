@@ -1,27 +1,18 @@
 # HearthClone — rolling handoff
 
-21 December 2026. Use `git log -1` for this main checkpoint. Previous main was `70f7f95`. Overwrite this single file in each main commit.
+22 December 2026. Use `git log -1` for this main checkpoint. Previous main was `bfaef19`. Overwrite this file in each main commit.
 
-## Phase 1 remediation batch 5
+## Phase 1 batch 6 — profiling only
 
-[Review P2.3–P2.5](Docs/Recovery/Phase-1-code-review.md) and the [nine-phase roadmap](Docs/ROADMAP.md) guide this checkpoint. See [history](PROJECT_HISTORY.md) for implementation details.
+Read the [baseline report](Docs/Recovery/Phase-1-performance.md), [profiling instructions](Tools/Profiling/README.md) and [roadmap](Docs/ROADMAP.md). No production scripts, assets, saved decks or scenes changed. Timing scopes are inserted only in a disposable export. Reproduction uses committed HEAD. Summaries and object snapshots are committed. Scratch exports, binaries and full logs remain external.
 
-- EffectTester refreshes Player Two's board after area hit capture. The killed minion stays visible for the original damage feedback. Card rules and PlayerHand event order are unchanged.
-- MatchReset restores the previous hero and clears the timer before applying new mulligan visibility. RandomBoardTheme and NativeBoardPresentation restart active corner and chimney interactions on same-board replay.
-- NativeTurnTimerPresentation waits for the accepted timeout sound and smoke independently of the AI queue. Menu disable and replay release the actor. No source timings, scenes, moving-card layers or deck storage changed.
+Both isolated Linux development-player runs passed. Each included two collection visits, three scripted matches and two direct replays. Median 21st-card adds were 52.35 / 50.77 ms and about 4.84 MiB managed per frame. Adding it created at least 1,204 objects and removed 1,188. Scrolling stayed near 6 ms without rebuilding. Forced refresh cost was concentrated in hand rebuilding. The gameplay and burst cameras render behind menus. Sampled texture counts returned to baseline. Some inactive objects remain and the known ComputeBuffer shutdown warning recurred.
 
-## Verification and limits
-
-Unity 6000.6.9f1 ran HearthstoneTable in disposable exports with separate product names and XDG_CONFIG_HOME. No real saved decks or recovery keys were used. The harnesses, builds, diagnostic probes and logs are external to Git.
-
-- VerifyNativeHeroDeath passed after either loss and simultaneous lethal. Both replay and menu re-entry restored chimney smoke and gate state, showed both faces and hid both powers for the new mulligan.
-- VerifyTurnTimer passed mixed lethal/survivor Arcane Explosion casts for the human and actual AI, both lethal holds, two damage numbers per cast, payment, cleanup, timeout sound and smoke across LateUpdate, one handoff and a fresh clock. VerifyNativeTurnTimer passed manual turn expiry, rope, audio, button and cleanup checks. VerifyNativeCombatSnapshots passed.
-- The background Editor sometimes ran at one frame per second. The initial fixed ten-second death waits expired. ResultReady now waits for the actual UI and the tests check completion counts. The first combined run passed five checks and failed a timer assertion assuming two injected updates take under one second. The final focused rerun passed with the actual unscaled deltas. The recurring Unity Search startup exception was separate from gameplay.
-- A clean standalone Linux x86-64 build passed all six checks, exit 0. Scratch copies of the tools used Application.isPlaying for the player. The player ran the earlier timer assertion, while the Editor rerun covered its final revision. The same runtime sources ran in both. The prior ComputeBuffer disposal warning recurred on player shutdown. No full visual review or performance profiling.
+The initial release timing probe rejected its zero allocation readings. Use the two development summaries for comparisons. No GPU timings or leak proof. The unchanged Editor VerifyNativeCollection passed both viewport sizes in 10.29 seconds. The historical timeout did not recur and its precise cause remains unknown. Unity Search again logged a separate startup indexing exception. All testing used scratch product names and preference directories. The prior intermittent manual Player Two End Turn observation remains open.
 
 ## Next boundary
 
-Craig requested High for batch 5. The agent cannot inspect the actual setting. Stop here. Recommend **High for Phase 1 batch 6** when Craig resumes. Profile collection rebuilds and match performance per the review, including hand, board and AI refresh, cameras and transient effects. Record reproducible baseline conditions and distinguish Editor throttling from player costs. Reserve optimization for batch 7 and visual polish for Phase 8. Keep original assets and isolated preferences. The earlier intermittent manual Player Two End Turn observation remains unconfirmed.
+Craig requested High for batch 6. The agent cannot inspect or change the setting. Stop here. Recommend **Ultra for Phase 1 batch 7** and wait for Craig. Compare incremental collection edits first in FrontEndController, NativeCollectionPresentation and NativeCollectionWorldContent. Recheck hand refresh if justified. Repeat the same workload and verify scrolling, input, targeting, opening, mulligan, moving-card and lethal presentation. Preserve original assets, batch 3 deck compatibility and the nine phases. Visual polish stays in Phase 8.
 
 ## Local exclusions
 
