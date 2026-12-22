@@ -33,6 +33,11 @@ namespace HearthstoneClone.UI
         List<CardData> collection;
         List<CardData> results;
         int page;
+        // Active entries come first, followed by at most one page of recent cards.
+        // Each entry keeps its own CardData and one click listener for its lifetime.
+        readonly List<DeckCollectionEntry> entries = new();
+        readonly Dictionary<CardData, DeckListEntry> rows = new();
+        internal IReadOnlyList<DeckCollectionEntry> LibraryEntries => entries;
         bool initialized;
         bool leavingMenu,returningMenu;
         bool DeckInputReady=>initialized&&!leavingMenu&&!returningMenu&&deckScreen.activeInHierarchy;
@@ -62,7 +67,7 @@ namespace HearthstoneClone.UI
                 else BrowseDecks();
             });
             saveButton.onClick.AddListener(()=>SaveDeck());
-            clearButton.onClick.AddListener(()=>{if(DeckInputReady&&!BrowsingDecks){draft.Clear();Render();}});
+            clearButton.onClick.AddListener(()=>{if(DeckInputReady&&!BrowsingDecks){draft.Clear();RefreshDraft();}});
             previousButton.onClick.AddListener(()=>{if(DeckInputReady){page=Math.Max(0,page-1);RenderLibrary();}});
             nextButton.onClick.AddListener(()=>{if(DeckInputReady&&(page+1)*PageSize<ResultCount){page++;RenderLibrary();}});
             matchMenuButton.onClick.AddListener(ShowMenu);
@@ -188,10 +193,10 @@ namespace HearthstoneClone.UI
                 if(!CanCreateDeck)return;
                 EditDraft(-1,card);
             }
-            else if(draft.Add(card))Render();
+            else if(draft.Add(card))RefreshDraft();
         }
 
-        public void RemoveCard(CardData card){if(DeckInputReady&&!BrowsingDecks&&draft.Remove(card))Render();}
+        public void RemoveCard(CardData card){if(DeckInputReady&&!BrowsingDecks&&draft.Remove(card))RefreshDraft();}
 
         public bool SaveDeck()
         {
@@ -291,41 +296,88 @@ namespace HearthstoneClone.UI
             archive = new DeckArchive(collection, game.copiesPerCard, ReadDeckPreference, WriteDeckPreference);
         }
 
-        static void Clear(Transform parent)
+        static void Retire(Transform child)
         {
-            // Destroy is deferred. Detach retired rows before the visual copy is
-            // built so a batch edit cannot duplicate every intermediate deck.
-            for(int i=parent.childCount-1;i>=0;i--)
-            {
-                var child=parent.GetChild(i);
-                child.gameObject.SetActive(false);
-                child.SetParent(null,false);
-                Destroy(child.gameObject);
-            }
+            // Destroy is deferred. A second edit this frame must see only live rows.
+            child.gameObject.SetActive(false);
+            child.SetParent(null,false);
+            Destroy(child.gameObject);
         }
+
+        internal void ReleaseLibrary()
+        {
+            foreach (var entry in entries)
+                if (entry != null) Retire(entry.transform);
+            entries.Clear();
+        }
+
         void Render()
         {
             RenderLibrary();
-            Clear(selectedList);
-            clearButton.interactable=!BrowsingDecks&&draft.Count>0;
-            saveButton.interactable = !archive.ReadOnly && !BrowsingDecks && draft.Complete;
-            saveButton.GetComponentInChildren<TMP_Text>().text = archive.ReadOnly ? "Read only" : "Save Deck";
-            if(BrowsingDecks)
+            rows.Clear();
+            for (int i = selectedList.childCount - 1; i >= 0; i--)
+                Retire(selectedList.GetChild(i));
+            CollectionPresentation?.InvalidateContent();
+            if (BrowsingDecks)
             {
+                UpdateButtons();
                 deckCount.text=DeckCount+"/"+DeckLimit;
                 deckHint.text="Choose a deck or start a new one.";
                 CollectionPresentation.BuildDeckBrowser();
                 return;
             }
-            foreach(var group in draft.Cards.GroupBy(c=>c).OrderBy(g=>g.Key.manaCost).ThenBy(g=>g.Key.cardName,StringComparer.Ordinal))
+            RefreshDraft();
+        }
+
+        void UpdateButtons()
+        {
+            clearButton.interactable=!BrowsingDecks&&draft.Count>0;
+            saveButton.interactable = !archive.ReadOnly && !BrowsingDecks && draft.Complete;
+            saveButton.GetComponentInChildren<TMP_Text>().text = archive.ReadOnly ? "Read only" : "Save Deck";
+        }
+
+        void RefreshDraft()
+        {
+            UpdateButtons();
+            // The collection is already sorted by cost then name. Preserve existing
+            // rows and scroll position even for edits made through a search result.
+            int index = 0;
+            foreach (var card in collection)
             {
-                var card=group.Key;var row=Instantiate(selectedEntryPrefab,selectedList);
-                row.cardName.text=card.cardName;row.mana.text=card.manaCost.ToString();row.quantity.text="x"+group.Count();row.artwork.sprite=card.artwork;
-                row.button.onClick.AddListener(()=>RemoveCard(card));
+                int count = draft.CountOf(card);
+                if (count == 0)
+                {
+                    if (rows.Remove(card, out var removed)) Retire(removed.transform);
+                    continue;
+                }
+                if (!rows.TryGetValue(card, out var row))
+                {
+                    row = Instantiate(selectedEntryPrefab, selectedList);
+                    rows.Add(card, row);
+                    row.cardName.text = card.cardName;
+                    row.mana.text = card.manaCost.ToString();
+                    row.artwork.sprite = card.artwork;
+                    row.button.onClick.AddListener(() => RemoveCard(card));
+                    row.transform.SetSiblingIndex(index);
+                }
+                row.quantity.text = "x" + count;
+                index++;
             }
             deckCount.text=draft.Count+" / 30";
             deckHint.text=draft.Complete?"Deck complete. Save it to play.":"Click a card to add it. Click a deck row to remove a copy.";
+            // Reaching or leaving thirty affects every visible add button.
+            foreach (var entry in entries)
+                if (entry.gameObject.activeSelf) UpdateAvailability(entry);
+            CollectionPresentation?.InvalidateDraft();
         }
+
+        void UpdateAvailability(DeckCollectionEntry entry)
+        {
+            var card = entry.view.Card.Data;
+            entry.view.button.interactable = BrowsingDecks ? CanCreateDeck : draft.CanAdd(card);
+            entry.copies.text = "x" + (game.copiesPerCard - draft.CountOf(card));
+        }
+
         // Indices follow the recovered class tabs. Only the collectible IDs
         // identified in Current-card-parity-source.md have known classes.
         // Unmapped prototypes remain visible under All.
@@ -377,18 +429,48 @@ namespace HearthstoneClone.UI
 
         void RenderLibrary()
         {
-            Clear(collectionGrid);
-            foreach(var card in results.Skip(page*PageSize).Take(PageSize))
+            int visible = 0;
+            foreach (var card in results.Skip(page * PageSize).Take(PageSize))
             {
-                var entry=Instantiate(collectionEntryPrefab,collectionGrid);
-                entry.view.SetCard(new CardInstance(card),canDragPredicate:()=>false);
-                entry.view.button.onClick.AddListener(()=>AddCard(card));
-                entry.view.button.interactable=BrowsingDecks?CanCreateDeck:draft.CanAdd(card);
-                entry.copies.text="x"+(game.copiesPerCard-draft.CountOf(card));
+                int found = entries.FindIndex(visible, e => e.view.Card.Data == card);
+                DeckCollectionEntry entry;
+                if (found < 0)
+                {
+                    entry = Instantiate(collectionEntryPrefab, collectionGrid);
+                    entry.view.SetCard(new CardInstance(card), canDragPredicate: () => false);
+                    entry.view.button.onClick.AddListener(() => AddCard(card));
+                }
+                else
+                {
+                    entry = entries[found];
+                    entries.RemoveAt(found);
+                    if (entry.transform.parent != collectionGrid)
+                        entry.transform.SetParent(collectionGrid, false);
+                    entry.gameObject.SetActive(true);
+                }
+                entries.Insert(visible, entry);
+                entry.transform.SetSiblingIndex(visible++);
+                UpdateAvailability(entry);
+            }
+            for (int i = entries.Count - 1; i >= visible; i--)
+            {
+                var entry = entries[i];
+                if (i >= visible + PageSize)
+                {
+                    if (entry.Projection != null) Retire(entry.Projection.transform);
+                    Retire(entry.transform);
+                    entries.RemoveAt(i);
+                }
+                else if (entry.gameObject.activeSelf)
+                {
+                    entry.gameObject.SetActive(false);
+                    entry.transform.SetParent(deckScreen.transform, false);
+                    if (entry.Projection != null) entry.Projection.gameObject.SetActive(false);
+                }
             }
             pageLabel.text="Page "+(page+1)+" / "+Math.Max(1,(ResultCount+PageSize-1)/PageSize);
             previousButton.interactable=page>0;nextButton.interactable=(page+1)*PageSize<ResultCount;
-            CollectionPresentation?.InvalidateContent();
+            CollectionPresentation?.InvalidateLibrary();
         }
     }
 }

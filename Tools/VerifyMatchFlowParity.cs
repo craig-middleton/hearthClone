@@ -215,6 +215,50 @@ public static class VerifyMatchFlowParity
         results.Add("Normal AI-first turn completes into human turn two with opening four + Coin + first draw, one mana and a fresh timer");
     }
 
+    static async Task HandRefresh(EffectTester e, List<string> results)
+    {
+        await BeginHumanTurn(e, false);
+        var hand = Hand(e).Hand;
+        var friendly = e.handDisplay.handPanel;
+        var enemy = e.opponentHandDisplay.handPanel;
+        var fan = enemy.GetComponent<HandFanLayout>();
+        CardView[] Views(Transform panel) => panel.GetComponentsInChildren<CardView>();
+        bool Revealed(CardView view)
+        {
+            var face = view.GetComponent<NativeCardFace>();
+            return face.minionFace.activeSelf || face.spellFace.activeSelf;
+        }
+
+        // Two distinct copies with identical faces must still follow model order.
+        var first = hand[0];
+        var second = new CardInstance(first.Data);
+        hand.Clear();
+        hand.Add(first);
+        hand.Add(second);
+        Refresh(e);
+        await Until(() => friendly.childCount == 2 && enemy.childCount == Hand(e, true).Hand.Count,
+            "Old hand views did not retire");
+        var kept = Views(friendly);
+        var hidden = Views(enemy);
+        Check(kept.Length == 2 && hidden.Length > 0 && !fan.interactionEnabled && !hidden.Any(Revealed),
+            "Opponent hand was exposed before refresh");
+        Refresh(e);
+        Check(kept.SequenceEqual(Views(friendly)) && hidden.SequenceEqual(Views(enemy)),
+            "Unchanged hand refresh replaced card views");
+        hand.Reverse();
+        e.manualControlMode = true;
+        Refresh(e);
+        var ordered = Views(friendly).OrderBy(v => v.transform.position.x).Select(v => v.Card);
+        Check(ordered.SequenceEqual(hand), "Swapped copies lost their model order");
+        Check(fan.interactionEnabled && Views(enemy).Length == hidden.Length && Views(enemy).All(Revealed),
+            "Manual control did not reveal and enable the opponent hand");
+        e.manualControlMode = false;
+        Refresh(e);
+        Check(!fan.interactionEnabled && Views(enemy).Length == hidden.Length && !Views(enemy).Any(Revealed),
+            "Opponent cards stayed visible after returning to AI control");
+        results.Add("Hand reuse, identical-copy order and opponent concealment changes passed");
+    }
+
     public static async Task<string[]> Main(string scenario = "all")
     {
         Check(EditorApplication.isPlaying, "Play mode required");
@@ -226,12 +270,13 @@ public static class VerifyMatchFlowParity
         {
             e.turnDurationSeconds = 75;
             Check(Mathf.Abs(Time.timeScale - 1) < .0001f, "Run focused flow tests at normal timeScale1");
-            Check(new[] { "all", "openings", "random", "area", "ai", "ai-first" }.Contains(scenario), "Unknown flow scenario");
+            Check(new[] { "all", "openings", "random", "area", "ai", "ai-first", "hands" }.Contains(scenario), "Unknown flow scenario");
             if (scenario == "all" || scenario == "openings") await Openings(e, results);
             if (scenario == "all" || scenario == "random") await RandomOpenings(e, results);
             if (scenario == "all" || scenario == "area") await AreaDeadline(e, results);
             if (scenario == "all" || scenario == "ai") await OpponentQueue(e, results);
             if (scenario == "all" || scenario == "ai-first") await OpponentFirst(e, results);
+            if (scenario == "all" || scenario == "hands") await HandRefresh(e, results);
             return results.ToArray();
         }
         finally

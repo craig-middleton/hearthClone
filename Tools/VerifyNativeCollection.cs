@@ -223,6 +223,15 @@ public static class VerifyNativeCollection
    Hit(front.nextButton);Hit(front.backButton);Hit(front.clearButton);Hit(front.saveButton);
    Click(entries[0].view.button);await Frame();await Frame();
    var row=front.selectedList.GetComponentsInChildren<DeckListEntry>().Single();Hit(row.button);
+   Check(world[0]!=null && entries[0]!=null && world[0].copies.text=="x1" && entries[0].copies.text=="x1",
+    "Single edit replaced the page or missed a remaining count");
+   Click(entries[0].view.button);await Frame();await Frame();
+   Check(row!=null&&row.quantity.text=="x2"&&!entries[0].view.button.interactable&&world[0].copies.text=="x0"&&
+    native.LiveContent.GetComponentsInChildren<DeckListEntry>().Single().quantity.text=="x2",
+    "Second copy replaced the input row or left stale projection");
+   Click(row.button);await Frame();await Frame();
+   Check(front.Draft.Count==1&&entries[0].view.button.interactable&&world[0].copies.text=="x1",
+    "Removing a duplicate did not restore the original action");
    var visibleRow=native.LiveContent.GetComponentsInChildren<DeckListEntry>().Single();
    Check(!HasHint()&&visibleRow.cardName.mesh.vertexCount>0&&!visibleRow.cardName.canvasRenderer.cull,"Populated tray still empty or label hidden");
    Check(visibleRow.cardName.text==row.cardName.text&&Vector2.Distance(native.sourceCamera.WorldToScreenPoint(visibleRow.transform.position),row.transform.position)<1,"Deck row and input differ "+native.sourceCamera.WorldToScreenPoint(visibleRow.transform.position).ToString("F3")+" vs "+row.transform.position.ToString("F3")+" names "+visibleRow.cardName.text+" / "+row.cardName.text+" content "+native.LiveContent.GetComponentInChildren<ScrollRect>().content.anchoredPosition+" vs "+front.selectedScroll.content.anchoredPosition);
@@ -234,6 +243,11 @@ public static class VerifyNativeCollection
    Click(front.nextButton);await Frame();await Frame();Check(front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().All(e=>e.view.Card.Data!=first),"Next arrow did not change page");
    Check(native.LiveContent.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text==front.pageLabel.text&&t.text.StartsWith("Page 2 ")),"Page indicator failed to update");
    Hit(front.previousButton);Click(front.previousButton);await Frame();await Frame();Check(front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First().view.Card.Data==first,"Previous arrow did not restore page");
+   Check(entries[0]!=null&&entries[0].gameObject.activeInHierarchy&&world[0]!=null&&world[0].gameObject.activeInHierarchy,
+    "Returning to the previous page discarded cached cards");
+   Click(entries[0].view.button);await Frame();await Frame();
+   Check(front.Draft.Count==1&&world[0].copies.text=="x1","Reused input retained extra listeners or wrong card");
+   Click(front.clearButton);await Frame();await Frame();
    await CheckCardDetails(front,native);
    await CheckFilters(front,native);
    // Fill past the viewport, scroll the original input, then remove the
@@ -241,6 +255,11 @@ public static class VerifyNativeCollection
    foreach(var card in game.cardPool)front.AddCard(card);
    await Frame();await Frame();
    var page=native.LiveContent;var scroll=front.selectedScroll;
+   var inputs=front.selectedList.GetComponentsInChildren<DeckListEntry>();
+   var copies=page.GetComponentsInChildren<DeckListEntry>();
+   Check(inputs.Length==26&&inputs.Select(r=>r.cardName.text).SequenceEqual(copies.Select(r=>r.cardName.text))&&
+    copies.All(r=>!r.button.enabled&&r.GetComponentsInChildren<Graphic>(true).All(g=>!g.raycastTarget)),
+    "Batch fill lost row order or introduced interactive copies");
    Check(scroll.content.rect.height>scroll.viewport.rect.height,"Fixture did not overflow tray");
    scroll.verticalNormalizedPosition=0;await Frame();await Frame();
    Check(native.LiveContent==page,"Scrolling rebuilt world content");
@@ -248,6 +267,9 @@ public static class VerifyNativeCollection
    var visibleLast=page.GetComponentsInChildren<DeckListEntry>().Last();
    Check(Vector2.Distance(native.sourceCamera.WorldToScreenPoint(visibleLast.transform.position),last.transform.position)<1,"Scrolled rows and input differ "+native.sourceCamera.WorldToScreenPoint(visibleLast.transform.position).ToString("F3")+" vs "+last.transform.position.ToString("F3"));
    int before=front.Draft.Count;Click(last.button);await Frame();Check(front.Draft.Count==before-1,"Clicked scrolled row did not remove card");
+   await Frame();
+   Check(page.GetComponentsInChildren<DeckListEntry>().Length==before-1&&inputs[0]!=null&&copies[0]!=null,
+    "Scrolled removal retained a row or replaced an unaffected row");
    Click(front.clearButton);await Frame();await Frame();Check(front.Draft.Count==0&&native.LiveContent.GetComponentsInChildren<DeckListEntry>().Length==0,"Clear retained live rows");
    Click(front.backButton);await Frame();await Frame();Check(front.BrowsingDecks,"Expected return to My Decks");
    Click(front.backButton);await Until(()=>menu.InputReady,"Source return did not settle");Check(!native.worldRoot.activeInHierarchy&&!native.sourceCamera.isActiveAndEnabled&&native.LiveContent==null,"Returned hub leaked collection camera/root");

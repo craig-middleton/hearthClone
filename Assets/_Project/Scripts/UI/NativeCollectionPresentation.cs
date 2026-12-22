@@ -41,7 +41,7 @@ namespace HearthstoneClone.UI
         Material originalShadow,browserShadow;
         float scrollTop,scrollBottom;
         internal NativeCollectionBook Book { get; private set; }
-        bool contentDirty;
+        bool contentDirty, libraryDirty, draftDirty;
         Vector2Int contentSize;
 
         void OnEnable()
@@ -90,7 +90,8 @@ namespace HearthstoneClone.UI
         {
             live?.Dispose();
             live=null;
-            contentDirty=false;
+            if (front != null) front.ReleaseLibrary();
+            contentDirty=libraryDirty=draftDirty=false;
         }
 
         void OnDestroy()
@@ -101,6 +102,8 @@ namespace HearthstoneClone.UI
             if(browserShadow!=null)Destroy(browserShadow);
         }
         public void InvalidateContent()=>contentDirty=true;
+        internal void InvalidateLibrary()=>libraryDirty=true;
+        internal void InvalidateDraft()=>draftDirty=true;
         public void RefreshTray()
         {
             live?.SyncScroll();
@@ -187,17 +190,24 @@ namespace HearthstoneClone.UI
         void UpdateContent()
         {
             var size=new Vector2Int(Screen.width,Screen.height);
-            if(!contentDirty&&live!=null&&size==contentSize)return;
-            // CanvasScaler applies a new viewport scale just before drawing.
-            // Use that scale for projection before caching the new screen size.
-            if(size!=contentSize)Canvas.ForceUpdateCanvases();
-            RefreshLayout();
+            bool full = contentDirty || live == null || size != contentSize;
+            if (!full && !libraryDirty && !draftDirty) return;
+            // A mode or viewport change replaces surfaces. Coalesce successive
+            // edits until layout settles, including the final frame of a preview.
+            if (size != contentSize) Canvas.ForceUpdateCanvases();
+            if (full || libraryDirty) RefreshLayout();
+            else LayoutTray();
             Canvas.ForceUpdateCanvases();
-            if(live==null)live=new NativeCollectionWorldContent(this);
-            live.Rebuild();
+            if (live == null) live = new NativeCollectionWorldContent(this);
+            if (full) live.Rebuild();
+            else
+            {
+                if (libraryDirty) live.RefreshLibrary();
+                if (draftDirty) live.RefreshDraft();
+            }
             RefreshTray();
             contentSize=size;
-            contentDirty=false;
+            contentDirty=libraryDirty=draftDirty=false;
         }
 
         // NativeCardLayer's existing actor centre is shared by input and art.

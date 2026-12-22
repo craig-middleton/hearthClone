@@ -16,6 +16,8 @@ namespace HearthstoneClone.UI
         public Material expertMark, lichKingMark, statInk, rulesInk;
         public CardView view;
         public TMP_Text copies;
+        // Runtime only. Never serialize a link from input to a world copy.
+        internal DeckCollectionEntry Projection { get; set; }
 
         // TMP parses this on the visible copy only. CardData, the label's
         // source text and the search index retain the original description.

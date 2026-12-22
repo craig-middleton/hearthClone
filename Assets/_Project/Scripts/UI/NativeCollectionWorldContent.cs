@@ -16,6 +16,9 @@ namespace HearthstoneClone.UI
         const float Units=180f/2.17f;
         static readonly Quaternion PageRotation=Quaternion.Euler(90,0,0);
         RectTransform trayContent;
+        GameObject labels;
+        TMP_Text heading, pageNumber, countText, clearText, saveText, emptyHint;
+        readonly List<(DeckListEntry input, DeckListEntry visual)> rows = new();
         public GameObject Root { get; private set; }
 
         public NativeCollectionWorldContent(NativeCollectionPresentation owner){this.owner=owner;}
@@ -27,6 +30,11 @@ namespace HearthstoneClone.UI
             canvas.renderMode=RenderMode.WorldSpace;
             canvas.worldCamera=owner.sourceCamera;
             canvas.additionalShaderChannels|=AdditionalCanvasShaderChannels.TexCoord1|AdditionalCanvasShaderChannels.Normal;
+            DisableInput(go);
+        }
+
+        static void DisableInput(GameObject go)
+        {
             foreach(var t in go.GetComponentsInChildren<Transform>(true))t.gameObject.layer=30;
             foreach(var b in go.GetComponentsInChildren<MonoBehaviour>(true))
             {
@@ -99,29 +107,51 @@ namespace HearthstoneClone.UI
             }
         }
 
+        public void RefreshLibrary()
+        {
+            int index = 0;
+            foreach (var entry in owner.front.LibraryEntries)
+            {
+                if (!entry.gameObject.activeSelf) continue;
+                var clone = entry.Projection;
+                if (clone == null)
+                {
+                    clone = Object.Instantiate(entry, owner.page, false);
+                    clone.view.SetCard(entry.view.Card, canDragPredicate: () => false);
+                    BindFrame(clone);
+                    owner.Book.Decorate(clone);
+                    MakeVisual(clone.gameObject);
+                    entry.Projection = clone;
+                }
+                clone.name = "Original collection card " + index;
+                clone.copies.text = entry.copies.text;
+                var rect = (RectTransform)clone.transform;
+                rect.SetParent(owner.page, false);
+                rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f;
+                rect.sizeDelta = new Vector2(180, 270);
+                rect.localPosition = owner.SlotPosition(index);
+                rect.localRotation = PageRotation;
+                rect.localScale = Vector3.one * (owner.cardScale / Units);
+                rect.SetParent(Root.transform, true);
+                rect.SetSiblingIndex(index++);
+                clone.gameObject.SetActive(true);
+            }
+            if (labels != null)
+            {
+                labels.SetActive(false);
+                Object.Destroy(labels);
+            }
+            labels = owner.Book.DrawLabels(Root.transform);
+            if (heading != null) heading.text = owner.Book.Title;
+            if (pageNumber != null) pageNumber.text = owner.front.pageLabel.text;
+        }
+
         public void Rebuild()
         {
             ReleasePage();
             Root=new GameObject("Owned original collection live content");
             Root.transform.SetParent(owner.worldRoot.transform,false);
-            int index=0;
-            foreach(var entry in owner.front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>())
-            {
-                var clone=Object.Instantiate(entry,owner.page,false);
-                clone.name="Original collection card "+index;
-                clone.view.SetCard(entry.view.Card,canDragPredicate:()=>false);
-                BindFrame(clone);
-                owner.Book.Decorate(clone);
-                var rect=(RectTransform)clone.transform;
-                rect.anchorMin=rect.anchorMax=rect.pivot=Vector2.one*.5f;
-                rect.sizeDelta=new Vector2(180,270);
-                rect.localPosition=owner.SlotPosition(index++);
-                rect.localRotation=PageRotation;
-                rect.localScale=Vector3.one*(owner.cardScale/Units);
-                rect.SetParent(Root.transform,true);
-                MakeVisual(clone.gameObject);
-            }
-            owner.Book.DrawLabels(Root.transform);
+            RefreshLibrary();
             var front=owner.front;
             var count=Array.Find(owner.bindings,b=>b.target==front.deckCount.rectTransform);
             var save=Array.Find(owner.bindings,b=>b.target==front.saveButton.transform);
@@ -157,19 +187,14 @@ namespace HearthstoneClone.UI
                     name.transform.position=OnPlane(owner.sourceCamera.WorldToScreenPoint(name.transform.position),
                         back.source.Find("ButtonText"));
                     if(front.BrowsingDecks)continue;
-                    if(front.Draft.Count==0)
-                        Caption(panel,"Choose cards\nfor your deck",new Vector2(.5f,.53f),23,new Color(1,.89f,.68f),lettering);
-                    foreach(var row in scroll.GetComponentsInChildren<DeckListEntry>())
+                    emptyHint = Caption(panel,"Choose cards\nfor your deck",new Vector2(.5f,.53f),23,new Color(1,.89f,.68f),lettering);
+                    emptyHint.gameObject.SetActive(front.Draft.Count == 0);
+                    // The initial Surface clone already contains every input row.
+                    for (int i = 0; i < trayContent.childCount; i++)
                     {
-                        foreach(var part in row.GetComponentsInChildren<NativeCollectionBar>())
-                            if(part.artworkSource!=null)part.color=new Color(.58f,.58f,.58f,1);
-                        foreach(var text in new[]{row.cardName,row.mana,row.quantity})
-                        {
-                            text.fontSharedMaterial=lettering;
-                            text.fontSizeMax=20;
-                            text.ForceMeshUpdate();
-                            text.RecalculateClipping();
-                        }
+                        var row = trayContent.GetChild(i).GetComponent<DeckListEntry>();
+                        StyleRow(row, lettering);
+                        rows.Add((front.selectedList.GetChild(i).GetComponent<DeckListEntry>(), row));
                     }
                 }
                 else if(binding==count)
@@ -179,6 +204,7 @@ namespace HearthstoneClone.UI
                     position.z=(count.source.position.z+clear.source.position.z)*.5f;
                     surface.transform.position=position;
                     var number=surface.GetComponent<TMP_Text>();
+                    countText = number;
                     number.fontSharedMaterial=lettering;
                     if(front.BrowsingDecks)
                     {
@@ -194,26 +220,81 @@ namespace HearthstoneClone.UI
                 else if(target==front.backButton.transform||binding==save||binding==clear)
                 {
                     var text=surface.GetComponentInChildren<TMP_Text>();
+                    if (binding == clear) clearText = text;
+                    if (binding == save) saveText = text;
                     if(binding==clear)text.text="Clear Deck";
                     text.fontSizeMax=binding==save||binding==clear?18.5f:24;
                     text.textWrappingMode=TextWrappingModes.NoWrap;
-                    text.color=(binding==save||binding==clear)&&!target.GetComponent<Button>().interactable?new Color(.4f,.3f,.2f):Ink;
+                    text.color=(binding==save||binding==clear)&&!target.GetComponent<Button>().interactable?DisabledInk:Ink;
                     text.fontSharedMaterial=text.font.material;
                 }
                 else if(target.name=="Heading")
                 {
-                    var heading=surface.GetComponent<TMP_Text>();
+                    heading=surface.GetComponent<TMP_Text>();
                     heading.text=owner.Book.Title;
                     heading.fontSizeMax=30;
                     heading.margin=new Vector4(0,-52,0,0);
                     // The original footer now holds the cost and search controls.
-                    var pageNumber=Caption(heading.rectTransform,front.pageLabel.text,Vector2.one*.5f,21,Ink);
+                    pageNumber=Caption(heading.rectTransform,front.pageLabel.text,Vector2.one*.5f,21,Ink);
                     pageNumber.transform.position=owner.page.Find("PageCountText").position;
                 }
             }
             SyncScroll();
         }
 
+        static void StyleRow(DeckListEntry row, Material lettering)
+        {
+            foreach (var part in row.GetComponentsInChildren<NativeCollectionBar>())
+                if (part.artworkSource != null) part.color = new Color(.58f, .58f, .58f, 1);
+            foreach (var text in new[] { row.cardName, row.mana, row.quantity })
+            {
+                text.fontSharedMaterial = lettering;
+                text.fontSizeMax = 20;
+                text.ForceMeshUpdate();
+                text.RecalculateClipping();
+            }
+        }
+
+        public void RefreshDraft()
+        {
+            var front = owner.front;
+            foreach (var entry in front.LibraryEntries)
+                if (entry.gameObject.activeSelf) entry.Projection.copies.text = entry.copies.text;
+
+            countText.text = front.deckCount.text;
+            emptyHint.gameObject.SetActive(front.Draft.Count == 0);
+            saveText.text = front.saveButton.GetComponentInChildren<TMP_Text>().text;
+            saveText.color = front.saveButton.interactable ? Ink : DisabledInk;
+            clearText.color = front.clearButton.interactable ? Ink : DisabledInk;
+
+            // Retained rows stay in cost/name order. Drop detached inputs before
+            // inserting any replacements, even after clear + refill in one frame.
+            for (int i = rows.Count - 1; i >= 0; i--)
+            {
+                var (input, visual) = rows[i];
+                if (input != null && input.transform.parent == front.selectedList) continue;
+                visual.gameObject.SetActive(false);
+                visual.transform.SetParent(null, false);
+                Object.Destroy(visual.gameObject);
+                rows.RemoveAt(i);
+            }
+            for (int i = 0; i < front.selectedList.childCount; i++)
+            {
+                var input = front.selectedList.GetChild(i).GetComponent<DeckListEntry>();
+                if (i < rows.Count && rows[i].input == input)
+                {
+                    rows[i].visual.quantity.text = input.quantity.text;
+                    continue;
+                }
+                var visual = Object.Instantiate(input, trayContent, false);
+                visual.transform.SetSiblingIndex(i);
+                DisableInput(visual.gameObject);
+                StyleRow(visual, front.mainMenu.GetComponent<NativeMenuPresentation>().library.trayLettering);
+                rows.Insert(i, (input, visual));
+            }
+        }
+
+        static readonly Color DisabledInk = new Color(.4f,.3f,.2f);
         static readonly Color Ink=new Color(.165f,.094f,.004f);
 
         TMP_Text Caption(RectTransform parent,string text,Vector2 anchor,float size,Color color,Material material=null)
@@ -281,7 +362,11 @@ namespace HearthstoneClone.UI
         void ReleasePage()
         {
             trayContent=null;
+            rows.Clear();
+            labels=null;
+            heading=pageNumber=countText=clearText=saveText=emptyHint=null;
             if(Root==null)return;
+            foreach(var entry in owner.front.LibraryEntries) entry.Projection=null;
             Root.SetActive(false);
             Object.Destroy(Root);
             Root=null;

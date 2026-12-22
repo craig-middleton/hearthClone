@@ -1,18 +1,24 @@
 # HearthClone — rolling handoff
 
-22 December 2026. Use `git log -1` for this main checkpoint. Previous main was `bfaef19`. Overwrite this file in each main commit.
+22 December 2026. Use `git log -1` for the containing main checkpoint. Previous main was `dd259bd`. Overwrite this file in each main commit.
 
-## Phase 1 batch 6 — profiling only
+## Phase 1 batch 7 — measured optimisations
 
-Read the [baseline report](Docs/Recovery/Phase-1-performance.md), [profiling instructions](Tools/Profiling/README.md) and [roadmap](Docs/ROADMAP.md). No production scripts, assets, saved decks or scenes changed. Timing scopes are inserted only in a disposable export. Reproduction uses committed HEAD. Summaries and object snapshots are committed. Scratch exports, binaries and full logs remain external.
+Read the [comparison and verification report](Docs/Recovery/Phase-1-optimisation.md), [baseline](Docs/Recovery/Phase-1-performance.md) and [nine-phase roadmap](Docs/ROADMAP.md). The report, four summary and object CSVs, updated fixtures and six runtime scripts are part of this checkpoint. Scratch projects, full logs, raw timing samples, builds and local recovery evidence remain outside Git.
 
-Both isolated Linux development-player runs passed. Each included two collection visits, three scripted matches and two direct replays. Median 21st-card adds were 52.35 / 50.77 ms and about 4.84 MiB managed per frame. Adding it created at least 1,204 objects and removed 1,188. Scrolling stayed near 6 ms without rebuilding. Forced refresh cost was concentrated in hand rebuilding. The gameplay and burst cameras render behind menus. Sampled texture counts returned to baseline. Some inactive objects remain and the known ComputeBuffer shutdown warning recurred.
+FrontEndController and NativeCollectionWorldContent keep unaffected input and visual rows during edits. NativeCollectionPresentation combines updates and still rebuilds for mode and viewport changes. Up to one extra page of cards is cached until the book closes. HandDisplay checks ordered copies, face data, bindings and fan state before retaining views and still binds active draws. No asset, scene, deck storage, gameplay rule or camera change.
 
-The initial release timing probe rejected its zero allocation readings. Use the two development summaries for comparisons. No GPU timings or leak proof. The unchanged Editor VerifyNativeCollection passed both viewport sizes in 10.29 seconds. The historical timeout did not recur and its precise cause remains unknown. Unity Search again logged a separate startup indexing exception. All testing used scratch product names and preference directories. The prior intermittent manual Player Two End Turn observation remains open.
+Both isolated Linux development-player runs passed the batch 6 workload. Median add time for card 21 fell from 52.35 / 50.77 ms to 5.99 / 6.04 ms. All 160 repeated add/remove frames stayed under 16.67 ms. Forced full refresh fell from 15.64 / 14.20 ms to 6.06 / 6.11 ms. Caching raises the settled open editor count from 2,768 to 3,487 objects after edits. After closing it fell from 2,000 to 1,600. Page and search spikes remain. Mulligan confirmation and replay still exceeded 16.67 ms in the small samples. No GPU timings, long-term leak test or visual review.
+
+## Verification and limits
+
+Disposable Unity products and preference directories only. VerifyFrontEnd used in-memory storage. No real primary or recovery save was used. VerifyNativeCollection passed at 1240 × 700 and 1200 × 900. Menu handoffs, frontend save/reload, hand reuse and duplicate order, manual concealment changes, both starters, mulligan, draw continuity, moving-card projection, shared targeting, area input gates, AI-first, combat snapshots and opponent hero death with replay/reset passed. Only scratch copies of VerifySharedTargeting and VerifyOriginalDrawAndDecks used updated MatchReadiness waits.
+
+One initial hand-only Editor run missed a simulated cancellation. VerifyCardDragInput then passed twice unchanged with the combined code. The known Unity Search startup indexing exception and player ComputeBuffer shutdown warning recurred. Neither player logged a runtime exception. The previous intermittent manual Player Two End Turn observation remains open.
 
 ## Next boundary
 
-Craig requested High for batch 6. The agent cannot inspect or change the setting. Stop here. Recommend **Ultra for Phase 1 batch 7** and wait for Craig. Compare incremental collection edits first in FrontEndController, NativeCollectionPresentation and NativeCollectionWorldContent. Recheck hand refresh if justified. Repeat the same workload and verify scrolling, input, targeting, opening, mulligan, moving-card and lethal presentation. Preserve original assets, batch 3 deck compatibility and the nine phases. Visual polish stays in Phase 8.
+Craig requested Ultra for batch 7. The agent cannot inspect or change the setting. Stop here and wait for Craig. Recommend **High for Phase 1 batch 8**. Use the [code review](Docs/Recovery/Phase-1-code-review.md) and [audit](Docs/Recovery/Code-audit.md) to identify superseded scripts in Tools, validate inputs before writes and limit scene saves. Preserve original assets, deck compatibility and the nine phases. Visual polish stays in Phase 8.
 
 ## Local exclusions
 

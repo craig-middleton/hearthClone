@@ -266,7 +266,7 @@ namespace HearthstoneClone.UI
             ((TMP_Text)field.placeholder).fontSize=size;
         }
 
-        public void DrawLabels(Transform root)
+        public GameObject DrawLabels(Transform root)
         {
             var go=new GameObject("Book lettering",typeof(RectTransform),typeof(Canvas));
             go.transform.SetParent(root,false);go.layer=30;
@@ -300,6 +300,7 @@ namespace HearthstoneClone.UI
             for(int i=0;i<8;i++)Ink(i.ToString(),CostX(i)-(i==7?0:2),990,front.ManaFilter==i?25:22);
             Ink("+",662,989,23);
             if(front.ResultCount==0)Ink("No matches",759,663,27,false);
+            return go;
         }
 
         public void Decorate(DeckCollectionEntry entry)

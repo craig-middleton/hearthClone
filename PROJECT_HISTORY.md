@@ -1915,3 +1915,7 @@ No turn rules, source durations or saved-deck preferences changed.
 ## 22 December 2026 — Phase 1 batch 6, performance baseline
 
 The [Linux workload](Tools/Profiling/README.md) isolates its probes and deck preferences in disposable exports. The [report](Docs/Recovery/Phase-1-performance.md) records two development-player runs, a release timing cross-check, Editor collection timing and measurement limits. Repeated deck edits rebuilt both UI hierarchies. Scrolling did not. Use that distinction for batch 7 comparisons. This checkpoint leaves production behaviour unchanged.
+
+## 22 December 2026 — Phase 1 batch 7, collection and hand refresh
+
+[Matched Linux runs](Docs/Recovery/Phase-1-optimisation.md) measured median 21st-card edits near 6 ms, previously about 51–52 ms. Draft changes keep unaffected cards and rows. Paging retains at most one extra page until the book closes. This increases the open editor's object count and reduces the count after returning to the menu. Matching hand views survive repeated refreshes while new copies, reordered hands and changes in concealment still rebuild. Forced refresh medians fell from 14–16 ms to about 6 ms. Camera costs did not justify changing the presentation. No asset, deck format or gameplay rule changed.
