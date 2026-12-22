@@ -16,6 +16,12 @@ MonoBehaviour:
   legacyDeckName: TestCard_Frostbolt
   cardName: Frostbolt
   sourceCardId: CS2_024
+  sourcePrint:
+    dbfId: 662
+    cardClass: 2
+    set: 1
+    rarity: 1
+    tribe: 1
   description: Deal 3 damage to a character and <b>Freeze</b> it.
   artwork: {fileID: 21300000, guid: b4684bc73982023ea859fe69c24550e9, type: 3}
   manaCost: 2

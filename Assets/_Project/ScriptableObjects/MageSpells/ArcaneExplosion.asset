@@ -16,6 +16,12 @@ MonoBehaviour:
   legacyDeckName: ArcaneExplosion
   cardName: Arcane Explosion
   sourceCardId: CS2_025
+  sourcePrint:
+    dbfId: 447
+    cardClass: 2
+    set: 1
+    rarity: 1
+    tribe: 1
   description: Deal 1 damage to all enemy minions.
   artwork: {fileID: 21300000, guid: 2f45d95f3a04f392b8a7c54ddc51097b, type: 3}
   manaCost: 2

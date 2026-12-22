@@ -9,7 +9,7 @@ Read the [rolling handoff](../HANDOFF.md) for the current task and the [full Pha
 | Phase | Goal | What to work towards |
 | --- | --- | --- |
 | 1 | Code review and stability assessment | Review complete. All eight follow-up batches are complete. See the [handoff](../HANDOFF.md) for verification limits. |
-| 2 | Proper card database | Give cards stable identities and consistent metadata for class, rarity, set, type, print and rules. Resolve prototypes from evidence, preserve old decks and keep unknown identities explicit. |
+| 2 | Proper card database | [Batch 1](Recovery/Phase-2-card-database.md) established the index and verified print metadata. Keep identity, class, rarity, set, type, print and rules consistent. Resolve prototypes from evidence, preserve old decks and keep unknown identities explicit. |
 | 3 | Gameplay mechanics and rules expansion | Extend the existing Core, Cards and Effects assemblies. Establish shared action validation, targeting and effect ordering as mechanics grow. Cover human and AI use. |
 | 4 | Heroes, classes and deck management | Make heroes and powers selectable independently of player position. Introduce class-aware deck building when the available card pool supports it. Keep Save Deck and Clear Deck. |
 | 5 | Playable card expansion | Grow the playable pool in tested batches. Check identity, effects, legal targets, collection behaviour and real match use for each batch. |

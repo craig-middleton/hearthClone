@@ -13,13 +13,17 @@ namespace HearthstoneClone.UI
     {
         // CollectionPageManager.s_classTextureOffsets, in desktop tab order.
         // ClassHeaderQuad already spans a single cell of the 2 by 8 atlas.
-        static readonly (string name,float u,float v,int header)[] Classes={
-            ("Death Knight",.392f,-.4f,14), ("Demon Hunter",.205f,-.4f,12),
-            ("Druid",.392f,-.2f,4), ("Hunter",.58f,-.2f,5),
-            ("Mage",0,0,3), ("Paladin",.205f,0,2), ("Priest",.392f,0,8),
-            ("Rogue",.58f,0,6), ("Shaman",.774f,0,1), ("Warlock",0,-.2f,9),
-            ("Warrior",.205f,-.2f,7), ("Neutral",.774f,-.2f,0)
+        static readonly (CardClass cardClass,string name,float u,float v,int header)[] Classes={
+            (CardClass.DeathKnight,"Death Knight",.392f,-.4f,14), (CardClass.DemonHunter,"Demon Hunter",.205f,-.4f,12),
+            (CardClass.Druid,"Druid",.392f,-.2f,4), (CardClass.Hunter,"Hunter",.58f,-.2f,5),
+            (CardClass.Mage,"Mage",0,0,3), (CardClass.Paladin,"Paladin",.205f,0,2), (CardClass.Priest,"Priest",.392f,0,8),
+            (CardClass.Rogue,"Rogue",.58f,0,6), (CardClass.Shaman,"Shaman",.774f,0,1), (CardClass.Warlock,"Warlock",0,-.2f,9),
+            (CardClass.Warrior,"Warrior",.205f,-.2f,7), (CardClass.Neutral,"Neutral",.774f,-.2f,0)
         };
+        internal static int ClassCount => Classes.Length;
+        internal static bool MatchesClass(int tab, CardClass cardClass) =>
+            tab >= 0 && tab < Classes.Length && Classes[tab].cardClass == cardClass;
+
         readonly NativeCollectionPresentation owner;
         readonly FrontEndController front;
         readonly Transform[] tabs=new Transform[Classes.Length], sockets=new Transform[8];

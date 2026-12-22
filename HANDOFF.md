@@ -1,24 +1,26 @@
 # HearthClone — rolling handoff
 
-22 December 2026. Use `git log -1` for the containing main checkpoint. Previous main was `2b27378`. Overwrite this file in each main commit.
+22 December 2026. Use `git log -1` to identify this main checkpoint. Previous main was `5397907`. Overwrite this single file in every main commit.
 
-## Phase 1 batch 8 — historical tool safeguards
+## Phase 2 batch 1 — card database foundation
 
-The eight Phase 1 follow-up batches are complete. Read the [tool guide](Tools/README.md), [review](Docs/Recovery/Phase-1-code-review.md#historical-authoring-hazards) and [nine-phase roadmap](Docs/ROADMAP.md). No changes to gameplay, saved-deck storage, scenes, project settings or original artwork. Use the installed game as the baseline. No regeneration needed.
+Read the [database guide](Docs/Recovery/Phase-2-card-database.md) and [nine-phase roadmap](Docs/ROADMAP.md). EffectTester creates one CardDatabase from the existing scene pool. The collection, archive and match setup share the same 26 playable references. The Coin stays separate. Eleven existing source IDs have verified CardPrint values from the local October DBF export. Class tabs and the five rarity and set markings now use these values. Fifteen unresolved prototypes remain playable under All. There are only 22 identified copies available for a 30-card deck.
 
-Ten superseded scripts, including BuildHearthstoneTable and InstallFrontEnd, are preserved under Tools/Historical as text. Tools/editor_api.py refuses their old and archived paths. The 33 remaining scene writers use Assets/_Project/Editor/HearthSceneAuthoring.cs for clean single-scene preflight and checked saves. Proof creation and replacement of the board, menu and collection require explicit opt-in. PrepareNativeMenu.py and PrepareNativeCollection.py now validate by default. Optional candidates are published only to new external directories.
+All permanent deck IDs, v1 aliases, deck formats, recovery rules, selection behaviour and copy limits are unchanged. No new cards, balance changes, scene writes, art changes or class restrictions. Use the installed scene without regeneration. Craig's original card export, Unity installation, test projects, logs and builds are local and outside Git.
 
 ## Verification and limits
 
-Seven Python tests passed, including missing dependencies, late configuration failure, output and interrupted publication checks. The complete local source exports produced 149 menu and 217 collection entries. All 732 asset and metadata files matched. Configuration and manifest content matched after normalizing file and material order. The 12 enabled menu sound events resolved. The built-in lambert2 shader label remains unresolved as before.
+Unity 6000.6.9f1 ran on a disposable export with a distinct product name and isolated configuration directories. Tests used fixture decks and separate empty player profiles. Neither personal deck preferences nor their recovery backup were used. All 26 card assets and the Coin match the previous checkpoint byte for byte after excluding the 11 added print blocks.
 
-Unity 6000.6.9f1 compiled all 33 scene writers in a disposable Editor project with isolated preferences. VerifySceneAuthoring passed both manifests, 99 wrong/dirty/additive refusals, save target checks and all five regeneration defaults. The 1,050 monitored files stayed byte-identical. The first fixture run stopped on a mismatched exception type for a rejected target. The refusal is now consistent and the full rerun passed. No successful regeneration, Play mode, visual comparison or personal deck access. Importer and asset writes are not transactional. Other asset-only utilities require individual review. External recovery exports, scratch builds and logs are outside Git.
+- VerifyCardDatabase passed the frozen 26-card roster, exact prints, prototypes, separate Coin, v1/v2 order under reversed input, collisions, incomplete data and snapshot consistency. VerifyDeckMigration passed all 27 slots, ambiguous IDs, damaged saves, backup preservation, failed writes, retries and future versions.
+- Editor checks passed current card parity, Mage spells, collection at 1240×700 and 1200×900, frontend save/reload/play, both starters, Play Again, hand order and concealment, and nine moving-card projection cases. After the final metadata snapshot change, the database, migration, collection, frontend and both opening scenarios passed, including a human mulligan replacement.
+- The standalone Linux player passed database and migration checks, an empty archive, 26/7/4 All/Mage/Neutral counts and live filters. Quitting directly with the book open logged eight DeckCollectionEntry parenting errors during DeckScreen deactivation. A second run returned to the menu first, released the entries and exited without those errors. Track this separately in NativeCollectionPresentation.ReleaseContent and FrontEndController.ReleaseLibrary. Both runs logged the known ComputeBuffer shutdown warning. The Editor Search startup exception also recurred.
 
-Prior limits remain in the [batch 7 report](Docs/Recovery/Phase-1-optimisation.md), including page/search spikes, the Unity Search startup exception and ComputeBuffer shutdown warning. The intermittent manual Player Two End Turn observation remains open.
+No full-match replay, live balance research or visual review in this batch. The [previous performance limits](Docs/Recovery/Phase-1-optimisation.md) and intermittent manual Player Two End Turn observation remain open.
 
 ## Next boundary
 
-Craig requested High for batch 8. Stop here. Recommend **Ultra for Phase 2 card database design** because permanent IDs, the 15 prototype identities and legacy deck compatibility interact. Wait for Craig before starting or switching. The agent cannot inspect or change the setting. Start with the roadmap, Assets/_Project/Scripts/Cards/CardData.cs, DeckArchive.cs, Tools/VerifyDeckMigration.cs and Docs/Recovery/Current-card-parity-source.md. Preserve recovered original assets and approved presentation. Visual polish stays in Phase 8.
+Craig requested Ultra for Phase 2 batch 1. Stop here. Recommend **High for a Phase 2 batch 2 evidence review** of the 15 prototypes. Start with [the 26-card audit](Docs/Recovery/Current-live-parity-audit.md), [original evidence](Docs/Recovery/Current-card-parity-source.md), the database guide, Assets/_Project/Scripts/Cards/CardData.cs and Tools/VerifyCardDatabase.cs. Record which, if any, identities the evidence can establish. Keep unresolved cases explicit. Pause before replacements or a migration design that may need Ultra. Wait for Craig to authorise more work and change the setting himself. The agent cannot inspect or change it. Use original assets only. Visual polish remains in Phase 8.
 
 ## Local exclusions
 

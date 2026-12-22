@@ -16,7 +16,11 @@ namespace HearthstoneClone.UI
         public NativeOpeningSequence openingSequence;
         private bool openingCoinGranted;
         private List<CardData> selectedDeck;
+        // The serialized list controls membership and shuffle order. All consumers
+        // in this match session share the same index, including across Play Again.
         public List<CardData> cardPool;
+        CardDatabase database;
+        public CardDatabase Database => database ??= new CardDatabase(cardPool, coinCard);
         public int copiesPerCard = 2;
         public CardData coinCard;
         public StartingPlayerSelection startingPlayer = StartingPlayerSelection.Random;
@@ -147,7 +151,11 @@ namespace HearthstoneClone.UI
                 playAgainButton.onClick.AddListener(OnPlayAgainClicked);
             }
 
-            if(frontEnd!=null)frontEnd.Initialize(this);
+            if (frontEnd != null)
+            {
+                foreach (var issue in Database.Issues) Debug.LogWarning(issue, this);
+                frontEnd.Initialize(this);
+            }
             else BeginNewGame();
         }
 
@@ -221,7 +229,7 @@ namespace HearthstoneClone.UI
 
         public bool StartNewGame(IReadOnlyList<CardData> deck = null)
         {
-            if(deck!=null&&!DeckSelection.IsValid(deck,cardPool,copiesPerCard))return false;
+            if(deck!=null&&!DeckSelection.IsValid(deck, Database.Cards, copiesPerCard))return false;
             selectedDeck=deck==null?null:new List<CardData>(deck);
             BeginNewGame();return true;
         }
@@ -261,7 +269,7 @@ namespace HearthstoneClone.UI
             // Restore the old match before setting the new owners and mulligan visibility.
             MatchReset?.Invoke();
             openingCoinGranted=false;
-            if (cardPool == null || cardPool.Count == 0)
+            if (Database.Cards.Count == 0)
             {
                 Debug.LogWarning("No cards assigned to EffectTester's Card Pool.", this);
                 return;
@@ -338,7 +346,7 @@ namespace HearthstoneClone.UI
             secondPlayer=first==playerOne?playerTwo:playerOne;
             turnManager.StartGame(first);
 
-            var playerOneDeck = selectedDeck==null?BuildDeck(cardPool, StartingCardCount):new List<CardData>(selectedDeck);
+            var playerOneDeck = selectedDeck==null?BuildDeck(StartingCardCount):new List<CardData>(selectedDeck);
             // Captured before the opening draw so the deck pile's thresholds use the true starting size.
             playerOneStartingDeckSize = playerOneDeck.Count;
             playerOneHand = new PlayerHand(playerOne, playerOneDeck);
@@ -348,7 +356,7 @@ namespace HearthstoneClone.UI
             // Both constructed decks contain thirty regular cards. Coin is granted
             // separately to the second player after mulligan, never replacing a card.
             int playerTwoDeckCount = StartingCardCount;
-            playerTwoHand = new PlayerHand(playerTwo, BuildDeck(cardPool, playerTwoDeckCount));
+            playerTwoHand = new PlayerHand(playerTwo, BuildDeck(playerTwoDeckCount));
             playerTwoHand.Shuffle();
             playerTwoHand.DrawOpeningHand(first==playerTwo?3:4);
 
@@ -469,13 +477,11 @@ namespace HearthstoneClone.UI
             Debug.Log($"Music track selected: {selected.name}");
         }
 
-        private List<CardData> BuildDeck(List<CardData> pool, int cardCount)
+        private List<CardData> BuildDeck(int cardCount)
         {
             var deck = new List<CardData>();
-            foreach (var card in pool)
+            foreach (var card in Database.Cards)
             {
-                if (card == null) continue;
-
                 for (int i = 0; i < copiesPerCard; i++)
                 {
                     deck.Add(card);

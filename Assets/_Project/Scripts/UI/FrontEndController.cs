@@ -54,7 +54,7 @@ namespace HearthstoneClone.UI
         public void Initialize(EffectTester owner)
         {
             if(initialized)return;initialized=true;game=owner;
-            collection=game.cardPool.Where(c=>c!=null).OrderBy(c=>c.manaCost).ThenBy(c=>c.cardName,StringComparer.Ordinal).ToList();
+            collection=game.Database.Cards.OrderBy(c=>c.manaCost).ThenBy(c=>c.cardName,StringComparer.Ordinal).ToList();
             results=collection;
             draft=new DeckSelection(collection,game.copiesPerCard);
             LoadDeck();
@@ -293,7 +293,7 @@ namespace HearthstoneClone.UI
 
         void LoadDeck()
         {
-            archive = new DeckArchive(collection, game.copiesPerCard, ReadDeckPreference, WriteDeckPreference);
+            archive = new DeckArchive(game.Database, game.copiesPerCard, ReadDeckPreference, WriteDeckPreference);
         }
 
         static void Retire(Transform child)
@@ -378,26 +378,20 @@ namespace HearthstoneClone.UI
             entry.copies.text = "x" + (game.copiesPerCard - draft.CountOf(card));
         }
 
-        // Indices follow the recovered class tabs. Only the collectible IDs
-        // identified in Current-card-parity-source.md have known classes.
-        // Unmapped prototypes remain visible under All.
-        static int CollectionClass(CardData card) => card.sourceCardId switch
-        {
-            "CS2_024" or "CS2_025" or "CS2_028" or "CS2_029" or
-                "CS2_032" or "EX1_275" or "RLK_843" => 4, // Mage
-            "CS2_231" or "EX1_405" or "CS2_125" or "CS2_124" => 11, // Neutral
-            _ => -1
-        };
+        internal CardPrint PrintFor(CardData card) => game.Database.PrintFor(card);
+
+        bool MatchesClass(CardData card, int tab) =>
+            tab == -1 || NativeCollectionBook.MatchesClass(tab, PrintFor(card).cardClass);
 
         public int ClassCount(int index)
         {
             if(collection==null)return 0;
-            return index==-1?collection.Count:collection.Count(card=>CollectionClass(card)==index);
+            return index==-1?collection.Count:collection.Count(card=>MatchesClass(card,index));
         }
 
         public void FilterCollection(int classIndex,int mana,string query)
         {
-            if(!DeckInputReady||classIndex < -1||classIndex > 11||mana < -1||mana > 7)return;
+            if(!DeckInputReady||classIndex < -1||classIndex >= NativeCollectionBook.ClassCount||mana < -1||mana > 7)return;
             query??="";
             if(classIndex==ClassFilter&&mana==ManaFilter&&query==SearchFilter)return;
             SetFilters(classIndex,mana,query);
@@ -414,7 +408,7 @@ namespace HearthstoneClone.UI
             // continue to use the complete pool, including hidden cards.
             string term=query.Trim();
             results=collection.Where(card=>
-                (classIndex==-1||CollectionClass(card)==classIndex)&&
+                MatchesClass(card,classIndex)&&
                 (mana==-1||Math.Min(7,card.manaCost)==mana)&&
                 (term.Length==0||MatchesSearch(card,term))).ToList();
         }

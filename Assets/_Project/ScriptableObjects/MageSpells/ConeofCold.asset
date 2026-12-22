@@ -16,6 +16,12 @@ MonoBehaviour:
   legacyDeckName: ConeofCold
   cardName: Cone of Cold
   sourceCardId: EX1_275
+  sourcePrint:
+    dbfId: 430
+    cardClass: 2
+    set: 2
+    rarity: 2
+    tribe: 1
   description: <b>Freeze</b> a minion and the minions next to it, and deal 1 damage to them.
   artwork: {fileID: 21300000, guid: 0f0b701aec08a57518e12dbc687e43cb, type: 3}
   manaCost: 3

@@ -72,7 +72,7 @@ namespace HearthstoneClone.UI
             if(face==null||entry.framePaint==null||entry.framePaint.Length==0)return;
             var card=entry.view.Card.Data;
             var layers=face.GetComponentsInChildren<NativeCardLayer>();
-            var mark=entry.BindDetails(layers);
+            var mark=entry.BindDetails(layers, owner.front.PrintFor(card));
             NativeCardStudy.Entry school=null;
             if(card.cardType==CardType.Spell&&card.spellSchool!=SpellSchool.None&&face.study!=null)
             {

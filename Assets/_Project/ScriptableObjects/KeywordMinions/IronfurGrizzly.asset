@@ -16,6 +16,12 @@ MonoBehaviour:
   legacyDeckName: IronfurGrizzly
   cardName: Ironfur Grizzly
   sourceCardId: CS2_125
+  sourcePrint:
+    dbfId: 1182
+    cardClass: 1
+    set: 1
+    rarity: 1
+    tribe: 2
   description: <b>Taunt</b>
   artwork: {fileID: 21300000, guid: 2df77e230bc1eb06593b709b703fbc8c, type: 3}
   manaCost: 3

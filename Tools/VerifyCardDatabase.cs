@@ -1,0 +1,171 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HearthstoneClone.Cards;
+using HearthstoneClone.UI;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+// Play-mode checks. Only cloned cards and in-memory deck strings may be changed.
+public static class VerifyCardDatabase
+{
+    // Frozen at 5397907, in authored pool order. Never derive compatibility
+    // fixtures from the IDs or asset names of the version under test.
+    static readonly (string legacy, string id)[] Baseline =
+    {
+        ("TestCard_Boulderfist", "074cc6e1a87b97819a3281154b8c5296"),
+        ("TestCard_Fireball", "e3e0e00adbadf8a608b8a14585cd50a5"),
+        ("TestCard_Goblin", "71d4bd64d513a9bd9acdb32061088605"),
+        ("TestCard_RiverCroc", "08a61c6f602a6aad195117d738ec06ac"),
+        ("TestCard_Wisp", "f50943cea328e13299c7446665bc5f1a"),
+        ("TestCard_Watchman", "0e31a5bd274baf95999c5260d703a119"),
+        ("TestCard_AncientColossus", "71271437ff2b4c8ec9d2f0bc5e5b97e6"),
+        ("TestCard_ArcaneBolt", "c303905c56b41d1448995ab3a98ea96f"),
+        ("TestCard_Bear", "894287c84a5563b40b0fd3cdddd92712"),
+        ("TestCard_ChargingRhino", "9b0d6fd720829fbf5b18c46f49f74d6d"),
+        ("TestCard_MagePupil", "c8b725af26503bdbcbf028a6af6481b1"),
+        ("TestCard_Murloc", "1ea897791c11a2b5a948fcdd40eb56aa"),
+        ("TestCard_Shieldbearer", "bc678929a97af193392ad7f494487f80"),
+        ("TestCard_StoneGuardian", "8b58af1dc1876d75a817af5164034c92"),
+        ("TestCard_Warhorse", "ac0a614482f56d2669933d3ef8a841f7"),
+        ("TestCard_Frostbolt", "f9ebf41c66f259521b9649aeba60cf58"),
+        ("TestCard_Blizzard", "817ae0d320e5a7b6b957f332bbdab78f"),
+        ("TestCard_VerdantGrowth", "342e832d65be02aad803a40a07f4dd84"),
+        ("TestCard_RebirthsTouch", "461273fa7667c075dae8b80f1348240e"),
+        ("IronfurGrizzly", "9afc0c22738ecffd3b386a321522164a"),
+        ("ShieldedGuardian", "908ccdb689e8b651293079ea61486a43"),
+        ("WolfRider", "60f71baedeada1c88bd121cf1d61c888"),
+        ("StormwindRider", "b9c2b1fe77034685d9563239ec8d878b"),
+        ("Flamestrike", "a503b23677d3ec4e9907d09c86bcf757"),
+        ("ArcaneExplosion", "76bd4a67d7793f7d886f019e2aaa446e"),
+        ("ConeofCold", "0eab61cbc1dc32c4bb7b1d2f27f08c00"),
+    };
+
+    // Exact normal collectible variants from the 14 October 2026 DBF export.
+    static readonly (string legacy, string source, int dbf, CardClass hero, CardSet set,
+        CardRarity rarity, CardTribe tribe)[] Prints =
+    {
+        ("TestCard_Fireball", "CS2_029", 315, CardClass.Mage, CardSet.Basic, CardRarity.Free, CardTribe.None),
+        ("TestCard_Wisp", "CS2_231", 179, CardClass.Neutral, CardSet.Expert1, CardRarity.Common, CardTribe.Undead),
+        ("TestCard_ArcaneBolt", "RLK_843", 86274, CardClass.Mage, CardSet.ReturnOfTheLichKing, CardRarity.Common, CardTribe.None),
+        ("TestCard_Shieldbearer", "EX1_405", 866, CardClass.Neutral, CardSet.Expert1, CardRarity.Common, CardTribe.Draenei),
+        ("TestCard_Frostbolt", "CS2_024", 662, CardClass.Mage, CardSet.Basic, CardRarity.Free, CardTribe.None),
+        ("TestCard_Blizzard", "CS2_028", 457, CardClass.Mage, CardSet.Expert1, CardRarity.Rare, CardTribe.None),
+        ("IronfurGrizzly", "CS2_125", 1182, CardClass.Neutral, CardSet.Basic, CardRarity.Free, CardTribe.Beast),
+        ("WolfRider", "CS2_124", 289, CardClass.Neutral, CardSet.Basic, CardRarity.Free, CardTribe.None),
+        ("Flamestrike", "CS2_032", 1004, CardClass.Mage, CardSet.Basic, CardRarity.Free, CardTribe.None),
+        ("ArcaneExplosion", "CS2_025", 447, CardClass.Mage, CardSet.Basic, CardRarity.Free, CardTribe.None),
+        ("ConeofCold", "EX1_275", 430, CardClass.Mage, CardSet.Expert1, CardRarity.Common, CardTribe.None),
+    };
+
+    static void Check(bool condition, string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+
+    public static string[] Main()
+    {
+        var game = Object.FindAnyObjectByType<EffectTester>();
+        Check(Application.isPlaying && game != null, "Use the playable scene in Play mode");
+        var db = game.Database;
+        Check(db.Issues.Count == 0, string.Join("\n", db.Issues));
+        Check(db.Cards.Count == 26 && db.Cards.SequenceEqual(game.cardPool), "Changed pool order or membership");
+        Check(game.coinCard != null && db.IdentityOf(game.coinCard) == CardIdentity.OutsidePool &&
+            !db.Cards.Contains(game.coinCard), "Coin entered the collectible pool");
+
+        for (int i = 0; i < Baseline.Length; i++)
+        {
+            var card = db.Cards[i];
+            var (legacy, id) = Baseline[i];
+            Check(db.ByDeckId(id) == card && db.ByLegacyName(legacy) == card, "Wrong deck identity for " + legacy);
+            Check(card.artwork != null && card.manaCost >= 0 &&
+                (card.cardType == CardType.Minion ? card.health > 0 : card.onPlayEffect != null),
+                "Missing art or rules for " + legacy);
+            if (Prints.Any(p => p.legacy == legacy)) continue;
+            Check(db.IdentityOf(card) == CardIdentity.Prototype && string.IsNullOrEmpty(card.sourceCardId) &&
+                db.PrintFor(card).cardClass == CardClass.Unknown, "Guessed identity for " + legacy);
+        }
+        foreach (var expected in Prints)
+        {
+            var card = db.ByLegacyName(expected.legacy);
+            var print = db.PrintFor(card);
+            Check(card != null && db.IdentityOf(card) == CardIdentity.Identified &&
+                db.BySourceId(expected.source) == card && db.ByDbfId(expected.dbf) == card &&
+                print.cardClass == expected.hero && print.set == expected.set &&
+                print.rarity == expected.rarity && print.tribe == expected.tribe &&
+                card.cardType == (expected.hero == CardClass.Mage ? CardType.Spell : CardType.Minion),
+                "Wrong print or type for " + expected.source);
+        }
+        Check(db.Cards.Count(c => db.IdentityOf(c) == CardIdentity.Prototype) == 15 &&
+            db.Cards.Count(c => c.cardType == CardType.Minion) == 16, "Changed pool breakdown");
+        Check(db.ByDeckId(null) == null && db.ByLegacyName("") == null && db.BySourceId("cs2_029") == null &&
+            db.BySourceId("Fireball") == null && db.ByDbfId(0) == null, "Missing key or name resolved as an identity");
+        CheckSavedDecks(db);
+        CheckInvalidData(db, game.coinCard);
+        return new[] { "26 stable deck identities in order, 11 exact prints, 15 prototypes and separate Coin",
+            "Frozen v1/v2 fixtures including every card, lookup collisions and invalid metadata passed" };
+    }
+
+    static void CheckSavedDecks(CardDatabase db)
+    {
+        // Include every prototype and four duplicate copies. Both versions must
+        // retain order even if the database was built from the reversed roster.
+        var deck = Baseline.Concat(Baseline.Take(4)).ToArray();
+        var v1 = new JObject { ["cards"] = new JArray(deck.Select(row => row.legacy)) };
+        var v2 = new JObject
+        {
+            ["version"] = 2, ["selected"] = 0,
+            ["slots"] = new JArray(new JObject { ["cards"] = new JArray(deck.Select(row => row.id)) })
+        };
+        foreach (var fixture in new[] { ("HearthClone.SelectedDeck.v1", v1), ("HearthClone.SelectedDeck.v2", v2) })
+        {
+            var archive = new DeckArchive(db, 2, key => key == fixture.Item1 ? fixture.Item2.ToString() : null,
+                (_, _) => throw new InvalidOperationException("Loading attempted a write"));
+            Check(archive.SelectedIndex == 0 && archive.Selected.Select(c => c.DeckId).SequenceEqual(deck.Select(c => c.id)),
+                "Stored deck failed to resolve in order for " + fixture.Item1);
+        }
+    }
+
+    static void CheckInvalidData(CardDatabase db, CardData coin)
+    {
+        var original = db.BySourceId("CS2_029");
+        var other = db.BySourceId("CS2_024");
+        var copy = Object.Instantiate(other);
+        try
+        {
+            var list = db.Cards.Reverse().Select(c => c == other ? copy : c).ToList();
+            copy.name = original.name;
+            copy.cardName = original.cardName;
+            var snapshot = new CardDatabase(list);
+            copy.sourcePrint.dbfId = 0;
+            Check(snapshot.PrintFor(copy).dbfId == other.sourcePrint.dbfId &&
+                snapshot.ByDbfId(other.sourcePrint.dbfId) == copy, "Metadata drifted from its index");
+            copy.sourcePrint = other.sourcePrint;
+            copy.sourceCardId = original.sourceCardId;
+            var duplicate = new CardDatabase(list);
+            Check(duplicate.Issues.Count != 0 && duplicate.BySourceId(original.sourceCardId) == null &&
+                duplicate.ByDbfId(copy.sourcePrint.dbfId) == null && duplicate.ByDeckId(copy.DeckId) == copy &&
+                duplicate.IdentityOf(original) == CardIdentity.InvalidPrint, "Source collision selected a winner");
+            CheckSavedDecks(duplicate);
+
+            copy.sourceCardId = other.sourceCardId;
+            copy.sourcePrint.dbfId = original.sourcePrint.dbfId;
+            var collision = new CardDatabase(list);
+            Check(collision.ByDbfId(original.sourcePrint.dbfId) == null &&
+                collision.BySourceId(copy.sourceCardId) == null && collision.BySourceId(original.sourceCardId) == null &&
+                collision.PrintFor(copy).set == CardSet.Unknown, "Conflicting DBF identity leaked metadata");
+
+            copy.sourcePrint = default;
+            var partial = new CardDatabase(list);
+            Check(partial.Issues.Count != 0 && partial.IdentityOf(copy) == CardIdentity.InvalidPrint &&
+                partial.BySourceId(copy.sourceCardId) == null, "Accepted a partial print");
+            CheckSavedDecks(partial);
+
+            var malformed = new CardDatabase(new[] { original, null, original, coin }, coin);
+            Check(malformed.Issues.Count == 3 && malformed.Cards.SequenceEqual(new[] { original }),
+                "Null, repeated asset or Coin increased deck capacity");
+        }
+        finally { Object.Destroy(copy); }
+    }
+}

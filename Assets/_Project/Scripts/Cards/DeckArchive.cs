@@ -16,10 +16,8 @@ namespace HearthstoneClone.Cards
         const string RecoveryKey = CurrentKey + ".recovery";
         readonly Func<string, string> read;
         readonly Action<string, string> write;
-        readonly IReadOnlyList<CardData> pool;
+        readonly CardDatabase database;
         readonly int copies;
-        readonly Dictionary<string, CardData> ids;
-        readonly Dictionary<string, CardData> names;
         readonly List<IReadOnlyList<CardData>> decks = new();
         JArray slots = new();
         string original;
@@ -33,13 +31,14 @@ namespace HearthstoneClone.Cards
         public bool ReadOnly { get; private set; }
 
         public DeckArchive(IReadOnlyList<CardData> pool, int copies, Func<string, string> read, Action<string, string> write)
+            : this(new CardDatabase(pool), copies, read, write) { }
+
+        public DeckArchive(CardDatabase database, int copies, Func<string, string> read, Action<string, string> write)
         {
-            this.pool = pool;
+            this.database = database ?? throw new ArgumentNullException(nameof(database));
             this.copies = copies;
             this.read = read;
             this.write = write;
-            ids = Index(pool, card => card.DeckId);
-            names = Index(pool, card => card.LegacyDeckName);
 
             original = read(CurrentKey);
             if (original != null)
@@ -61,19 +60,6 @@ namespace HearthstoneClone.Cards
             string recovery = read(LegacyKey + ".recovery");
             if (legacy != null || recovery != null) SelectionUnavailable = true;
             if (recovery != null) Load(recovery, true, recovery: true);
-        }
-
-        // A collision disables only that identifier. Never choose a card by pool order.
-        static Dictionary<string, CardData> Index(IEnumerable<CardData> pool, Func<CardData, string> key)
-        {
-            var result = new Dictionary<string, CardData>(StringComparer.Ordinal);
-            foreach (var card in pool.Where(c => c != null).Distinct())
-            {
-                string value = key(card);
-                if (string.IsNullOrWhiteSpace(value)) continue;
-                if (!result.TryAdd(value, card)) result[value] = null;
-            }
-            return result;
         }
 
         static JObject Parse(string data)
@@ -132,7 +118,7 @@ namespace HearthstoneClone.Cards
                 JToken pending = legacy ? new JObject { ["legacy"] = entry } : entry;
                 var item = pending as JObject;
                 var old = item?["legacy"] as JObject;
-                var cards = Resolve((old ?? item)?["cards"] as JArray, old == null ? ids : names);
+                var cards = Resolve((old ?? item)?["cards"] as JArray, legacy: old != null);
                 decks.Add(cards);
                 slots.Add(cards == null ? pending : Encode(cards));
             }
@@ -144,21 +130,21 @@ namespace HearthstoneClone.Cards
             return true;
         }
 
-        IReadOnlyList<CardData> Resolve(JArray references, Dictionary<string, CardData> lookup)
+        IReadOnlyList<CardData> Resolve(JArray references, bool legacy)
         {
             if (references?.Count != DeckSelection.DeckSize) return null;
             var cards = new List<CardData>(references.Count);
             foreach (var token in references)
             {
-                if (token.Type != JTokenType.String || !lookup.TryGetValue((string)token, out var card) ||
-                    card == null || !HasUniqueId(card)) return null;
+                if (token.Type != JTokenType.String) return null;
+                var card = legacy ? database.ByLegacyName((string)token) : database.ByDeckId((string)token);
+                if (card == null || !HasUniqueId(card)) return null;
                 cards.Add(card);
             }
-            return DeckSelection.IsValid(cards, pool, copies) ? cards.AsReadOnly() : null;
+            return DeckSelection.IsValid(cards, database.Cards, copies) ? cards.AsReadOnly() : null;
         }
 
-        bool HasUniqueId(CardData card) => !string.IsNullOrWhiteSpace(card.DeckId) &&
-            ids.TryGetValue(card.DeckId, out var registered) && registered == card;
+        bool HasUniqueId(CardData card) => database.ByDeckId(card.DeckId) == card;
 
         static JObject Encode(IEnumerable<CardData> cards) =>
             new JObject { ["cards"] = new JArray(cards.Select(card => card.DeckId)) };
@@ -167,7 +153,7 @@ namespace HearthstoneClone.Cards
         {
             if (ReadOnly || index < 0 || index > Count || index >= Limit ||
                 (index < Count && decks[index] == null) ||
-                !DeckSelection.IsValid(cards, pool, copies) || !cards.All(HasUniqueId)) return false;
+                !DeckSelection.IsValid(cards, database.Cards, copies) || !cards.All(HasUniqueId)) return false;
 
             var updated = (JArray)slots.DeepClone();
             if (index == Count) updated.Add(Encode(cards));

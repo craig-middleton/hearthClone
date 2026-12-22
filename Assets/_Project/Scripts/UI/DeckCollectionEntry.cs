@@ -1,3 +1,4 @@
+using HearthstoneClone.Cards;
 using TMPro;
 using UnityEngine;
 
@@ -75,20 +76,26 @@ namespace HearthstoneClone.UI
 
         // Only the visible book copy calls this. Rarity and set follow the
         // exact DBF card variant, never its display name or portrait.
-        internal Material BindDetails(NativeCardLayer[] layers)
+        internal Material BindDetails(NativeCardLayer[] layers, CardPrint print)
         {
             var face=view.nativeFace;
             FitLettering();
             const int frame=0,common=1,rare=2;
-            int gem;
-            Material mark;
-            switch(view.Card.Data.sourceCardId)
+            // Only use the recovered fittings. Unmarked or unsupported prints
+            // retain the plain panel, including Free Basic cards and prototypes.
+            int gem = print.rarity switch
             {
-                case "CS2_231": case "EX1_405": case "EX1_275": gem=common;mark=expertMark;break;
-                case "CS2_028": gem=rare;mark=expertMark;break;
-                case "RLK_843": gem=common;mark=lichKingMark;break;
-                default:return null; // Free Basic cards and unmapped prototype cards.
-            }
+                CardRarity.Common => common,
+                CardRarity.Rare => rare,
+                _ => -1
+            };
+            Material mark = print.set switch
+            {
+                CardSet.Expert1 => expertMark,
+                CardSet.ReturnOfTheLichKing => lichKingMark,
+                _ => null
+            };
+            if (gem < 0 || mark == null) return null;
             bool ability=face.spellFace.activeSelf;
             var parent=(ability?face.spellFace:face.minionFace).transform;
             // The metal fitting extends under the name ribbon. Only the

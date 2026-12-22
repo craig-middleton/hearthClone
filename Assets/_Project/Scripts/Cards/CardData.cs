@@ -142,6 +142,7 @@ namespace HearthstoneClone.Cards
         // Original stable CardID, independent of translated names or local asset filenames.
         // Empty means this prototype has not been mapped to an original collectible card.
         public string sourceCardId;
+        public CardPrint sourcePrint;
         [TextArea] public string description;
         public Sprite artwork;
 

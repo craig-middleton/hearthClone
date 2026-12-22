@@ -16,6 +16,12 @@ MonoBehaviour:
   legacyDeckName: TestCard_Shieldbearer
   cardName: Shieldbearer
   sourceCardId: EX1_405
+  sourcePrint:
+    dbfId: 866
+    cardClass: 1
+    set: 2
+    rarity: 2
+    tribe: 3
   description: <b>Taunt</b>
   artwork: {fileID: 21300000, guid: 1ae75d1805ee97d91bb4d33381a2de81, type: 3}
   manaCost: 1

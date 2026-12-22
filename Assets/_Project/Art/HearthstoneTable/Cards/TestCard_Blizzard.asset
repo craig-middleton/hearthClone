@@ -16,6 +16,12 @@ MonoBehaviour:
   legacyDeckName: TestCard_Blizzard
   cardName: Blizzard
   sourceCardId: CS2_028
+  sourcePrint:
+    dbfId: 457
+    cardClass: 2
+    set: 2
+    rarity: 3
+    tribe: 1
   description: Deal 2 damage to all enemy minions and <b>Freeze</b> them.
   artwork: {fileID: 21300000, guid: ddeb98c2472de0984b3f4685f3dcbe0d, type: 3}
   manaCost: 6
