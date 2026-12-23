@@ -70,18 +70,28 @@ public static class VerifyCardDatabase
         Check(Application.isPlaying && game != null, "Use the playable scene in Play mode");
         var db = game.Database;
         Check(db.Issues.Count == 0, string.Join("\n", db.Issues));
-        Check(db.Cards.Count == 26 && db.Cards.SequenceEqual(game.cardPool), "Changed pool order or membership");
+        Check(db.Cards.Count >= Baseline.Length && db.Cards.SequenceEqual(game.cardPool), "Changed catalogue order or membership");
+        // This release still offers the original 26. Change only the active expectation on retirement.
+        Check(db.ActiveCards.Select(c => c.DeckId).SequenceEqual(Baseline.Select(b => b.id)) &&
+            db.ActiveCards.All(db.IsActive), "Changed active release or shuffle input order");
         Check(game.coinCard != null && db.IdentityOf(game.coinCard) == CardIdentity.OutsidePool &&
-            !db.Cards.Contains(game.coinCard), "Coin entered the collectible pool");
+            !db.Cards.Contains(game.coinCard) && !db.IsActive(game.coinCard), "Coin entered the collectible pool");
 
-        for (int i = 0; i < Baseline.Length; i++)
+        for (int i = 0; i < db.Cards.Count; i++)
         {
             var card = db.Cards[i];
-            var (legacy, id) = Baseline[i];
-            Check(db.ByDeckId(id) == card && db.ByLegacyName(legacy) == card, "Wrong deck identity for " + legacy);
             Check(card.artwork != null && card.manaCost >= 0 &&
                 (card.cardType == CardType.Minion ? card.health > 0 : card.onPlayEffect != null),
-                "Missing art or rules for " + legacy);
+                "Missing art or rules for " + card.name);
+            if (i >= Baseline.Length)
+            {
+                Check(string.IsNullOrEmpty(card.LegacyDeckName) && db.ByDeckId(card.DeckId) == card &&
+                    db.IdentityOf(card) == CardIdentity.Identified,
+                    "Unexpected alias or missing identity for appended card " + card.name);
+                continue;
+            }
+            var (legacy, id) = Baseline[i];
+            Check(db.ByDeckId(id) == card && db.ByLegacyName(legacy) == card, "Wrong deck identity for " + legacy);
             if (Prints.Any(p => p.legacy == legacy)) continue;
             Check(db.IdentityOf(card) == CardIdentity.Prototype && string.IsNullOrEmpty(card.sourceCardId) &&
                 db.PrintFor(card).cardClass == CardClass.Unknown, "Guessed identity for " + legacy);
@@ -98,13 +108,13 @@ public static class VerifyCardDatabase
                 "Wrong print or type for " + expected.source);
         }
         Check(db.Cards.Count(c => db.IdentityOf(c) == CardIdentity.Prototype) == 15 &&
-            db.Cards.Count(c => c.cardType == CardType.Minion) == 16, "Changed pool breakdown");
+            db.Cards.Take(Baseline.Length).Count(c => c.cardType == CardType.Minion) == 16, "Changed baseline breakdown");
         Check(db.ByDeckId(null) == null && db.ByLegacyName("") == null && db.BySourceId("cs2_029") == null &&
             db.BySourceId("Fireball") == null && db.ByDbfId(0) == null, "Missing key or name resolved as an identity");
         CheckSavedDecks(db);
         CheckInvalidData(db, game.coinCard);
         return new[] { "26 stable deck identities in order, 11 exact prints, 15 prototypes and separate Coin",
-            "Frozen v1/v2 fixtures including every card, lookup collisions and invalid metadata passed" };
+            "Frozen v1/v2 fixtures, active order, simulated retirement, rejected lists and lookup collisions passed" };
     }
 
     static void CheckSavedDecks(CardDatabase db)
@@ -127,6 +137,36 @@ public static class VerifyCardDatabase
         }
     }
 
+    static void CheckActiveList(CardDatabase db, CardData coin, CardData outside)
+    {
+        var retired = db.Cards[0];
+        var active = db.Cards.Skip(1).Reverse().ToList();
+        var subset = new CardDatabase(db.Cards, coin, active);
+        active.Clear();
+        Check(subset.Issues.Count == 0 && subset.ActiveCards.SequenceEqual(db.Cards.Skip(1).Reverse()) &&
+            subset.ActiveCards.All(subset.IsActive) && !subset.IsActive(retired) &&
+            subset.ByDeckId(retired.DeckId) == retired && subset.ByLegacyName(retired.LegacyDeckName) == retired,
+            "Active snapshot drifted or retirement removed a saved identity");
+
+        void Reject(string reason, params CardData[] proposed)
+        {
+            var invalid = new CardDatabase(db.Cards, coin, proposed);
+            Check(invalid.Issues.Count != 0 && invalid.ActiveCards.Count == 0 &&
+                !db.Cards.Any(invalid.IsActive) && invalid.ByDeckId(retired.DeckId) == retired,
+                "Invalid active list accepted or catalogue lost for " + reason);
+        }
+        Reject("empty");
+        Reject("duplicate", retired, retired);
+        Reject("missing", retired, null);
+        Reject("Coin", retired, coin);
+        Reject("outside clone with matching keys", retired, outside);
+
+        var ambiguous = new CardDatabase(db.Cards.Concat(new[] { outside }).ToArray(), coin, db.Cards);
+        Check(ambiguous.Issues.Count != 0 && ambiguous.ActiveCards.Count == 0 &&
+            ambiguous.ByDeckId(outside.DeckId) == null && !ambiguous.IsActive(retired),
+            "A second claimant in the catalogue left an ambiguous release active");
+    }
+
     static void CheckInvalidData(CardDatabase db, CardData coin)
     {
         var original = db.BySourceId("CS2_029");
@@ -134,6 +174,7 @@ public static class VerifyCardDatabase
         var copy = Object.Instantiate(other);
         try
         {
+            CheckActiveList(db, coin, copy);
             var list = db.Cards.Reverse().Select(c => c == other ? copy : c).ToList();
             copy.name = original.name;
             copy.cardName = original.cardName;

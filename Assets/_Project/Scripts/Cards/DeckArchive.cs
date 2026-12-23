@@ -22,6 +22,7 @@ namespace HearthstoneClone.Cards
         JArray slots = new();
         string original;
         bool needsBackup;
+        string sourceKey, sourceBytes;
 
         public int Count => decks.Count;
         public int SelectedIndex { get; private set; } = -1;
@@ -50,16 +51,26 @@ namespace HearthstoneClone.Cards
 
             // A backup may contain older choices. Show them for inspection, never
             // silently activate one after losing the user's primary selection.
-            foreach (string backup in Backups().Reverse())
+            foreach (var backup in Backups().Reverse())
             {
                 SelectionUnavailable = true;
-                if (Load(backup, false, recovery: true)) return;
+                if (LoadFallback(backup.key, backup.value, false, true)) return;
             }
             string legacy = read(LegacyKey);
-            if (legacy != null && Load(legacy, true)) return;
+            if (legacy != null && LoadFallback(LegacyKey, legacy, true, false)) return;
             string recovery = read(LegacyKey + ".recovery");
             if (legacy != null || recovery != null) SelectionUnavailable = true;
-            if (recovery != null) Load(recovery, true, recovery: true);
+            if (recovery != null) LoadFallback(LegacyKey + ".recovery", recovery, true, true);
+        }
+
+        // When migrating or recovering, the source of the selected slot can
+        // change independently of the v2 primary. Never confirm a stale copy.
+        bool LoadFallback(string key, string bytes, bool legacy, bool recovery)
+        {
+            if (!Load(bytes, legacy, recovery)) return false;
+            sourceKey = key;
+            sourceBytes = bytes;
+            return true;
         }
 
         static JObject Parse(string data)
@@ -149,11 +160,45 @@ namespace HearthstoneClone.Cards
         static JObject Encode(IEnumerable<CardData> cards) =>
             new JObject { ["cards"] = new JArray(cards.Select(card => card.DeckId)) };
 
-        public bool Save(int index, IReadOnlyList<CardData> cards)
+        public sealed class RemovalReview
         {
+            readonly DeckArchive owner;
+            readonly JArray snapshot;
+            readonly int index;
+            readonly CardData[] draft;
+            public IReadOnlyList<CardData> Removed { get; }
+
+            internal RemovalReview(DeckArchive archive, int slot, IReadOnlyList<CardData> cards, List<CardData> removed)
+            {
+                owner = archive;
+                snapshot = archive.slots;
+                index = slot;
+                draft = cards.ToArray();
+                Removed = removed.AsReadOnly();
+            }
+
+            internal bool Matches(DeckArchive archive, int slot, IReadOnlyList<CardData> cards) =>
+                owner == archive && ReferenceEquals(snapshot, archive.slots) && slot == index && draft.SequenceEqual(cards);
+        }
+
+        bool Validate(int index, IReadOnlyList<CardData> cards, out List<CardData> removed)
+        {
+            removed = null;
             if (ReadOnly || index < 0 || index > Count || index >= Limit ||
-                (index < Count && decks[index] == null) ||
-                !DeckSelection.IsValid(cards, database.Cards, copies) || !cards.All(HasUniqueId)) return false;
+                (index < Count && decks[index] == null)) return false;
+            return DeckSelection.TryGetRemovals(database, copies, index < Count ? decks[index] : null, cards, out removed);
+        }
+
+        public RemovalReview ReviewRemoval(int index, IReadOnlyList<CardData> cards) =>
+            Validate(index, cards, out var removed) && removed.Count != 0
+                ? new RemovalReview(this, index, cards, removed) : null;
+
+        bool IsCurrent() => read(CurrentKey) == original && (sourceKey == null || read(sourceKey) == sourceBytes);
+
+        public bool Save(int index, IReadOnlyList<CardData> cards, RemovalReview confirmation = null)
+        {
+            if (!Validate(index, cards, out var removed)) return false;
+            if (confirmation == null ? removed.Count != 0 : !confirmation.Matches(this, index, cards)) return false;
 
             var updated = (JArray)slots.DeepClone();
             if (index == Count) updated.Add(Encode(cards));
@@ -165,9 +210,13 @@ namespace HearthstoneClone.Cards
                 ["slots"] = updated
             }.ToString(Formatting.None);
 
-            if (read(CurrentKey) != original) return false;
-            if (needsBackup && original != null) PreserveOriginal();
+            if (!IsCurrent()) return false;
+            // A v1 source remains untouched. For v2 preserve the complete original
+            // bytes before removing even one retired copy from a healthy slot.
+            if ((needsBackup || removed.Count != 0) && original != null &&
+                (!PreserveOriginal() || !IsCurrent())) return false;
             write(CurrentKey, payload);
+            if (read(CurrentKey) != payload) return false;
 
             // Publish the new selection only after persistence succeeds.
             var chosen = cards.ToList().AsReadOnly();
@@ -175,6 +224,7 @@ namespace HearthstoneClone.Cards
             else decks[index] = chosen;
             slots = updated;
             original = payload;
+            sourceKey = sourceBytes = null;
             needsBackup = false;
             SelectedIndex = index;
             SelectionUnavailable = false;
@@ -183,26 +233,28 @@ namespace HearthstoneClone.Cards
 
         static string BackupKey(int index) => index == 0 ? RecoveryKey : RecoveryKey + "." + index;
 
-        IEnumerable<string> Backups()
+        IEnumerable<(string key, string value)> Backups()
         {
             for (int index = 0; ; index++)
             {
                 string value = read(BackupKey(index));
                 if (value == null) yield break;
-                yield return value;
+                yield return (BackupKey(index), value);
             }
         }
 
         // Flush recovery first. A retry after interruption reuses the same backup.
-        void PreserveOriginal()
+        bool PreserveOriginal()
         {
             int count = 0;
-            foreach (string previous in Backups())
+            foreach (var previous in Backups())
             {
-                if (previous == original) return;
+                if (previous.value == original) return true;
                 count++;
             }
-            write(BackupKey(count), original);
+            string key = BackupKey(count);
+            write(key, original);
+            return read(key) == original;
         }
     }
 }

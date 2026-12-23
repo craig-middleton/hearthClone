@@ -1,5 +1,5 @@
 using System;using System.Reflection;using System.Linq;using System.Collections.Generic;using System.Threading.Tasks;
-using HearthstoneClone.UI;using UnityEngine;using UnityEngine.EventSystems;using UnityEngine.UI;using UnityEditor;
+using HearthstoneClone.Cards;using HearthstoneClone.UI;using UnityEngine;using UnityEngine.EventSystems;using UnityEngine.UI;using UnityEditor;
 public static class VerifyNativeCollection
 {
  static void Check(bool x,string message){if(!x)throw new Exception(message);}
@@ -15,15 +15,17 @@ public static class VerifyNativeCollection
  static async Task CheckCardDetails(FrontEndController front,NativeCollectionPresentation native)
  {
   var seen=new HashSet<string>();
-  int cards=0;
-  for(int page=1;page<=4;page++)
+  var db=UnityEngine.Object.FindAnyObjectByType<EffectTester>().Database;
+  var cards=new HashSet<CardData>();
+  int pages=(db.ActiveCards.Count+7)/8;
+  for(int page=1;page<=pages;page++)
   {
    if(page>1){Click(front.nextButton);await Frame();await Frame();}
    var entries=native.LiveContent.GetComponentsInChildren<DeckCollectionEntry>();
    foreach(var entry in entries)
    {
-    cards++;
     var data=entry.view.Card.Data;
+    Check(cards.Add(data)&&db.IsActive(data),"Duplicate or retired card in book");
     var face=entry.view.nativeFace;
     var layers=face.GetComponentsInChildren<NativeCardLayer>();
     var gems=layers.Where(l=>l.library==entry.rarity).ToArray();
@@ -73,8 +75,8 @@ public static class VerifyNativeCollection
     }
    }
   }
-  Check(cards==26&&seen.Count==5,"Expected 26 collection cards and five verified set marks");
-  for(int i=0;i<3;i++){Click(front.previousButton);await Frame();await Frame();}
+  Check(cards.SetEquals(db.ActiveCards)&&seen.Count==5,"Expected active collection and five verified set marks");
+  for(int i=1;i<pages;i++){Click(front.previousButton);await Frame();await Frame();}
  }
 
  static async Task CheckFilters(FrontEndController front,NativeCollectionPresentation native)
@@ -82,8 +84,10 @@ public static class VerifyNativeCollection
   Button Control(string name)=>front.deckScreen.transform.Find(name).GetComponent<Button>();
   DeckCollectionEntry[] Cards()=>front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>();
   async Task Settle(){await Frame();await Frame();}
+  var db=UnityEngine.Object.FindAnyObjectByType<EffectTester>().Database;
+  int Expected(CardClass hero)=>db.ActiveCards.Count(c=>db.PrintFor(c).cardClass==hero);
   var field=front.deckScreen.GetComponentInChildren<TMPro.TMP_InputField>();
-  Check(field!=null&&field.text==""&&front.ResultCount==26,"Collection did not open unfiltered");
+  Check(field!=null&&field.text==""&&front.ResultCount==db.ActiveCards.Count,"Collection did not open unfiltered");
   foreach(var name in new[]{"Death Knight","Demon Hunter","Druid","Hunter","Mage","Paladin","Priest","Rogue","Shaman","Warlock","Warrior","Neutral"})
    Hit(Control("Class "+name));
   foreach(var cost in new[]{"0","1","2","3","4","5","6","7+"})Hit(Control("Mana "+cost));
@@ -92,7 +96,7 @@ public static class VerifyNativeCollection
   Check(hits.Count>0&&hits[0].gameObject.GetComponentInParent<TMPro.TMP_InputField>()==field,"Search covered");
   Click(front.nextButton);await Settle();
   Click(Control("Class Mage"));await Settle();
-  Check(Cards().Length==7&&!front.previousButton.interactable&&!front.nextButton.interactable,"Class did not reset pagination");
+  Check(front.ResultCount==Expected(CardClass.Mage)&&Cards().Length==Math.Min(8,front.ResultCount)&&!front.previousButton.interactable&&front.nextButton.interactable==(front.ResultCount>8),"Class did not reset pagination");
   Check(native.LiveContent.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text=="Mage"),"Mage heading missing");
   Click(Control("Mana 2"));await Settle();
   Check(Cards().Length==2&&Cards().All(e=>e.view.Card.Data.manaCost==2),"Mage + cost intersection");
@@ -108,13 +112,13 @@ public static class VerifyNativeCollection
   Check(front.ResultCount==0&&Cards().Length==0&&!front.previousButton.interactable&&!front.nextButton.interactable&&
    native.page.Find("NoMatchFound").gameObject.activeInHierarchy&&front.Draft.Count==1,"Empty state or draft failed");
   Click(Control("Mana 2"));await Settle();
-  Check(Cards().Length==4&&!native.page.Find("NoMatchFound").gameObject.activeInHierarchy,"Neutral cards not restored");
+  Check(front.ResultCount==Expected(CardClass.Neutral)&&Cards().Length==Math.Min(8,front.ResultCount)&&!native.page.Find("NoMatchFound").gameObject.activeInHierarchy,"Neutral cards not restored");
   Click(Control("Class Neutral"));await Settle();
   Click(Control("Mana 7+"));await Settle();
   Check(Cards().Length==2&&Cards().All(e=>e.view.Card.Data.manaCost>=7),"7+ filter failed");
   Click(Control("Mana 7+"));await Settle();
   Click(front.clearButton);await Settle();
-  Check(front.Draft.Count==0&&front.ResultCount==26&&Cards().Length==8,"Clearing draft after filtering failed");
+  Check(front.Draft.Count==0&&front.ResultCount==db.ActiveCards.Count&&Cards().Length==8,"Clearing draft after filtering failed");
  }
  static async Task CheckBrowser(FrontEndController front,NativeCollectionPresentation native)
  {
@@ -188,7 +192,7 @@ public static class VerifyNativeCollection
  }
  static async Task<string> AtCurrentViewport()
  {
-  Check(EditorApplication.isPlaying,"Play required");const string key="HearthClone.SelectedDeck.v1";bool had=PlayerPrefs.HasKey(key);string bytes=PlayerPrefs.GetString(key,"");
+  Check(EditorApplication.isPlaying,"Play required");
   var game=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var front=game.frontEnd;var menu=front.mainMenu.GetComponent<NativeMenuPresentation>();
   try
   {
@@ -252,12 +256,12 @@ public static class VerifyNativeCollection
    await CheckFilters(front,native);
    // Fill past the viewport, scroll the original input, then remove the
    // bottom visible row. Scrolling must not rebuild the page or take input.
-   foreach(var card in game.cardPool)front.AddCard(card);
+   foreach(var card in game.Database.ActiveCards)front.AddCard(card);
    await Frame();await Frame();
    var page=native.LiveContent;var scroll=front.selectedScroll;
    var inputs=front.selectedList.GetComponentsInChildren<DeckListEntry>();
    var copies=page.GetComponentsInChildren<DeckListEntry>();
-   Check(inputs.Length==26&&inputs.Select(r=>r.cardName.text).SequenceEqual(copies.Select(r=>r.cardName.text))&&
+   Check(inputs.Length==Math.Min(game.Database.ActiveCards.Count,DeckSelection.DeckSize)&&inputs.Select(r=>r.cardName.text).SequenceEqual(copies.Select(r=>r.cardName.text))&&
     copies.All(r=>!r.button.enabled&&r.GetComponentsInChildren<Graphic>(true).All(g=>!g.raycastTarget)),
     "Batch fill lost row order or introduced interactive copies");
    Check(scroll.content.rect.height>scroll.viewport.rect.height,"Fixture did not overflow tray");
@@ -273,8 +277,7 @@ public static class VerifyNativeCollection
    Click(front.clearButton);await Frame();await Frame();Check(front.Draft.Count==0&&native.LiveContent.GetComponentsInChildren<DeckListEntry>().Length==0,"Clear retained live rows");
    Click(front.backButton);await Frame();await Frame();Check(front.BrowsingDecks,"Expected return to My Decks");
    Click(front.backButton);await Until(()=>menu.InputReady,"Source return did not settle");Check(!native.worldRoot.activeInHierarchy&&!native.sourceCamera.isActiveAndEnabled&&native.LiveContent==null,"Returned hub leaked collection camera/root");
-   Check(PlayerPrefs.HasKey(key)==had&&PlayerPrefs.GetString(key,"")==bytes,"Collection navigation rewrote saved deck");
-   return "Deck browser tiles, labels, raycasts, editor return, draft cancellation, 26 card details, five verified sets and rarities, class, mana, search, empty state, remaining copies, draft isolation, source book/page/tray/bar geometry, 4x2 card projection, live label meshes, card/row/arrow/back/clear/save raycasts, scrolled row alignment and removal, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
+   return "Deck browser tiles, labels, raycasts, editor return, draft cancellation, all active card details, five verified sets and rarities, class, mana, search, empty state, remaining copies, draft isolation, source book/page/tray/bar geometry, 4x2 card projection, live label meshes, card/row/arrow/back/clear/save raycasts, scrolled row alignment and removal, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
   }
   finally{front.ShowMenu();}
  }
@@ -291,7 +294,16 @@ public static class VerifyNativeCollection
     for(int i=0;i<count;i++){var item=type.GetMethod("GetGameViewSize",flags).Invoke(group,new object[]{i});var t=item.GetType();if((int)t.GetProperty("width",flags).GetValue(item)==size.x&&(int)t.GetProperty("height",flags).GetValue(item)==size.y){index=i;break;}}
     if(index<0){index=count;var entry=Activator.CreateInstance(typeof(Editor).Assembly.GetType("UnityEditor.GameViewSize"),flags,null,new object[]{Enum.Parse(typeof(Editor).Assembly.GetType("UnityEditor.GameViewSizeType"),"FixedResolution"),size.x,size.y,"Temporary collection review"},null);type.GetMethod("AddCustomSize",flags).Invoke(group,new[]{entry});added.Add(index);}
     selected.SetValue(window,index);window.Repaint();await Until(()=>Screen.width==size.x&&Screen.height==size.y,"Collection viewport resize failed");await Frame();await Frame();
-    reports.Add(await AtCurrentViewport());
+    var game=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
+    var preferences=new Dictionary<string,string>();
+    var archive=new DeckArchive(game.Database,game.copiesPerCard,
+        k=>preferences.TryGetValue(k,out var value)?value:null,(k,v)=>preferences[k]=v);
+    Check(archive.Save(0,game.Database.ActiveCards.SelectMany(c=>new[]{c,c}).Take(DeckSelection.DeckSize).ToArray()),
+        "Could not seed disposable collection slot");
+    string bytes=preferences[DeckArchive.CurrentKey];
+    await MatchReadiness.MenuReady(game.frontEnd);
+    reports.Add(await game.frontEnd.VerifyWithDeckPreferences(preferences,_=>AtCurrentViewport()));
+    Check(preferences.Count==1&&preferences[DeckArchive.CurrentKey]==bytes,"Collection navigation rewrote deck preferences");
    }
    return string.Join("; ",reports);
   }

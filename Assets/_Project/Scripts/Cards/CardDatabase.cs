@@ -16,9 +16,14 @@ namespace HearthstoneClone.Cards
         readonly Dictionary<CardData, (CardIdentity identity, CardPrint print)> entries = new();
 
         public IReadOnlyList<CardData> Cards { get; }
+        // Saved cards stay in Cards after they leave this release's book and random decks.
+        readonly HashSet<CardData> activeSet = new();
+        public IReadOnlyList<CardData> ActiveCards { get; } = Array.Empty<CardData>();
+        public bool IsActive(CardData card) => card != null && activeSet.Contains(card);
+        public bool CanBuildDeck(int copies) => copies > 0 && (long)ActiveCards.Count * copies >= DeckSelection.DeckSize;
         public IReadOnlyList<string> Issues { get; }
 
-        public CardDatabase(IReadOnlyList<CardData> pool, CardData coin = null)
+        public CardDatabase(IReadOnlyList<CardData> pool, CardData coin = null, IReadOnlyList<CardData> active = null)
         {
             var cards = new List<CardData>();
             var issues = new List<string>();
@@ -72,6 +77,31 @@ namespace HearthstoneClone.Cards
                 }
                 if (sourceIds[card.sourceCardId] == card && dbfIds[card.sourcePrint.dbfId] == card)
                     entries[card] = (CardIdentity.Identified, card.sourcePrint);
+            }
+
+            // Only legacy standalone pools omit a release list. The frontend supplies
+            // an explicit list, even when it is empty. Never publish a partial release.
+            if (active == null)
+            {
+                ActiveCards = Cards;
+                activeSet.UnionWith(cards);
+            }
+            else
+            {
+                var ordered = new List<CardData>(active.Count);
+                if (active.Count == 0) issues.Add("No active cards in this release.");
+                foreach (var card in active)
+                {
+                    if (card == null || !entries.ContainsKey(card) || !activeSet.Add(card))
+                        issues.Add($"Missing, repeated or outside active card at index {ordered.Count}.");
+                    else if (card.artwork == null || card.manaCost < 0 ||
+                        !(card.cardType == CardType.Minion ? card.health > 0 :
+                            card.cardType == CardType.Spell && card.onPlayEffect != null))
+                        issues.Add($"Missing artwork or invalid rules on active card {card.name}.");
+                    ordered.Add(card);
+                }
+                if (issues.Count == 0) ActiveCards = ordered.AsReadOnly();
+                else activeSet.Clear();
             }
 
             void Register<TKey>(Dictionary<TKey, CardData> index, TKey key, CardData card, string label)

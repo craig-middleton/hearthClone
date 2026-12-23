@@ -16,11 +16,13 @@ namespace HearthstoneClone.UI
         public NativeOpeningSequence openingSequence;
         private bool openingCoinGranted;
         private List<CardData> selectedDeck;
-        // The serialized list controls membership and shuffle order. All consumers
-        // in this match session share the same index, including across Play Again.
+        // The catalogue preserves published identities. The separate release
+        // list supplies additions and random draws in authored order.
         public List<CardData> cardPool;
+        [SerializeField] List<CardData> activeCardPool = new();
         CardDatabase database;
-        public CardDatabase Database => database ??= new CardDatabase(cardPool, coinCard);
+        public CardDatabase Database => database ??= new CardDatabase(cardPool, coinCard,
+            frontEnd == null ? null : activeCardPool ?? new List<CardData>());
         public int copiesPerCard = 2;
         public CardData coinCard;
         public StartingPlayerSelection startingPlayer = StartingPlayerSelection.Random;
@@ -156,7 +158,7 @@ namespace HearthstoneClone.UI
                 foreach (var issue in Database.Issues) Debug.LogWarning(issue, this);
                 frontEnd.Initialize(this);
             }
-            else BeginNewGame();
+            else StartNewGame();
         }
 
         void Update()
@@ -229,8 +231,11 @@ namespace HearthstoneClone.UI
 
         public bool StartNewGame(IReadOnlyList<CardData> deck = null)
         {
-            if(deck!=null&&!DeckSelection.IsValid(deck, Database.Cards, copiesPerCard))return false;
-            selectedDeck=deck==null?null:new List<CardData>(deck);
+            // The opponent always needs a random deck, even when the human
+            // selected an archived deck. Reject before changing either match.
+            if (!Database.CanBuildDeck(copiesPerCard) ||
+                (deck != null && !DeckSelection.IsValid(deck, Database.Cards, copiesPerCard))) return false;
+            selectedDeck = deck == null ? null : new List<CardData>(deck);
             BeginNewGame();return true;
         }
         public void CancelPendingInput() {powerPending=false;targetingRibbon?.Hide();combatInputController?.ClearSelection();cardDragResolver?.CancelDrag();}
@@ -269,12 +274,6 @@ namespace HearthstoneClone.UI
             // Restore the old match before setting the new owners and mulligan visibility.
             MatchReset?.Invoke();
             openingCoinGranted=false;
-            if (Database.Cards.Count == 0)
-            {
-                Debug.LogWarning("No cards assigned to EffectTester's Card Pool.", this);
-                return;
-            }
-
             if (boardThemes != null) boardThemes.ChooseNextBoard();
             else SetRandomBoardBackground();
             SetRandomMusic();
@@ -437,11 +436,11 @@ namespace HearthstoneClone.UI
 
         // playAgainButton's only listener (wired once in Start()). Restart is a composition-
         // root concern - rebuilding the whole Player/Board/Hand/controller graph - not a
-        // GameManager concern, so this calls BeginNewGame() directly rather than routing
+        // GameManager concern, so this calls StartNewGame() directly rather than routing
         // through GameManager, which has no reason to know how to reconstruct a Board.
         private void OnPlayAgainClicked()
         {
-            BeginNewGame();
+            StartNewGame(selectedDeck);
         }
 
         private void SetRandomBoardBackground()
@@ -480,7 +479,7 @@ namespace HearthstoneClone.UI
         private List<CardData> BuildDeck(int cardCount)
         {
             var deck = new List<CardData>();
-            foreach (var card in Database.Cards)
+            foreach (var card in Database.ActiveCards)
             {
                 for (int i = 0; i < copiesPerCard; i++)
                 {

@@ -45,10 +45,14 @@ public static class VerifyDeckMigration
         var game = Object.FindAnyObjectByType<EffectTester>();
         Check(Application.isPlaying && game != null, "Run with the playable scene in Play mode");
         var pool = game.cardPool;
-        Check(pool.All(c => c != null && !string.IsNullOrWhiteSpace(c.DeckId) &&
-            !string.IsNullOrWhiteSpace(c.LegacyDeckName)), "Missing permanent ID or v1 name in the playable pool");
-        Check(pool.Select(c => c.DeckId).Distinct().Count() == pool.Count &&
-            pool.Select(c => c.LegacyDeckName).Distinct().Count() == pool.Count, "Ambiguous ID or legacy name");
+        Check(pool.All(c => c != null && !string.IsNullOrWhiteSpace(c.DeckId)) &&
+            pool.Select(c => c.DeckId).Distinct().Count() == pool.Count, "Missing or ambiguous permanent ID");
+        // Only the original roster existed in v1. VerifyCardDatabase pins its exact keys and order.
+        const int legacyCount = 26;
+        var legacyCards = pool.Take(legacyCount).ToArray();
+        Check(legacyCards.Length == legacyCount && legacyCards.All(c => !string.IsNullOrWhiteSpace(c.LegacyDeckName)) &&
+            legacyCards.Select(c => c.LegacyDeckName).Distinct().Count() == legacyCount &&
+            pool.Skip(legacyCount).All(c => string.IsNullOrEmpty(c.LegacyDeckName)), "Changed v1 alias ownership");
 
         var data = new Dictionary<string, string>();
         int writes = 0;
@@ -63,7 +67,7 @@ public static class VerifyDeckMigration
         }
 
         CardData[] Deck(int start) => Enumerable.Range(0, DeckSelection.DeckSize)
-            .Select(i => pool[(start + i / 2) % pool.Count]).ToArray();
+            .Select(i => legacyCards[(start + i / 2) % legacyCards.Length]).ToArray();
 
         foreach (int count in new[] { 1, 3, 27 })
         {

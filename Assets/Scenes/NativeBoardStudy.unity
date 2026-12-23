@@ -17679,6 +17679,33 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a503b23677d3ec4e9907d09c86bcf757, type: 2}
   - {fileID: 11400000, guid: 76bd4a67d7793f7d886f019e2aaa446e, type: 2}
   - {fileID: 11400000, guid: 0eab61cbc1dc32c4bb7b1d2f27f08c00, type: 2}
+  activeCardPool:
+  - {fileID: 11400000, guid: 074cc6e1a87b97819a3281154b8c5296, type: 2}
+  - {fileID: 11400000, guid: e3e0e00adbadf8a608b8a14585cd50a5, type: 2}
+  - {fileID: 11400000, guid: 71d4bd64d513a9bd9acdb32061088605, type: 2}
+  - {fileID: 11400000, guid: 08a61c6f602a6aad195117d738ec06ac, type: 2}
+  - {fileID: 11400000, guid: f50943cea328e13299c7446665bc5f1a, type: 2}
+  - {fileID: 11400000, guid: 0e31a5bd274baf95999c5260d703a119, type: 2}
+  - {fileID: 11400000, guid: 71271437ff2b4c8ec9d2f0bc5e5b97e6, type: 2}
+  - {fileID: 11400000, guid: c303905c56b41d1448995ab3a98ea96f, type: 2}
+  - {fileID: 11400000, guid: 894287c84a5563b40b0fd3cdddd92712, type: 2}
+  - {fileID: 11400000, guid: 9b0d6fd720829fbf5b18c46f49f74d6d, type: 2}
+  - {fileID: 11400000, guid: c8b725af26503bdbcbf028a6af6481b1, type: 2}
+  - {fileID: 11400000, guid: 1ea897791c11a2b5a948fcdd40eb56aa, type: 2}
+  - {fileID: 11400000, guid: bc678929a97af193392ad7f494487f80, type: 2}
+  - {fileID: 11400000, guid: 8b58af1dc1876d75a817af5164034c92, type: 2}
+  - {fileID: 11400000, guid: ac0a614482f56d2669933d3ef8a841f7, type: 2}
+  - {fileID: 11400000, guid: f9ebf41c66f259521b9649aeba60cf58, type: 2}
+  - {fileID: 11400000, guid: 817ae0d320e5a7b6b957f332bbdab78f, type: 2}
+  - {fileID: 11400000, guid: 342e832d65be02aad803a40a07f4dd84, type: 2}
+  - {fileID: 11400000, guid: 461273fa7667c075dae8b80f1348240e, type: 2}
+  - {fileID: 11400000, guid: 9afc0c22738ecffd3b386a321522164a, type: 2}
+  - {fileID: 11400000, guid: 908ccdb689e8b651293079ea61486a43, type: 2}
+  - {fileID: 11400000, guid: 60f71baedeada1c88bd121cf1d61c888, type: 2}
+  - {fileID: 11400000, guid: b9c2b1fe77034685d9563239ec8d878b, type: 2}
+  - {fileID: 11400000, guid: a503b23677d3ec4e9907d09c86bcf757, type: 2}
+  - {fileID: 11400000, guid: 76bd4a67d7793f7d886f019e2aaa446e, type: 2}
+  - {fileID: 11400000, guid: 0eab61cbc1dc32c4bb7b1d2f27f08c00, type: 2}
   copiesPerCard: 2
   coinCard: {fileID: 11400000, guid: 792b9831fe9f90665a9914ab6ceba2a2, type: 2}
   manualControlMode: 0

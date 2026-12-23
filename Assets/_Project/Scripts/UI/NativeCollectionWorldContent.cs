@@ -181,7 +181,8 @@ namespace HearthstoneClone.UI
                     var scroll=surface.GetComponent<ScrollRect>();
                     trayContent=scroll.content;
                     var panel=(RectTransform)surface.transform;
-                    var name=Caption(panel,front.BrowsingDecks?"My Decks":"My Deck",new Vector2(.5f,1.075f),front.BrowsingDecks?24:21,Ink);
+                    string title = front.ReviewingRemoval ? "Cards to remove" : front.BrowsingDecks ? "My Decks" : "My Deck";
+                    var name=Caption(panel,title,new Vector2(.5f,1.075f),front.ReviewingRemoval?17:front.BrowsingDecks?24:21,Ink);
                     if(front.BrowsingDecks)name.fontStyle=FontStyles.Normal;
                     // The nameplate projects above the scrollable tray.
                     name.transform.position=OnPlane(owner.sourceCamera.WorldToScreenPoint(name.transform.position),
@@ -206,7 +207,13 @@ namespace HearthstoneClone.UI
                     var number=surface.GetComponent<TMP_Text>();
                     countText = number;
                     number.fontSharedMaterial=lettering;
-                    if(front.BrowsingDecks)
+                    if(front.ReviewingRemoval)
+                    {
+                        number.enableAutoSizing=true;
+                        number.fontSizeMin=10;
+                        number.fontSizeMax=24;
+                    }
+                    else if(front.BrowsingDecks)
                     {
                         number.fontStyle=FontStyles.Normal;
                         number.enableAutoSizing=false;
@@ -222,7 +229,7 @@ namespace HearthstoneClone.UI
                     var text=surface.GetComponentInChildren<TMP_Text>();
                     if (binding == clear) clearText = text;
                     if (binding == save) saveText = text;
-                    if(binding==clear)text.text="Clear Deck";
+                    if(binding==clear)text.text=front.ReviewingRemoval?"Remove & Save":"Clear Deck";
                     text.fontSizeMax=binding==save||binding==clear?18.5f:24;
                     text.textWrappingMode=TextWrappingModes.NoWrap;
                     text.color=(binding==save||binding==clear)&&!target.GetComponent<Button>().interactable?DisabledInk:Ink;

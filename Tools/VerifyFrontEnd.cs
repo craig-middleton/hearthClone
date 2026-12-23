@@ -74,9 +74,12 @@ public static class VerifyFrontEnd
             for(int n=0;n<2;n++){var view=ui.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First(v=>v.view.Card.Data==card);Click(view.view.button);await Frame();}
             Check(ui.Draft.Count==2,"Library pointer clicks did not add copies");ui.AddCard(card);Check(ui.Draft.Count==2,"Third copy accepted");
             var firstRow=ui.selectedList.GetComponentsInChildren<DeckListEntry>().First();Click(firstRow.button);await Frame();Check(ui.Draft.Count==1,"Deck row does not remove one copy");
-            ui.clearButton.onClick.Invoke();foreach(var c in e.cardPool.Take(15)){ui.AddCard(c);ui.AddCard(c);}await Frame();
+            var active = e.Database.ActiveCards;
+            ui.clearButton.onClick.Invoke();
+            foreach (var c in active.Take(DeckSelection.DeckSize / 2)) { ui.AddCard(c); ui.AddCard(c); }
+            await Frame();
             Check(ui.Draft.Count==30&&ui.saveButton.interactable,"Valid 30-card deck is not saveable");
-            ui.AddCard(e.cardPool.Last());Check(ui.Draft.Count==30,"31st card accepted");
+            ui.AddCard(active.Last());Check(ui.Draft.Count==30,"31st card accepted");
             var chosen=ui.Draft.Copy();Click(ui.saveButton);Check(ui.mainMenu.activeInHierarchy&&ui.HasCustomDeck,"Save did not return to menu");
             await MatchReadiness.MenuReady(ui);
             string persisted=preferences[key];
@@ -101,7 +104,7 @@ public static class VerifyFrontEnd
             }
             ui.EditDeck(index);
             Check(ui.Draft.Cards.SequenceEqual(chosen),"Reopened wrong tile");
-            var replacement=e.cardPool.First(c=>!chosen.Contains(c));
+            var replacement=active.First(c=>!chosen.Contains(c));
             ui.RemoveCard(chosen[0]);ui.AddCard(replacement);
             chosen=ui.Draft.Copy();
             Click(ui.saveButton);await MatchReadiness.MenuReady(ui);
