@@ -9,7 +9,7 @@ Read the [rolling handoff](../HANDOFF.md) for the current task and the [full Pha
 | Phase | Goal | What to work towards |
 | --- | --- | --- |
 | 1 | Code review and stability assessment | Review complete. All eight follow-up batches are complete. See the [handoff](../HANDOFF.md) for verification limits. |
-| 2 | Proper card database | [Index and print metadata](Recovery/Phase-2-card-database.md) established. [All 15 prototypes](Recovery/Phase-2-prototype-review.md) remain unidentified. The [replacement design](Recovery/Phase-2-replacement-design.md) preserves saved identities and separates new deck eligibility. [Batch 4](Recovery/Phase-2-deck-compatibility.md) implements saved-deck protection and the active list. All 26 cards remain active. |
+| 2 | Proper card database | [Batch 5 review](Recovery/Phase-2-readiness.md) found the [database](Recovery/Phase-2-card-database.md) and [saved-deck protections](Recovery/Phase-2-deck-compatibility.md) ready for Phase 3. All 26 cards remain active. The [15 prototypes](Recovery/Phase-2-prototype-review.md) remain unidentified and [replacements](Recovery/Phase-2-replacement-design.md) await approval. |
 | 3 | Gameplay mechanics and rules expansion | Extend the existing Core, Cards and Effects assemblies. Establish shared action validation, targeting and effect ordering as mechanics grow. Cover human and AI use. |
 | 4 | Heroes, classes and deck management | Make heroes and powers selectable independently of player position. Introduce class-aware deck building when the available card pool supports it. Keep Save Deck and Clear Deck. |
 | 5 | Playable card expansion | Grow the playable pool in tested batches. Check identity, effects, legal targets, collection behaviour and real match use for each batch. |

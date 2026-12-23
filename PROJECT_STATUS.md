@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 23 December 2026 — Deck compatibility. Limits in HANDOFF.md._
+_Updated 23 December 2026 — Phase 3 readiness. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -188,11 +188,11 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Exact correspondence to a current-client capture is unverified. Cover, page turns and the Play selector remain separate. Preserve the Coin, moving-card, match and saved-deck repairs.
-2. Keep all 26 active. Review [candidates](Docs/Recovery/Phase-2-replacement-design.md) before changing content.
-3. Prioritize remaining broad visible original presentation: original dynamic targeting/inspection, hand-play/placement/summon/death/power/area sequences and their real sounds/material dependencies. Preserve the new shared aiming/feedback, approved board, mana recess, deck pockets, typography and working mechanics. Do not replace the missing 6–7 impact with another tier.
-4. Use **High** for review/routine code. Before major source graphics/sequence/shader reconstruction recommend **Ultra**, explain why, pause and wait for Craig to switch and say continue. The agent cannot inspect/change the setting.
-5. Add rules/deck/class management for the agreed subset using original laptop assets. Whole-client omissions are documented honestly, not silently added to this batch. See `NETWORKING_PREP.md` only if networking is explicitly started; recheck its historical inventory first.
+1. The [Phase 2 review](Docs/Recovery/Phase-2-readiness.md) found the database ready for Phase 3. Start with shared turn and game-over checks for cards, attacks and powers. Cover both players and AI. Keep all 26 active and preserve saved decks, the Coin, opening, mulligan and moving-card layering.
+2. Follow the [roadmap](Docs/ROADMAP.md). Hero and class rules belong in Phase 4. Check deck capacity before enforcing them. Review [candidates](Docs/Recovery/Phase-2-replacement-design.md) before Phase 5 releases.
+3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
+4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.
+5. See `NETWORKING_PREP.md` only if Phase 9 is explicitly started. Recheck its historical inventory first.
 
 ## Git Habits
 - Work directly on main, committing and pushing meaningful authorised checkpoints to `github.com/craig-middleton/hearthClone`.
