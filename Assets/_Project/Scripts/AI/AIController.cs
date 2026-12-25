@@ -43,13 +43,14 @@ namespace HearthstoneClone.AI
         public void TakeTurn()
         {
             Player aiPlayer = aiHand.CorePlayer;
+            // Reject before choosing targets or sweeping either player's board.
+            if (board == null || context?.Board != board || !board.CanAct(aiPlayer)) return;
             Player opponent = board.GetOpponent(aiPlayer);
-            if (aiPlayer.Health <= 0 || opponent.Health <= 0) return;
 
             Debug.Log($"--- {aiPlayer.PlayerName} (AI) is taking its turn ---");
 
             bool playedSomething = true;
-            while (playedSomething && aiPlayer.Health > 0 && opponent.Health > 0)
+            while (playedSomething && board.CanAct(aiPlayer))
             {
                 playedSomething = false;
 
@@ -88,7 +89,7 @@ namespace HearthstoneClone.AI
 
             board.RemoveDeadMinions();
 
-            if (aiPlayer.Health > 0 && opponent.Health > 0)
+            if (board.CanAct(aiPlayer))
                 AttackPhase(aiPlayer, opponent);
 
             Debug.Log($"--- {aiPlayer.PlayerName} (AI) ends its turn ---");
@@ -238,7 +239,7 @@ namespace HearthstoneClone.AI
         {
             foreach (var minion in new List<Minion>(aiPlayer.BoardMinions))
             {
-                if (aiPlayer.Health <= 0 || opponent.Health <= 0) break;
+                if (!board.CanAct(aiPlayer)) break;
                 if (minion == null || !minion.CanAttack) continue;
 
                 // Clearing the last Taunt can expose lethal for the remaining attackers.

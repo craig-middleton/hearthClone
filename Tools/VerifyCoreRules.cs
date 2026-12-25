@@ -77,6 +77,77 @@ public static class VerifyCoreRules
         return card;
     }
 
+    static void TurnBoundaries(List<string> results, List<UnityEngine.Object> created)
+    {
+        var summon = NewCard(created, "Turn test", TargetRequirement.None, type: CardType.Minion);
+        foreach (bool second in new[] { false, true })
+        foreach (var (health, opposingHealth) in new[] { (30, 30), (30, 0), (0, 30), (0, 0) })
+        {
+            var actor = new Player(second ? "Two" : "One") { CurrentMana = 5, MaxMana = 5 };
+            var opponent = new Player(second ? "One" : "Two");
+            var board = second ? new Board(opponent, actor) : new Board(actor, opponent);
+            var context = new GameContext(board);
+            var hand = new PlayerHand(actor, new List<CardData>());
+            hand.AddCardToHand(summon); hand.AddCardToHand(summon);
+            var card = hand.Hand[0]; var otherCopy = hand.Hand[1];
+            int resolved = 0, played = 0;
+            hand.CardResolved += (_, _) => resolved++;
+            hand.CardPlayed += (_, _) => played++;
+            var attacker = new Minion("Attacker", 2, 8);
+            var reserve = new Minion("Reserve", 1, 8);
+            var defender = new Minion("Defender", 2, 8);
+            attacker.ResetForNewTurn();
+            actor.BoardMinions.Add(attacker); actor.BoardMinions.Add(reserve);
+            opponent.BoardMinions.Add(defender);
+            var target = new Target(defender);
+            var power = second ? HeroPowerKind.ArmorUp : HeroPowerKind.Fireblast;
+            var powerTarget = second ? new Target(actor) : target;
+
+            void RejectAll(string reason)
+            {
+                int mana = actor.CurrentMana, hp = actor.Health, enemyHp = opponent.Health;
+                RejectCard(hand, card, context, null, reason);
+                RejectAttack(attacker, target, board, reason);
+                Check(!HeroPower.TryUse(actor, power, powerTarget, board), "Power accepted " + reason);
+                Check(actor.Health == hp && opponent.Health == enemyHp && actor.CurrentMana == mana &&
+                    actor.Armor == 0 && opponent.Armor == 0 && !actor.HasUsedHeroPowerThisTurn &&
+                    actor.BoardMinions.Count == 2 && actor.BoardMinions[0] == attacker && actor.BoardMinions[1] == reserve &&
+                    opponent.BoardMinions.Count == 1 && opponent.BoardMinions[0] == defender &&
+                    attacker.CanAttack && attacker.CurrentHealth == 8 && defender.CurrentHealth == 8 &&
+                    hand.Hand.Count == 2 && hand.Hand[0] == card && hand.Hand[1] == otherCopy &&
+                    resolved == 0 && played == 0, "Rejected action changed state or emitted events " + reason);
+            }
+
+            bool live = health > 0 && opposingHealth > 0;
+            if (live) RejectAll("without a turn manager");
+            var turns = new TurnManager(board);
+            if (live) RejectAll("before StartGame");
+            turns.StartGame(opponent);
+            if (live) RejectAll("on the opponent's turn");
+            turns.EndTurn();
+            Check(turns.CurrentPlayer == actor, "Turn did not pass to " + actor.PlayerName);
+            actor.Health = health; opponent.Health = opposingHealth;
+            if (!live)
+            {
+                // Target a living minion so target validity cannot mask a finished game.
+                RejectAll($"for {actor.PlayerName} at hero health {health}/{opposingHealth}");
+                continue;
+            }
+
+            Check(hand.PlayCard(card, context, null, 1) && resolved == 1 && played == 1 &&
+                hand.Hand.Count == 1 && hand.Hand[0] == otherCopy && actor.CurrentMana == 4 &&
+                actor.BoardMinions.Count == 3 && actor.BoardMinions[0] == attacker && actor.BoardMinions[2] == reserve,
+                "Turn change failed to enable exactly one summon");
+            Check(Combat.TryAttack(attacker, target, board, out _) && attacker.HasAttackedThisTurn &&
+                attacker.CurrentHealth == 6 && defender.CurrentHealth == 6, "Turn change failed to enable combat");
+            RejectAttack(attacker, target, board, "a second attack");
+            Check(HeroPower.TryUse(actor, power, powerTarget, board) && !HeroPower.TryUse(actor, power, powerTarget, board) &&
+                actor.HasUsedHeroPowerThisTurn && actor.CurrentMana == 2 && actor.Armor == (second ? 2 : 0) &&
+                defender.CurrentHealth == (second ? 6 : 5), "Power did not resolve exactly once after turn change");
+        }
+        results.Add("Both seats reject cards, combat and powers before start, off turn and after win, loss or draw. Legal actions resolve once after turn change.");
+    }
+
     static void TargetBoundaries(List<string> results, List<UnityEngine.Object> created)
     {
         var match = new Match(); var attacker = match.Add(match.One, "Attacker");
@@ -229,6 +300,7 @@ public static class VerifyCoreRules
         var created = new List<UnityEngine.Object>();
         try
         {
+            TurnBoundaries(results, created);
             TargetBoundaries(results, created);
             var cone = ScriptableObject.CreateInstance<ConeOfColdEffect>(); created.Add(cone);
             match = new Match(); var left = match.Add(match.One, "Left");
@@ -246,14 +318,23 @@ public static class VerifyCoreRules
             spell.targetRequirement = TargetRequirement.Any; spell.onPlayEffect = damage;
             var summon = ScriptableObject.CreateInstance<CardData>(); created.Add(summon);
             summon.cardName = "Must remain in hand"; summon.cardType = CardType.Minion; summon.manaCost = 1; summon.attack = 1; summon.health = 1;
-            match = new Match(); match.One.Health = 3; match.Two.CurrentMana = 10;
+            match = new Match(); match.One.Health = 3; match.Two.MaxMana = 9;
             var hand = new PlayerHand(match.Two, new List<CardData>());
             hand.AddCardToHand(spell); hand.AddCardToHand(summon); hand.AddCardToHand(spell);
             int resolved = 0; hand.CardResolved += (card, target) => resolved++;
-            new AIController(hand, new GameContext(match.Board), match.Board).TakeTurn();
+            var ai = new AIController(hand, new GameContext(match.Board), match.Board);
+            var unswept = new Minion("Pending cleanup", 1, 0);
+            match.One.BoardMinions.Add(unswept);
+            match.Two.CurrentMana = 9;
+            ai.TakeTurn();
+            Check(hand.Hand.Count == 3 && match.One.Health == 3 && match.Two.CurrentMana == 9 && resolved == 0 &&
+                match.One.BoardMinions.Contains(unswept),
+                "AI acted on the opponent's turn");
+            match.Turns.EndTurn();
+            ai.TakeTurn();
             Check(match.One.Health == 0 && match.Two.CurrentMana == 6 && hand.Hand.Count == 2 && resolved == 1 && match.Two.BoardMinions.Count == 0,
                 "AI played more cards after lethal");
-            new AIController(hand, new GameContext(match.Board), match.Board).TakeTurn();
+            ai.TakeTurn();
             Check(hand.Hand.Count == 2 && resolved == 1, "AI began a turn after the game had ended");
             results.Add("AI stops immediately after a lethal spell, retains later cards/mana and rejects a turn with a dead hero");
         }

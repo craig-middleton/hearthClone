@@ -26,7 +26,8 @@ public static class VerifyNativeSpells
   var player=e.faceView.Player;var hand=(PlayerHand)typeof(EffectTester).GetField("playerOneHand",Flags).GetValue(e);var card=e.cardPool.First(c=>c.cardName==name);
   hand.Hand.Clear();hand.AddCardToHand(card);player.CurrentMana=10;
   int count=e.battleEffects.originalSpells.PlayedCount;
-  Check(hand.PlayCard(hand.Hand[0],new GameContext(new Board(e.faceView.Player,e.opponentFaceView.Player)),target),"Actual "+name+" cast rejected");
+  var context=(GameContext)typeof(EffectTester).GetField("context",Flags).GetValue(e);
+  Check(hand.PlayCard(hand.Hand[0],context,target),"Actual "+name+" cast rejected");
   Check(player.CurrentMana==10-card.manaCost,"Original effect path changed mana spending");
   typeof(EffectTester).GetMethod("RefreshAll",Flags).Invoke(e,null);
   await Until(()=>e.battleEffects.originalSpells.PlayedCount==count+1,1000,"Resolved "+name+" did not enter original source sequence");

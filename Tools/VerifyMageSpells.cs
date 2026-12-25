@@ -18,6 +18,7 @@ public static class VerifyMageSpells
         var flame=Card("Flamestrike");var arcane=Card("ArcaneExplosion");var cone=Card("ConeofCold");
         Check(flame!=null&&arcane!=null&&cone!=null,"Missing spell asset");
         var p1=new Player("Test player");var p2=new Player("Test opponent");var board=new Board(p1,p2);var context=new GameContext(board);
+        var turns=new TurnManager(board);turns.StartGame(p1);
         var friendly=M("Friendly",4);var enemy=M("Enemy",6);var lethal=M("Lethal",5);
         p1.BoardMinions.Add(friendly);p2.BoardMinions.AddRange(new[]{enemy,lethal});p1.CurrentMana=10;
         var hand=new PlayerHand(p1,new List<CardData>());hand.AddCardToHand(flame);
@@ -47,6 +48,7 @@ public static class VerifyMageSpells
         Check(((IAreaDamageEffect)cone.onPlayEffect).GetAffectedMinions(context,new Target(p1),p1).Count==0,"Cone accepted a hero target");
         results.Add("Cone edge/friendly targeting: living adjacency skips corpses; heroes are excluded");
 
+        turns.EndTurn();
         p1.BoardMinions.Clear();p2.BoardMinions.Clear();friendly=M("AI ally",5);enemy=M("AI enemy",1);p2.BoardMinions.Add(friendly);p1.BoardMinions.Add(enemy);p2.CurrentMana=4;
         var aiHand=new PlayerHand(p2,new List<CardData>());aiHand.AddCardToHand(cone);new AIController(aiHand,context,board).TakeTurn();
         Check(enemy.IsDead&&!friendly.IsFrozen&&friendly.CurrentHealth==5,"AI Cone of Cold hit the wrong board");
@@ -55,6 +57,7 @@ public static class VerifyMageSpells
 
         p1.BoardMinions.Clear();p2.BoardMinions.Clear();p2.CurrentMana=7;aiHand=new PlayerHand(p2,new List<CardData>());aiHand.AddCardToHand(flame);
         new AIController(aiHand,context,board).TakeTurn();Check(aiHand.Hand.Count==1&&p2.CurrentMana==7,"AI wasted AoE on an empty board");
+        turns.EndTurn();
         p1.CurrentMana=1;hand=new PlayerHand(p1,new List<CardData>());hand.AddCardToHand(flame);events=0;hand.CardPlayed+=(c,a)=>events++;
         Check(!hand.PlayCard(hand.Hand[0],context,new Target(p1))&&hand.Hand.Count==1&&p1.CurrentMana==1&&events==0,"Failed cast changed state or fired VFX event");
         results.Add("Invalid/unhelpful casts: insufficient mana spends nothing; AI retains empty-board AoE");

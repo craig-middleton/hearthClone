@@ -17,19 +17,19 @@ public static class PreviewNativeSpell
     {
         Time.timeScale = 1;
         var game = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
-        game.frontEnd.ShowMenu(); game.frontEnd.Play(); game.confirmMulliganButton.onClick.Invoke();
-        var timer = System.Diagnostics.Stopwatch.StartNew();
-        while (game.ActionEffectsBusy || game.handDisplay.drawPresentation.IsBusy)
+        var first = game.startingPlayer;
+        try
         {
-            if (timer.ElapsedMilliseconds > 10000) throw new Exception("Opening draw did not finish");
-            await Task.Delay(20);
+            game.startingPlayer = StartingPlayerSelection.PlayerOne;
+            await MatchReadiness.Begin(game);
         }
+        finally { game.startingPlayer = first; }
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
         var hand = (PlayerHand)typeof(EffectTester).GetField("playerOneHand", flags).GetValue(game);
         var card = game.cardPool.First(c => c.cardName == name);
         hand.Hand.Clear(); hand.AddCardToHand(card); game.faceView.Player.CurrentMana = 10;
-        if (!hand.PlayCard(hand.Hand[0], new GameContext(new Board(game.faceView.Player,
-            game.opponentFaceView.Player)), new Target(game.opponentFaceView.Player)))
+        var context = (GameContext)typeof(EffectTester).GetField("context", flags).GetValue(game);
+        if (!hand.PlayCard(hand.Hand[0], context, new Target(game.opponentFaceView.Player)))
             throw new Exception("Actual source spell cast rejected");
         typeof(EffectTester).GetMethod("RefreshAll", flags).Invoke(game, null);
         if(name=="Fireball")

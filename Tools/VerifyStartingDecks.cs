@@ -12,6 +12,8 @@ public static class VerifyStartingDecks
 {
     static void Check(bool condition,string message){if(!condition)throw new InvalidOperationException(message);}
     static PlayerHand Hand(EffectTester e,string name)=>(PlayerHand)typeof(EffectTester).GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).GetValue(e);
+    static Board MatchBoard(EffectTester e) => ((GameContext)typeof(EffectTester).GetField("context",
+        BindingFlags.Instance | BindingFlags.NonPublic).GetValue(e)).Board;
     static string Counts(EffectTester e)
     {
         var one=Hand(e,"playerOneHand");var two=Hand(e,"playerTwoHand");var a=one.Deck.Concat(one.Hand).ToArray();var b=two.Deck.Concat(two.Hand).ToArray();
@@ -46,6 +48,9 @@ public static class VerifyStartingDecks
             string initialOpening = Counts(e);
             await MatchReadiness.ConfirmAndSettle(e);
             string turnOne = Counts(e);
+            var firstBoard = MatchBoard(e);
+            Check(firstBoard.CanAct(e.faceView.Player) && !firstBoard.CanAct(e.opponentFaceView.Player),
+                "Opening turn belongs to the wrong player");
             int previous = e.boardThemes.CurrentIndex;
 
             // Stage a result so restart exercises the visible Play Again button.
@@ -65,6 +70,10 @@ public static class VerifyStartingDecks
                 Check(e.boardThemes.CurrentIndex != previous, "Restart did not choose a different board");
             await MatchReadiness.ConfirmAndSettle(e);
             string restarted = Counts(e);
+            var nextBoard = MatchBoard(e);
+            Check(firstBoard.GameOver && !firstBoard.CanAct(firstBoard.PlayerOne) &&
+                nextBoard.CanAct(e.opponentFaceView.Player) && !nextBoard.CanAct(e.faceView.Player) &&
+                !nextBoard.CanAct(enemy), "Play Again retained a finished turn or accepted a stale player");
             return new[] { "Initial opening: " + initialOpening, "Turn one: " + turnOne,
                 "Restart opening: " + opening, "Restart turn one: " + restarted,
                 "Thirty regular cards per deck, second player's extra Coin, distinct instances, copy limits and restart board passed" };

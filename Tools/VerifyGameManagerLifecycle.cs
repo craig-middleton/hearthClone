@@ -53,8 +53,56 @@ public static class VerifyGameManagerLifecycle
         attacker.CurrentHealth = 0;
         two.Health = 0;
         if (simultaneous) one.Health = 0;
+        Check(!manager.CanUseHeroPower(one) && !manager.TryUseHeroPower(one, new Target(one)),
+            "Lethal left a power usable before result processing");
+        manager.OnEndTurnClicked();
+        Check(turns.TurnNumber == 1 && two.FatigueDamage == 0 && refreshes == 0,
+            "End Turn drew or refreshed after lethal");
         manager.AfterGameAction();
         Check(manager.GameOver && refreshes == 1, "Lethal action did not refresh exactly once");
+        // A late health change must not reopen a result or allow another draw.
+        one.Health = two.Health = 30;
+        turns.EndTurn();
+        manager.BeginFirstTurn();
+        Check(manager.GameOver && !board.CanAct(one) && !board.TryCommitResult() &&
+            turns.CurrentPlayer == one && turns.TurnNumber == 1 && one.FatigueDamage == 0,
+            "A committed result was reopened");
+    }
+
+    static void VerifyTurnOwnership()
+    {
+        var one = new Player("Mage") { MaxMana = 3 };
+        var two = new Player("Warrior") { CurrentMana = 4, MaxMana = 3 };
+        var board = new Board(one, two);
+        var turns = new TurnManager(board);
+        turns.EndTurn();
+        Check(turns.CurrentPlayer == null && one.MaxMana == 3, "A turn began before StartGame");
+        turns.StartGame(one);
+        bool rejected = false;
+        try { new TurnManager(board).StartGame(two); }
+        catch (InvalidOperationException) { rejected = true; }
+        Check(rejected && board.CanAct(one) && !board.CanAct(two) && two.MaxMana == 3,
+            "A second manager claimed the same board");
+
+        var first = new PlayerHand(one, new List<CardData>());
+        var second = new PlayerHand(two, new List<CardData>());
+        var ai = new AIController(second, new GameContext(board), board);
+        var combat = new CombatInputController(board, turns, one, two,
+            () => board.GameOver, () => true, () => true, null, null);
+        int powers = 0, refreshes = 0;
+        var manager = new GameManager(board, turns, one, two, first, second, ai, combat,
+            null, null, () => true, () => true, () => refreshes++);
+        manager.HeroPowerUsed += (_, _, _) => powers++;
+        var target = new Target(two);
+        Check(!manager.TryUseHeroPower(two, target) && !manager.TryUseHeroPower(two, target, true) &&
+            powers == 0 && refreshes == 0 && two.CurrentMana == 4 && two.Armor == 0,
+            "Manual or AI power bypassed turn ownership");
+        Check(manager.TryUseHeroPower(one, target) && powers == 1 && refreshes == 1 && two.Health == 29,
+            "Legal Fireblast did not resolve once");
+        manager.OnEndTurnClicked();
+        Check(turns.CurrentPlayer == two && manager.TryUseHeroPower(two, target) &&
+            !manager.TryUseHeroPower(two, target) && two.CurrentMana == 2 && two.Armor == 2 &&
+            powers == 2 && refreshes == 3, "Manual Player Two power or event count changed");
     }
 
     static void VerifyAIStopsAtLethal()
@@ -86,7 +134,8 @@ public static class VerifyGameManagerLifecycle
             Check(manager.GameOver && one.Health <= 0, "AI lethal did not end the match");
             Check(powers == 0 && two.Armor == 0 && !two.HasUsedHeroPowerThisTurn && two.CurrentMana == 4,
                 "AI used Armor Up or spent its mana after ending the match");
-            Check(turns.CurrentPlayer == two && turns.TurnNumber == 2, "AI lethal started another turn");
+            Check(!manager.OpponentTurnPendingCompletion && !manager.TryCompleteOpponentTurn() &&
+                turns.CurrentPlayer == two && turns.TurnNumber == 2, "AI lethal left a pending or extra turn");
         }
         finally
         {
@@ -97,9 +146,10 @@ public static class VerifyGameManagerLifecycle
 
     public static string Main()
     {
+        VerifyTurnOwnership();
         Verify(false);
         Verify(true);
         VerifyAIStopsAtLethal();
-        return "Win/draw committed before HUD refresh; dead minions and selection cleared; powers disabled; AI lethal spends no subsequent Armor Up mana and starts no next turn. Active match untouched.";
+        return "Single turn owner, manual powers and event counts, terminal win/draw, cleanup before HUD refresh and AI lethal without a power or extra turn passed.";
     }
 }

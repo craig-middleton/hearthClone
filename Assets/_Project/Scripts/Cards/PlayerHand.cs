@@ -10,7 +10,7 @@ namespace HearthstoneClone.Cards
         public event System.Action<CardInstance, IReadOnlyList<Minion>> CardPlayed;
         public event System.Action<CardInstance, Target> CardResolved;
         public event System.Action<CardInstance, int> CardDrawn;
-        public Player CorePlayer;
+        public readonly Player CorePlayer;
         public List<CardInstance> Deck = new List<CardInstance>();
         public List<CardInstance> Hand = new List<CardInstance>();
 
@@ -113,14 +113,11 @@ namespace HearthstoneClone.Cards
 
         public bool PlayCard(CardInstance card, GameContext context, Target effectTarget = null, int? boardPosition = null)
         {
-            if (card == null || card.Data == null || CorePlayer == null || context?.Board == null)
+            if (card == null || card.Data == null || context?.Board == null)
                 return false;
 
             var board = context.Board;
-            if (board.PlayerOne == null || board.PlayerTwo == null ||
-                (CorePlayer != board.PlayerOne && CorePlayer != board.PlayerTwo) ||
-                board.PlayerOne.Health <= 0 || board.PlayerTwo.Health <= 0)
-                return false;
+            if (!board.CanAct(CorePlayer)) return false;
 
             if (!Hand.Contains(card))
             {

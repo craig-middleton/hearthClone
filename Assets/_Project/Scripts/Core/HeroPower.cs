@@ -13,10 +13,13 @@ namespace HearthstoneClone.Core
             if(target.TargetMinion!=null)return !target.TargetMinion.IsDead&&board.GetOwnerOf(target.TargetMinion)!=null;
             return target.TargetPlayer!=null&&(target.TargetPlayer==board.PlayerOne||target.TargetPlayer==board.PlayerTwo)&&target.TargetPlayer.Health>0;
         }
+        public static bool CanUse(Player caster, Board board) =>
+            board != null && board.CanAct(caster) && caster.CurrentMana >= Cost && !caster.HasUsedHeroPowerThisTurn;
+
         public static bool TryUse(Player caster, HeroPowerKind kind, Target target, Board board)
         {
             if(kind!=HeroPowerKind.Fireblast&&kind!=HeroPowerKind.ArmorUp)return false;
-            if(caster==null||board==null||(caster!=board.PlayerOne&&caster!=board.PlayerTwo)||caster.Health<=0||caster.CurrentMana<Cost||caster.HasUsedHeroPowerThisTurn)return false;
+            if (!CanUse(caster, board)) return false;
             if(!IsValidTarget(kind,target,board))return false;
             caster.CurrentMana-=Cost;caster.HasUsedHeroPowerThisTurn=true;
             if(kind==HeroPowerKind.ArmorUp)caster.Armor+=2;

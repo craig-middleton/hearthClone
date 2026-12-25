@@ -22,6 +22,7 @@ public static class VerifyAIParity
         public Match()
         {
             Board = new Board(Human, Bot);
+            new TurnManager(Board).StartGame(Bot);
             Hand = new PlayerHand(Bot, new List<CardData>());
             AI = new AIController(Hand, new GameContext(Board), Board);
         }

@@ -4,13 +4,38 @@ namespace HearthstoneClone.Core
 {
     public class Board
     {
-        public Player PlayerOne;
-        public Player PlayerTwo;
+        public readonly Player PlayerOne;
+        public readonly Player PlayerTwo;
+        private TurnManager turns;
+        private bool resultCommitted;
 
         public Board(Player playerOne, Player playerTwo)
         {
             PlayerOne = playerOne;
             PlayerTwo = playerTwo;
+        }
+
+        // All action paths already have the board. Read its live turn owner,
+        // including from contexts created before StartGame or kept across turns.
+        internal void StartTurns(TurnManager manager)
+        {
+            if (turns != null)
+                throw new System.InvalidOperationException("This board already has a turn manager.");
+            turns = manager;
+        }
+
+        public bool CanAct(Player actor) =>
+            actor != null && turns?.CurrentPlayer == actor && !GameOver;
+
+        // Damage must block new actions immediately, even before the caller
+        // finishes cleanup and publishes the win or draw to the UI.
+        public bool GameOver => resultCommitted || PlayerOne.Health <= 0 || PlayerTwo.Health <= 0;
+
+        public bool TryCommitResult()
+        {
+            if (resultCommitted || !GameOver) return false;
+            resultCommitted = true;
+            return true;
         }
 
         public Player GetOpponent(Player player)

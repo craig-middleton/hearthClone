@@ -58,6 +58,7 @@ public static class VerifyMinionPlacement
         {
             var one = new Player("Placement One"); var two = new Player("Placement Two");
             var board = new Board(one, two); var context = new GameContext(board);
+            new TurnManager(board).StartGame(one);
             var hand = new PlayerHand(one, new List<CardData>());
             var minion = ScriptableObject.CreateInstance<CardData>(); created.Add(minion);
             minion.cardName = "Disposable placement minion"; minion.cardType = CardType.Minion;
@@ -113,18 +114,16 @@ public static class VerifyMinionPlacement
     }
     static async Task Begin(EffectTester e, bool opponent)
     {
-        e.frontEnd.ShowMenu(); e.manualControlMode = true; e.turnDurationSeconds = 75;
+        e.manualControlMode = true; e.turnDurationSeconds = 75;
         e.startingPlayer = StartingPlayerSelection.PlayerOne;
-        e.frontEnd.Play(); e.confirmMulliganButton.onClick.Invoke();
-        await Until(() => !e.ActionEffectsBusy && !e.handDisplay.drawPresentation.IsBusy,
-            "Opening draw did not finish before placement");
+        await MatchReadiness.Begin(e);
         var owner = opponent ? e.opponentFaceView.Player : e.faceView.Player;
         if (Field<TurnManager>(e, "turnManager").CurrentPlayer != owner)
         {
             await Until(() => !e.endTurnButton.GetComponent<NativeTurnButtonPresentation>().IsTransitioning,
                 "End Turn remained in transition");
             e.endTurnButton.onClick.Invoke();
-            await Until(() => Field<TurnManager>(e, "turnManager").CurrentPlayer == owner && !e.ActionEffectsBusy,
+            await Until(() => Field<TurnManager>(e, "turnManager").CurrentPlayer == owner && MatchReadiness.Idle(e),
                 "Manual turn change did not enable the chosen player's real hand");
         }
     }

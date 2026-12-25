@@ -19,18 +19,31 @@ public static class VerifyPowersAndBattle
     {var timer=System.Diagnostics.Stopwatch.StartNew();while(effects.IsBusy){if(timer.Elapsed.TotalSeconds>25)throw new Exception("Combat effects did not complete");await Task.Delay(40);}await Frame();Check(effects.overlay.GetComponentsInChildren<Graphic>().All(g=>g.name!="NativeSpellProjectile"&&g.name!="NativeImpact"&&g.name!="ImpactDamage"),"Temporary graphics leaked");}
     public static async Task<string[]> Main()
     {
-        var a=new Player("Mage"){CurrentMana=2};var b=new Player("Warrior"){CurrentMana=2};var model=new Board(a,b);
+        var a=new Player("Mage"){MaxMana=1};var b=new Player("Warrior"){MaxMana=1};var model=new Board(a,b);
+        var turns=new TurnManager(model);turns.StartGame(a);
         var missing=new Minion("Off board",1,1);
         Check(!HeroPower.TryUse(a,HeroPowerKind.Fireblast,new Target(missing),model)&&a.CurrentMana==2,"Off-board target spent mana");
+        turns.EndTurn();
         Check(HeroPower.TryUse(b,HeroPowerKind.ArmorUp,new Target(b),model)&&b.Armor==2&&b.CurrentMana==0,"Armor Up failed");
+        turns.EndTurn();
         Check(HeroPower.TryUse(a,HeroPowerKind.Fireblast,new Target(b),model)&&b.Armor==1&&b.Health==30,"Armor did not absorb Fireblast");
+        a.CurrentMana=2; // Ensure only the once-per-turn rule blocks this second use.
         Check(!HeroPower.TryUse(a,HeroPowerKind.Fireblast,new Target(b),model),"Second use accepted");
         b.TakeDamage(3);Check(b.Armor==0&&b.Health==28,"Armor overflow damage wrong");
         if(!EditorApplication.isPlaying)throw new Exception("Play mode required for live UI checks");
         var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
-        e.CancelPendingInput();e.ResetPresentation();
-        if(e.frontEnd.gameObject.activeSelf)e.frontEnd.Play();
-        if(e.mulliganPanel.gameObject.activeSelf)e.confirmMulliganButton.onClick.Invoke();
+        var first=e.startingPlayer;bool manual=e.manualControlMode;
+        try
+        {
+            e.startingPlayer=StartingPlayerSelection.PlayerOne;e.manualControlMode=false;
+            await MatchReadiness.Begin(e);
+            return await VerifyBattle(e);
+        }
+        finally { e.startingPlayer=first;e.manualControlMode=manual; }
+    }
+
+    static async Task<string[]> VerifyBattle(EffectTester e)
+    {
         e.faceView.Player.CurrentMana=10;e.faceView.Player.MaxMana=10;e.faceView.Player.HasUsedHeroPowerThisTurn=false;
         var flags=BindingFlags.Instance|BindingFlags.NonPublic;typeof(EffectTester).GetMethod("RefreshAll",flags).Invoke(e,null);await Frame();
         Check(e.opponentHeroPowerButton.gameObject.activeInHierarchy&&!e.opponentHeroPowerButton.interactable,"Opponent power missing or clickable out of turn");

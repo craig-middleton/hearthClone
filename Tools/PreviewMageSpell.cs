@@ -16,9 +16,19 @@ public static class PreviewMageSpell
     {
         if(!EditorApplication.isPlaying)throw new InvalidOperationException("Enter Play mode first; this fixture must not edit the saved scene.");
         var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
-        e.CancelPendingInput();e.ResetPresentation();
-        if(e.frontEnd!=null&&e.frontEnd.gameObject.activeSelf)e.frontEnd.Play();
-        if(e.mulliganPanel.gameObject.activeSelf)e.confirmMulliganButton.onClick.Invoke();
+        var first=e.startingPlayer;bool manual=e.manualControlMode;
+        try
+        {
+            e.startingPlayer=opponentCast?StartingPlayerSelection.PlayerTwo:StartingPlayerSelection.PlayerOne;
+            e.manualControlMode=true;
+            await MatchReadiness.Begin(e);
+            return await Cast(e,spellName,opponentCast);
+        }
+        finally { e.startingPlayer=first;e.manualControlMode=manual; }
+    }
+
+    static async Task<string> Cast(EffectTester e,string spellName,bool opponentCast)
+    {
         var flags=BindingFlags.Instance|BindingFlags.NonPublic;
         var p1=e.faceView.Player;var p2=e.opponentFaceView.Player;
         p1.BoardMinions.Clear();p2.BoardMinions.Clear();
@@ -38,8 +48,9 @@ public static class PreviewMageSpell
         if(opponentCast)
         {
             Target target=card.targetRequirement==TargetRequirement.AnyMinion?new Target(targetPlayer.BoardMinions[1]):new Target(caster);
-            if(!hand.PlayCard(hand.Hand[0],new GameContext(new Board(p1,p2)),target))throw new InvalidOperationException("Fixture cast failed");
-            new Board(p1,p2).RemoveDeadMinions();typeof(EffectTester).GetMethod("RefreshAll",flags).Invoke(e,null);
+            var context=(GameContext)typeof(EffectTester).GetField("context",flags).GetValue(e);
+            if(!hand.PlayCard(hand.Hand[0],context,target))throw new InvalidOperationException("Fixture cast failed");
+            context.Board.RemoveDeadMinions();typeof(EffectTester).GetMethod("RefreshAll",flags).Invoke(e,null);
         }
         else
         {

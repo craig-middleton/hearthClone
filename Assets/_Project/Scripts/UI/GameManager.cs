@@ -12,8 +12,6 @@ namespace HearthstoneClone.UI
     // calls back into after resolving their own action.
     public class GameManager
     {
-        private const int HeroPowerCost = HeroPower.Cost;
-
         private readonly Board board;
         private readonly TurnManager turnManager;
         private readonly Player playerOne;
@@ -33,7 +31,7 @@ namespace HearthstoneClone.UI
 
         private Player winner = null;
 
-        public bool GameOver { get; private set; } = false;
+        public bool GameOver => board.GameOver;
         public bool OpponentTurnPendingCompletion { get; private set; }
 
         public GameManager(
@@ -66,7 +64,7 @@ namespace HearthstoneClone.UI
         }
 
         public bool CanUseHeroPower(Player owner,bool ai=false)
-            => owner!=null&&!GameOver&&isMulliganComplete()&&owner==turnManager.CurrentPlayer&&owner.Health>0&&owner.CurrentMana>=HeroPowerCost&&!owner.HasUsedHeroPowerThisTurn
+            => HeroPower.CanUse(owner, board) && isMulliganComplete()
                 &&(ai||owner!=playerTwo||isManualControlMode())&&(ai||IsPresentationBusy==null||!IsPresentationBusy())&&(ai||IsInputLocked==null||!IsInputLocked());
 
         public bool TryUseHeroPower(Player owner,Target target,bool ai=false)
@@ -91,7 +89,7 @@ namespace HearthstoneClone.UI
 
         public void OnEndTurnClicked()
         {
-            if (GameOver || OpponentTurnPendingCompletion) return;
+            if (!board.CanAct(turnManager.CurrentPlayer) || OpponentTurnPendingCompletion) return;
             if(IsPresentationBusy!=null&&IsPresentationBusy())return;
             if (!isMulliganComplete()) return;
 
@@ -107,7 +105,7 @@ namespace HearthstoneClone.UI
 
         private void PlayOpponentTurnIfNeeded()
         {
-            if (!GameOver && !isManualControlMode() && turnManager.CurrentPlayer == playerTwo)
+            if (board.CanAct(playerTwo) && !isManualControlMode())
             {
                 OpponentTurnPendingCompletion = true;
                 aiController.TakeTurn();
@@ -115,8 +113,7 @@ namespace HearthstoneClone.UI
                 if(!GameOver&&CanUseHeroPower(playerTwo,true))TryUseHeroPower(playerTwo,new Target(playerTwo),true);
                 CheckWinCondition();
 
-                if(GameOver)OpponentTurnPendingCompletion=false;
-                else TryCompleteOpponentTurn();
+                TryCompleteOpponentTurn();
             }
         }
 
@@ -124,7 +121,7 @@ namespace HearthstoneClone.UI
         // time starts only after the queue drains; pure-rule callers still finish inline.
         public bool TryCompleteOpponentTurn()
         {
-            if(!OpponentTurnPendingCompletion||GameOver)return false;
+            if (!OpponentTurnPendingCompletion || !board.CanAct(playerTwo)) return false;
             if(IsPresentationBusy!=null&&IsPresentationBusy())return false;
             OpponentTurnPendingCompletion=false;
             turnManager.EndTurn();
@@ -145,7 +142,7 @@ namespace HearthstoneClone.UI
         // caller refreshes the UI afterwards.
         public void BeginFirstTurn()
         {
-            if (GameOver) return;
+            if (!board.CanAct(turnManager.CurrentPlayer)) return;
 
             DrawForCurrentPlayer();
             Debug.Log($"Turn {turnManager.TurnNumber}: {turnManager.CurrentPlayer.PlayerName}'s turn. Mana: {turnManager.CurrentPlayer.CurrentMana}/{turnManager.CurrentPlayer.MaxMana}");
@@ -167,7 +164,8 @@ namespace HearthstoneClone.UI
 
         private void CheckWinCondition()
         {
-            if (GameOver) return;
+            if (!board.TryCommitResult()) return;
+            OpponentTurnPendingCompletion = false;
 
             bool p1Dead = playerOne.Health <= 0;
             bool p2Dead = playerTwo.Health <= 0;
@@ -177,7 +175,6 @@ namespace HearthstoneClone.UI
             // of the old first-checked-wins bias always awarding Player Two.
             if (p1Dead && p2Dead)
             {
-                GameOver = true;
                 Debug.Log("*** Draw! ***");
 
                 if (gameOverText != null)
@@ -204,7 +201,6 @@ namespace HearthstoneClone.UI
 
             if (winner != null)
             {
-                GameOver = true;
                 Debug.Log($"*** {winner.PlayerName} wins! ***");
 
                 if (gameOverText != null)

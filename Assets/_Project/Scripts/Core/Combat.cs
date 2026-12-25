@@ -12,9 +12,9 @@ namespace HearthstoneClone.Core
                 return false;
             }
 
-            if (board == null)
+            if (board == null || board.PlayerOne == null || board.PlayerTwo == null)
             {
-                failReason = "Attack rejected: board was null.";
+                failReason = "Attack rejected: missing board or players.";
                 return false;
             }
 
@@ -62,9 +62,10 @@ namespace HearthstoneClone.Core
                 return false;
             }
 
-            if (attackerOwner.Health <= 0 || defender.Health <= 0)
+            if (!board.CanAct(attackerOwner))
             {
-                failReason = "Cannot attack after a hero has died.";
+                failReason = board.GameOver ? "Cannot attack after a hero has died."
+                    : "It is not the attacker's turn.";
                 return false;
             }
 

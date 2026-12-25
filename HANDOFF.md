@@ -1,26 +1,30 @@
 # HearthClone — rolling handoff
 
-23 December 2026. Use `git log -1` for the containing main checkpoint. The reviewed main baseline was `edd5a10`. Overwrite this file in every main commit.
+25 December 2026. Use `git log -1` for the containing main checkpoint. Previous main was `c3966bc`. Overwrite this file in every main commit.
 
-## Phase 2 batch 5 — ready for Phase 3
+## Phase 3 batch 1 — turn ownership and game over
 
-Read the [readiness review](Docs/Recovery/Phase-2-readiness.md) and [nine-phase roadmap](Docs/ROADMAP.md). This is a documentation checkpoint. Phase 3 implementation has not started. Both scenes retain all 26 active cards, 11 identified prints and 15 prototypes. The Coin stays separate. No replacements are approved. The [database](Docs/Recovery/Phase-2-card-database.md) and [deck protections](Docs/Recovery/Phase-2-deck-compatibility.md) support continuing rules work. Preserve every saved identity and both preference versions.
+The four direct calls reproduced in the [readiness review](Docs/Recovery/Phase-2-readiness.md) now fail safely. [Board.CanAct](Assets/_Project/Scripts/Core/Board.cs) consults the single [TurnManager](Assets/_Project/Scripts/Core/TurnManager.cs) bound at StartGame. A board without a started turn rejects actions. Reusing a started board for another start is an error. Play Again creates a fresh board and players.
+
+PlayerHand.PlayCard, Combat.TryAttack, HeroPower and AIController check the actor before mutating state. Either hero reaching zero health blocks further actions immediately. GameManager commits the result once and clears pending opponent completion, including on a draw. Existing mulligan, presentation, timer and manual input gates stay in the UI. Test models now start real turns and live spell checks and previews use the actual match context.
+
+All 26 cards remain active. No changes to deck storage, recovery, scenes, card assets, rule effects, AI strategy or approved presentation. Keep [saved-deck compatibility](Docs/Recovery/Phase-2-deck-compatibility.md) and the 26 frozen aliases and permanent IDs intact.
 
 ## Verification and limits
 
-The two scene lists matched the original order at `5397907`. All permanent IDs and frozen aliases matched. Only the 11 print records changed in those card assets. Unity 6000.6.9f1 ran in a disposable project with a separate product name, isolated configuration and synthetic decks. VerifyCardDatabase, VerifyDeckMigration, VerifyDeckCompatibility, VerifyCoreRules (11 groups) and VerifyGameManagerLifecycle passed. Personal primary and recovery saves were untouched.
+Unity 6000.6.9f1 used disposable projects, a separate product name, isolated configuration and synthetic deck data. Personal primary and recovery saves were untouched. [Core rules](Tools/VerifyCoreRules.cs) passed 12 groups covering both seats, rejected actions without spending or events, legal actions after turn changes, targeting, Freeze and AI lethal. VerifyBoardsAndCharge also checked Taunt. [Lifecycle](Tools/VerifyGameManagerLifecycle.cs) passed manual and AI powers, single ownership, final results and no extra turn. The original external probe rejected all four calls. All 16 repository checks passed in the Editor. They covered placement drags on both sides, powers and battle, card parity, Charge, spell and combat snapshots, a synthetic saved deck, moving-card projection and Play Again with the other starter.
 
-An isolated probe reproduced direct off-turn card, attack and power acceptance and direct Armor Up after the opponent died. Normal input callers check turns. The AI lethal guard passed. An affordable Cone of Cold on empty boards and a Wisp on a full board were correctly rejected. The action hints still use incomplete checks. See the review for reproduction steps and acceptance cases.
+VerifyMatchFlowParity and VerifyTurnTimer covered both forced starters, 12 random openings, mulligan replacement, the Coin, timeouts, AI-first and queued attacks before the human clock resumes. ObserveMatchParity ran a full match through the UI with normal hands and timer. The AI won on turn 15 after 15 automated human actions. Result and menu cleanup passed.
 
-The existing Editor Search exception recurred. No full match, Linux rebuild, visual review or balance assessment this batch. Batch 4 covered the retirement UI, frontend, collection, opening, mulligan, moving cards, restart and an instrumented Linux build. The ComputeBuffer shutdown warning, quitting from the book, intermittent manual Player Two End Turn and [page and search spikes](Docs/Recovery/Phase-1-optimisation.md) remain open. Exports, scratch projects, probe and logs are external to Git.
+An instrumented Linux build passed the core rules, lifecycle and seven AI groups, four area spells from each seat, turn changes and a deliberately missing particle material. The Linux project started from the committed menu and font assets. After the Editor run those three scratch files matched the local versions. Both projects used the same runtime code. No manual visual sign-off, balance review or release package. Preview helpers compiled without a manual preview session.
+
+The existing Editor Search exception and Linux ComputeBuffer shutdown warning recurred. Quitting directly from the collection, intermittent manual Player Two End Turn and [page and search spikes](Docs/Recovery/Phase-1-optimisation.md) remain open. Original exports, builds, runners, probe and logs remain external to Git.
 
 ## Next boundary
 
-Craig requested High for this review. Stop here. Recommend **Ultra for Phase 3 batch 1** because shared turn ownership and game-over checks span cards, combat, powers, human controls and AI. Pause for Craig to select the setting and approve scope. The agent cannot inspect or change it.
+Craig requested Ultra for this batch. Stop here and wait for Craig. Recommend **High** for a focused Phase 3 batch 2 on [P2.6](Docs/Recovery/Phase-1-code-review.md#p26--the-ui-can-suggest-an-unavailable-action). Use existing target and board-space rules to check whether an affordable card can be played without spending it. Start with Cards/CardData.cs, Cards/PlayerHand.cs, UI/EffectTester.cs and UI/NativeHandCardPresentation.cs under Assets/_Project/Scripts. Test Cone of Cold on empty boards and a minion on a full board, plus valid controls and an already used power. Preserve legal empty-board spells and separate AI strategy from legality.
 
-Start in Assets/_Project/Scripts with Core/TurnManager.cs, GameContext.cs, Combat.cs, HeroPower.cs and Cards/PlayerHand.cs. Trace UI/GameManager.cs and AI/AIController.cs. Add rejection and valid-action tests to Tools/VerifyCoreRules.cs and Tools/VerifyGameManagerLifecycle.cs. Preserve normal targeting, manual Player Two, end-of-turn AI completion and Play Again. Always isolate frontend checks from personal preferences.
-
-Keep class rules in Phase 4 and approved card releases in Phase 5. The identified pool supplies only 22 copies at two each. Keep original assets and approved presentation. Visual polish waits for Phase 8.
+Pause before broader targeting or effect-order work and recommend Ultra. Only Craig can inspect or change the setting. Follow the [nine-phase roadmap](Docs/ROADMAP.md). Keep class rules in Phase 4, approved card releases in Phase 5 and visual polish in Phase 8. Use only original assets. Always isolate frontend verification from personal preferences.
 
 ## Local exclusions
 

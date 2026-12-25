@@ -93,7 +93,8 @@ public static class VerifyNativeCombatSnapshots
             var victim=match.opponentBoardDisplay.GetViewTransform(doomed).GetComponent<NativeMinionPresentation>();var victimStage=victim.stage;
             var hand=(PlayerHand)typeof(EffectTester).GetField("playerOneHand",Flags).GetValue(match);
             hand.Hand.Clear();hand.AddCardToHand(match.cardPool.First(c=>c.cardName=="Frostbolt"));owner.CurrentMana=10;
-            Check(hand.PlayCard(hand.Hand[0],new GameContext(new Board(owner,enemy)),new Target(doomed)),"Actual lethal Frostbolt was rejected");
+            var context=(GameContext)typeof(EffectTester).GetField("context",Flags).GetValue(match);
+            Check(hand.PlayCard(hand.Hand[0],context,new Target(doomed)),"Actual lethal Frostbolt was rejected");
             copy=Snapshots(match).Single();VisibleSnapshot(copy,victim);var lethalStage=copy.stage;
             Refresh(match);
             await Until(()=>victimStage==null,3000,"Refresh did not dispose the original lethal victim");

@@ -19,7 +19,12 @@ public static class VerifyCurrentCardParity
         public readonly Player One = new Player("Parity one"), Two = new Player("Parity two");
         public readonly Board Board;
         public readonly GameContext Context;
-        public Match() { Board = new Board(One, Two); Context = new GameContext(Board); }
+        public Match(bool second)
+        {
+            Board = new Board(One, Two);
+            new TurnManager(Board).StartGame(Owner(second));
+            Context = new GameContext(Board);
+        }
         public Player Owner(bool second) => second ? Two : One;
         public Player Enemy(bool second) => second ? One : Two;
         public void Cast(CardData card, Player caster, Target target, int mana = 10, int crystals = 10)
@@ -36,16 +41,16 @@ public static class VerifyCurrentCardParity
     {
         foreach (bool second in new[] { false, true })
         {
-            var m = new Match(); var owner = m.Owner(second); var enemy = m.Enemy(second);
+            var m = new Match(second); var owner = m.Owner(second); var enemy = m.Enemy(second);
             m.Cast(card("Fireball"), owner, new Target(enemy));
             Check(enemy.Health == 24, "Fireball did not deal exactly six for both owners");
-            m = new Match(); owner = m.Owner(second); enemy = m.Enemy(second);
+            m = new Match(second); owner = m.Owner(second); enemy = m.Enemy(second);
             m.Cast(card("Frostbolt"), owner, new Target(enemy));
             Check(enemy.Health == 27 && enemy.IsFrozen, "Frostbolt failed hero damage/Freeze");
             var friendly = new Minion("Friendly frost target", 1, 8); owner.BoardMinions.Add(friendly);
             m.Cast(card("Frostbolt"), owner, new Target(friendly));
             Check(friendly.CurrentHealth == 5 && friendly.IsFrozen, "Frostbolt failed friendly minion target");
-            m = new Match(); owner = m.Owner(second); enemy = m.Enemy(second);
+            m = new Match(second); owner = m.Owner(second); enemy = m.Enemy(second);
             var living = new Minion("Living enemy", 3, 5); var lethal = new Minion("Lethal enemy", 1, 2);
             var friend = new Minion("Unaffected friend", 2, 6); var dead = new Minion("Already dead", 1, 0);
             enemy.BoardMinions.AddRange(new[] { living, lethal, dead }); owner.BoardMinions.Add(friend);
@@ -56,13 +61,13 @@ public static class VerifyCurrentCardParity
             Check(living.CurrentHealth == 3 && living.IsFrozen && lethal.IsDead && lethal.IsFrozen &&
                 friend.CurrentHealth == 6 && !friend.IsFrozen && !dead.IsFrozen && owner.Health == 30 && enemy.Health == 30,
                 "Blizzard damage wave/Freeze/ownership mismatch");
-            m = new Match(); owner = m.Owner(second); enemy = m.Enemy(second);
+            m = new Match(second); owner = m.Owner(second); enemy = m.Enemy(second);
             var victim = new Minion("Flamestrike target", 1, 8); enemy.BoardMinions.Add(victim);
             m.Cast(card("Flamestrike"), owner, new Target(owner));
             Check(victim.CurrentHealth == 3, "Current Flamestrike is not five damage");
             foreach (int crystals in new[] { 7, 8, 10 })
             {
-                m = new Match(); owner = m.Owner(second); enemy = m.Enemy(second);
+                m = new Match(second); owner = m.Owner(second); enemy = m.Enemy(second);
                 int available = crystals == 7 ? 8 : 1; // Temporary mana must not trigger Manathirst.
                 owner.MaxMana = crystals; owner.CurrentMana = available;
                 int damage = crystals >= 8 ? 3 : 2;

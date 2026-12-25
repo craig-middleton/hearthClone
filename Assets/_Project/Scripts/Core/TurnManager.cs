@@ -2,28 +2,31 @@ namespace HearthstoneClone.Core
 {
     public class TurnManager
     {
-        public Board Board;
-        public Player CurrentPlayer;
-        public int TurnNumber = 1;
+        public readonly Board Board;
+        public Player CurrentPlayer { get; private set; }
+        public int TurnNumber { get; private set; }
         public const int MaxManaCap = 10;
 
         public TurnManager(Board board)
         {
-            Board = board;
-            CurrentPlayer = board.PlayerOne;
+            Board = board ?? throw new System.ArgumentNullException(nameof(board));
         }
 
         public void StartGame(Player firstPlayer = null)
         {
+            if (Board.PlayerOne == null || Board.PlayerTwo == null || Board.PlayerOne == Board.PlayerTwo)
+                throw new System.InvalidOperationException("A match needs two distinct players.");
+            if (firstPlayer != null && firstPlayer != Board.PlayerOne && firstPlayer != Board.PlayerTwo)
+                throw new System.ArgumentException("First player must belong to this board", nameof(firstPlayer));
+            Board.StartTurns(this);
             TurnNumber = 1;
-            if(firstPlayer!=null&&firstPlayer!=Board.PlayerOne&&firstPlayer!=Board.PlayerTwo)
-                throw new System.ArgumentException("First player must belong to this board",nameof(firstPlayer));
             CurrentPlayer = firstPlayer ?? Board.PlayerOne;
             StartTurnFor(CurrentPlayer);
         }
 
         public void EndTurn()
         {
+            if (!Board.CanAct(CurrentPlayer)) return;
             CurrentPlayer.EndTurn();
             foreach (var minion in CurrentPlayer.BoardMinions)
             {
