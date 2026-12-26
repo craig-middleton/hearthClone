@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 26 December 2026 — Phase 3 batch 4. Limits in HANDOFF.md._
+_Updated 26 December 2026 — Phase 3 batch 5. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -43,7 +43,7 @@ Named only; reasoning and worked examples in HISTORY under Lessons Learned.
 Read before changing the named code. Kept above the table deliberately — a truncated paste loses the *end* of a long table, and these are the parts that must not go missing.
 
 1. **`Board.GetTauntMinions(Player)` MUST NEVER RETURN NULL.** `Combat.TryAttack` calls `.Count` on it directly, so a null-returning guard here reintroduces an NRE there. `List.FindAll` already returns an empty list — the correct "no Taunts" answer.
-2. **`Board.GetTauntMinions` has two call sites**: `Combat.TryAttack` (the rule) and `AIController` (its targeting heuristic). The *rule* lives in one place, the *lookup* in two — **changing it means checking both.**
+2. **Taunt assumes dead minions have been removed.** Check Combat.TryAttack, both AIController lookups and CombatInputController feedback together.
 3. **`Board.GetOwnerOf(Minion)` returns null** when the minion is on neither board. Callers must handle null.
 4. **Combat checks.** Reject invalid attacker, target or board first. Derive both owners, reject friendly attacks and require `Board.CanAct(attackerOwner)`. Preserve dead-attacker messages and Taunt before CanAttack.
 5. **Off-board attackers are rejected by `Combat.TryAttack`.** Derive and validate the actual attacker owner before own-side/Taunt/eligibility checks; do not restore the historical accepted gap. Malformed, detached, zero-attack and finished-match actions are checked by VerifyCoreRules.
@@ -188,7 +188,7 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. Phase 3 [targeted minion placement](Docs/Recovery/Phase-3-targeted-minions.md) is implemented. Review effect ordering next. Preserve all 26 cards, decks, Coin, opening, mulligan and moving-card layering.
+1. Phase 3 [effect review](Docs/Recovery/Phase-3-effect-ordering.md) found a gap for future area minions. Align reported hits with damage. Preserve all 26 cards, decks, opening, Coin, mulligan and moving-card layering.
 2. Follow the [roadmap](Docs/ROADMAP.md). Hero and class rules belong in Phase 4. Check deck capacity before enforcing them. Review [candidates](Docs/Recovery/Phase-2-replacement-design.md) before Phase 5 releases.
 3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.

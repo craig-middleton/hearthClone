@@ -1,28 +1,28 @@
 # HearthClone — rolling handoff
 
-26 December 2026. Use `git log -1` for the containing main checkpoint. Previous verified main was `f8d5560`. Overwrite this file in every main commit.
+26 December 2026. Use `git log -1` for the containing main checkpoint. Previous verified main was `0b2e236`. Overwrite this file in every main commit.
 
-## Phase 3 batch 4 — Targeted minion placement and safe cancellation
+## Phase 3 batch 5 — Effect ordering and death resolution
 
-Implemented the [batch 3 design](Docs/Recovery/Phase-3-targeted-minions.md). A friendly drop chooses the gap. A fresh click from the originating pointer chooses the character. [MinionTargeting](Assets/_Project/Scripts/UI/MinionTargeting.cs) keeps the exact copy, turn and ordered row. [MinionTargetButton](Assets/_Project/Scripts/UI/MinionTargetButton.cs) consumes stale releases. Only [PlayerHand](Assets/_Project/Scripts/Cards/PlayerHand.cs) spends mana, removes the copy, inserts the minion and runs the effect. Invalid clicks leave a valid choice open. Escape, right-click, loss of eligibility, focus loss, timeout, accepted End Turn and match reset cancel without payment. A queued click waits until after input and the turn clock.
+[Review and reproduction steps](Docs/Recovery/Phase-3-effect-ordering.md) complete. Documentation only. The 26 active cards, [targeted placement](Docs/Recovery/Phase-3-targeted-minions.md), AI, presentation and [deck protections](Docs/Recovery/Phase-2-deck-compatibility.md) are unchanged.
 
-All 26 active cards remain unchanged. None of the 16 active minions requires a chosen target. Spells, instant minion drops and direct AI play retain their existing paths. The new interaction uses the existing ribbon and face-up hand view. No scene, asset content, deck format, [save protections](Docs/Recovery/Phase-2-deck-compatibility.md) or approved presentation changed.
+All four active area spells reported the correct targets. A temporary minion carrying Cone of Cold exposed a gap. PlayerHand captures affected minions before insertion and the effect calculates them again afterwards. Inserting beside a friendly target changed the hit list in 84 of 224 friendly cases. All 224 enemy cases agreed. No active minion uses this combination.
+
+Two injected listeners exposed separate risks. An exception after payment skipped the played event and left a dead Taunt until cleanup. A nested play finished before the first played event. Preserve capture of lethal views before cleanup, one-way result commitment and AI cleanup between actions. Decide how to handle failing callbacks and nested actions before adding death triggers.
 
 ## Verification and limits
 
-Unity 6000.6.9f1 ran in disposable projects with a different product name and isolated preferences. Neither personal deck save was used. Ten Editor checks passed across runs. [VerifyTargetedMinions](Tools/VerifyTargetedMinions.cs) covered both seats, all chosen target types, invalid and duplicate clicks, stale releases, duplicate copies, loss of source, row reorder, lethal cleanup, timing and menu exit. Other passes were VerifyCoreRules, VerifyAIParity, VerifyGameManagerLifecycle, VerifyCardDragInput, VerifySharedTargeting, VerifyMinionPlacement, VerifyTurnTimer, VerifyNativeHandOutlines and VerifyMatchFlowParity (hands). Shared targeting now uses MatchReadiness for the opening.
+Unity 6000.6.9f1 Play mode used a disposable project with a separate product name and isolated preferences. No personal primary or recovery save was used. All 164 compared scripts, assets and scene files matched. VerifyCoreRules (14 groups), VerifyAIParity (eight), VerifyMageSpells (six) and VerifyGameManagerLifecycle passed. A separate model probe checked ten active casts, 448 synthetic plays, mutual deaths from both seats, power cleanup, an AI sweep followed by a summon and attack, lethal fatigue and delayed AI handoff. The mismatches and interruption cases were reproduced and remain unfixed.
 
-A separate Editor probe initially missed Escape. With explicit Input System updates in the gameplay buffer, the probe observed both virtual Escape and right-click presses. Each cleared the pending choice with the original card, mana, board and event count intact. Disabling the controller, a later turn with the same actor, first-slot placement over an ally, game over and restart also passed. No physical mouse or keyboard playtest.
-
-An instrumented Linux player passed 14 core and eight AI groups, lifecycle and both seat fixtures, including expiry on the click frame, End Turn through an AI return and menu exit. The Linux runner, original exports, disposable projects and logs are external to Git. No full match, manual visual review or release certification this batch.
-
-One Editor run exited Play mode during VerifyTurnTimer. Cleanup hit a destroyed BattleEffects object. The same check passed in a fresh run. The known Editor Search startup exception and Linux ComputeBuffer shutdown warning recurred. Collection quit, intermittent manual Player Two End Turn and [page and search spikes](Docs/Recovery/Phase-1-optimisation.md) remain open.
+No new Linux build, full match or visual review this batch. The Editor Search startup exception recurred. Earlier Linux ComputeBuffer shutdown warning, collection quit, intermittent manual Player Two End Turn and [page and search spikes](Docs/Recovery/Phase-1-optimisation.md) remain open. Original exports and the Unity test environment remain external to Git.
 
 ## Next boundary
 
-Craig requested Ultra for this implementation. Stop here. Recommend **High for a focused Phase 3 effect ordering review** if Craig approves. Only Craig can change the setting. Start with PlayerHand.PlayCard, [GameManager.AfterGameAction](Assets/_Project/Scripts/UI/GameManager.cs), [AIController.TakeTurn](Assets/_Project/Scripts/AI/AIController.cs) and [VerifyCoreRules](Tools/VerifyCoreRules.cs). Review area snapshots, adjacency across insertion and death cleanup before adding effects. Current coverage uses single-target minions. Optional targeting and any changes to effect order need their own decision.
+Craig requested High for review. Stop here. Recommend **Ultra for Phase 3 batch 6** if Craig approves a focused fix for area selection across insertion. Pause for Craig to choose the setting. Only Craig can change it.
 
-Follow the [nine phases](Docs/ROADMAP.md). Preserve menus, collection, opening, mulligan, Coin, moving-card layering, native mana recess and match presentation. Leave class rules to Phase 4, card releases to Phase 5 and visual polish to Phase 8. Use original assets only.
+Start with [PlayerHand.PlayCard](Assets/_Project/Scripts/Cards/PlayerHand.cs), [IAreaDamageEffect](Assets/_Project/Scripts/Effects/IAreaDamageEffect.cs), its three implementations and [AreaSpellAnimator](Assets/_Project/Scripts/UI/AreaSpellAnimator.cs). Preserve pre-summon target validation, insertion before execution and read-only AI previews. Share the actual ordered hits between execution and the event. Add permanent coverage in [VerifyCoreRules](Tools/VerifyCoreRules.cs) and [VerifyMageSpells](Tools/VerifyMageSpells.cs). Keep trigger policy separate.
+
+Follow the [nine-phase roadmap](Docs/ROADMAP.md). Preserve menus, collection, opening, mulligan, Coin, moving-card layering, native mana recess and match presentation. Leave class rules to Phase 4, card releases to Phase 5 and visual polish to Phase 8. Use original assets only.
 
 ## Local exclusions
 
