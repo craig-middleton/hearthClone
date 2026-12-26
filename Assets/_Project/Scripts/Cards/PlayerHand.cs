@@ -116,6 +116,12 @@ namespace HearthstoneClone.Cards
         public bool HasLegalPlay(CardInstance card, GameContext context) =>
             CanStartPlay(card, context, false) && CardTargeting.HasLegalTarget(card.Data, CorePlayer, context.Board);
 
+        public bool HasLegalPlay(CardInstance card, GameContext context, int boardPosition) =>
+            HasLegalPlay(card, context) && IsValidPosition(card, boardPosition);
+
+        private bool IsValidPosition(CardInstance card, int position) =>
+            card.Data.cardType == CardType.Minion && position >= 0 && position <= CorePlayer.BoardMinions.Count;
+
         private bool CanStartPlay(CardInstance card, GameContext context, bool reportFailure)
         {
             if (card == null || card.Data == null || context?.Board == null)
@@ -153,8 +159,7 @@ namespace HearthstoneClone.Cards
             // Reject malformed chosen slots before spending mana, removing the card,
             // running effects or notifying presentation observers.
             int insertionPosition = boardPosition ?? CorePlayer.BoardMinions.Count;
-            if (boardPosition.HasValue && (card.Data.cardType != CardType.Minion ||
-                insertionPosition < 0 || insertionPosition > CorePlayer.BoardMinions.Count))
+            if (boardPosition.HasValue && !IsValidPosition(card, insertionPosition))
             {
                 UnityEngine.Debug.Log($"{CorePlayer.PlayerName} cannot play {card.Data.cardName} - invalid board position.");
                 return false;

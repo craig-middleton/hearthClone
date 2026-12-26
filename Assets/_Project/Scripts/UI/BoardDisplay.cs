@@ -180,6 +180,30 @@ namespace HearthstoneClone.UI
             return minions.Count;
         }
 
+        // A deferred placement must be unambiguous. Never reserve an append slot
+        // just because a live model is missing its view during a layout change.
+        internal bool TryGetInsertionPosition(IReadOnlyList<Minion> row, float screenX, out int slot)
+        {
+            slot = 0;
+            if (!float.IsFinite(screenX)) return false;
+            float previous = 0;
+            bool ascending = true;
+            for (int i = 0; i < row.Count; i++)
+            {
+                var minion = row[i];
+                if (minion == null || minion.IsDead) return false;
+                var view = GetViewTransform(minion);
+                if (view == null || !view.gameObject.activeInHierarchy) return false;
+                float x = view.position.x;
+                if (!float.IsFinite(x) || (i > 0 && Mathf.Approximately(x, previous))) return false;
+                if (i == 1) ascending = x > previous;
+                if (i > 1 && (x > previous) != ascending) return false;
+                previous = x;
+            }
+            slot = GetInsertionPosition(row, screenX);
+            return true;
+        }
+
         // Screen-space bounds of this board's panel, for board-wide effects (e.g. Blizzard's
         // sweep) that need a region rather than a single minion's Transform. GameCorners are
         // already screen-space pixels here, same convention CardDragResolver/SpellAnimation-

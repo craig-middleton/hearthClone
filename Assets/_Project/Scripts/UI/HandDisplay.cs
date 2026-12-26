@@ -24,6 +24,16 @@ namespace HearthstoneClone.UI
             => (data, data.cardName, data.description, data.artwork, data.cardType, data.spellSchool,
                 data.manaCost, data.attack, data.health);
 
+        // A hand refresh may replace the view while a target is being chosen.
+        internal Transform FindFaceUpCard(CardInstance card)
+        {
+            if (!isActiveAndEnabled || binding.concealed || handPanel == null) return null;
+            foreach (var view in renderedViews)
+                if (view != null && view.Card == card && view.isActiveAndEnabled && view.transform.parent == handPanel)
+                    return view.transform;
+            return null;
+        }
+
         private bool MatchesHand(List<CardInstance> hand)
         {
             if (hand.Count != renderedViews.Count || handPanel.childCount != hand.Count) return false;

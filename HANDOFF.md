@@ -1,26 +1,28 @@
 # HearthClone — rolling handoff
 
-26 December 2026. Use `git log -1` for the containing main checkpoint. Previous verified main was `435b5f3`. Overwrite this file in every main commit.
+26 December 2026. Use `git log -1` for the containing main checkpoint. Previous verified main was `f8d5560`. Overwrite this file in every main commit.
 
-## Phase 3 batch 3 — Targeted minion placement and cancellation
+## Phase 3 batch 4 — Targeted minion placement and safe cancellation
 
-[Design and acceptance checks](Docs/Recovery/Phase-3-targeted-minions.md) complete. Implementation remains pending. This commit changes documentation only. The 26 active cards include 16 minions, none requiring a chosen target. Preserve batch 1 turn and game-over authority and batch 2 legal hints. Keep [saved-deck protections](Docs/Recovery/Phase-2-deck-compatibility.md) in place.
+Implemented the [batch 3 design](Docs/Recovery/Phase-3-targeted-minions.md). A friendly drop chooses the gap. A fresh click from the originating pointer chooses the character. [MinionTargeting](Assets/_Project/Scripts/UI/MinionTargeting.cs) keeps the exact copy, turn and ordered row. [MinionTargetButton](Assets/_Project/Scripts/UI/MinionTargetButton.cs) consumes stale releases. Only [PlayerHand](Assets/_Project/Scripts/Cards/PlayerHand.cs) spends mana, removes the copy, inserts the minion and runs the effect. Invalid clicks leave a valid choice open. Escape, right-click, loss of eligibility, focus loss, timeout, accepted End Turn and match reset cancel without payment. A queued click waits until after input and the turn clock.
 
-For a future mandatory target, a friendly drop records a gap. A fresh click chooses a living character before the summon. Keep the exact card in hand and mana unspent until the two choices are valid together. Recheck match, turn number and friendly row order even when the actor and numeric slot still look valid. Cancel safely on Escape, right-click, timeout, lost eligibility or reset. Keep AI on its direct play path. Optional targeting needs a separate card-specific decision.
+All 26 active cards remain unchanged. None of the 16 active minions requires a chosen target. Spells, instant minion drops and direct AI play retain their existing paths. The new interaction uses the existing ribbon and face-up hand view. No scene, asset content, deck format, [save protections](Docs/Recovery/Phase-2-deck-compatibility.md) or approved presentation changed.
 
 ## Verification and limits
 
-Unity 6000.6.9f1 Play mode ran in a disposable project with a different product name and isolated preferences. Neither personal deck save was used. The temporary probe reproduced the current invalid-target rejection via real drag handlers on both seats. With a target supplied, the rules spent the right copy once, inserted it before its effect and emitted ordered events. AI skipped empty boards and appended with a valid enemy. See the design for stale slot and later-turn results.
+Unity 6000.6.9f1 ran in disposable projects with a different product name and isolated preferences. Neither personal deck save was used. Ten Editor checks passed across runs. [VerifyTargetedMinions](Tools/VerifyTargetedMinions.cs) covered both seats, all chosen target types, invalid and duplicate clicks, stale releases, duplicate copies, loss of source, row reorder, lethal cleanup, timing and menu exit. Other passes were VerifyCoreRules, VerifyAIParity, VerifyGameManagerLifecycle, VerifyCardDragInput, VerifySharedTargeting, VerifyMinionPlacement, VerifyTurnTimer, VerifyNativeHandOutlines and VerifyMatchFlowParity (hands). Shared targeting now uses MatchReadiness for the opening.
 
-[VerifyMinionPlacement](Tools/VerifyMinionPlacement.cs) passed existing placement, adjacency and both seats' left, middle and right drops. [VerifyCardDragInput](Tools/VerifyCardDragInput.cs) missed a simulated cancellation input after those checks. It passed unchanged on its own in a fresh Editor session, including Escape, right-click, pointer ownership and late release. Cause unresolved. These tests cover existing behaviour only. No new target-selection UI, Linux build, full match or visual review this batch.
+A separate Editor probe initially missed Escape. With explicit Input System updates in the gameplay buffer, the probe observed both virtual Escape and right-click presses. Each cleared the pending choice with the original card, mana, board and event count intact. Disabling the controller, a later turn with the same actor, first-slot placement over an ally, game over and restart also passed. No physical mouse or keyboard playtest.
 
-The known Editor Search exception recurred. Earlier Linux ComputeBuffer shutdown warning, quitting from the collection, intermittent manual Player Two End Turn and [page and search spikes](Docs/Recovery/Phase-1-optimisation.md) remain open. Original exports and the local test environment are external to Git.
+An instrumented Linux player passed 14 core and eight AI groups, lifecycle and both seat fixtures, including expiry on the click frame, End Turn through an AI return and menu exit. The Linux runner, original exports, disposable projects and logs are external to Git. No full match, manual visual review or release certification this batch.
+
+One Editor run exited Play mode during VerifyTurnTimer. Cleanup hit a destroyed BattleEffects object. The same check passed in a fresh run. The known Editor Search startup exception and Linux ComputeBuffer shutdown warning recurred. Collection quit, intermittent manual Player Two End Turn and [page and search spikes](Docs/Recovery/Phase-1-optimisation.md) remain open.
 
 ## Next boundary
 
-Craig requested Ultra for this design. Stop here. Recommend **Ultra for Phase 3 batch 4** if Craig approves implementation. Only Craig can select the setting. Start with [CardDragResolver](Assets/_Project/Scripts/UI/CardDragResolver.cs), [EffectTester](Assets/_Project/Scripts/UI/EffectTester.cs), [TargetingRibbon](Assets/_Project/Scripts/UI/TargetingRibbon.cs) and [PlayerHand](Assets/_Project/Scripts/Cards/PlayerHand.cs). Coordinate pointer ownership, the deadline and one-time resolution. Test both seats, AI and stale callbacks using disposable cards and isolated preferences.
+Craig requested Ultra for this implementation. Stop here. Recommend **High for a focused Phase 3 effect ordering review** if Craig approves. Only Craig can change the setting. Start with PlayerHand.PlayCard, [GameManager.AfterGameAction](Assets/_Project/Scripts/UI/GameManager.cs), [AIController.TakeTurn](Assets/_Project/Scripts/AI/AIController.cs) and [VerifyCoreRules](Tools/VerifyCoreRules.cs). Review area snapshots, adjacency across insertion and death cleanup before adding effects. Current coverage uses single-target minions. Optional targeting and any changes to effect order need their own decision.
 
-Follow the [nine-phase roadmap](Docs/ROADMAP.md). Preserve menus, collection, opening, mulligan, Coin, moving-card layering, native mana recess and match presentation. Keep hero and class work in Phase 4, card releases in Phase 5 and visual polish in Phase 8. Use original assets only.
+Follow the [nine phases](Docs/ROADMAP.md). Preserve menus, collection, opening, mulligan, Coin, moving-card layering, native mana recess and match presentation. Leave class rules to Phase 4, card releases to Phase 5 and visual polish to Phase 8. Use original assets only.
 
 ## Local exclusions
 

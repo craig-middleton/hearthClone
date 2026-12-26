@@ -53,9 +53,8 @@ public static class VerifySharedTargeting
     }
     static async Task Begin(EffectTester e)
     {
-        e.frontEnd.ShowMenu();e.startingPlayer=StartingPlayerSelection.PlayerOne;e.manualControlMode=true;
-        e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();
-        await Until(()=>!e.ActionEffectsBusy&&!e.handDisplay.drawPresentation.IsBusy&&!e.opponentHandDisplay.drawPresentation.IsBusy,"Opening did not settle");
+        e.startingPlayer=StartingPlayerSelection.PlayerOne;e.manualControlMode=true;
+        await MatchReadiness.Begin(e);
         e.faceView.Player.CurrentMana=10;Refresh(e);await Frame();
     }
     static Transform View(EffectTester e,Minion minion)=>e.boardDisplay.GetViewTransform(minion)??e.opponentBoardDisplay.GetViewTransform(minion);

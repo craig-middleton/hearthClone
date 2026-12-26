@@ -58,6 +58,7 @@ namespace HearthstoneClone.UI
         }
         public void SetPointer(object owner,Vector2 position)
         {if(Visible&&ReferenceEquals(aimingOwner,owner)){PreviewPointer=position;transform.SetAsLastSibling();}}
+        internal bool IsOwnedBy(object owner) => isActiveAndEnabled && ReferenceEquals(aimingOwner, owner);
         public void HideOwned(object owner){if(ReferenceEquals(aimingOwner,owner))Hide();}
         void ClearSession(){source=null;PreviewPointer=null;resolveOrigin=null;validTarget=null;keepActive=null;aimingOwner=null;HoverTarget=null;HoverValid=false;pointerHits.Clear();}
         public void Hide(){enabled=false;ClearSession();if(nativePresentation!=null)nativePresentation.Clear();if(cursor!=null)cursor.enabled=false;if(hint!=null)hint.SetActive(false);}

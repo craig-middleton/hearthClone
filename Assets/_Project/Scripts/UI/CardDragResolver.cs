@@ -44,6 +44,8 @@ namespace HearthstoneClone.UI
         private bool dragInProgress = false;
         private CardView activeDragView;
         private TargetingRibbon targeting;
+        private MinionTargeting minionTargeting;
+        internal void BindMinionTargeting(MinionTargeting controller) => minionTargeting = controller;
         public void BindTargeting(TargetingRibbon ribbon){targeting=ribbon;}
         void StopTargeting()
         {
@@ -113,12 +115,12 @@ namespace HearthstoneClone.UI
         // an ineligible card doesn't even spawn a ghost - see HandDisplay/CardView wiring).
         public bool CanPlayerOneDrag()
         {
-            return !isGameOver() && isMulliganComplete() && turnManager.CurrentPlayer == playerOne;
+            return minionTargeting?.BlocksInput != true && !isGameOver() && isMulliganComplete() && turnManager.CurrentPlayer == playerOne;
         }
 
         public bool CanPlayerTwoDrag()
         {
-            return !isGameOver() && isMulliganComplete() && isManualControlMode() && turnManager.CurrentPlayer == playerTwo;
+            return minionTargeting?.BlocksInput != true && !isGameOver() && isMulliganComplete() && isManualControlMode() && turnManager.CurrentPlayer == playerTwo;
         }
 
         public void OnCardDragEnd(CardInstance card, CardView cardView, PointerEventData eventData)
@@ -143,14 +145,8 @@ namespace HearthstoneClone.UI
             ResolveCardDrag(card, cardView, eventData, playerTwo);
         }
 
-        // Shared by OnCardDragEnd and OnOpponentCardDragEnd. Unlike the old click-then-click
-        // flow, a drag is a single gesture: BeginDrag/EndDrag happen within the same
-        // interaction, so target selection is just "what's under the pointer at drop time" -
-        // no cross-frame pending state needed. Minion cards require a friendly-board drop
-        // (summoning onto the opponent's board isn't a real thing); Any-target spells need a
-        // MinionView or FaceView hit; None/Self spells accept any recognized zone. Anything
-        // else (empty space, the hand panel) is an invalid drop and simply does nothing - the
-        // CardView itself was never touched, so there's nothing to snap back.
+        // A minion drop chooses only a friendly board slot. Targeted spells
+        // still use the character under the pointer on the original release.
         private void ResolveCardDrag(CardInstance card, CardView cardView, PointerEventData eventData, Player actingPlayer)
         {
             var results = new List<RaycastResult>();
@@ -174,12 +170,18 @@ namespace HearthstoneClone.UI
 
             Target target = null;
             bool validDrop;
+            PlayerHand hand = actingPlayer == playerOne ? playerOneHand : playerTwoHand;
 
             if (card.Data.cardType == CardType.Minion)
             {
+                if (CardTargeting.RequiresChosenTarget(card.Data))
+                {
+                    if (hitFriendlyBoard && !hitEnemyBoard && friendlyBoard != null &&
+                        friendlyBoard.TryGetInsertionPosition(actingPlayer.BoardMinions, eventData.position.x, out int slot))
+                        minionTargeting?.Begin(hand, card, slot, eventData.pointerId);
+                    return;
+                }
                 validDrop = hitFriendlyBoard;
-                // A minion's onPlayEffect has no drag-chosen target (the drop only picks the
-                // board), so it gets the same shared default the AI uses.
                 if (validDrop) target = CardTargeting.DefaultTarget(card.Data, actingPlayer);
             }
             else if (card.Data.targetRequirement == TargetRequirement.Any)
@@ -252,7 +254,6 @@ namespace HearthstoneClone.UI
             Vector3 sourcePosition = cardView.transform.position;
             Transform targetViewTransform = target != null ? ResolveViewTransform(target) : null;
 
-            PlayerHand hand = actingPlayer == playerOne ? playerOneHand : playerTwoHand;
             int? boardPosition = card.Data.cardType == CardType.Minion && friendlyBoard != null
                 ? friendlyBoard.GetInsertionPosition(actingPlayer.BoardMinions, eventData.position.x)
                 : (int?)null;

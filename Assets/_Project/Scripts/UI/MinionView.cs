@@ -178,7 +178,10 @@ namespace HearthstoneClone.UI
             if (button != null)
             {
                 button.onClick.RemoveAllListeners();
-                button.onClick.AddListener(() => onClicked?.Invoke(minion));
+                button.onClick.AddListener(() =>
+                {
+                    if (!MinionTargetButton.Consumes(button)) onClicked?.Invoke(minion);
+                });
             }
             else
             {

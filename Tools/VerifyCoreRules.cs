@@ -1,10 +1,19 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using HearthstoneClone.AI;
 using HearthstoneClone.Cards;
 using HearthstoneClone.Core;
 using HearthstoneClone.Effects;
 using UnityEngine;
+
+// A test observer inside Execute distinguishes insertion before the effect from
+// insertion just before the resolution events. Created in memory only.
+public sealed class VerifyPlacementEffect : CardEffect
+{
+    public Action<Player, Target> OnExecute;
+    public override void Execute(GameContext context, Target target, Player caster) => OnExecute(caster, target);
+}
 
 // Isolated models only: does not replace the live match or mutate scene assets.
 // Freeze primary reference: Blizzard's 1.0.0.4217 patch notes specify the next
@@ -48,10 +57,12 @@ public static class VerifyCoreRules
             target?.GetCurrentHealth() == targetHealth, "Rejected combat changed state: " + reason);
     }
 
-    static void RejectCard(PlayerHand hand, CardInstance card, GameContext context, Target target, string reason)
+    static void RejectCard(PlayerHand hand, CardInstance card, GameContext context, Target target, string reason,
+        int? position = null)
     {
         int mana = hand.CorePlayer.CurrentMana;
         var before = new List<CardInstance>(hand.Hand);
+        var row = hand.CorePlayer.BoardMinions.ToArray();
         int? targetHealth = target?.GetCurrentHealth();
         int events = 0;
         Action<CardInstance, Target> resolved = (c, t) => events++;
@@ -59,8 +70,9 @@ public static class VerifyCoreRules
         hand.CardResolved += resolved; hand.CardPlayed += played;
         try
         {
-            Check(!hand.PlayCard(card, context, target), "Card play accepted " + reason);
+            Check(!hand.PlayCard(card, context, target, position), "Card play accepted " + reason);
             Check(hand.CorePlayer.CurrentMana == mana && hand.Hand.Count == before.Count && events == 0 &&
+                hand.CorePlayer.BoardMinions.SequenceEqual(row) &&
                 target?.GetCurrentHealth() == targetHealth, "Rejected card spent resources or resolved: " + reason);
             for (int i = 0; i < before.Count; i++)
                 Check(hand.Hand[i] == before[i], "Rejected card changed hand identity: " + reason);
@@ -171,6 +183,8 @@ public static class VerifyCoreRules
         spell.targetRequirement = TargetRequirement.AnyMinion;
         var target = match.Add(match.Two);
         Check(Ready() && !hand.HasLegalPlay(new CardInstance(spell), context), "Wrong hand copy or missed enemy");
+        Check(!hand.HasLegalPlay(card, context, 0), "Spell offered a minion slot");
+        RejectCard(hand, card, context, new Target(target), "a spell with a slot", 0);
         target.CurrentHealth = 0;
         Check(!Ready(), "Dead minion counted as a target");
         var friendly = match.Add(owner);
@@ -193,6 +207,67 @@ public static class VerifyCoreRules
         match.Two.Health = 0;
         Check(!Ready(), "Hint survived lethal damage");
         results.Add("Read-only legal play covers every target requirement, exact hand copies, living targets, mana, turns and lethal");
+    }
+
+    static void TargetedPlacement(List<string> results, List<UnityEngine.Object> created)
+    {
+        var effect = ScriptableObject.CreateInstance<VerifyPlacementEffect>(); created.Add(effect);
+        var data = NewCard(created, "Chosen minion", TargetRequirement.Any, effect, CardType.Minion);
+        foreach (bool second in new[] { false, true })
+        {
+            var match = new Match();
+            if (second) match.Turns.EndTurn();
+            var actor = match.Turns.CurrentPlayer;
+            var enemy = match.Board.GetOpponent(actor);
+            actor.CurrentMana = 5; enemy.Health = 1;
+            var context = new GameContext(match.Board);
+            var hand = new PlayerHand(actor, new List<CardData>());
+            hand.AddCardToHand(data); hand.AddCardToHand(data);
+            var twin = hand.Hand[0]; var chosen = hand.Hand[1];
+            var row = actor.BoardMinions;
+            for (int i = 0; i < 6; i++) match.Add(actor, "Ally " + i);
+            var before = row.ToArray();
+            var target = new Target(enemy);
+            int stage = 0;
+            effect.OnExecute = (caster, hit) =>
+            {
+                Check(stage == 0 && caster == actor && hit.TargetPlayer == enemy &&
+                    actor.CurrentMana == 3 && hand.Hand.Single() == twin && row.Count == 7 &&
+                    row[3].MinionName == data.cardName && row.Where((_, i) => i != 3).SequenceEqual(before),
+                    "Effect ran before spending the exact copy and inserting in the chosen gap");
+                hit.TakeDamage(1);
+                stage++;
+            };
+            hand.CardResolved += (card, hit) =>
+            {
+                Check(stage == 1 && card == chosen && hit.TargetPlayer == enemy && match.Board.GameOver,
+                    "CardResolved missed the chosen copy, target or lethal effect");
+                stage++;
+            };
+            hand.CardPlayed += (card, _) =>
+            {
+                Check(stage == 2 && card == chosen, "CardPlayed out of order or repeated");
+                stage++;
+            };
+
+            var stale = new CardInstance(data);
+            Check(!hand.HasLegalPlay(stale, context, 3), "Preview accepted an unheld copy");
+            RejectCard(hand, stale, context, target, "a different copy", 3);
+            RejectCard(hand, chosen, context, null, "a missing minion effect target", 3);
+            RejectCard(hand, chosen, context, new Target(new Minion("Detached", 1, 1)), "a detached target", 3);
+            foreach (int slot in new[] { -1, 7 })
+            {
+                Check(!hand.HasLegalPlay(chosen, context, slot), "Preview offered invalid slot " + slot);
+                RejectCard(hand, chosen, context, target, "invalid slot " + slot, slot);
+            }
+            var extra = match.Add(actor);
+            Check(!hand.HasLegalPlay(chosen, context, 3), "Preview offered a full board");
+            RejectCard(hand, chosen, context, target, "an eighth minion", 3);
+            row.Remove(extra);
+            Check(hand.HasLegalPlay(chosen, context, 3) && stage == 0 && hand.PlayCard(chosen, context, target, 3) &&
+                stage == 3 && enemy.Health == 0 && row.Count == 7, "Seventh minion failed to resolve once");
+        }
+        results.Add("Both seats validate the exact copy, target and slot. The seventh minion enters before lethal damage and both events fire once.");
     }
 
     static void TargetBoundaries(List<string> results, List<UnityEngine.Object> created)
@@ -349,6 +424,7 @@ public static class VerifyCoreRules
         {
             TurnBoundaries(results, created);
             LegalPlayHints(results, created);
+            TargetedPlacement(results, created);
             TargetBoundaries(results, created);
             var cone = ScriptableObject.CreateInstance<ConeOfColdEffect>(); created.Add(cone);
             match = new Match(); var left = match.Add(match.One, "Left");

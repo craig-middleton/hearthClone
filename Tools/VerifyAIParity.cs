@@ -131,6 +131,30 @@ public static class VerifyAIParity
         Check(m.Hand.Hand.Count == 0 && m.Bot.CurrentMana == 2, "AI retained temporary mana that enables its unused hero power");
         results.Add("Temporary mana is retained at cap/without a legal follow-up, enables a valid card/power, and respects the full board");
     }
+    static void TargetedMinion(List<UnityEngine.Object> created, List<string> results)
+    {
+        var damage = Effect<DealDamageEffect>(created); damage.damageAmount = 1;
+        var body = Card(created, "Targeted body", damage, TargetRequirement.AnyMinion, 2, CardType.Minion);
+        var m = new Match();
+        m.Hand.AddCardToHand(body);
+        var copy = m.Hand.Hand.Single();
+        var targets = new List<Minion>();
+        m.Hand.CardResolved += (_, target) => targets.Add(target.TargetMinion);
+        m.AI.TakeTurn();
+        Check(m.Bot.BoardMinions.Count == 0 && m.Hand.Hand.Single() == copy && m.Bot.CurrentMana == 10,
+            "AI summoned a mandatory-target minion on empty boards");
+        var ally = m.Add(m.Bot, "Only ally", 0, 3);
+        m.AI.TakeTurn();
+        Check(m.Hand.Hand.Single() == copy && m.Bot.CurrentMana == 10 && ally.CurrentHealth == 3,
+            "AI spent its damage minion with only a friendly target");
+        var enemy = m.Add(m.Human, "Enemy", 0, 1);
+        m.AI.TakeTurn();
+        Check(targets.Single() == enemy && enemy.IsDead && m.Human.BoardMinions.Count == 0 &&
+            m.Hand.Hand.Count == 0 && m.Bot.CurrentMana == 8 && m.Bot.BoardMinions.Count == 2 &&
+            m.Bot.BoardMinions[0] == ally && m.Bot.BoardMinions[1].MinionName == body.cardName,
+            "AI failed to append its minion, hit the enemy once and clear the dead target");
+        results.Add("AI retains a targeted damage minion until an enemy appears, then appends and resolves once");
+    }
     static void TauntLethal(List<string> results)
     {
         var m = new Match(); m.Human.Health = 3;
@@ -170,6 +194,7 @@ public static class VerifyAIParity
         {
             SpellLethal(created, results); ConditionalDamage(created, results); Healing(created, results);
             Freeze(created, results); Mana(created, results); TauntLethal(results); Cone(created, results);
+            TargetedMinion(created, results);
             return results.ToArray();
         }
         finally { foreach (var item in created) UnityEngine.Object.DestroyImmediate(item); }

@@ -1,6 +1,8 @@
 # Phase 3 batch 3 — Choosing a target after placing a minion
 
-26 December 2026 · Design only · Runtime baseline `435b5f3`
+26 December 2026 · Batch 3 design · Runtime baseline `435b5f3`
+
+**Batch 4 implemented this flow.** [MinionTargeting](../../Assets/_Project/Scripts/UI/MinionTargeting.cs) owns the pending choice. [MinionTargetButton](../../Assets/_Project/Scripts/UI/MinionTargetButton.cs) distinguishes a fresh click from a release after cancellation. [VerifyTargetedMinions](../../Tools/VerifyTargetedMinions.cs) exercises both manual seats and turn changes using disposable cards. The active roster is unchanged.
 
 **Drop to choose the gap. Click a character to commit. Escape or right-click cancels.** Until the second choice succeeds, the card stays in hand, mana stays available and the board stays unchanged. A drop directly over another minion still chooses only the gap. Even a single legal target needs a deliberate click.
 
@@ -50,7 +52,7 @@ Use one idempotent cleanup path. Invalidate the token and queued click first, de
 
 [AIController.TakeTurn](../../Assets/_Project/Scripts/AI/AIController.cs) can already choose an effect target and call the same rules directly. Preserve its default append position, strategic skips and death sweep. No AI wait, auto-target for the human, new target enum, change to Core or new effect ordering system. Preserve the [deck protections](Phase-2-deck-compatibility.md), hidden opponent hand, opening, Coin, mulligan, moving-card layering and approved presentation.
 
-## Evidence from the existing build
+## Evidence before implementation
 
 Unity 6000.6.9f1 Play mode used a disposable project with a distinct product name and isolated preferences. The active database contained 26 cards and zero chosen-target minions. A temporary one-mana 0/3 with an `AnyMinion` effect recorded its position and dealt one damage. The fixture and logs are external to Git.
 
@@ -66,7 +68,7 @@ The existing placement check passed on both seats. The drag check missed a simul
 
 ## Acceptance for implementation
 
-These checks are **still required** for the proposed interaction. Use disposable cards and isolated preferences. Keep the current roster intact.
+Use disposable cards and isolated preferences. Keep the current roster intact. See [project history](../../PROJECT_HISTORY.md) for the checks run in batch 4.
 
 - Extend [placement](../../Tools/VerifyMinionPlacement.cs) and [rules](../../Tools/VerifyCoreRules.cs) coverage across both seats, all five requirements, empty, first, middle, last and seventh slots, a full row, held dead views and duplicate copies. Check that the original drop never selects a character. Check a lethal hit and exactly one post-action pass.
 - Exercise [targeting](../../Tools/VerifySharedTargeting.cs) and [drag](../../Tools/VerifyCardDragInput.cs) with real pointer events. Include an invalid choice then a valid click, a view rebuild, double click, competing action, lost focus, late release after cancel and stale cleanup during a newer session. Assert no ghost, stale ribbon, stuck fan or unintended attack or power.

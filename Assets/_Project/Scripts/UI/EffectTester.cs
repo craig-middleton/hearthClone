@@ -67,7 +67,12 @@ namespace HearthstoneClone.UI
             (gameManager!=null&&gameManager.OpponentTurnPendingCompletion);
         public bool IsOpponentTurn => turnManager!=null&&turnManager.CurrentPlayer==playerTwo;
         // A temporary input lock is not a recommendation to end the turn.
-        internal bool CanShowActionHints => MatchPlayable && !InputBlocked && (!IsOpponentTurn || manualControlMode);
+        internal bool CanShowActionHints => MatchPlayable && !InputBlocked && !MinionTargetPending &&
+            (!IsOpponentTurn || manualControlMode);
+        public bool MinionTargetPending => minionTargeting?.Pending == true;
+        internal bool CanChooseTarget(MinionTargeting source, PlayerHand hand) =>
+            source == minionTargeting && TurnTimerActive && !InputBlocked && ActiveHand == hand &&
+            (!IsOpponentTurn || manualControlMode);
         private PlayerHand ActiveHand => IsOpponentTurn ? playerTwoHand : playerOneHand;
         private bool CanHighlightCard(CardInstance card) => CanShowActionHints && ActiveHand.HasLegalPlay(card, context);
 
@@ -128,6 +133,7 @@ namespace HearthstoneClone.UI
         private MulliganController mulliganController;
         private CombatInputController combatInputController;
         private CardDragResolver cardDragResolver;
+        private MinionTargeting minionTargeting;
         private GameManager gameManager;
 
         void Start()
@@ -178,16 +184,23 @@ namespace HearthstoneClone.UI
             else StartNewGame();
         }
 
+        void LateUpdate() => minionTargeting?.LateUpdate();
+        void OnDisable() => minionTargeting?.Cancel();
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused) minionTargeting?.Cancel();
+        }
+
         void Update()
         {
-            if (cardDragResolver != null && cardDragResolver.DragInProgress &&
+            if ((MinionTargetPending || cardDragResolver?.DragInProgress == true) &&
                 ((Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame) ||
                  (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)))
             {
                 CancelPendingInput();
                 RefreshHandDisplay();
             }
-            if (!MatchPlayable) { StopTurnClock(); return; }
+            if (!MatchPlayable) { minionTargeting?.Cancel(); StopTurnClock(); return; }
             if(gameManager.OpponentTurnPendingCompletion)
             {
                 StopTurnClock();
@@ -230,7 +243,7 @@ namespace HearthstoneClone.UI
         }
         private bool RequestEndTurn(bool timeout)
         {
-            if (!MatchPlayable || PresentationBusy) return false;
+            if (!MatchPlayable || PresentationBusy || minionTargeting?.Resolving == true) return false;
             if (timeout && !TurnTimeExpired) return false;
             var native = endTurnButton != null ? endTurnButton.GetComponent<NativeTurnButtonPresentation>() : null;
             if (!timeout && native != null && native.IsTransitioning) return false;
@@ -255,10 +268,19 @@ namespace HearthstoneClone.UI
             selectedDeck = deck == null ? null : new List<CardData>(deck);
             BeginNewGame();return true;
         }
-        public void CancelPendingInput() {powerPending=false;targetingRibbon?.Hide();combatInputController?.ClearSelection();cardDragResolver?.CancelDrag();}
+        public void CancelPendingInput()
+        {
+            minionTargeting?.Cancel();
+            powerPending = false;
+            targetingRibbon?.HideOwned(this);
+            combatInputController?.ClearSelection();
+            cardDragResolver?.CancelDrag();
+        }
         public void ResetPresentation(){mulliganController?.CancelPendingCompletion();openingSequence?.Cancel();battleEffects?.ResetEffects();areaSpellAnimator?.ClearEffects();handDisplay?.drawPresentation?.ResetDraws();opponentHandDisplay?.drawPresentation?.ResetDraws();}
         private void OnPowerPressed(bool opponent)
         {
+            if (minionTargeting?.BlocksInput == true ||
+                MinionTargetButton.Consumes(opponent ? opponentHeroPowerButton : heroPowerButton)) return;
             var owner=opponent?playerTwo:playerOne;
             if(gameManager==null||!gameManager.CanUseHeroPower(owner))return;
             if(opponent){gameManager.TryUseHeroPower(owner,new Target(owner));return;}
@@ -271,9 +293,17 @@ namespace HearthstoneClone.UI
             RefreshBoardDisplay();
         }
         private void OnFaceTarget(Player owner)
-        {if(powerPending){if(gameManager.TryUseHeroPower(playerOne,new Target(owner)))CancelPendingInput();return;}combatInputController.OnFaceClicked(owner);}
+        {
+            if (minionTargeting?.BlocksInput == true) return;
+            if (powerPending) { if (gameManager.TryUseHeroPower(playerOne, new Target(owner))) CancelPendingInput(); return; }
+            combatInputController.OnFaceClicked(owner);
+        }
         private void OnMinionTarget(Minion minion,Player owner)
-        {if(powerPending){if(gameManager.TryUseHeroPower(playerOne,new Target(minion)))CancelPendingInput();return;}combatInputController.OnMinionClicked(minion,owner);}
+        {
+            if (minionTargeting?.BlocksInput == true) return;
+            if (powerPending) { if (gameManager.TryUseHeroPower(playerOne, new Target(minion))) CancelPendingInput(); return; }
+            combatInputController.OnMinionClicked(minion, owner);
+        }
         private void OnDragBegan(CardInstance card,CardView view){CancelPendingInput();cardDragResolver.OnCardDragBegan(card,view);}
 
         // Composition root: builds the entire per-game object graph from scratch (players,
@@ -411,6 +441,8 @@ namespace HearthstoneClone.UI
                 RefreshAll);
             gameManager.IsPresentationBusy=()=>PresentationBusy;
             gameManager.IsInputLocked=()=>TurnTimeExpired;
+            minionTargeting = new MinionTargeting(this, context, turnManager, gameManager.AfterGameAction);
+            cardDragResolver.BindMinionTargeting(minionTargeting);
             if(battleEffects!=null)
             {
                 battleEffects.Bind(board,boardDisplay,opponentBoardDisplay,faceView,opponentFaceView);
@@ -617,6 +649,7 @@ namespace HearthstoneClone.UI
                     combatInputController.SelectedAttacker,
                     showAttackEligibility: turnManager.CurrentPlayer == playerTwo && manualControlMode);
             }
+            minionTargeting?.BindButtons();
         }
 
         private void RefreshFaceDisplay()
