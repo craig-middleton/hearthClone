@@ -1,8 +1,8 @@
-# Phase 3 batches 5 and 6 — Effect ordering and death resolution
+# Phase 3 batches 5, 6 and 9 — Effect ordering and death resolution
 
 26 December 2026 · Reviewed main `0b2e236` · Review committed in `b66df2a` · [Roadmap](../ROADMAP.md)
 
-**Batch 6 fixed area hit reporting.** The 26 active cards are unchanged. All four active area cards are spells. Only a temporary minion exposed the mismatch in batch 5. The two listener risks in section 3 remain open.
+**Batch 6 fixed area hit reporting. Batch 9 fixed interrupted card cleanup.** The 26 active cards are unchanged. All four active area cards are spells. Only a temporary minion exposed the mismatch in batch 5. Nested plays remain open in section 3.
 
 ## 1. How insertion changed the reported hits
 
@@ -64,8 +64,16 @@ A single turn change can cause several refreshes. In the busy AI fixture, an arm
 
 The following tests injected listeners into a disposable hand. Neither demonstrates an ordinary player action in the current build.
 
-- **A listener can interrupt cleanup.** Kill a one-health Taunt with Arcane Explosion and throw from `CardResolved`. The exception escaped after payment. `CardPlayed` never fired and the dead Taunt remained on the board. [Taunt lookup](../../Assets/_Project/Scripts/Core/Board.cs#L66-L83) still blocked a hero attack until explicit cleanup. The [area animation guard](../../Assets/_Project/Scripts/UI/AreaSpellAnimator.cs#L72-L105) protects its own iterator only. A future fix should isolate presentation failures and guarantee cleanup of an accepted play without retrying payment.
+- **Interrupted cleanup, fixed in batch 9.** Kill a one-health Taunt with Arcane Explosion and throw from `CardResolved`. On `8da59b1` the exception escaped after payment. `CardPlayed` never fired and the dead Taunt remained on the board. [Taunt lookup](../../Assets/_Project/Scripts/Core/Board.cs#L66-L83) still blocked a hero attack until explicit cleanup. The [area animation guard](../../Assets/_Project/Scripts/UI/AreaSpellAnimator.cs#L72-L105) protects its own iterator only.
 - **A listener can start a second play immediately.** In the same lethal scenario, have the first `CardResolved` listener play a legal minion. The order was first resolved → second resolved → second played → first played. The dead Taunt was still attached when the second call began. [RemoveDeadMinions](../../Assets/_Project/Scripts/Core/Board.cs#L66-L70) simply removes entries. It records no death order. Before adding death triggers, define when a new action may start, which deaths belong together, how ties resolve and when to check the result. Do not rely on observer subscription order for these rules.
+
+### Batch 9 fix
+
+After the effect finishes, [PlayerHand](../../Assets/_Project/Scripts/Cards/PlayerHand.cs#L195-L221) takes a snapshot of the subscribers to each event as it begins. It calls each one in order and logs any exception with the card asset. A failure leaves the remaining listeners free to inspect the same target and hit list. The play returns success once. Human and AI callers still own cleanup, so lethal views can be captured before either row is swept.
+
+The exception handler covers only the individual callbacks for `CardResolved` and `CardPlayed`. Payment, insertion and effect execution stay outside it. No operation is retried. This cannot undo changes a subscriber made before throwing or repair its presentation.
+
+Run [VerifyGameManagerLifecycle.InterruptedCleanup()](../../Tools/VerifyGameManagerLifecycle.cs) separately from its normal `Main()` in an isolated Play mode project. Expect seven intentional exception logs. For each manual seat and AI, a listener throws at each event before a healthy observer. The test checks event order, the lethal Taunt's owner at capture, one payment, the remaining duplicate, the next hero attack and turn ownership. A final throwing listener on a lethal AI spell tests result commitment without an extra turn or power.
 
 ## Batch 5 verification limits
 

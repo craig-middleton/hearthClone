@@ -2011,3 +2011,11 @@ The Unity 6000.7.1f1 upgrade was checked separately using copies of the local mi
 Recorded Craig's upgrade from 6000.6.9f1 to [6000.7.1f1](ProjectSettings/ProjectVersion.txt) separately after Phase 3 batch 8. The package lock resolved all 58 direct dependencies and 73 packages in total. The [Unity 6.7 upgrade guide](https://docs.unity.com/en-us/engine/6000.7/manual/upgrade-guides/upgrade-guide-unity67) recommends tracking the new project package policy. The migration includes 24 URP material updates. On the three partially edited deck materials, only the asset version changed in Git. The local texture changes and all other unrelated edits stayed outside the commit.
 
 Isolated exports passed 14 Play mode checks and a separate AI-first handoff, seven Python tests, a Linux build, three collection exit paths and area spell checks from both seats. The first Editor exit recreated the existing menu and two font material diffs. The generated empty YAML field spacing was retained after Unity restored it on import. The Search startup exception, TextMeshPro shader deprecations and Linux ComputeBuffer warnings remain open.
+
+## 26 December 2026 — Phase 3 batch 9, interrupted card cleanup
+
+Reproduced the [batch 5 listener failure](Docs/Recovery/Phase-3-effect-ordering.md#batch-9-fix) on Unity 6.7 at `8da59b1`. A throwing CardResolved observer skipped CardPlayed after Arcane Explosion had spent mana and killed the last Taunt. An attack on the hero remained blocked until a manual sweep.
+
+[PlayerHand](Assets/_Project/Scripts/Cards/PlayerHand.cs) now logs each failing play observer independently and continues in subscription order. Keeping both notifications before the caller's sweep preserves lethal views. The rules still execute once and exceptions inside the effect itself still propagate. Nested plays remain open.
+
+Ten isolated Play mode checks passed, including [interrupted cleanup](Tools/VerifyGameManagerLifecycle.cs) for both manual seats, AI follow-up and lethal. Seven injected exceptions were logged. The Linux player passed nine casts and both handoffs with four intentional exceptions across the two Arcane Explosion casts. The scratch projects used separate preferences. No saved decks or local exclusions changed.

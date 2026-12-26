@@ -197,9 +197,27 @@ namespace HearthstoneClone.Cards
             else if (effect != null)
                 effect.Execute(context, effectTarget, CorePlayer);
 
-            CardResolved?.Invoke(card, effectTarget);
-            CardPlayed?.Invoke(card, affectedMinions);
+            NotifyPlayObservers(CardResolved, card, effectTarget);
+            NotifyPlayObservers(CardPlayed, card, affectedMinions);
             return true;
+        }
+
+        // The play is already paid for and resolved. A broken presentation listener
+        // must not skip later lethal-view captures or the caller's death sweep.
+        private static void NotifyPlayObservers<T>(System.Action<CardInstance, T> observers, CardInstance card, T payload)
+        {
+            if (observers == null) return;
+            foreach (System.Action<CardInstance, T> observer in observers.GetInvocationList())
+            {
+                try
+                {
+                    observer(card, payload);
+                }
+                catch (System.Exception error)
+                {
+                    UnityEngine.Debug.LogException(error, card.Data);
+                }
+            }
         }
     }
 }

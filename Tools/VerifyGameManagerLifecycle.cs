@@ -105,7 +105,7 @@ public static class VerifyGameManagerLifecycle
             powers == 2 && refreshes == 3, "Manual Player Two power or event count changed");
     }
 
-    static void VerifyAIStopsAtLethal()
+    static void VerifyAIStopsAtLethal(bool interrupt = false)
     {
         var damage = ScriptableObject.CreateInstance<DealDamageEffect>();
         var lethal = ScriptableObject.CreateInstance<CardData>();
@@ -123,6 +123,8 @@ public static class VerifyGameManagerLifecycle
             turns.StartGame();
             var handOne = new PlayerHand(one, new List<CardData>());
             var handTwo = new PlayerHand(two, new List<CardData> { lethal });
+            if (interrupt)
+                handTwo.CardPlayed += (_, _) => throw new InvalidOperationException("Injected lethal listener failure");
             var combat = new CombatInputController(board, turns, one, two,
                 () => false, () => true, () => false, null, null);
             var manager = new GameManager(board, turns, one, two, handOne, handTwo,
@@ -131,7 +133,7 @@ public static class VerifyGameManagerLifecycle
             int powers = 0;
             manager.HeroPowerUsed += (_, __, ___) => powers++;
             manager.OnEndTurnClicked();
-            Check(manager.GameOver && one.Health <= 0, "AI lethal did not end the match");
+            Check(manager.GameOver && one.Health == 0 && !board.TryCommitResult(), "AI lethal result was not committed once");
             Check(powers == 0 && two.Armor == 0 && !two.HasUsedHeroPowerThisTurn && two.CurrentMana == 4,
                 "AI used Armor Up or spent its mana after ending the match");
             Check(!manager.OpponentTurnPendingCompletion && !manager.TryCompleteOpponentTurn() &&
@@ -141,6 +143,93 @@ public static class VerifyGameManagerLifecycle
         {
             UnityEngine.Object.DestroyImmediate(lethal);
             UnityEngine.Object.DestroyImmediate(damage);
+        }
+    }
+
+    static void VerifyInterruptedSweep(CardData spell, bool second, bool ai)
+    {
+        var one = new Player("One");
+        var two = new Player("Two");
+        var board = new Board(one, two);
+        var context = new GameContext(board);
+        var turns = new TurnManager(board);
+        var caster = second ? two : one;
+        var enemy = board.GetOpponent(caster);
+        var attacker = new Minion("Ready", 2, 2);
+        var taunt = new Minion("Last Taunt", 1, 1, true);
+        caster.BoardMinions.Add(attacker);
+        enemy.BoardMinions.Add(taunt);
+        caster.MaxMana = 1;
+        turns.StartGame(caster);
+
+        var first = new PlayerHand(one, new List<CardData> { spell });
+        var other = new PlayerHand(two, new List<CardData> { spell });
+        var hand = second ? other : first;
+        hand.AddCardToHand(spell);
+        var copy = hand.Hand[0];
+        var spare = hand.Deck[0];
+        var combat = new CombatInputController(board, turns, one, two,
+            () => board.GameOver, () => true, () => !ai, null, null);
+        var manager = new GameManager(board, turns, one, two, first, other,
+            new AIController(other, context, board), combat, null, null, () => true, () => !ai, null);
+
+        // Assert outside the listeners. PlayCard deliberately isolates their exceptions.
+        string order = "";
+        hand.CardResolved += (_, _) =>
+        {
+            order += "R";
+            throw new InvalidOperationException("Injected CardResolved listener failure");
+        };
+        hand.CardResolved += (card, target) =>
+        {
+            if (card == copy && target.TargetPlayer == caster && taunt.IsDead) order += "r";
+        };
+        hand.CardPlayed += (_, _) =>
+        {
+            order += "P";
+            throw new InvalidOperationException("Injected CardPlayed listener failure");
+        };
+        hand.CardPlayed += (card, hits) =>
+        {
+            if (card == copy && hits.Count == 1 && hits[0] == taunt && board.GetOwnerOf(taunt) == enemy) order += "p";
+        };
+
+        manager.BeginFirstTurn(); // Draw the duplicate and run the whole turn for AI.
+        if (!ai)
+        {
+            Check(hand.PlayCard(copy, context), "Interrupted cast reported failure");
+            manager.AfterGameAction();
+            Check(Combat.TryAttack(attacker, new Target(enemy), board, out var reason), reason);
+        }
+        Check(order == "RrPp", "Lost or repeated pre-sweep observers: " + order);
+        Check(caster.CurrentMana == 0 && hand.Hand.Count == 1 && hand.Hand[0] == spare &&
+            taunt.CurrentHealth == 0, "Wrong payment, copy or damage after listener failure");
+        Check(board.GetOwnerOf(taunt) == null && enemy.Health == 28, "Sweep failed to unblock the next attack");
+        Check(!manager.OpponentTurnPendingCompletion && turns.CurrentPlayer == (ai ? enemy : caster) &&
+            turns.TurnNumber == (ai ? 2 : 1), "Interrupted cast lost or repeated the handoff");
+    }
+
+    // Opt in separately from Main because this check deliberately logs seven exceptions.
+    public static string InterruptedCleanup()
+    {
+        var spell = ScriptableObject.CreateInstance<CardData>();
+        var damage = ScriptableObject.CreateInstance<EnemyBoardDamageEffect>();
+        try
+        {
+            spell.cardName = "Disposable sweep";
+            spell.cardType = CardType.Spell;
+            spell.manaCost = 2;
+            spell.onPlayEffect = damage;
+            VerifyInterruptedSweep(spell, second: false, ai: false);
+            VerifyInterruptedSweep(spell, second: true, ai: false);
+            VerifyInterruptedSweep(spell, second: true, ai: true);
+            VerifyAIStopsAtLethal(interrupt: true);
+            return "Both manual seats and AI retained lethal capture, payment, cleanup, follow-up attack and final result.";
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(damage);
+            UnityEngine.Object.DestroyImmediate(spell);
         }
     }
 

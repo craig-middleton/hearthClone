@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 26 December 2026 — Unity 6.7. Limits in HANDOFF.md._
+_Updated 26 December 2026 — Phase 3 batch 9. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -112,7 +112,7 @@ Constraint notes live above; these rows say what each file does.
 | `Target.cs` | `Scripts/Core/` | A `Player` **or** a `Minion`. `TakeDamage()`, `GetCurrentHealth()`, `GainMana(int)` (clamped at `TurnManager.MaxManaCap`). Non-null with both fields null is a valid-but-rejected state — `TryAttack` rejects it. |
 | `Combat.cs` | `Scripts/Core/` | Static, stateless. `TryAttack(Minion, Target, Board, out string failReason)`. Sole owner of the Taunt rule; derives the defender internally so no caller can select the wrong side. Fail-reason priority: frozen → summoning-sick → already-attacked. Constraints 4–5. |
 | `TurnManager.cs` | `Scripts/Core/` | `StartGame(firstPlayer)` binds once per board. Owns turn number, active player, mana growth to 10 and Freeze hooks. EndTurn cannot advance before start or after lethal. |
-| `PlayerHand.cs` | `Scripts/Cards/` | Owns hand/deck copies, shuffle, ten-card burn, fatigue and batched mulligan. PlayCard shares target checks with AI. It rejects bad slots, spell positions and full rows before spending. Summons use the chosen gap or append by default. ExecuteArea selects once after insertion and before damage. CardPlayed reports those same ordered hits, including deaths. |
+| `PlayerHand.cs` | `Scripts/Cards/` | Owns copies, shuffle, ten-card burn, fatigue and mulligan. PlayCard validates targets, space and slots before spending. Summons use a chosen gap or append. ExecuteArea selects once after insertion. CardResolved then CardPlayed isolate each listener so ordered hits, including deaths, reach observers before cleanup. |
 | `EffectTester.cs` | `Scripts/UI/` | Builds and refreshes matches. Random or forced starter, 30 regular cards per deck, 3/4 opening, extra Coin for the nonstarter and live deck counts. NativeOpeningSequence waits for the board and Coin before first draw, clock and End Turn. Battle and area effects gate input. AI completion starts a fresh human clock. Draw flights lock only their own cards. |
 | `GameManager.cs` | `Scripts/UI/` | Uses HeroPower.CanUse plus UI gates. Draws for the starter, runs AI on its turn and waits for queued effects before handing back control. AfterGameAction sweeps deaths, clears dead selection, commits win/draw once and refreshes. |
 | `MulliganController.cs` | `Scripts/UI/` | Plain C# class owning the mulligan selection/confirm flow and `MulliganComplete`. `mulliganSelections` is `HashSet<CardInstance>`. Does **not** wire `confirmMulliganButton.onClick` — `EffectTester.Start()` wires it exactly once as a trampoline (`() => mulliganController.OnConfirmMulliganClicked()`, resolving the *current* field). A new `MulliganController` is built per game, so wiring it in the constructor would stack a listener bound to the old instance on every restart. The constructor only stores the button, to hide it on confirm. Constraint 19 (log context loss). |
@@ -188,7 +188,7 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. Phase 3 [effect review](Docs/Recovery/Phase-3-effect-ordering.md) leaves interrupted cleanup and nested plays open before death triggers. Preserve all 26 cards, decks, opening, Coin, mulligan and moving-card layering.
+1. Phase 3 needs a [nested play policy](Docs/Recovery/Phase-3-effect-ordering.md#3-gaps-before-adding-triggered-effects) before death triggers. Preserve all 26 cards, decks, opening, Coin, mulligan and moving-card layering.
 2. Follow the [roadmap](Docs/ROADMAP.md). Hero and class rules belong in Phase 4. Check deck capacity before enforcing them. Review [candidates](Docs/Recovery/Phase-2-replacement-design.md) before Phase 5 releases.
 3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.
