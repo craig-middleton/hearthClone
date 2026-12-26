@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using HearthstoneClone.Cards;
-using HearthstoneClone.Core;
 
 namespace HearthstoneClone.UI
 {
@@ -17,7 +16,7 @@ namespace HearthstoneClone.UI
         private readonly List<CardView> renderedViews = new();
         private readonly List<(CardData data, string name, string description, Sprite artwork,
             CardType type, SpellSchool school, int cost, int attack, int health)> renderedFaces = new();
-        private (GameObject prefab, Player owner, bool concealed, HandFanLayout fan,
+        private (GameObject prefab, Func<CardInstance, bool> highlight, bool concealed, HandFanLayout fan,
             Action<CardInstance, CardView, PointerEventData> ended, Action<CardInstance, CardView> began,
             Func<bool> eligible) binding;
 
@@ -46,7 +45,7 @@ namespace HearthstoneClone.UI
         // plumbing. faceDown and fanInteractive are independent concerns (visibility vs.
         // interactivity) even though they may end up driven by the same underlying flag at a
         // call site - keep both wired if that flag's meaning ever changes.
-        public void RenderHand(List<CardInstance> hand, Action<CardInstance, CardView, PointerEventData> onCardDragEnded = null, Action<CardInstance, CardView> onCardDragBegan = null, Func<bool> canDrag = null, Func<bool> faceDown = null, Func<bool> fanInteractive = null, Player presentationOwner = null)
+        public void RenderHand(List<CardInstance> hand, Action<CardInstance, CardView, PointerEventData> onCardDragEnded = null, Action<CardInstance, CardView> onCardDragBegan = null, Func<bool> canDrag = null, Func<bool> faceDown = null, Func<bool> fanInteractive = null, Func<CardInstance, bool> canHighlight = null)
         {
             if (handPanel == null)
             {
@@ -57,7 +56,7 @@ namespace HearthstoneClone.UI
             bool isFaceDown = hand != null && faceDown != null && faceDown();
             var fanLayout = handPanel.GetComponent<HandFanLayout>();
             bool isInteractive = hand != null && fanLayout != null && (fanInteractive == null || fanInteractive());
-            var requested = (cardViewPrefab, presentationOwner, isFaceDown, fanLayout,
+            var requested = (cardViewPrefab, canHighlight, isFaceDown, fanLayout,
                 onCardDragEnded, onCardDragBegan, canDrag);
 
             // Highlights and input read live mana, board and turn state. Reuse only identical
@@ -102,7 +101,7 @@ namespace HearthstoneClone.UI
                 }
 
                 view.SetCard(card, onCardDragEnded, onCardDragBegan, canDrag, isFaceDown);
-                view.GetComponent<NativeHandCardPresentation>()?.Bind(presentationOwner, handPanel);
+                view.GetComponent<NativeHandCardPresentation>()?.Bind(canHighlight, handPanel);
                 renderedViews.Add(view);
                 renderedFaces.Add(Face(card.Data));
             }

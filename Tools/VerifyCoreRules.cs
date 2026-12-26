@@ -148,6 +148,53 @@ public static class VerifyCoreRules
         results.Add("Both seats reject cards, combat and powers before start, off turn and after win, loss or draw. Legal actions resolve once after turn change.");
     }
 
+    static void LegalPlayHints(List<string> results, List<UnityEngine.Object> created)
+    {
+        var match = new Match();
+        var owner = match.One;
+        var context = new GameContext(match.Board);
+        var hand = new PlayerHand(owner, new List<CardData>());
+        var spell = NewCard(created, "Hint", TargetRequirement.AnyMinion);
+        hand.AddCardToHand(spell);
+        var card = hand.Hand[0];
+        int events = 0;
+        hand.CardPlayed += (_, _) => events++;
+        hand.CardResolved += (_, _) => events++;
+        owner.CurrentMana = spell.manaCost;
+        bool Ready() => hand.HasLegalPlay(card, context);
+
+        foreach (TargetRequirement requirement in Enum.GetValues(typeof(TargetRequirement)))
+        {
+            spell.targetRequirement = requirement;
+            Check(Ready() == (requirement != TargetRequirement.AnyMinion), "Empty board hint for " + requirement);
+        }
+        spell.targetRequirement = TargetRequirement.AnyMinion;
+        var target = match.Add(match.Two);
+        Check(Ready() && !hand.HasLegalPlay(new CardInstance(spell), context), "Wrong hand copy or missed enemy");
+        target.CurrentHealth = 0;
+        Check(!Ready(), "Dead minion counted as a target");
+        var friendly = match.Add(owner);
+        Check(Ready(), "Missed friendly minion");
+        owner.CurrentMana--;
+        Check(!Ready(), "Unaffordable spell counted");
+        owner.CurrentMana++;
+        Check(Ready() && events == 0 && hand.Hand.Count == 1 && hand.Hand[0] == card &&
+            owner.CurrentMana == 2 && owner.BoardMinions[0] == friendly && match.Two.BoardMinions[0] == target,
+            "Hints spent resources, cleaned up the board or raised events");
+        Check(hand.PlayCard(card, context, new Target(friendly)) && events == 2 && !Ready(),
+            "Legal card did not resolve once or remained available");
+        hand.AddCardToHand(spell);
+        card = hand.Hand[0];
+        owner.CurrentMana = 2;
+        match.Turns.EndTurn();
+        Check(!Ready(), "Hint survived a turn change");
+        match.Turns.EndTurn();
+        Check(Ready(), "Returning owner lost a legal hint");
+        match.Two.Health = 0;
+        Check(!Ready(), "Hint survived lethal damage");
+        results.Add("Read-only legal play covers every target requirement, exact hand copies, living targets, mana, turns and lethal");
+    }
+
     static void TargetBoundaries(List<string> results, List<UnityEngine.Object> created)
     {
         var match = new Match(); var attacker = match.Add(match.One, "Attacker");
@@ -301,6 +348,7 @@ public static class VerifyCoreRules
         try
         {
             TurnBoundaries(results, created);
+            LegalPlayHints(results, created);
             TargetBoundaries(results, created);
             var cone = ScriptableObject.CreateInstance<ConeOfColdEffect>(); created.Add(cone);
             match = new Match(); var left = match.Add(match.One, "Left");

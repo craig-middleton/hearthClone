@@ -66,9 +66,26 @@ namespace HearthstoneClone.UI
         private bool InputBlocked => PresentationBusy || TurnTimeExpired ||
             (gameManager!=null&&gameManager.OpponentTurnPendingCompletion);
         public bool IsOpponentTurn => turnManager!=null&&turnManager.CurrentPlayer==playerTwo;
-        // Conservative visual hint: affordable cards may still require a valid target.
-        public bool HasVisibleActions => playerOne!=null&&(playerOne.BoardMinions.Exists(m=>m.CanAttack)||
-            playerOneHand.Hand.Exists(c=>c.Data.manaCost<=playerOne.CurrentMana)||gameManager.CanUseHeroPower(playerOne));
+        // A temporary input lock is not a recommendation to end the turn.
+        internal bool CanShowActionHints => MatchPlayable && !InputBlocked && (!IsOpponentTurn || manualControlMode);
+        private PlayerHand ActiveHand => IsOpponentTurn ? playerTwoHand : playerOneHand;
+        private bool CanHighlightCard(CardInstance card) => CanShowActionHints && ActiveHand.HasLegalPlay(card, context);
+
+        public bool HasVisibleActions
+        {
+            get
+            {
+                if (!CanShowActionHints) return false;
+                var hand = ActiveHand;
+                var actor = hand.CorePlayer;
+                if (gameManager.CanUseHeroPower(actor)) return true;
+                foreach (var minion in actor.BoardMinions)
+                    if (minion.CanAttack) return true;
+                foreach (var card in hand.Hand)
+                    if (hand.HasLegalPlay(card, context)) return true;
+                return false;
+            }
+        }
 
         [Header("Face UI")]
         private int playerOneStartingDeckSize;
@@ -562,7 +579,7 @@ namespace HearthstoneClone.UI
 
             if (handDisplay != null)
             {
-                handDisplay.RenderHand(playerOneHand.Hand, cardDragResolver.OnCardDragEnd, OnDragBegan, cardDragResolver.CanPlayerOneDrag, presentationOwner: playerOne);
+                handDisplay.RenderHand(playerOneHand.Hand, cardDragResolver.OnCardDragEnd, OnDragBegan, cardDragResolver.CanPlayerOneDrag, canHighlight: CanHighlightCard);
             }
 
             if (opponentHandDisplay != null)
@@ -577,7 +594,7 @@ namespace HearthstoneClone.UI
                 // Craig is piloting Player Two), fanInteractive reads manualControlMode (fan only
                 // goes interactive when piloting). A future edit changing one must consider
                 // whether the other still needs to change too.
-                opponentHandDisplay.RenderHand(playerTwoHand.Hand, cardDragResolver.OnOpponentCardDragEnd, OnDragBegan, cardDragResolver.CanPlayerTwoDrag, () => !manualControlMode, () => manualControlMode, presentationOwner: playerTwo);
+                opponentHandDisplay.RenderHand(playerTwoHand.Hand, cardDragResolver.OnOpponentCardDragEnd, OnDragBegan, cardDragResolver.CanPlayerTwoDrag, () => !manualControlMode, () => manualControlMode, canHighlight: CanHighlightCard);
             }
         }
 

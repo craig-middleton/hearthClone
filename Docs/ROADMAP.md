@@ -10,7 +10,7 @@ Read the [rolling handoff](../HANDOFF.md) for the current task and the [full Pha
 | --- | --- | --- |
 | 1 | Code review and stability assessment | Review complete. All eight follow-up batches are complete. See the [handoff](../HANDOFF.md) for verification limits. |
 | 2 | Proper card database | [Batch 5 review](Recovery/Phase-2-readiness.md) found the [database](Recovery/Phase-2-card-database.md) and [saved-deck protections](Recovery/Phase-2-deck-compatibility.md) ready for Phase 3. All 26 cards remain active. The [15 prototypes](Recovery/Phase-2-prototype-review.md) remain unidentified and [replacements](Recovery/Phase-2-replacement-design.md) await approval. |
-| 3 | Gameplay mechanics and rules expansion | Batch 1 adds shared turn and game-over checks for cards, attacks and powers, including AI. Continue with legal choices, targeting and effect ordering as mechanics grow. Keep the existing Core, Cards and Effects assemblies. |
+| 3 | Gameplay mechanics and rules expansion | Batches 1 and 2 share turn ownership, game-over checks and [legal card choices](../Assets/_Project/Scripts/Cards/PlayerHand.cs) across rules, UI and AI. Continue with targeting and effect ordering. Keep the existing Core, Cards and Effects assemblies. |
 | 4 | Heroes, classes and deck management | Make heroes and powers selectable independently of player position. Introduce class-aware deck building when the available card pool supports it. Keep Save Deck and Clear Deck. |
 | 5 | Playable card expansion | Grow the playable pool in tested batches. Check identity, effects, legal targets, collection behaviour and real match use for each batch. |
 | 6 | AI improvements | Improve combined lethal decisions, target choices, trading and mana use. Add reproducible decision scenarios. |

@@ -27,7 +27,7 @@ namespace HearthstoneClone.UI
         void LateUpdate()
         {
             if(flipping||game.faceView.Player==null)return;
-            bool next=!game.IsOpponentTurn&&!game.HasVisibleActions;
+            bool next=game.CanShowActionHints&&!game.HasVisibleActions;
             if(next!=green){green=next;Play(green?"ENDTURN_NO_MORE_PLAYS":"ENDTURN_YOUR_TURN");paint.mainTextureOffset=green?new Vector2(0,.5f):Vector2.zero;}
             greenHighlight.enabled=green||hover;
         }
@@ -65,7 +65,8 @@ namespace HearthstoneClone.UI
                 Play("ENDTURN_WAITING");yield return new WaitForSeconds(.65f);
                 while(game.ActionEffectsBusy)yield return null;
             }
-            if(!game.IsOpponentTurn)
+            // Manual Player Two also needs the playable face before a green hint.
+            if(!game.IsOpponentTurn || game.manualControlMode)
             {
                 Play("ENDTURN_YOUR_TURN");
                 // Hover/green clips have no root flip channel. Letting them stop this

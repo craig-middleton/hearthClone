@@ -133,6 +133,57 @@ public static class VerifyNativeHandOutlines
         }
     }
 
+    static async Task CheckHints(EffectTester game, PlayerHand hand, Transform panel, CardData minion)
+    {
+        var owner = hand.CorePlayer;
+        var enemy = game.opponentFaceView.Player;
+        var button = game.endTurnButton.GetComponent<NativeTurnButtonPresentation>();
+        var cone = game.Database.BySourceId("EX1_275");
+        var sweep = game.Database.BySourceId("CS2_025");
+        owner.BoardMinions.Clear();
+        enemy.BoardMinions.Clear();
+        owner.CurrentMana = 3;
+        owner.HasUsedHeroPowerThisTurn = true;
+
+        async Task Expect(CardData card, bool outlined, bool canAct, string reason)
+        {
+            if (hand.Hand.Count != 1 || hand.Hand[0].Data != card)
+            {
+                hand.Hand.Clear();
+                hand.AddCardToHand(card);
+            }
+            await RefreshFrame(game);
+            await Frame();
+            var style = HandCard(panel, card);
+            Check(Hidden(style) == !outlined && game.HasVisibleActions == canAct &&
+                (button.paintRenderer.material.mainTextureOffset.y > .49f) == !canAct,
+                $"Hint mismatch for {reason}: outline={!Hidden(style)}, actions={game.HasVisibleActions}, atlas={button.paintRenderer.material.mainTextureOffset}");
+        }
+
+        await Expect(cone, false, false, "no minion and power spent");
+        var cached = HandCard(panel, cone);
+        owner.HasUsedHeroPowerThisTurn = false;
+        await Expect(cone, false, true, "power only");
+        owner.HasUsedHeroPowerThisTurn = true;
+        enemy.BoardMinions.Add(new Minion("Target", 1, 1, false, minion.artwork));
+        await Expect(cone, true, true, "enemy target");
+        Check(HandCard(panel, cone) == cached, "Target change replaced the same card view");
+        enemy.BoardMinions.Clear();
+        await Expect(cone, false, false, "last target removed");
+        await Expect(sweep, true, true, "legal empty-board sweep");
+        owner.CurrentMana = 10;
+        for (int i = 0; i < 7; i++)
+            owner.BoardMinions.Add(new Minion("Occupied", 1, 3, false, minion.artwork));
+        await Expect(minion, false, false, "full board with sleeping minions");
+        owner.BoardMinions[0].ResetForNewTurn();
+        await Expect(minion, false, true, "ready attack only");
+        owner.BoardMinions[0].Freeze();
+        await Expect(minion, false, false, "last attacker frozen");
+        owner.BoardMinions.RemoveAt(6);
+        await Expect(minion, true, true, "board space restored");
+        owner.BoardMinions.Clear();
+    }
+
     public static async Task<string> Main()
     {
         Check(EditorApplication.isPlaying && Mathf.Abs(Time.timeScale - 1) < .00001f, "Play with normal timeScale1 required");
@@ -143,17 +194,13 @@ public static class VerifyNativeHandOutlines
         try
         {
             game.manualControlMode = true; game.startingPlayer = StartingPlayerSelection.PlayerOne;
-            game.frontEnd.ShowMenu();
-            await Frame();CacheSourceInputs();
-            game.frontEnd.Play();
-            game.confirmMulliganButton.onClick.Invoke();
-            await Until(() => !game.ActionEffectsBusy && !game.handDisplay.drawPresentation.IsBusy && !game.opponentHandDisplay.drawPresentation.IsBusy,
-                90000, "Opening presentation did not finish");
+            CacheSourceInputs();
+            await MatchReadiness.Begin(game);
 
             var owner = game.faceView.Player;
             var hand = (PlayerHand)typeof(EffectTester).GetField("playerOneHand", Private).GetValue(game);
             var minion = game.cardPool.First(card => card.cardType == CardType.Minion && card.manaCost > 0);
-            var spell = game.cardPool.First(card => card.cardType == CardType.Spell && card.manaCost > 0);
+            var spell = game.Database.BySourceId("CS2_029");
             hand.Hand.Clear();
             hand.AddCardToHand(minion);
             hand.AddCardToHand(spell);
@@ -211,11 +258,26 @@ public static class VerifyNativeHandOutlines
             });
             await Frame();
 
-            await Until(() => !game.endTurnButton.GetComponent<NativeTurnButtonPresentation>().IsTransitioning, 90000, "Source End Turn transition stuck");
+            await CheckHints(game, hand, game.handDisplay.handPanel, minion);
+            await MatchReadiness.EndTurnReady(game);
             game.endTurnButton.onClick.Invoke();
             await Until(() => game.TimedTurnNumber == 2 && !game.opponentHandDisplay.drawPresentation.IsBusy,
                 90000, "Manual second-side turn/draw did not settle");
+            await MatchReadiness.EndTurnReady(game);
+            var second = (PlayerHand)typeof(EffectTester).GetField("playerTwoHand", Private).GetValue(game);
+            second.Hand.Clear();
+            second.AddCardToHand(spell);
+            second.CorePlayer.HasUsedHeroPowerThisTurn = true;
+            second.CorePlayer.CurrentMana = 0;
+            await RefreshFrame(game);
+            var turn = game.endTurnButton.GetComponent<NativeTurnButtonPresentation>();
+            Check(!game.HasVisibleActions && turn.paintRenderer.material.mainTextureOffset.y > .49f,
+                "Manual Player Two inherited Player One's actions");
+            second.CorePlayer.CurrentMana = spell.manaCost;
             await Frame();
+            Check(game.HasVisibleActions && turn.paintRenderer.material.mainTextureOffset.y == 0 &&
+                HandCard(game.opponentHandDisplay.handPanel, spell).spellOutline.enabled,
+                "Manual Player Two did not regain a legal hint");
             Check(game.handDisplay.handPanel.GetComponentsInChildren<NativeHandCardPresentation>().All(Hidden),
                 "Inactive player's cards retained ready outlines");
             game.manualControlMode = false;
@@ -223,18 +285,18 @@ public static class VerifyNativeHandOutlines
             Check(game.opponentHandDisplay.handPanel.GetComponentsInChildren<NativeHandCardPresentation>().All(Hidden),
                 "Concealed opponent cards retained ready outlines");
 
-            game.frontEnd.ShowMenu();
-            game.frontEnd.Play();
-            await Frame();
-            Check(game.mulliganPanel.GetComponentsInChildren<NativeHandCardPresentation>().All(Hidden),
+            await MatchReadiness.Open(game);
+            Check(!game.HasVisibleActions && game.mulliganPanel.GetComponentsInChildren<NativeHandCardPresentation>().All(Hidden),
                 "Mulligan choices have hand-ready outlines");
-            game.frontEnd.ShowMenu();
+            await MatchReadiness.ReturnToMenu(game);
             game.frontEnd.chooseDeckButton.onClick.Invoke();
+            await Until(() => game.frontEnd.deckScreen.activeInHierarchy && game.frontEnd.collectionGrid.childCount > 0,
+                30000, "Collection did not open");
             await Frame();
             Check(game.frontEnd.collectionGrid.GetComponentsInChildren<NativeHandCardPresentation>().All(Hidden),
                 "Deck collection cards have hand-ready outlines");
-            game.frontEnd.ShowMenu();
-            return "Original 32-vertex hand planes, both rendered UV channels/vertex-red weights/stable actor seed/shared material, source silhouettes/green vectors, affordability, board space, input/clipping, inactive turn, concealed opponent, drag ghost, mulligan and collection suppression passed. GPU shader-math/image comparison remains separate.";
+            await MatchReadiness.ReturnToMenu(game);
+            return "Hand geometry and material, card and End Turn hints for both seats, targeting, empty sweep, board space, attack, power, drag ghost, mulligan and collection suppression passed.";
         }
         finally
         {

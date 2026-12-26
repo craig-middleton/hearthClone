@@ -111,7 +111,12 @@ namespace HearthstoneClone.Cards
             UnityEngine.Debug.Log($"{CorePlayer.PlayerName} mulliganed {setAside.Count} card(s).");
         }
 
-        public bool PlayCard(CardInstance card, GameContext context, Target effectTarget = null, int? boardPosition = null)
+        // Query only. A legal cast can still have no useful effect, such as a
+        // board sweep against an empty side. The AI decides whether to spend it.
+        public bool HasLegalPlay(CardInstance card, GameContext context) =>
+            CanStartPlay(card, context, false) && CardTargeting.HasLegalTarget(card.Data, CorePlayer, context.Board);
+
+        private bool CanStartPlay(CardInstance card, GameContext context, bool reportFailure)
         {
             if (card == null || card.Data == null || context?.Board == null)
                 return false;
@@ -121,21 +126,28 @@ namespace HearthstoneClone.Cards
 
             if (!Hand.Contains(card))
             {
-                UnityEngine.Debug.LogWarning($"{CorePlayer.PlayerName} tried to play a card not in hand: {card.Data.cardName}");
+                if (reportFailure) UnityEngine.Debug.LogWarning($"{CorePlayer.PlayerName} tried to play a card not in hand: {card.Data.cardName}");
                 return false;
             }
 
             if (CorePlayer.CurrentMana < card.Data.manaCost)
             {
-                UnityEngine.Debug.Log($"{CorePlayer.PlayerName} cannot play {card.Data.cardName} - not enough mana ({CorePlayer.CurrentMana}/{card.Data.manaCost}).");
+                if (reportFailure) UnityEngine.Debug.Log($"{CorePlayer.PlayerName} cannot play {card.Data.cardName} - not enough mana ({CorePlayer.CurrentMana}/{card.Data.manaCost}).");
                 return false;
             }
 
             if (card.Data.cardType == CardType.Minion && CorePlayer.BoardMinions.Count >= MaxBoardSize)
             {
-                UnityEngine.Debug.Log($"{CorePlayer.PlayerName} cannot play {card.Data.cardName} - board is full ({MaxBoardSize}/{MaxBoardSize}).");
+                if (reportFailure) UnityEngine.Debug.Log($"{CorePlayer.PlayerName} cannot play {card.Data.cardName} - board is full ({MaxBoardSize}/{MaxBoardSize}).");
                 return false;
             }
+            return true;
+        }
+
+        public bool PlayCard(CardInstance card, GameContext context, Target effectTarget = null, int? boardPosition = null)
+        {
+            if (!CanStartPlay(card, context, true)) return false;
+            var board = context.Board;
 
             // Omitted positions preserve append behavior for AI and existing callers.
             // Reject malformed chosen slots before spending mana, removing the card,

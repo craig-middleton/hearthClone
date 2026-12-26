@@ -1,5 +1,5 @@
 using HearthstoneClone.Cards;
-using HearthstoneClone.Core;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,12 +12,12 @@ namespace HearthstoneClone.UI
         public Graphic spellOutline;
 
         CardView view;
-        Player owner;
+        Func<CardInstance, bool> canHighlight;
         Transform handPanel;
 
-        public void Bind(Player player, Transform panel)
+        public void Bind(Func<CardInstance, bool> eligible, Transform panel)
         {
-            owner = player;
+            canHighlight = eligible;
             handPanel = panel;
         }
 
@@ -37,7 +37,7 @@ namespace HearthstoneClone.UI
 
         void LateUpdate()
         {
-            if (view == null || view.Card == null || !view.CanDragForPresentation ||
+            if (view == null || view.Card?.Data == null || !view.CanDragForPresentation ||
                 minionOutline == null || spellOutline == null)
             {
                 Hide();
@@ -46,9 +46,7 @@ namespace HearthstoneClone.UI
 
             var data = view.Card.Data;
             bool minion = data.cardType == CardType.Minion;
-            bool available = owner != null && handPanel != null && transform.IsChildOf(handPanel) &&
-                owner.CurrentMana >= data.manaCost &&
-                (!minion || owner.BoardMinions.Count < 7);
+            bool available = handPanel != null && transform.IsChildOf(handPanel) && canHighlight?.Invoke(view.Card) == true;
             var face = view.nativeFace;
             minionOutline.enabled = available && minion && face != null && face.minionFace.activeInHierarchy;
             spellOutline.enabled = available && !minion && face != null && face.spellFace.activeInHierarchy;

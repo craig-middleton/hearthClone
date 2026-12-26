@@ -83,15 +83,38 @@ namespace HearthstoneClone.Cards
                 if (owner == null) return false;
             }
 
-            switch (card.targetRequirement)
+            return Accepts(card.targetRequirement, caster, owner, minion != null);
+        }
+
+        // Called only for a live turn. Test the same legal characters as a
+        // concrete cast without allocating Target objects on every UI frame.
+        internal static bool HasLegalTarget(CardData card, Player caster, Board board)
+        {
+            var requirement = card.targetRequirement;
+            return HasTargetOnSide(requirement, caster, caster) ||
+                HasTargetOnSide(requirement, caster, board.GetOpponent(caster));
+        }
+
+        static bool HasTargetOnSide(TargetRequirement requirement, Player caster, Player owner)
+        {
+            if (Accepts(requirement, caster, owner, false)) return true;
+            if (!Accepts(requirement, caster, owner, true)) return false;
+            foreach (var minion in owner.BoardMinions)
+                if (minion != null && !minion.IsDead) return true;
+            return false;
+        }
+
+        static bool Accepts(TargetRequirement requirement, Player caster, Player owner, bool isMinion)
+        {
+            switch (requirement)
             {
                 case TargetRequirement.None:
                 case TargetRequirement.Self:
-                    return player == caster;
+                    return !isMinion && owner == caster;
                 case TargetRequirement.Any:
                     return true;
                 case TargetRequirement.AnyMinion:
-                    return minion != null;
+                    return isMinion;
                 case TargetRequirement.Friendly:
                     return owner == caster;
                 default:

@@ -60,9 +60,7 @@ namespace HearthstoneClone.AI
                 candidates.AddRange(aiHand.Hand.FindAll(card => !IsHeroLethal(card, aiPlayer, opponent)));
                 foreach (var card in candidates)
                 {
-                    if (card?.Data == null) continue;
-                    if (card.Data.manaCost > aiPlayer.CurrentMana)
-                        continue;
+                    if (!aiHand.HasLegalPlay(card, context)) continue;
 
                     Target target = null;
                     if (card.Data.onPlayEffect != null)
