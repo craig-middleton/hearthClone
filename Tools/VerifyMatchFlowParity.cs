@@ -88,7 +88,15 @@ public static class VerifyMatchFlowParity
                 Check(ExecuteEvents.Execute(row[0].button.gameObject, click, ExecuteEvents.pointerClickHandler),
                     "Mulligan card has no pointer handler");
             }
-            await MatchReadiness.ConfirmAndSettle(e);
+            // Reproduce the frame boundary where the board wait elapsed just
+            // before the Coin's final LateUpdate. Restore normal timing for input.
+            float previousDelta = Time.captureDeltaTime;
+            try
+            {
+                if (!humanFirst) Time.captureFramerate = 30;
+                await MatchReadiness.ConfirmAndSettle(e);
+            }
+            finally { Time.captureDeltaTime = previousDelta; }
             Check(starter.Hand.Count == 4 && second.Hand.Count == 5 && starter.Deck.Count == 26 && second.Deck.Count == 26,
                 "First actual starter draw or separate second-player Coin changed opening counts");
             Check(CoinCount(starter, e) == 0 && CoinCount(second, e) == 1 && RegularCount(one, e) == 30 && RegularCount(two, e) == 30,
@@ -101,8 +109,9 @@ public static class VerifyMatchFlowParity
                     "The selected copy must return to the deck after drawing a replacement");
             Check(turns.CurrentPlayer == starter.CorePlayer && starter.CorePlayer.MaxMana == 1 && second.CorePlayer.MaxMana == 0,
                 "Confirm changed the forced first turn or gave the nonstarter mana");
-            results.Add(first + ": 3/4 opening, thirty regular cards each, second-only extra Coin, starter's draw/mana and " +
-                (humanFirst ? "keep-all" : "one human replacement") + " passed");
+            await MatchReadiness.PassOpeningTurn(e);
+            results.Add(first + " passed opening counts, Coin, starter draw, mana and End Turn after " +
+                (humanFirst ? "keep-all" : "one human replacement"));
         }
     }
 

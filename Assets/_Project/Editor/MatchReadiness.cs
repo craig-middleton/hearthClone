@@ -122,6 +122,23 @@ public static class MatchReadiness
             "End Turn input after the button transition");
     }
 
+    // Called only after the opening counts have been checked on a settled manual turn.
+    public static async Task PassOpeningTurn(EffectTester match)
+    {
+        bool second = match.IsOpponentTurn;
+        var button = match.endTurnButton;
+        var presentation = button.GetComponent<NativeTurnButtonPresentation>();
+        if (!match.manualControlMode || match.TimedTurnNumber != 1 || !match.TurnTimerActive ||
+            !Idle(match) || !Available(button) || (presentation != null && presentation.IsTransitioning))
+            throw new InvalidOperationException("End Turn unavailable on settled manual opening for " +
+                (second ? "Player Two" : "Player One"));
+        Click(button);
+        await Until(() => Idle(match), "first manual turn handoff");
+        await EndTurnReady(match);
+        if (match.TimedTurnNumber != 2 || match.IsOpponentTurn == second || !match.TurnTimerActive)
+            throw new InvalidOperationException("Opening End Turn did not pass control exactly once");
+    }
+
     public static async Task ResultReady(EffectTester match)
     {
         // GameManager exposes the result before the death presenter hides it in LateUpdate.

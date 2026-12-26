@@ -74,9 +74,10 @@ public static class VerifyStartingDecks
             Check(firstBoard.GameOver && !firstBoard.CanAct(firstBoard.PlayerOne) &&
                 nextBoard.CanAct(e.opponentFaceView.Player) && !nextBoard.CanAct(e.faceView.Player) &&
                 !nextBoard.CanAct(enemy), "Play Again retained a finished turn or accepted a stale player");
+            await MatchReadiness.PassOpeningTurn(e);
             return new[] { "Initial opening: " + initialOpening, "Turn one: " + turnOne,
                 "Restart opening: " + opening, "Restart turn one: " + restarted,
-                "Thirty regular cards per deck, second player's extra Coin, distinct instances, copy limits and restart board passed" };
+                "Thirty regular cards per deck, extra Coin, distinct instances, copy limits, restart board and Player Two End Turn passed" };
         }
         finally
         {

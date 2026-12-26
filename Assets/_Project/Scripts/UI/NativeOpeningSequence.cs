@@ -135,6 +135,9 @@ namespace HearthstoneClone.UI
    // Source EndMulliganWithTiming starts this wait after optional Coin handling.
    lightsStarted=Time.time;
    yield return new WaitForSeconds(1.5f);
+   // The Coin can finish its move in LateUpdate after the board wait expires.
+   // Start the draw, clock and first input refresh together, once it has landed.
+   while(coinCard!=null)yield return null;
    IsFinishing=false;finish=null;completed?.Invoke();
   }
   void StartSummon()
@@ -150,8 +153,9 @@ namespace HearthstoneClone.UI
   void UpdateSummon()
   {
    if(coinCard==null)return;
-   var target=match.handDisplay.handPanel.GetComponentsInChildren<CardView>().FirstOrDefault(v=>v.Card==coinInstance);if(target==null)return;
-   coinCard.Hide(target);
+   var target=match.handDisplay.handPanel.GetComponentsInChildren<CardView>().FirstOrDefault(v=>v.Card==coinInstance);
+   // A missing hand view must not stop the clip clock or strand the opening.
+   if(target!=null)coinCard.Hide(target);
    float age=Time.time-summonStarted;var outClip=library.Find("Secret_AbilityEchoOut");var fade=library.Find("Secret_AbilityEchoFade");
    float revealed=.5f+outClip.duration;float done=revealed+fade.duration;
    if(summon!=null)
@@ -164,11 +168,15 @@ namespace HearthstoneClone.UI
    var position=new Vector3(-5.152034f,7.417501f,-6.066995f);var rotation=coinSpawnRotation;var scale=Vector3.one*1.1f;
    if(reflowStarted>=0)
    {
-    float t=Mathf.Clamp01((Time.time-reflowStarted)/1f);float eased=NativeCardMotionMath.InOutPower(t,3);
-    float depth=boardCamera.WorldToScreenPoint(new Vector3(-8.1490879f,2.87161303f,-9.713717f)).z;
-    coinCard.TargetPose(target,layout.boardCamera,depth,out var end,out var endRotation,out var endScale);
-    position=Vector3.LerpUnclamped(position,end,eased);rotation=NativeCardMotionMath.Euler(coinSpawnRotation.eulerAngles,endRotation.eulerAngles,eased);scale=Vector3.LerpUnclamped(scale,endScale,eased);
-    coinCard.Pose(layout.boardCamera,position,rotation,scale,true);
+    float t=Mathf.Clamp01((Time.time-reflowStarted)/1f);
+    if(target!=null)
+    {
+     float eased=NativeCardMotionMath.InOutPower(t,3);
+     float depth=boardCamera.WorldToScreenPoint(new Vector3(-8.1490879f,2.87161303f,-9.713717f)).z;
+     coinCard.TargetPose(target,layout.boardCamera,depth,out var end,out var endRotation,out var endScale);
+     position=Vector3.LerpUnclamped(position,end,eased);rotation=NativeCardMotionMath.Euler(coinSpawnRotation.eulerAngles,endRotation.eulerAngles,eased);scale=Vector3.LerpUnclamped(scale,endScale,eased);
+     coinCard.Pose(layout.boardCamera,position,rotation,scale,true);
+    }
     if(t>=1){coinCard.Dispose();coinCard=null;coinInstance=null;}return;
    }
    coinCard.Pose(layout.boardCamera,position,rotation,scale,age>=revealed);

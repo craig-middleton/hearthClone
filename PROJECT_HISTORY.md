@@ -1987,3 +1987,11 @@ A deliberately throwing observer interrupted death cleanup. A separate listener 
 [Area execution](Docs/Recovery/Phase-3-effect-ordering.md#batch-6-fix) now returns the ordered list used for damage and Freeze. PlayerHand validates before spending and inserting, then reports that list after resolution. The AI still previews the current board without changing it. No active cards, saved deck formats or presentation code changed.
 
 The batch 5 probe went from 84 mismatches to zero across the same 448 placements. All ten active spell casts agreed. Permanent tests cover both seats, AI, lethal hits, empty rows, rejected casts and cleanup. The first input assertion ran before LateUpdate processed the click. Observing the played event and checking cleanup afterwards resolved the test timing issue. Exceptions and nested plays in injected listeners remain separate findings.
+
+## 26 December 2026 — Phase 3 batch 7, Player Two opening End Turn
+
+The intermittent timeout recorded at `2296e44` reproduced on `6fcde34` with Player Two starting in manual mode at simulated 20 and 30 frames per second. The board wait could end after 2.5 seconds while the Coin still needed a final LateUpdate. The first draw and clock started with input blocked. Manual Player Two reveals the draw immediately, so no later draw completion refreshed the disabled button.
+
+[NativeOpeningSequence](Assets/_Project/Scripts/UI/NativeOpeningSequence.cs) now waits for the Coin to finish moving into the hand as well as the existing board wait. A missing destination view no longer stops the animation clock. The original clips, motion, layers, Coin grant and ordinary draw behaviour are unchanged. Both frame rates now start the clock with End Turn enabled.
+
+[VerifyMatchFlowParity](Tools/VerifyMatchFlowParity.cs) covers both starters and forces 30 simulated frames per second during the Player Two confirmation with one replacement. [VerifyStartingDecks](Tools/VerifyStartingDecks.cs) covers a Player Two rematch keeping all four. Both use [MatchReadiness](Assets/_Project/Editor/MatchReadiness.cs) to click the enabled button after counting the opening cards and check a single handoff to turn two.
