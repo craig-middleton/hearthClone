@@ -21,6 +21,39 @@ public static class VerifyFrontEnd
     static void Click(UnityEngine.UI.Button button)=>ExecuteEvents.Execute(button.gameObject,new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left},ExecuteEvents.pointerClickHandler);
     public static Task<string[]> Main() => Run(new Dictionary<string, string>());
 
+    static async Task DeactivateCollection(FrontEndController ui)
+    {
+        // Populate both the visible page and the spare page under DeckScreen.
+        Click(ui.nextButton);
+        await Frame();
+        var entries = ui.deckScreen.GetComponentsInChildren<DeckCollectionEntry>(true);
+        var native = ui.deckScreen.GetComponent<NativeCollectionPresentation>();
+        Check(entries.Any(e => e.gameObject.activeInHierarchy) &&
+            entries.Any(e => !e.gameObject.activeSelf && e.transform.parent == ui.deckScreen.transform) &&
+            native.LiveContent != null, "Expected visible and cached cards before deactivation");
+
+        // Direct shutdown skips the normal closing preview. Unity logs invalid
+        // parenting here without throwing an exception or failing the exit code.
+        string error = null;
+        void Capture(string message, string stack, LogType type)
+        {
+            if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
+                error ??= message;
+        }
+        Application.logMessageReceived += Capture;
+        try
+        {
+            ui.deckScreen.SetActive(false);
+            await Frame();
+        }
+        finally { Application.logMessageReceived -= Capture; }
+        Check(error == null, "Collection deactivation logged " + error);
+        Check(entries.All(e => e == null) && native.LiveContent == null && ui.collectionGrid.childCount == 0,
+            "Closing the collection retained cards or projected content");
+        ui.ShowMenu();
+        await MatchReadiness.MenuReady(ui);
+    }
+
     public static async Task<string[]> Run(Dictionary<string, string> preferences)
     {
         if(!EditorApplication.isPlaying)throw new Exception("Play mode required");
@@ -96,6 +129,10 @@ public static class VerifyFrontEnd
                 Check(ui.BrowsingDecks&&ui.DeckCount==expected,"Lost deck slots");
             }
             await Reopen();
+            await DeactivateCollection(ui);
+            await Reopen();
+            Check(ui.collectionGrid.childCount == 8 && preferences[key] == persisted,
+                "Reopening after deactivation lost the first page or changed the saved deck");
             if(initial==1&&original!=null)
             {
                 ui.EditDeck(0);

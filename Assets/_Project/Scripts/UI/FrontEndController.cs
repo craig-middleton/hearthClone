@@ -357,8 +357,11 @@ namespace HearthstoneClone.UI
 
         internal void ReleaseLibrary()
         {
+            // The whole library is closing. Cached entries can be direct children
+            // of DeckScreen while Unity is disabling it. Retire would reparent
+            // them during that callback. Leave them in place for deferred destruction.
             foreach (var entry in entries)
-                if (entry != null) Retire(entry.transform);
+                if (entry != null) Destroy(entry.gameObject);
             entries.Clear();
         }
 

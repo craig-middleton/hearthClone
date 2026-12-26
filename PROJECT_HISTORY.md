@@ -1995,3 +1995,13 @@ The intermittent timeout recorded at `2296e44` reproduced on `6fcde34` with Play
 [NativeOpeningSequence](Assets/_Project/Scripts/UI/NativeOpeningSequence.cs) now waits for the Coin to finish moving into the hand as well as the existing board wait. A missing destination view no longer stops the animation clock. The original clips, motion, layers, Coin grant and ordinary draw behaviour are unchanged. Both frame rates now start the clock with End Turn enabled.
 
 [VerifyMatchFlowParity](Tools/VerifyMatchFlowParity.cs) covers both starters and forces 30 simulated frames per second during the Player Two confirmation with one replacement. [VerifyStartingDecks](Tools/VerifyStartingDecks.cs) covers a Player Two rematch keeping all four. Both use [MatchReadiness](Assets/_Project/Editor/MatchReadiness.cs) to click the enabled button after counting the opening cards and check a single handoff to turn two.
+
+## 26 December 2026 — Phase 3 batch 8, quitting with the collection open
+
+The Linux issue recorded at `7e81489` reproduced on `44a37c4`. Opening the book and filtering from All to Mage to Neutral left four visible cards and eight spare entries directly under DeckScreen. Quitting with the book open or disabling DeckScreen directly logged eight parenting errors. Returning to the menu first logged none. A successful process exit alone did not catch these errors.
+
+[ReleaseLibrary](Assets/_Project/Scripts/UI/FrontEndController.cs) now destroys visible and spare entries in place when the collection closes. Unity can finish deactivating DeckScreen without a child changing parents. Live paging and draft edits still detach obsolete items immediately so a second edit in the same frame sees the correct rows.
+
+[VerifyFrontEnd](Tools/VerifyFrontEnd.cs) fills the spare page, captures Unity errors during direct deactivation, checks deferred destruction and reopens the collection with the same saved deck bytes.
+
+The Unity 6000.7.1f1 upgrade was checked separately using copies of the local migrated files. All 18 Play mode checks passed, including a complete 15-turn match. The same five Linux exit scenarios passed on both 6.6 and 6.7 without parenting errors. The independent ComputeBuffer warning appeared twice per exit on 6.7 and once on 6.6. The upgrade files remain local.
