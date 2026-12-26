@@ -1,26 +1,22 @@
-**HearthClone setup on Ubuntu 26.10 — 12 November 2026**
+# HearthClone setup on Ubuntu 26.10
 
-This setup supports a visual overhaul of the existing game and card pool using the supplied Desktop assets. Work happens in the local Unity project, with significant changes committed and pushed to GitHub. The Unity plugin is not required for this workflow.
+Use **Unity 6.7 (6000.7.1f1)** as recorded in [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt). Craig upgraded the project from 6000.6.9f1 in the Editor. Keep the Editor version, package manifest, lockfile, package policy and migrated render settings together. See [Unity’s 6.7 upgrade guide](https://docs.unity.com/en-us/engine/6000.7/manual/upgrade-guides/upgrade-guide-unity67).
 
-Craig will install Unity and GitHub tools himself. Target the latest stable production Editor: **Unity 6.6, 6000.6.9f1**, released 12 November 2026 and verified against Unity's release API. The working copy has been upgraded in the Editor from **6000.5.2f1** to **6000.6.9f1**, and the styled scene has been playtested. Do not change ProjectVersion.txt by hand to claim that migration has happened. Unity 6.6 officially lists Ubuntu 22.04 and 24.04; test the Editor on Ubuntu 26.10.
+1. **Install Unity Hub.**
 
-1. **Install Unity yourself using the official download.**
-
-   Use [Unity's downloads](https://unity.com/download) or the [6000.6.9f1 release page](https://unity.com/releases/editor/whats-new/6000.6.9f1). Craig is handling this installation. The previously downloaded portable Hub and its extracted files were deleted at Craig's request. Use your own Unity installation.
+   Use [Unity’s official download](https://unity.com/download).
 
 2. **Sign in and activate your Unity license.**
 
    Sign in to your Unity account in Hub. Under the Settings gear, open Licenses and check for an active license. Personal licenses normally activate on sign-in. If no license appears and you qualify for Personal under Unity's terms, use Licenses > Add license > Get a free personal license. Read and accept the terms yourself. Keep the license active in Hub before opening the Editor.
 
-3. **Select the latest stable Editor.**
+3. **Install the project Editor.**
 
-   In Hub, open Installs > Install Editor and select **6000.6.9f1** (Unity 6.6). If Hub's list has not refreshed, use [the official release page](https://unity.com/releases/editor/whats-new/6000.6.9f1). This is the latest production release verified on 12 November 2026; alpha and beta releases are separate streams.
+   In Hub, select **6000.7.1f1** under Installs. If needed, use the [Unity download archive](https://unity.com/releases/editor/archive). The tools assume the default Linux installation under `$HOME/Unity/Hub/Editor/6000.7.1f1/Editor`.
 
-   Record your installation directory and wait for installation to complete. The working project will be migrated from its recorded 6000.5.2f1 version after the new Editor is available. Preserve that migration in its own Git checkpoint and check packages, compilation and scene appearance afterward.
+4. **Check Linux build support.**
 
-4. **Keep the module selection small.**
-
-   Install the Linux Editor. For this project's initial Linux desktop workflow, its native Mono support is sufficient. Linux IL2CPP, Android, iOS, Web and Windows build modules can wait until those platforms are needed. Correction to the earlier chat: Linux Build Support (Mono) need not appear as a separate checkbox on the Linux installer.
+   The tested installation includes `Data/PlaybackEngines/LinuxStandaloneSupport` under the Editor directory. This project targets the Linux desktop.
 
 5. **Install your normal GitHub tools.**
 
@@ -98,7 +94,7 @@ Craig will install Unity and GitHub tools himself. Target the latest stable prod
 
 9. **Register the project in Unity Hub.**
 
-   In Hub's Projects view, choose Add / Add project from disk and select the `HearthClone` folder above. Select the folder containing `Assets`, `Packages`, and `ProjectSettings`. Associate it with **6000.6.9f1**. You can leave the game closed while the revised visuals are being prepared.
+   In Hub's Projects view, choose Add / Add project from disk and select the `HearthClone` folder above. Select the folder containing `Assets`, `Packages`, and `ProjectSettings`. Associate it with **6000.7.1f1**.
 
    For an installation-only check without opening the existing game, create a separate empty 2D project named `UnityInstallCheck` under:
 
@@ -108,21 +104,17 @@ Craig will install Unity and GitHub tools himself. Target the latest stable prod
 
    Wait for the Editor to finish importing, confirm the empty scene is visible, and close it. This verifies that the Editor launches on Ubuntu 26.10. The test project is disposable and does not belong in the HearthClone repository.
 
-10. **Use the agreed visual-work workflow.**
+10. **Check the project.**
 
-    Continue in this chat. The implementation will use the existing game, selected supplied assets, and Unity Editor scripts to apply scene and prefab changes. A separate styled scene will keep the original scene available for comparison. The visual overhaul has not yet been implemented.
+    Let packages resolve and scripts compile, then open `Assets/Scenes/HearthstoneTable.unity`. Use the [verification instructions](Tools/README.md) for automated checks. Keep tests that exercise deck storage in disposable projects with a separate product name and isolated preferences. Preserve both primary and recovery data.
 
-    Once the revised scene is ready, open the working project with the matching Editor, allow package import and script compilation to complete, and follow the provided Editor-tool instructions. Import-time compilation is Unity's normal preparation; there is no need to export a standalone build of the original game. Save relevant scene and prefab edits before each checkpoint. Avoid externally editing scene YAML while Unity has an unsaved in-memory copy of that scene.
+    Keep generated libraries, logs, credentials and external source exports out of Git. Check [HANDOFF.md](HANDOFF.md) for the current verification limits.
 
-    Significant changes will receive focused commits on `main`, with pushes to GitHub once authentication works. Validation notes will distinguish source checks from Editor and playtest results. A commit is a local checkpoint; it is only backed up to GitHub after a successful push. Editor caches, logs, generated project files, credentials and the entire uncurated Desktop export do not belong in those commits.
-
-Setup is ready when Hub opens, a license is active, Editor 6000.6.9f1 launches, GitHub authentication succeeds, and the repository's LFS assets are present. Tell me which step you reach or the exact error that stops you, and we can continue from there.
-
-Sources: [Unity Linux installation](https://docs.unity.com/en-us/hub/install-hub-linux), [Unity 6.6 requirements](https://docs.unity.com/en-us/engine/6000.6/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements), [Unity licenses](https://docs.unity.com/en-us/hub/manage-license), [Editor installation](https://docs.unity.com/en-us/hub/add-editor), [GitHub CLI authentication](https://cli.github.com/manual/gh_auth_login), [Git credential setup](https://cli.github.com/manual/gh_auth_setup-git), [Git LFS](https://git-lfs.com/).
+[Unity Linux installation](https://docs.unity.com/en-us/hub/install-hub-linux), [Unity licenses](https://docs.unity.com/en-us/hub/manage-license), [Editor installation](https://docs.unity.com/en-us/hub/add-editor), [GitHub CLI authentication](https://cli.github.com/manual/gh_auth_login), [Git credential setup](https://cli.github.com/manual/gh_auth_setup-git), [Git LFS](https://git-lfs.com/).
 
 
-## Running Editor workflow (13 November 2026)
+## Running Editor workflow
 
-Keep this project open in Unity. `com.unity.pipeline` 1.0.0 provides the authenticated local Editor API; this is a project package, not the declined Codex plugin. The installed CLI can fail discovery when the sandbox cannot see the Editor PID. `Tools/editor_api.py` uses the documented loopback API and the project descriptor instead. It reads the token from ignored `Library/` at request time. Do not copy that descriptor or its token into Git.
+For operations through the local Editor API, keep the project open in Unity. The project pins `com.unity.pipeline` 1.0.1. The installed CLI can fail discovery when the sandbox cannot see the Editor PID. `Tools/editor_api.py` uses the documented loopback API and the project descriptor instead. It reads the token from ignored `Library/` at request time. Do not copy that descriptor or its token into Git.
 
 See `Docs/VISUAL_OVERHAUL.md` for scene paths, the rebuild command, asset provenance, verification, and remaining polish. Future scene changes should go through the running Editor API.

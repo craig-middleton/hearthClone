@@ -1,10 +1,10 @@
 # Phase 1 Linux profiling workload
 
-Use a quiet Ubuntu desktop with graphics enabled, Unity 6000.6.9f1, Linux build support, Python 3, Git LFS and tar. Run from the repository root. Use a new output path outside the checkout. The command exports **committed HEAD** with Git LFS assets, so uncommitted game changes are excluded. For a comparison before committing, apply the candidate patch to a separate disposable export and record the patch and revision.
+Use a quiet Ubuntu desktop with graphics enabled, Unity 6000.7.1f1, Linux build support, Python 3, Git LFS and tar. Run from the repository root. Use a new output path outside the checkout. The command exports **committed HEAD** with Git LFS assets, so uncommitted game changes are excluded. For a comparison before committing, apply the candidate patch to a separate disposable export and record the patch and revision.
 
 ```bash
 OUT=$(mktemp -d)/profile
-python3 Tools/Profiling/profile.py "$HOME/Unity/Hub/Editor/6000.6.9f1/Editor/Unity" "$OUT"
+python3 Tools/Profiling/profile.py "$HOME/Unity/Hub/Editor/6000.7.1f1/Editor/Unity" "$OUT"
 python3 Tools/Profiling/summarize.py "$OUT"/run*
 ```
 

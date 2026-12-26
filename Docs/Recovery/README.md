@@ -4,7 +4,7 @@ The new local Hearthstone installation supplied the original board geometry. Thi
 
 ## Current result
 
-Open `Assets/Scenes/HearthstoneTable.unity` in Unity 6000.6.9f1, enter Play mode, and select Play Game. Every new match now uses the original Orgrimmar board. `RecoveredOrgrimmarProof.unity` remains an isolated non-build inspection scene.
+Open `Assets/Scenes/HearthstoneTable.unity` in Unity 6000.7.1f1, enter Play mode, and select Play Game. Every new match now uses the original Orgrimmar board. `RecoveredOrgrimmarProof.unity` remains an isolated non-build inspection scene.
 
 - Original 121-object hierarchy and local transforms retained.
 - 35 distinct native meshes,35 MeshFilters and2 SkinnedMeshRenderers, with original UVs and bone references.

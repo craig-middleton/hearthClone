@@ -2005,3 +2005,9 @@ The Linux issue recorded at `7e81489` reproduced on `44a37c4`. Opening the book 
 [VerifyFrontEnd](Tools/VerifyFrontEnd.cs) fills the spare page, captures Unity errors during direct deactivation, checks deferred destruction and reopens the collection with the same saved deck bytes.
 
 The Unity 6000.7.1f1 upgrade was checked separately using copies of the local migrated files. All 18 Play mode checks passed, including a complete 15-turn match. The same five Linux exit scenarios passed on both 6.6 and 6.7 without parenting errors. The independent ComputeBuffer warning appeared twice per exit on 6.7 and once on 6.6. The upgrade files remain local.
+
+## 26 December 2026 — Unity 6.7 upgrade
+
+Recorded Craig's upgrade from 6000.6.9f1 to [6000.7.1f1](ProjectSettings/ProjectVersion.txt) separately after Phase 3 batch 8. The package lock resolved all 58 direct dependencies and 73 packages in total. The [Unity 6.7 upgrade guide](https://docs.unity.com/en-us/engine/6000.7/manual/upgrade-guides/upgrade-guide-unity67) recommends tracking the new project package policy. The migration includes 24 URP material updates. On the three partially edited deck materials, only the asset version changed in Git. The local texture changes and all other unrelated edits stayed outside the commit.
+
+Isolated exports passed 14 Play mode checks and a separate AI-first handoff, seven Python tests, a Linux build, three collection exit paths and area spell checks from both seats. The first Editor exit recreated the existing menu and two font material diffs. The generated empty YAML field spacing was retained after Unity restored it on import. The Search startup exception, TextMeshPro shader deprecations and Linux ComputeBuffer warnings remain open.

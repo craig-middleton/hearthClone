@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 26 December 2026 — Phase 3 batch 8. Limits in HANDOFF.md._
+_Updated 26 December 2026 — Unity 6.7. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -28,7 +28,7 @@ _Updated 26 December 2026 — Phase 3 batch 8. Limits in HANDOFF.md._
 ## Project Goal
 Local Unity card game vs AI, C# with data-driven cards/effects (ScriptableObjects), being brought closer to current live Hearthstone. Present scope is the Mage/Warrior constructed subset; broad modern rules/client features remain missing. Ubuntu, Unity + VS Code, Git/GitHub with LFS for art/audio. Repo: `github.com/craig-middleton/hearthClone`.
 
-**Unity 6.6 (`6000.6.9f1`), migrated in the Editor.** TextMeshPro for all UI text, never legacy `UnityEngine.UI.Text`.
+**Unity 6.7 (`6000.7.1f1`), URP 17.7.0.** TextMeshPro for all UI text, never legacy `UnityEngine.UI.Text`.
 
 ## Architecture
 - Folders under `Assets/_Project/`: Scripts, ScriptableObjects, Prefabs, Art (plus an empty `Scenes/`). The original game scene is `Assets/Scenes/TestScene.unity`; the styled scene is `Assets/Scenes/HearthstoneTable.unity`, enabled as the first build scene. New spell/keyword card assets are under `ScriptableObjects/MageSpells` and `ScriptableObjects/KeywordMinions`. The playable native board is under `RecoveredOrgrimmar`; old image plates under `Art/Boards` remain unused. Cards are data-driven — they reference reusable `CardEffect` assets.

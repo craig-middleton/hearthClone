@@ -11,7 +11,7 @@ import subprocess
 
 PROJECT = Path(__file__).resolve().parent.parent
 RECOVERY = PROJECT.parent.parent / 'recovery'
-MONO = Path.home() / 'Unity/Hub/Editor/6000.6.9f1/Editor/Data/MonoBleedingEdge/bin/mono'
+MONO = Path.home() / 'Unity/Hub/Editor/6000.7.1f1/Editor/Data/MonoBleedingEdge/bin/mono'
 READER = RECOVERY / 'card-animation-audit/InspectManagedMetadata.exe'
 MANAGED = Path.home() / '.local/share/Steam/steamapps/compatdata/2505554610/pfx/drive_c/Program Files (x86)/Hearthstone/Hearthstone_Data/Managed/Assembly-CSharp.dll'
 ITWEEN = MANAGED.parent / 'Blizzard.T5.iTween.dll'
