@@ -1963,3 +1963,9 @@ All four direct calls were rejected on the original probe. The permanent [rules]
 [Finding P2.6](Docs/Recovery/Phase-1-code-review.md#p26--the-ui-can-suggest-an-unavailable-action) came from two different affordability checks. PlayerHand.HasLegalPlay now shares the initial checks and target rules with PlayCard. Both hints and AI candidate filtering use it. A legal area spell can still be strategically unhelpful. Dragging, exact drop validation and AI preferences stay separate. Manual Player Two uses the existing playable button face so the same indication can be seen after the handoff.
 
 The Editor and isolated Linux player confirmed the empty Cone of Cold and full-board minion cases. The original hand view updated as targets changed. A usable power, ready attacker or legal empty-board spell kept End Turn from recommending a pass. The Linux player reported zero managed bytes over 10,000 warmed-up empty-board Cone queries. This measurement covers the query alone.
+
+## 26 December 2026 — Phase 3 batch 3, targeted minion design
+
+The [design](Docs/Recovery/Phase-3-targeted-minions.md) separates choosing a gap from committing a play. An isolated Unity probe reproduced the missing target on a friendly drop from both seats. The same temporary card worked through the rules with a specific target and slot. The AI appended it and hit the chosen enemy. None of the 16 active minions requires this interaction.
+
+An old slot can still be in range after the row changes. The original player can also regain the turn before a stale click arrives. The proposed UI therefore remembers the ordered row, exact card copy, match and turn, then checks them again before a single play. Cancellation discards the choice without undoing gameplay. Implementation and its new input tests remain pending.
