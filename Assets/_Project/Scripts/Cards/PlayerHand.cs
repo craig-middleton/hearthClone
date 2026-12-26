@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HearthstoneClone.Core;
+using HearthstoneClone.Effects;
 
 namespace HearthstoneClone.Cards
 {
@@ -175,9 +176,6 @@ namespace HearthstoneClone.Cards
             }
             effectTarget = resolvedTarget;
 
-            var areaEffect = card.Data.onPlayEffect as HearthstoneClone.Effects.IAreaDamageEffect;
-            var affectedMinions = areaEffect?.GetAffectedMinions(context, effectTarget, CorePlayer);
-
             CorePlayer.CurrentMana -= card.Data.manaCost;
             Hand.Remove(card);
 
@@ -190,10 +188,14 @@ namespace HearthstoneClone.Cards
                 UnityEngine.Debug.Log($"{minion.MinionName} summoned to {CorePlayer.PlayerName}'s board.");
             }
 
-            if (card.Data.onPlayEffect != null)
-            {
-                card.Data.onPlayEffect.Execute(context, effectTarget, CorePlayer);
-            }
+            // Insertion can change adjacency. Publish the exact members the effect
+            // used, even when a newly summoned minion dies before it gets a view.
+            IReadOnlyList<Minion> affectedMinions = null;
+            var effect = card.Data.onPlayEffect;
+            if (effect is IAreaDamageEffect area)
+                affectedMinions = area.ExecuteArea(context, effectTarget, CorePlayer);
+            else if (effect != null)
+                effect.Execute(context, effectTarget, CorePlayer);
 
             CardResolved?.Invoke(card, effectTarget);
             CardPlayed?.Invoke(card, affectedMinions);

@@ -209,6 +209,82 @@ public static class VerifyCoreRules
         results.Add("Read-only legal play covers every target requirement, exact hand copies, living targets, mana, turns and lethal");
     }
 
+    static void AreaPlacement(CardData data, bool second, bool friendly, int count, int gap, int targetIndex)
+    {
+        var match = new Match();
+        if (second) match.Turns.EndTurn();
+        var caster = match.Turns.CurrentPlayer;
+        var enemy = match.Board.GetOpponent(caster);
+        caster.CurrentMana = 10;
+        var hand = new PlayerHand(caster, new List<CardData>());
+        hand.AddCardToHand(data);
+        var chosen = hand.Hand.Single();
+        var context = new GameContext(match.Board);
+        var row = (friendly ? caster : enemy).BoardMinions;
+        for (int i = 0; i < count; i++)
+        {
+            caster.BoardMinions.Add(new Minion("Ally", 1, 3));
+            enemy.BoardMinions.Add(new Minion("Enemy", 1, 3));
+        }
+        var target = row[targetIndex];
+        var before = caster.BoardMinions.ToArray();
+        string label = $"second={second} friendly={friendly} count={count} gap={gap} target={targetIndex}";
+        int stage = 0;
+        IReadOnlyList<Minion> hits = null;
+        hand.CardResolved += (card, selected) =>
+        {
+            Check(stage == 0 && card == chosen && selected.TargetMinion == target &&
+                target.CurrentHealth == 2 && target.IsFrozen, "Area resolution " + label);
+            stage++;
+        };
+        hand.CardPlayed += (card, affected) =>
+        {
+            Check(stage == 1 && card == chosen, "Area event order " + label);
+            hits = affected;
+            stage++;
+        };
+        Check(hand.PlayCard(chosen, context, new Target(target), gap) && stage == 2 &&
+            hand.Hand.Count == 0 && caster.CurrentMana == 10 - data.manaCost && caster.BoardMinions.Count == count + 1 &&
+            caster.BoardMinions.Where((_, i) => i != gap).SequenceEqual(before), "Area placement " + label);
+        var incoming = caster.BoardMinions[gap];
+        int centre = row.IndexOf(target);
+        var expected = row.Where((_, i) => Math.Abs(i - centre) <= 1).ToArray();
+        Check(hits != null && hits.SequenceEqual(expected), "Wrong area hits " + label);
+        foreach (var body in caster.BoardMinions.Concat(enemy.BoardMinions))
+        {
+            bool hit = expected.Contains(body);
+            Check(body.CurrentHealth == body.MaxHealth - (hit ? 1 : 0) && body.IsFrozen == hit,
+                "Wrong damage or Freeze " + label);
+        }
+        match.Board.RemoveDeadMinions();
+        Check(hits.SequenceEqual(expected) && caster.BoardMinions.Contains(incoming) == !expected.Contains(incoming),
+            "Cleanup changed the hit list or kept a lethal summon " + label);
+    }
+
+    // Run separately to keep the 448 simulated games out of routine smoke checks.
+    public static string AreaPlacementMatrix()
+    {
+        var created = new List<UnityEngine.Object>();
+        try
+        {
+            var cone = ScriptableObject.CreateInstance<ConeOfColdEffect>(); created.Add(cone);
+            var data = NewCard(created, "Area minion", TargetRequirement.AnyMinion, cone, CardType.Minion);
+            data.manaCost = 1; data.health = 1;
+            int plays = 0;
+            foreach (bool second in new[] { false, true })
+            foreach (bool friendly in new[] { false, true })
+            for (int count = 1; count <= 6; count++)
+            for (int gap = 0; gap <= count; gap++)
+            for (int target = 0; target < count; target++)
+            {
+                AreaPlacement(data, second, friendly, count, gap, target);
+                plays++;
+            }
+            return plays + " area placements passed across both seats and target rows";
+        }
+        finally { foreach (var item in created) UnityEngine.Object.DestroyImmediate(item); }
+    }
+
     static void TargetedPlacement(List<string> results, List<UnityEngine.Object> created)
     {
         var effect = ScriptableObject.CreateInstance<VerifyPlacementEffect>(); created.Add(effect);
@@ -244,9 +320,9 @@ public static class VerifyCoreRules
                     "CardResolved missed the chosen copy, target or lethal effect");
                 stage++;
             };
-            hand.CardPlayed += (card, _) =>
+            hand.CardPlayed += (card, affected) =>
             {
-                Check(stage == 2 && card == chosen, "CardPlayed out of order or repeated");
+                Check(stage == 2 && card == chosen && affected == null, "Non-area CardPlayed payload or order");
                 stage++;
             };
 
@@ -427,6 +503,11 @@ public static class VerifyCoreRules
             TargetedPlacement(results, created);
             TargetBoundaries(results, created);
             var cone = ScriptableObject.CreateInstance<ConeOfColdEffect>(); created.Add(cone);
+            var areaMinion = NewCard(created, "Area minion", TargetRequirement.AnyMinion, cone, CardType.Minion);
+            areaMinion.health = 1;
+            AreaPlacement(areaMinion, false, true, 3, 1, 1);
+            AreaPlacement(areaMinion, true, true, 3, 2, 1);
+            results.Add("Area hits include the lethal incoming neighbour on either side of a friendly target");
             match = new Match(); var left = match.Add(match.One, "Left");
             var center = match.Add(match.One, "Center"); var right = match.Add(match.One, "Right");
             Check(Combat.TryAttack(center, new Target(match.Two), match.Board, out _), "Cone fixture attack failed");

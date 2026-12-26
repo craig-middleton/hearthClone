@@ -101,8 +101,24 @@ public static class VerifyTargetedMinions
         var hit = ScriptableObject.CreateInstance<DealDamageEffect>();
         int resolved = 0, played = 0;
         CardInstance spent = null;
-        void Resolved(CardInstance card, Target target) { resolved++; spent = card; }
-        void Played(CardInstance card, IReadOnlyList<Minion> affected) => played++;
+        Minion incoming = null;
+        MinionView centre = null;
+        bool captured = false;
+        IReadOnlyList<Minion> hits = null;
+        void Resolved(CardInstance card, Target target)
+        {
+            resolved++;
+            spent = card;
+            if (card.Data.onPlayEffect is IAreaDamageEffect) incoming = actor.BoardMinions[1];
+        }
+        void Played(CardInstance card, IReadOnlyList<Minion> affected)
+        {
+            played++;
+            hits = affected;
+            if (incoming != null)
+                captured = incoming.IsDead && row.GetViewTransform(incoming) == null &&
+                    centre != null && centre.IsHeld && e.areaSpellAnimator.IsBusy;
+        }
         hand.CardResolved += Resolved;
         hand.CardPlayed += Played;
         try
@@ -294,7 +310,33 @@ public static class VerifyTargetedMinions
             Check(!e.MinionTargetPending && actor.BoardMinions.Count == 7 && actor.BoardMinions[6].MinionName == data.cardName &&
                 hand.Hand.Count == 0 && actor.CurrentMana == 4 && enemy.Health == enemyHealth - 1 && resolved == 3 && played == 3,
                 "Seventh slot or Any hero target failed");
-            return actor.PlayerName + " placement, cancellation, stale input, refresh, lethal and hero targets passed";
+
+            // The summon dies before it has a view. The existing lethal centre still needs its hold.
+            actor.BoardMinions.Clear();
+            var a = new Minion("Displaced neighbour", 0, 3, false, data.artwork);
+            var b = new Minion("Centre", 0, 1, false, data.artwork);
+            var c = new Minion("Right neighbour", 0, 3, false, data.artwork);
+            actor.BoardMinions.AddRange(new[] { a, b, c });
+            data.targetRequirement = TargetRequirement.AnyMinion;
+            data.onPlayEffect = e.cardPool.Single(card => card.cardName == "Cone of Cold").onPlayEffect;
+            data.spellSchool = SpellSchool.Frost;
+            data.health = 1;
+            hand.AddCardToHand(data);
+            Refresh(e);
+            await Settle();
+            centre = row.GetViewTransform(b).GetComponent<MinionView>();
+            var gap = (row.GetViewTransform(a).position + centre.transform.position) * .5f;
+            Drop(View(hand.Hand.Single()), gap);
+            Check(e.MinionTargetPending, "Area minion did not enter targeting");
+            Release(Press(centre.button));
+            await Settle();
+            Check(captured && b.IsDead, "Missing summon view disrupted area capture");
+            await Until(() => !e.ActionEffectsBusy && centre == null, "Area hold or animation did not finish");
+            Check(hits != null && hits.SequenceEqual(new[] { incoming, b, c }) &&
+                actor.BoardMinions.SequenceEqual(new[] { a, c }) && a.CurrentHealth == 3 && !a.IsFrozen &&
+                c.CurrentHealth == 2 && c.IsFrozen && resolved == 4 && played == 4 &&
+                actor.CurrentMana == 2 && hand.Hand.Count == 0, "Area placement hit the wrong neighbours or spent twice");
+            return actor.PlayerName + " placement, cancellation, stale input, refresh, lethal, hero and area targets passed";
         }
         finally
         {

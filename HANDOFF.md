@@ -1,28 +1,31 @@
 # HearthClone — rolling handoff
 
-26 December 2026. Use `git log -1` for the containing main checkpoint. Previous verified main was `0b2e236`. Overwrite this file in every main commit.
+26 December 2026. Use `git log -1` for the containing main checkpoint. Previous verified main was `b66df2a`. Overwrite this file in every main commit.
 
-## Phase 3 batch 5 — Effect ordering and death resolution
+## Phase 3 batch 6 — Area hit reporting
 
-[Review and reproduction steps](Docs/Recovery/Phase-3-effect-ordering.md) complete. Documentation only. The 26 active cards, [targeted placement](Docs/Recovery/Phase-3-targeted-minions.md), AI, presentation and [deck protections](Docs/Recovery/Phase-2-deck-compatibility.md) are unchanged.
+[Fix and regression cases](Docs/Recovery/Phase-3-effect-ordering.md#batch-6-fix) complete. [PlayerHand](Assets/_Project/Scripts/Cards/PlayerHand.cs) still validates the chosen character before the summon exists. After payment and insertion, the three [area implementations](Assets/_Project/Scripts/Effects/IAreaDamageEffect.cs) each select once before the first hit. Damage, Freeze and CardPlayed use the same ordered list, even if the incoming minion dies. Direct Execute and read-only AI previews still work.
 
-All four active area spells reported the correct targets. A temporary minion carrying Cone of Cold exposed a gap. PlayerHand captures affected minions before insertion and the effect calculates them again afterwards. Inserting beside a friendly target changed the hit list in 84 of 224 friendly cases. All 224 enemy cases agreed. No active minion uses this combination.
-
-Two injected listeners exposed separate risks. An exception after payment skipped the played event and left a dead Taunt until cleanup. A nested play finished before the first played event. Preserve capture of lethal views before cleanup, one-way result commitment and AI cleanup between actions. Decide how to handle failing callbacks and nested actions before adding death triggers.
+The 26 active cards, including 16 minions, are unchanged. Only a disposable minion needed the fix. A summon that dies before it has a view still has no individual animation. The event includes it and existing lethal views retain their holds. No changes to presentation, storage or [deck compatibility](Docs/Recovery/Phase-2-deck-compatibility.md).
 
 ## Verification and limits
 
-Unity 6000.6.9f1 Play mode used a disposable project with a separate product name and isolated preferences. No personal primary or recovery save was used. All 164 compared scripts, assets and scene files matched. VerifyCoreRules (14 groups), VerifyAIParity (eight), VerifyMageSpells (six) and VerifyGameManagerLifecycle passed. A separate model probe checked ten active casts, 448 synthetic plays, mutual deaths from both seats, power cleanup, an AI sweep followed by a summon and attack, lethal fatigue and delayed AI handoff. The mismatches and interruption cases were reproduced and remain unfixed.
+Unity 6000.6.9f1 used two disposable projects with a separate product name and isolated preferences. Neither personal primary nor recovery saves were used. All 165 compared runtime scripts, assets and scene files matched each project.
 
-No new Linux build, full match or visual review this batch. The Editor Search startup exception recurred. Earlier Linux ComputeBuffer shutdown warning, collection quit, intermittent manual Player Two End Turn and [page and search spikes](Docs/Recovery/Phase-1-optimisation.md) remain open. Original exports and the Unity test environment remain external to Git.
+- Play mode passed 15 core, nine AI and seven Mage groups, current card parity, lifecycle, both manual targeting seats and turn timer checks including AI timeout. [AreaPlacementMatrix](Tools/VerifyCoreRules.cs) passed all 448 plays. The original probe independently reported zero mismatches across 224 friendly and 224 enemy placements, down from 84 friendly. Ten active spell controls passed.
+- The first new input check ran before LateUpdate. [VerifyTargetedMinions](Tools/VerifyTargetedMinions.cs) now records the hold during CardPlayed and waits for cleanup. The complete rerun passed.
+- An instrumented Linux player passed the core, AI and 448 placement checks. Both seats passed targeted input, all four active area spells, particle output, cleanup and turn handoffs. One cast with deliberately missing material resolved safely. No full match, visual review or release certification. Scratch runners, builds, original exports and logs remain external to Git.
 
-## Next boundary
+## Next boundary and open issues
 
-Craig requested High for review. Stop here. Recommend **Ultra for Phase 3 batch 6** if Craig approves a focused fix for area selection across insertion. Pause for Craig to choose the setting. Only Craig can change it.
+Craig requested Ultra for batch 6 only. Stop here. Recommend **High for a focused Phase 3 batch 7 check of manual Player Two End Turn**. Pause for Craig to choose the next task and setting. Only Craig can change it.
 
-Start with [PlayerHand.PlayCard](Assets/_Project/Scripts/Cards/PlayerHand.cs), [IAreaDamageEffect](Assets/_Project/Scripts/Effects/IAreaDamageEffect.cs), its three implementations and [AreaSpellAnimator](Assets/_Project/Scripts/UI/AreaSpellAnimator.cs). Preserve pre-summon target validation, insertion before execution and read-only AI previews. Share the actual ordered hits between execution and the event. Add permanent coverage in [VerifyCoreRules](Tools/VerifyCoreRules.cs) and [VerifyMageSpells](Tools/VerifyMageSpells.cs). Keep trigger policy separate.
+1. Two earlier checks at `2296e44` timed out on a Player Two start. A separate probe passed. This batch started with Player One. Reproduce a Player Two start through the Coin and first draw, recording [opening](Assets/_Project/Scripts/UI/NativeOpeningSequence.cs), [face refresh](Assets/_Project/Scripts/UI/EffectTester.cs) and [button state](Assets/_Project/Scripts/UI/NativeTurnButtonPresentation.cs) before changing timing.
+2. Schedule a separate High check for the eight parenting errors observed at `7e81489` on Linux quit with the collection open. Compare returning to menu first. Inspect [ReleaseContent](Assets/_Project/Scripts/UI/NativeCollectionPresentation.cs) and [ReleaseLibrary](Assets/_Project/Scripts/UI/FrontEndController.cs).
+3. Before death triggers, use **Ultra** for [interrupted cleanup and nested actions](Docs/Recovery/Phase-3-effect-ordering.md#3-gaps-before-adding-triggered-effects). Injected listeners can strand a dead Taunt after payment or start another play before CardPlayed. Preserve capture before cleanup and a single result.
+4. Editor Search startup exception and Linux ComputeBuffer shutdown warning recurred. [Page and search spikes](Docs/Recovery/Phase-1-optimisation.md) remain open. Keep class rules and the [15 unresolved prototypes](Docs/Recovery/Phase-2-prototype-review.md), including Mage Pupil, for Phases 4 and 5. Keep combined spell and attack wins for Phase 6.
 
-Follow the [nine-phase roadmap](Docs/ROADMAP.md). Preserve menus, collection, opening, mulligan, Coin, moving-card layering, native mana recess and match presentation. Leave class rules to Phase 4, card releases to Phase 5 and visual polish to Phase 8. Use original assets only.
+Follow the [nine-phase roadmap](Docs/ROADMAP.md). Preserve menus, collection, opening, mulligan, Coin, moving-card layering, native mana recess and match presentation. Use original assets only. Visual polish stays in Phase 8.
 
 ## Local exclusions
 

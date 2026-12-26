@@ -17,9 +17,14 @@ namespace HearthstoneClone.Effects
         }
 
         public override void Execute(GameContext context, Target target, Player caster)
+            => ExecuteArea(context, target, caster);
+
+        public IReadOnlyList<Minion> ExecuteArea(GameContext context, Target target, Player caster)
         {
-            foreach (var minion in GetAffectedMinions(context, target, caster))
+            var affected = GetAffectedMinions(context, target, caster);
+            foreach (var minion in affected)
                 minion.TakeDamage(damageAmount);
+            return affected;
         }
     }
 }

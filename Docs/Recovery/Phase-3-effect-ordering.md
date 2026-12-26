@@ -1,14 +1,14 @@
-# Phase 3 batch 5 — Effect ordering and death resolution
+# Phase 3 batches 5 and 6 — Effect ordering and death resolution
 
-26 December 2026 · Reviewed main `0b2e236` · [Roadmap](../ROADMAP.md)
+26 December 2026 · Reviewed main `0b2e236` · Review committed in `b66df2a` · [Roadmap](../ROADMAP.md)
 
-**Keep the existing 26 cards. Resolve the area target mismatch before releasing a minion that can change its own effect's neighbours.** The four active area effects are spells. All ten tested casts reported exactly the characters they hit. A disposable minion using an existing adjacency effect exposed a difference between damage and the list sent to presentation. Two deliberately disruptive listeners also exposed gaps in cleanup. This review changes no gameplay.
+**Batch 6 fixed area hit reporting.** The 26 active cards are unchanged. All four active area cards are spells. Only a temporary minion exposed the mismatch in batch 5. The two listener risks in section 3 remain open.
 
-## 1. Area effects can report the wrong deaths
+## 1. How insertion changed the reported hits
 
-[PlayerHand.PlayCard](../../Assets/_Project/Scripts/Cards/PlayerHand.cs#L153-L200) validates the current turn, held copy, mana, space, slot and chosen character. It calls `GetAffectedMinions` before payment. It then pays, removes the copy, inserts a minion if applicable and executes the effect. [ConeOfColdEffect.Execute](../../Assets/_Project/Scripts/Effects/ConeOfColdEffect.cs#L13-L37) selects neighbours again. The two selections see different boards when a summon changes adjacency. `CardResolved` reports the chosen character, then `CardPlayed` publishes the **first** list.
+In batch 5, `PlayerHand.PlayCard` checked the current turn, held copy, mana, space, slot and chosen character. It called `GetAffectedMinions` before payment, then paid, removed the copy, inserted a minion if applicable and executed the effect. `ConeOfColdEffect.Execute` selected neighbours again. The two selections saw different boards when a summon changed adjacency. `CardResolved` reported the chosen character, then `CardPlayed` published the **first** list.
 
-### Reproduction
+### Reproduction at the batch 5 checkpoint
 
 Give the acting player three friendly minions A, B and C with three health each. Give them a temporary one-mana minion X with one health, `AnyMinion` and the existing Cone of Cold effect. Choose gap 1 and target B. Call `PlayCard` once and record `CardPlayed` before running cleanup.
 
@@ -32,9 +32,19 @@ For each seat, start both rows with the same length from one to six. Use fresh t
 
 Every difference occurred when X entered immediately beside the friendly target. At an outside edge X adds a neighbour. Inside the row X displaces one. These counts describe only this fixture. [AI targeting](../../Assets/_Project/Scripts/AI/AIController.cs#L109-L129) currently scores enemy centres for this effect. Human targeting permits either side.
 
-**Recommended next batch on Ultra.** Preserve validation against the pre-summon board and today's insertion-before-effect rule. Select the actual area members once at execution, before the first hit, and use that same ordered set for damage, secondary effects and the event. Keep the [read-only preview](../../Assets/_Project/Scripts/Effects/IAreaDamageEffect.cs) available to AI. Moving the first lookup alone would still leave two independent selections. Keep Effects independent of Cards.
+### Batch 6 fix
 
-Acceptance should repeat the 448 cases with zero differences, retain all ten active spell controls and cover a lethal centre, empty enemy row, missing view and rejected play. Keep one payment and one event pair. Check both human and AI callers and preserve capture before cleanup. A card that explicitly excludes itself from splash damage would need its own rule.
+[PlayerHand.PlayCard](../../Assets/_Project/Scripts/Cards/PlayerHand.cs#L154-L202) still validates the choice before the summon exists. After payment and insertion, [ExecuteArea](../../Assets/_Project/Scripts/Effects/IAreaDamageEffect.cs) selects the living targets once before the first hit. Each implementation returns its local list to the caller. `CardResolved` still precedes `CardPlayed`, which now supplies exactly the ordered targets used for damage and Freeze. In the example, both the rules and event use X, B, C. A non-area play passes null. A legal area play on an empty row passes an empty list.
+
+[Cone](../../Assets/_Project/Scripts/Effects/ConeOfColdEffect.cs) still damages and freezes each neighbour in order. [Blizzard](../../Assets/_Project/Scripts/Effects/EnemyBoardFrostDamageEffect.cs) still damages the whole row before freezing it. [Plain damage](../../Assets/_Project/Scripts/Effects/EnemyBoardDamageEffect.cs) uses the same contract. Direct `Execute` calls delegate to the same implementation. AI previews remain read-only. No per-cast state lives on a shared card or effect asset. Any future card that explicitly excludes itself would need its own rule.
+
+### Batch 6 regression checks
+
+The original probe repeated the 224 friendly and 224 enemy cases through `AfterGameAction` with **zero mismatches, omitted lethal hits or extra neighbours**. All ten active controls agreed. The permanent checks use disposable models or isolated matches.
+
+- [VerifyCoreRules.AreaPlacementMatrix](../../Tools/VerifyCoreRules.cs) runs all 448 placements on demand. It checks the exact hand copy, payment, event order, hit order, health, Freeze on both rows and references after cleanup. The standard run includes a lethal summon on each side of a friendly target.
+- [VerifyMageSpells](../../Tools/VerifyMageSpells.cs) checks the ten casts including friendly Cone, a lethal centre, an empty enemy row and insufficient mana. [VerifyAIParity](../../Tools/VerifyAIParity.cs) checks enemy selection and three lethal hits with both a spell and a temporary minion.
+- [VerifyTargetedMinions](../../Tools/VerifyTargetedMinions.cs) drops X between A and B, then clicks a one-health B from each seat. The new X has no view to animate. The event includes X, B and C. The animator retains B's view through cleanup and releases it after the effect. A stays untouched. The test observes capture at the played event because the click resolves in LateUpdate.
 
 ## 2. Where deaths settle today
 
@@ -57,7 +67,7 @@ The following tests injected listeners into a disposable hand. Neither demonstra
 - **A listener can interrupt cleanup.** Kill a one-health Taunt with Arcane Explosion and throw from `CardResolved`. The exception escaped after payment. `CardPlayed` never fired and the dead Taunt remained on the board. [Taunt lookup](../../Assets/_Project/Scripts/Core/Board.cs#L66-L83) still blocked a hero attack until explicit cleanup. The [area animation guard](../../Assets/_Project/Scripts/UI/AreaSpellAnimator.cs#L72-L105) protects its own iterator only. A future fix should isolate presentation failures and guarantee cleanup of an accepted play without retrying payment.
 - **A listener can start a second play immediately.** In the same lethal scenario, have the first `CardResolved` listener play a legal minion. The order was first resolved → second resolved → second played → first played. The dead Taunt was still attached when the second call began. [RemoveDeadMinions](../../Assets/_Project/Scripts/Core/Board.cs#L66-L70) simply removes entries. It records no death order. Before adding death triggers, define when a new action may start, which deaths belong together, how ties resolve and when to check the result. Do not rely on observer subscription order for these rules.
 
-## Verification limits
+## Batch 5 verification limits
 
 Unity 6000.6.9f1 Play mode used a disposable project, a distinct product name and isolated preferences. All 122 tracked runtime scripts, 41 ScriptableObject assets and the HearthstoneTable scene matched the workspace. [Core rules](../../Tools/VerifyCoreRules.cs) passed 14 groups, [AI](../../Tools/VerifyAIParity.cs) eight, [Mage spells](../../Tools/VerifyMageSpells.cs) six and [lifecycle](../../Tools/VerifyGameManagerLifecycle.cs) passed. The separate probe exercised Blizzard, Flamestrike, Arcane Explosion and Cone of Cold from each seat, plus friendly Cone from each seat. Each used two lethal targets and one survivor. The temporary minion, injected failures, probe and logs stayed outside Git.
 

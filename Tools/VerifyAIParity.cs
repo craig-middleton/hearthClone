@@ -170,22 +170,25 @@ public static class VerifyAIParity
             "AI failed to recompute lethal after clearing Taunt or continued attacking after the win");
         results.Add("Removing the last Taunt exposes immediate hero lethal for remaining attackers; favourable decoys and later attacks are skipped");
     }
-    static void Cone(List<UnityEngine.Object> created, List<string> results)
+    static void Cone(List<UnityEngine.Object> created, List<string> results, CardType type)
     {
         var effect = Effect<ConeOfColdEffect>(created); effect.damageAmount = 1;
-        var card = Card(created, "Area target scoring", effect, TargetRequirement.AnyMinion, 4);
+        var card = Card(created, "Area target scoring", effect, TargetRequirement.AnyMinion, 4, type);
         var m = new Match();
         var a = m.Add(m.Human, "Left edge", 0, 10);
         var b = m.Add(m.Human, "Left kill", 1, 1);
         var c = m.Add(m.Human, "Middle kill", 1, 1);
         var d = m.Add(m.Human, "Right kill", 1, 1);
         var e = m.Add(m.Human, "Right edge", 0, 10);
+        IReadOnlyList<Minion> hits = null;
+        m.Hand.CardPlayed += (_, affected) => hits = affected;
         Target selected = null; m.Hand.CardResolved += (_, target) => selected = target;
         m.Hand.AddCardToHand(card); m.AI.TakeTurn();
         Check(selected?.TargetMinion == c && b.IsDead && c.IsDead && d.IsDead && a.CurrentHealth == 10 && e.CurrentHealth == 10 &&
-            m.Human.BoardMinions.Count == 2 && m.Bot.CurrentMana == 6,
+            m.Human.BoardMinions.SequenceEqual(new[] { a, e }) && m.Bot.CurrentMana == 6 &&
+            hits != null && hits.SequenceEqual(new[] { b, c, d }) && m.Bot.BoardMinions.Count == (type == CardType.Minion ? 1 : 0),
             "AI aimed Cone at the first kill instead of the three-minion group");
-        results.Add("Cone selects the three-removal middle target; adjacency and immediate death sweep remain correct");
+        results.Add(type + " Cone selects the middle target and reports all three removed minions in order");
     }
     public static string[] Main()
     {
@@ -193,7 +196,8 @@ public static class VerifyAIParity
         try
         {
             SpellLethal(created, results); ConditionalDamage(created, results); Healing(created, results);
-            Freeze(created, results); Mana(created, results); TauntLethal(results); Cone(created, results);
+            Freeze(created, results); Mana(created, results); TauntLethal(results);
+            Cone(created, results, CardType.Spell); Cone(created, results, CardType.Minion);
             TargetedMinion(created, results);
             return results.ToArray();
         }

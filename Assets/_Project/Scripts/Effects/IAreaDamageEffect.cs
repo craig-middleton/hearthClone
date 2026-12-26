@@ -3,12 +3,16 @@ using HearthstoneClone.Core;
 
 namespace HearthstoneClone.Effects
 {
-    // Pure preview of exactly which living minions this cast affects. Both Execute and
-    // presentation use it, so adjacency and caster-relative ownership have one definition.
     // Area-only effects do not implement IDamageEffect, which classifies chosen-target damage.
     public interface IAreaDamageEffect
     {
         int DamageAmount { get; }
+
+        // Read-only preview of the current board for AI decisions.
         IReadOnlyList<Minion> GetAffectedMinions(GameContext context, Target target, Player caster);
+
+        // Select once at execution, apply the whole effect to that ordered snapshot
+        // and return it for CardPlayed, including any minions killed by this cast.
+        IReadOnlyList<Minion> ExecuteArea(GameContext context, Target target, Player caster);
     }
 }

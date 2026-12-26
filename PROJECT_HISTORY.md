@@ -1981,3 +1981,9 @@ The [two-step play](Docs/Recovery/Phase-3-targeted-minions.md) now waits for a s
 The [review](Docs/Recovery/Phase-3-effect-ordering.md) confirmed that all four active area spells reported the damaged characters across ten casts. A disposable minion carrying the existing Cone effect changed its own neighbours on insertion. In 84 of 224 friendly placements the event omitted the incoming minion's lethal hit. All 224 enemy cases agreed. Use one authoritative set of affected characters at effect execution before releasing such a minion.
 
 A deliberately throwing observer interrupted death cleanup. A separate listener started a second play before the first had finished publishing events. The report separates these injected cases from current play and records tests for mutual deaths, power cleanup, AI follow-up actions, fatigue and terminal results. Review only. Gameplay and saved data are unchanged.
+
+## 26 December 2026 — Phase 3 batch 6, area hit reporting after insertion
+
+[Area execution](Docs/Recovery/Phase-3-effect-ordering.md#batch-6-fix) now returns the ordered list used for damage and Freeze. PlayerHand validates before spending and inserting, then reports that list after resolution. The AI still previews the current board without changing it. No active cards, saved deck formats or presentation code changed.
+
+The batch 5 probe went from 84 mismatches to zero across the same 448 placements. All ten active spell casts agreed. Permanent tests cover both seats, AI, lethal hits, empty rows, rejected casts and cleanup. The first input assertion ran before LateUpdate processed the click. Observing the played event and checking cleanup afterwards resolved the test timing issue. Exceptions and nested plays in injected listeners remain separate findings.
