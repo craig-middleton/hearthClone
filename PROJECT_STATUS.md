@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 26 December 2026 — Phase 3 batch 9. Limits in HANDOFF.md._
+_Updated 26 December 2026 — Phase 3 batch 10. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -107,7 +107,7 @@ Constraint notes live above; these rows say what each file does.
 | `CardInstance.cs` | `Scripts/Cards/` | Plain C# wrapper (`public CardData Data`), no `Equals`/`GetHashCode` override — gives two duplicate-`CardData` copies real per-instance identity under default reference equality. The root fix for the reference-identity issue (Known Issues). `PlayerHand.Hand`/`.Deck` are `List<CardInstance>`; every consumer reads card data through `.Data`. |
 | `Minion.cs` | `Scripts/Core/` | Board minion: `HasSummoningSickness`, `HasAttackedThisTurn`, `HasTaunt`, `IsFrozen`, `MaxHealth`, `Freeze()`, `EndTurn()`, `ResetForNewTurn()`. `IsDead = CurrentHealth <= 0`. `CanAttack = !IsDead && CurrentAttack > 0 && !HasSummoningSickness && !HasAttackedThisTurn && !IsFrozen`. Freeze clears after the next eligible owner attack phase — see Constraint24. |
 | `Player.cs` | `Scripts/Core/` | Hero health/max health, armor, mana, minions, fatigue and power-use state. Armor absorbs damage first. Hero Freeze and owner-end/reset hooks support character Frostbolt; weapons/hero attack remain absent. No global IsAI flag. |
-| `Board.cs` | `Scripts/Core/` | Fixed seats and one started TurnManager. `CanAct` requires the live turn owner and no defeated hero or committed result. Owns minion lookup, Taunt and cleanup. |
+| `Board.cs` | `Scripts/Core/` | Fixed seats, one TurnManager, minion lookup, Taunt and cleanup. `CanAct` requires the live turn owner, no game over and no card resolving on this board. |
 | `GameContext.cs` | `Scripts/Core/` | Holds the match board. Effects and hands see its current turn throughout play. |
 | `Target.cs` | `Scripts/Core/` | A `Player` **or** a `Minion`. `TakeDamage()`, `GetCurrentHealth()`, `GainMana(int)` (clamped at `TurnManager.MaxManaCap`). Non-null with both fields null is a valid-but-rejected state — `TryAttack` rejects it. |
 | `Combat.cs` | `Scripts/Core/` | Static, stateless. `TryAttack(Minion, Target, Board, out string failReason)`. Sole owner of the Taunt rule; derives the defender internally so no caller can select the wrong side. Fail-reason priority: frozen → summoning-sick → already-attacked. Constraints 4–5. |
@@ -188,7 +188,7 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. Phase 3 needs a [nested play policy](Docs/Recovery/Phase-3-effect-ordering.md#3-gaps-before-adding-triggered-effects) before death triggers. Preserve all 26 cards, decks, opening, Coin, mulligan and moving-card layering.
+1. Phase 3 still needs [death ordering rules](Docs/Recovery/Phase-3-effect-ordering.md#3-gaps-before-adding-triggered-effects) before triggers. Preserve all 26 cards, decks, opening, Coin, mulligan and moving-card layering.
 2. Follow the [roadmap](Docs/ROADMAP.md). Hero and class rules belong in Phase 4. Check deck capacity before enforcing them. Review [candidates](Docs/Recovery/Phase-2-replacement-design.md) before Phase 5 releases.
 3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.

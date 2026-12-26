@@ -160,6 +160,93 @@ public static class VerifyCoreRules
         results.Add("Both seats reject cards, combat and powers before start, off turn and after win, loss or draw. Legal actions resolve once after turn change.");
     }
 
+    static void NestedPlays(List<string> results, List<UnityEngine.Object> created)
+    {
+        var effect = ScriptableObject.CreateInstance<VerifyPlacementEffect>(); created.Add(effect);
+        var spell = NewCard(created, "First", TargetRequirement.AnyMinion, effect);
+        var body = NewCard(created, "Next", TargetRequirement.None, type: CardType.Minion);
+        foreach (bool second in new[] { false, true })
+        {
+            var match = new Match();
+            if (second) match.Turns.EndTurn();
+            var actor = match.Turns.CurrentPlayer;
+            var enemy = match.Board.GetOpponent(actor);
+            var taunt = new Minion("Last Taunt", 1, 1, true);
+            enemy.BoardMinions.Add(taunt);
+            actor.CurrentMana = 6;
+            var context = new GameContext(match.Board);
+            var hand = new PlayerHand(actor, new List<CardData>());
+            hand.AddCardToHand(spell);
+            hand.AddCardToHand(body);
+            var first = hand.Hand[0];
+            var next = hand.Hand[1];
+            var alternate = new PlayerHand(actor, new List<CardData>());
+            alternate.AddCardToHand(body);
+
+            // Listener exceptions are isolated. Check the completed trace outside the callbacks.
+            string trace = "";
+            void Attempt(PlayerHand source, GameContext game, string stage)
+            {
+                var copy = source.Hand.Single();
+                Check(taunt.IsDead && match.Board.GetOwnerOf(taunt) == enemy &&
+                    !source.HasLegalPlay(copy, game) && !source.HasLegalPlay(copy, game, 0),
+                    "Nested preview or early sweep during " + stage);
+                RejectCard(source, copy, game, null, stage, 0);
+                trace += stage;
+            }
+            effect.OnExecute = (_, target) =>
+            {
+                target.TakeDamage(1);
+                Attempt(hand, context, "E");
+                match.Turns.EndTurn();
+                Check(match.Turns.CurrentPlayer == actor && !HeroPower.CanUse(actor, match.Board),
+                    "Another action could interrupt the effect");
+                var other = new Match();
+                other.One.CurrentMana = 2;
+                var independent = new PlayerHand(other.One, new List<CardData>());
+                independent.AddCardToHand(body);
+                Check(independent.PlayCard(independent.Hand.Single(), new GameContext(other.Board)),
+                    "Card resolution blocked a different match");
+            };
+            hand.CardResolved += (card, _) =>
+            {
+                if (card == first) Attempt(hand, new GameContext(match.Board), "R");
+                else trace += "r";
+            };
+            hand.CardPlayed += (card, _) =>
+            {
+                if (card == first) Attempt(alternate, new GameContext(match.Board), "P");
+                else trace += "p";
+            };
+
+            Check(hand.PlayCard(first, context, new Target(taunt)) && trace == "ERP" &&
+                hand.Hand.Single() == next && actor.CurrentMana == 4 && actor.BoardMinions.Count == 0,
+                "Nested play changed the outer action");
+            match.Board.RemoveDeadMinions();
+            Check(match.Board.GetOwnerOf(taunt) == null && HeroPower.CanUse(actor, match.Board) &&
+                hand.HasLegalPlay(next, context, 0) &&
+                hand.PlayCard(next, context, boardPosition: 0) && trace == "ERPrp" &&
+                actor.CurrentMana == 2 && actor.BoardMinions.Count == 1 && hand.Hand.Count == 0,
+                "Legal follow-up was blocked, queued or repeated");
+        }
+        results.Add("Both seats reject nested effects and listeners across hands and contexts, then allow the next play");
+
+        var failure = new InvalidOperationException("Test effect failure");
+        effect.OnExecute = (_, _) => throw failure;
+        var test = new Match();
+        test.One.CurrentMana = 4;
+        var cards = new PlayerHand(test.One, new List<CardData>());
+        cards.AddCardToHand(spell);
+        cards.AddCardToHand(body);
+        var failureContext = new GameContext(test.Board);
+        bool propagated = false;
+        try { cards.PlayCard(cards.Hand[0], failureContext, new Target(test.Add(test.Two))); }
+        catch (InvalidOperationException error) when (error == failure) { propagated = true; }
+        Check(propagated && test.One.CurrentMana == 2 && cards.PlayCard(cards.Hand.Single(), failureContext),
+            "Effect exception was hidden or left card resolution locked");
+        results.Add("Effect failures propagate and release the match for a later play");
+    }
+
     static void LegalPlayHints(List<string> results, List<UnityEngine.Object> created)
     {
         var match = new Match();
@@ -499,6 +586,7 @@ public static class VerifyCoreRules
         try
         {
             TurnBoundaries(results, created);
+            NestedPlays(results, created);
             LegalPlayHints(results, created);
             TargetedPlacement(results, created);
             TargetBoundaries(results, created);

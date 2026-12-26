@@ -170,6 +170,35 @@ public static class VerifyAIParity
             "AI failed to recompute lethal after clearing Taunt or continued attacking after the win");
         results.Add("Removing the last Taunt exposes immediate hero lethal for remaining attackers; favourable decoys and later attacks are skipped");
     }
+    static void NestedTurn(List<UnityEngine.Object> created, List<string> results)
+    {
+        var m = new Match();
+        var taunt = m.Add(m.Human, "Last Taunt", 1, 1, taunt: true);
+        m.Add(m.Bot, "Ready", 2, 2, ready: true);
+        var sweep = Card(created, "Sweep", Effect<EnemyBoardDamageEffect>(created), TargetRequirement.None, 2);
+        var body = Card(created, "Next", null, TargetRequirement.None, 2, CardType.Minion);
+        m.Hand.AddCardToHand(sweep);
+        m.Hand.AddCardToHand(body);
+        string trace = "";
+        m.Hand.CardResolved += (card, _) =>
+        {
+            if (card.Data != sweep) return;
+            m.AI.TakeTurn();
+            if (taunt.IsDead && m.Board.GetOwnerOf(taunt) == m.Human &&
+                m.Hand.Hand.Single().Data == body && m.Bot.CurrentMana == 8) trace += "R";
+        };
+        m.Hand.CardPlayed += (card, hits) =>
+        {
+            if (card.Data == sweep && hits.Single() == taunt && m.Board.GetOwnerOf(taunt) == m.Human) trace += "P";
+            if (card.Data == body && m.Board.GetOwnerOf(taunt) == null) trace += "B";
+        };
+        m.AI.AttackResolved += (_, _) => trace += "A";
+        m.AI.TakeTurn();
+        Check(trace == "RPBA" && m.Hand.Hand.Count == 0 && m.Bot.CurrentMana == 6 && m.Human.Health == 28,
+            "Nested AI turn interrupted lethal capture, cleanup, the next play or the attack");
+        results.Add("Reentering AI during a sweep cannot play, remove the Taunt or attack ahead of cleanup");
+    }
+
     static void Cone(List<UnityEngine.Object> created, List<string> results, CardType type)
     {
         var effect = Effect<ConeOfColdEffect>(created); effect.damageAmount = 1;
@@ -199,6 +228,7 @@ public static class VerifyAIParity
             Freeze(created, results); Mana(created, results); TauntLethal(results);
             Cone(created, results, CardType.Spell); Cone(created, results, CardType.Minion);
             TargetedMinion(created, results);
+            NestedTurn(created, results);
             return results.ToArray();
         }
         finally { foreach (var item in created) UnityEngine.Object.DestroyImmediate(item); }

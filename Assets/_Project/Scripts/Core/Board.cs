@@ -8,6 +8,7 @@ namespace HearthstoneClone.Core
         public readonly Player PlayerTwo;
         private TurnManager turns;
         private bool resultCommitted;
+        private bool resolvingCard;
 
         public Board(Player playerOne, Player playerTwo)
         {
@@ -25,7 +26,24 @@ namespace HearthstoneClone.Core
         }
 
         public bool CanAct(Player actor) =>
-            actor != null && turns?.CurrentPlayer == actor && !GameOver;
+            actor != null && turns?.CurrentPlayer == actor && !GameOver && !resolvingCard;
+
+        // All hands and contexts for this match share the same action boundary.
+        // Keep it closed through the effect and both synchronous notifications.
+        public bool TryResolveCard(Player actor, System.Action resolve)
+        {
+            if (resolve == null || !CanAct(actor)) return false;
+            resolvingCard = true;
+            try
+            {
+                resolve();
+                return true;
+            }
+            finally
+            {
+                resolvingCard = false;
+            }
+        }
 
         // Damage must block new actions immediately, even before the caller
         // finishes cleanup and publishes the win or draw to the UI.

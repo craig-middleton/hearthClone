@@ -174,8 +174,11 @@ namespace HearthstoneClone.Cards
                 UnityEngine.Debug.Log($"{CorePlayer.PlayerName} cannot play {card.Data.cardName} - invalid target.");
                 return false;
             }
-            effectTarget = resolvedTarget;
+            return board.TryResolveCard(CorePlayer, () => ResolveCard(card, context, resolvedTarget, insertionPosition));
+        }
 
+        private void ResolveCard(CardInstance card, GameContext context, Target effectTarget, int insertionPosition)
+        {
             CorePlayer.CurrentMana -= card.Data.manaCost;
             Hand.Remove(card);
 
@@ -199,7 +202,6 @@ namespace HearthstoneClone.Cards
 
             NotifyPlayObservers(CardResolved, card, effectTarget);
             NotifyPlayObservers(CardPlayed, card, affectedMinions);
-            return true;
         }
 
         // The play is already paid for and resolved. A broken presentation listener
