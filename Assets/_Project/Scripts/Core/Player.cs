@@ -2,8 +2,12 @@ using System.Collections.Generic;
 
 namespace HearthstoneClone.Core
 {
+    public enum HeroKind { Jaina, Garrosh }
+
     public class Player
     {
+        public HeroKind Hero { get; }
+        public HeroPowerKind Power { get; }
         public string PlayerName;
         public int Health;
         public int MaxHealth;
@@ -16,8 +20,15 @@ namespace HearthstoneClone.Core
         public bool IsFrozen;
         public bool HasAttackedThisTurn;
 
-        public Player(string playerName, int startingHealth = 30)
+        public Player(string playerName, int startingHealth = 30, HeroKind hero = HeroKind.Jaina)
         {
+            Hero = hero;
+            Power = hero switch
+            {
+                HeroKind.Jaina => HeroPowerKind.Fireblast,
+                HeroKind.Garrosh => HeroPowerKind.ArmorUp,
+                _ => throw new System.ArgumentOutOfRangeException(nameof(hero))
+            };
             PlayerName = playerName;
             Health = startingHealth;
             MaxHealth = startingHealth;

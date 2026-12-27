@@ -35,7 +35,7 @@ public static class VerifyCardDragInput
         // InputSystem.Update also notifies existing action listeners. Require an idle
         // real match so these virtual cancellation inputs cannot discard its aim/drag.
         var liveResolver = Field<CardDragResolver>(live, "cardDragResolver");
-        Check(!Field<bool>(live, "powerPending") && (liveResolver == null || !liveResolver.DragInProgress),
+        Check(!live.PowerTargetPending && (liveResolver == null || !liveResolver.DragInProgress),
             "Run virtual cancellation checks with no live card drag or pending hero target");
         var fixtureRoot = new GameObject("Disposable cancellation poll fixture");
         fixtureRoot.SetActive(false);

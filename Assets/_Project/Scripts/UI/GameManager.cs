@@ -59,24 +59,45 @@ namespace HearthstoneClone.UI
 
         public void OnHeroPowerClicked()
         {
-            var actor=turnManager.CurrentPlayer;
-            TryUseHeroPower(actor,new Target(actor==playerTwo?actor:board.GetOpponent(actor)));
+            var actor = turnManager.CurrentPlayer;
+            if (CanUseHeroPower(actor)) TryUseHeroPower(actor, DefaultPowerTarget(actor));
         }
 
-        public bool CanUseHeroPower(Player owner,bool ai=false)
-            => HeroPower.CanUse(owner, board) && isMulliganComplete()
-                &&(ai||owner!=playerTwo||isManualControlMode())&&(ai||IsPresentationBusy==null||!IsPresentationBusy())&&(ai||IsInputLocked==null||!IsInputLocked());
+        // For the AI and scenes without aiming controls, use the opposing hero
+        // for Fireblast. A human can explicitly choose a friendly target instead.
+        private Target DefaultPowerTarget(Player owner) =>
+            new Target(owner.Power == HeroPowerKind.ArmorUp ? owner : board.GetOpponent(owner));
 
-        public bool TryUseHeroPower(Player owner,Target target,bool ai=false)
+        public bool CanUseHeroPower(Player owner, bool ai = false)
         {
-            if(!CanUseHeroPower(owner,ai))return false;
-            var kind=owner==playerTwo?HeroPowerKind.ArmorUp:HeroPowerKind.Fireblast;
-            if(!HeroPower.TryUse(owner,kind,target,board))return false;
-            HeroPowerUsed?.Invoke(owner,kind,target);AfterGameAction();return true;
+            if (!HeroPower.CanUse(owner, board) || !isMulliganComplete()) return false;
+            if (ai) return owner == playerTwo && !isManualControlMode() && OpponentTurnPendingCompletion;
+            return (owner != playerTwo || isManualControlMode()) && !OpponentTurnPendingCompletion &&
+                IsPresentationBusy?.Invoke() != true && IsInputLocked?.Invoke() != true;
+        }
+
+        public bool TryUseHeroPower(Player owner, Target target, bool ai = false)
+        {
+            if (!CanUseHeroPower(owner, ai) ||
+                !HeroPower.TryUse(owner, target, board, () => NotifyPowerUsed(owner, target))) return false;
+            AfterGameAction();
+            return true;
+        }
+
+        private void NotifyPowerUsed(Player owner, Target target)
+        {
+            var observers = HeroPowerUsed;
+            if (observers == null) return;
+            foreach (Action<Player, HeroPowerKind, Target> observer in observers.GetInvocationList())
+            {
+                try { observer(owner, owner.Power, target); }
+                catch (Exception error) { Debug.LogException(error); }
+            }
         }
 
         public void AfterGameAction()
         {
+            if (board.IsResolvingAction) return;
             board.RemoveDeadMinions();
             combatInputController.ClearSelectionIfDead();
 
@@ -110,7 +131,7 @@ namespace HearthstoneClone.UI
                 OpponentTurnPendingCompletion = true;
                 aiController.TakeTurn();
                 CheckWinCondition();
-                if(!GameOver&&CanUseHeroPower(playerTwo,true))TryUseHeroPower(playerTwo,new Target(playerTwo),true);
+                if (CanUseHeroPower(playerTwo, true)) TryUseHeroPower(playerTwo, DefaultPowerTarget(playerTwo), true);
                 CheckWinCondition();
 
                 TryCompleteOpponentTurn();

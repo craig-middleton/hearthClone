@@ -95,7 +95,8 @@ public static class VerifyCoreRules
         foreach (bool second in new[] { false, true })
         foreach (var (health, opposingHealth) in new[] { (30, 30), (30, 0), (0, 30), (0, 0) })
         {
-            var actor = new Player(second ? "Two" : "One") { CurrentMana = 5, MaxMana = 5 };
+            var actor = new Player(second ? "Two" : "One", hero: second ? HeroKind.Garrosh : HeroKind.Jaina)
+                { CurrentMana = 5, MaxMana = 5 };
             var opponent = new Player(second ? "One" : "Two");
             var board = second ? new Board(opponent, actor) : new Board(actor, opponent);
             var context = new GameContext(board);
@@ -158,6 +159,47 @@ public static class VerifyCoreRules
                 defender.CurrentHealth == (second ? 6 : 5), "Power did not resolve exactly once after turn change");
         }
         results.Add("Both seats reject cards, combat and powers before start, off turn and after win, loss or draw. Legal actions resolve once after turn change.");
+    }
+
+    static void HeroOwnership(List<string> results)
+    {
+        foreach (var hero in new[] { HeroKind.Jaina, HeroKind.Garrosh })
+        foreach (bool second in new[] { false, true })
+        {
+            var one = new Player("One", hero: hero);
+            var two = new Player("Two", hero: hero);
+            var board = new Board(one, two);
+            var turns = new TurnManager(board);
+            var actor = second ? two : one;
+            var enemy = board.GetOpponent(actor);
+            turns.StartGame(actor);
+            var self = new Target(actor);
+            var wrong = hero == HeroKind.Jaina ? HeroPowerKind.ArmorUp : HeroPowerKind.Fireblast;
+            Check(!HeroPower.TryUse(actor, self, board), "Power accepted one mana");
+            actor.CurrentMana = 4;
+            var dead = new Minion("Dead", 1, 0);
+            enemy.BoardMinions.Add(dead);
+            Check(!HeroPower.TryUse(actor, wrong, self, board) &&
+                !HeroPower.TryUse(actor, new Target(new Player("Old match")), board) &&
+                !HeroPower.TryUse(actor, new Target(dead), board) &&
+                !HeroPower.TryUse(actor, new Target(new Minion("Detached", 1, 1)), board) &&
+                !HeroPower.TryUse(actor, new Target(actor) { TargetMinion = dead }, board) &&
+                !HeroPower.TryUse(actor, null, board) && actor.CurrentMana == 4 &&
+                !actor.HasUsedHeroPowerThisTurn && actor.Armor == 0 && actor.Health == 30,
+                "Forged kind, stale or malformed power target was accepted");
+            board.RemoveDeadMinions();
+            if (hero == HeroKind.Garrosh)
+                Check(!HeroPower.TryUse(actor, new Target(enemy), board), "Armor Up accepted another hero");
+            Check(HeroPower.TryUse(actor, self, board) && actor.CurrentMana == 2 &&
+                !HeroPower.TryUse(actor, self, board) && actor.HasUsedHeroPowerThisTurn &&
+                actor.Health == (hero == HeroKind.Jaina ? 29 : 30) && actor.Armor == (hero == HeroKind.Garrosh ? 2 : 0) &&
+                enemy.Health == 30 && enemy.Armor == 0 && !enemy.HasUsedHeroPowerThisTurn,
+                "Mirror match shared or repeated a power");
+            turns.EndTurn();
+            turns.EndTurn();
+            Check(HeroPower.CanUse(actor, board), "Power did not reset on the owner's turn");
+        }
+        results.Add("Either seat can own either hero. Mirror matches reject wrong powers and stale targets without spending.");
     }
 
     static void NestedPlays(List<string> results, List<UnityEngine.Object> created)
@@ -586,6 +628,7 @@ public static class VerifyCoreRules
         try
         {
             TurnBoundaries(results, created);
+            HeroOwnership(results);
             NestedPlays(results, created);
             LegalPlayHints(results, created);
             TargetedPlacement(results, created);

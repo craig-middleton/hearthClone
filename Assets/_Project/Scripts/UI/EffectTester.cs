@@ -26,6 +26,9 @@ namespace HearthstoneClone.UI
         public int copiesPerCard = 2;
         public CardData coinCard;
         public StartingPlayerSelection startingPlayer = StartingPlayerSelection.Random;
+        public HeroKind playerOneHero = HeroKind.Jaina;
+        public HeroKind playerTwoHero = HeroKind.Garrosh;
+        private HeroAppearance jaina, garrosh;
         private Player secondPlayer;
 
         [Header("Testing")]
@@ -40,7 +43,9 @@ namespace HearthstoneClone.UI
         public Button opponentHeroPowerButton;
         public TargetingRibbon targetingRibbon;
         public BattleEffects battleEffects;
-        private bool powerPending;
+        private Player powerOwner;
+        private int powerTurn;
+        public bool PowerTargetPending => powerOwner != null;
         // Draws hide/block only their own live card. They must not lock End Turn,
         // powers or other hand cards; combat effects retain their existing action lock.
         private bool PresentationBusy => (battleEffects!=null&&battleEffects.IsBusy)||
@@ -138,6 +143,9 @@ namespace HearthstoneClone.UI
 
         void Start()
         {
+            // Capture both authored sets before the first swap or mirror match.
+            jaina = new HeroAppearance(faceView, heroPowerButton);
+            garrosh = new HeroAppearance(opponentFaceView, opponentHeroPowerButton);
             Random.InitState(System.DateTime.Now.Millisecond + System.Environment.TickCount);
 
             SetRandomMusic();
@@ -185,14 +193,21 @@ namespace HearthstoneClone.UI
         }
 
         void LateUpdate() => minionTargeting?.LateUpdate();
-        void OnDisable() => minionTargeting?.Cancel();
+        void OnDisable()
+        {
+            minionTargeting?.Cancel();
+            CancelPowerAim();
+        }
         void OnApplicationFocus(bool focused)
         {
-            if (!focused) minionTargeting?.Cancel();
+            if (focused) return;
+            minionTargeting?.Cancel();
+            CancelPowerAim();
         }
 
         void Update()
         {
+            if (PowerTargetPending && !CanContinuePowerAim()) CancelPowerAim();
             if ((MinionTargetPending || cardDragResolver?.DragInProgress == true) &&
                 ((Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame) ||
                  (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)))
@@ -260,48 +275,74 @@ namespace HearthstoneClone.UI
         }
 
         public bool StartNewGame(IReadOnlyList<CardData> deck = null)
+            => StartMatch(deck, playerOneHero, playerTwoHero);
+
+        private bool StartMatch(IReadOnlyList<CardData> deck, HeroKind one, HeroKind two)
         {
             // The opponent always needs a random deck, even when the human
             // selected an archived deck. Reject before changing either match.
-            if (!Database.CanBuildDeck(copiesPerCard) ||
+            if (!System.Enum.IsDefined(typeof(HeroKind), one) || !System.Enum.IsDefined(typeof(HeroKind), two) ||
+                !Database.CanBuildDeck(copiesPerCard) ||
                 (deck != null && !DeckSelection.IsValid(deck, Database.Cards, copiesPerCard))) return false;
             selectedDeck = deck == null ? null : new List<CardData>(deck);
-            BeginNewGame();return true;
+            BeginNewGame(one, two);
+            return true;
         }
         public void CancelPendingInput()
         {
             minionTargeting?.Cancel();
-            powerPending = false;
-            targetingRibbon?.HideOwned(this);
+            CancelPowerAim();
             combatInputController?.ClearSelection();
             cardDragResolver?.CancelDrag();
         }
         public void ResetPresentation(){mulliganController?.CancelPendingCompletion();openingSequence?.Cancel();battleEffects?.ResetEffects();areaSpellAnimator?.ClearEffects();handDisplay?.drawPresentation?.ResetDraws();opponentHandDisplay?.drawPresentation?.ResetDraws();}
         private void OnPowerPressed(bool opponent)
         {
-            if (minionTargeting?.BlocksInput == true ||
-                MinionTargetButton.Consumes(opponent ? opponentHeroPowerButton : heroPowerButton)) return;
-            var owner=opponent?playerTwo:playerOne;
-            if(gameManager==null||!gameManager.CanUseHeroPower(owner))return;
-            if(opponent){gameManager.TryUseHeroPower(owner,new Target(owner));return;}
-            if(targetingRibbon==null){gameManager.OnHeroPowerClicked();return;}
-            if(powerPending){CancelPendingInput();return;}
-            combatInputController.ClearSelection();powerPending=true;
-            targetingRibbon.ShowOwned(this,()=>heroPowerButton!=null?heroPowerButton.transform:null,
-                target=>gameManager.CanUseHeroPower(playerOne)&&HeroPower.IsValidTarget(HeroPowerKind.Fireblast,target,board),
-                ()=>powerPending&&gameManager.CanUseHeroPower(playerOne));
+            var button = opponent ? opponentHeroPowerButton : heroPowerButton;
+            var owner = opponent ? playerTwo : playerOne;
+            if (!MatchPlayable || minionTargeting?.BlocksInput == true || MinionTargetButton.Consumes(button) ||
+                !gameManager.CanUseHeroPower(owner)) return;
+            if (PowerTargetPending) { CancelPowerAim(); return; }
+            if (owner.Power == HeroPowerKind.ArmorUp || targetingRibbon == null)
+            {
+                gameManager.OnHeroPowerClicked();
+                return;
+            }
+            combatInputController.ClearSelection();
+            powerOwner = owner;
+            powerTurn = turnManager.TurnNumber;
+            targetingRibbon.ShowOwned(this, () => button != null ? button.transform : null,
+                target => CanContinuePowerAim() && HeroPower.IsValidTarget(owner, target, board),
+                CanContinuePowerAim);
             RefreshBoardDisplay();
         }
+
+        private bool CanContinuePowerAim() => MatchPlayable && PowerTargetPending &&
+            turnManager.TurnNumber == powerTurn && targetingRibbon != null && targetingRibbon.IsOwnedBy(this) &&
+            gameManager.CanUseHeroPower(powerOwner);
+
+        private void CancelPowerAim()
+        {
+            powerOwner = null;
+            targetingRibbon?.HideOwned(this);
+        }
+
+        private void ConfirmPower(Target target)
+        {
+            if (!CanContinuePowerAim()) { CancelPowerAim(); return; }
+            if (gameManager.TryUseHeroPower(powerOwner, target)) CancelPowerAim();
+        }
+
         private void OnFaceTarget(Player owner)
         {
             if (minionTargeting?.BlocksInput == true) return;
-            if (powerPending) { if (gameManager.TryUseHeroPower(playerOne, new Target(owner))) CancelPendingInput(); return; }
+            if (PowerTargetPending) { ConfirmPower(new Target(owner)); return; }
             combatInputController.OnFaceClicked(owner);
         }
         private void OnMinionTarget(Minion minion,Player owner)
         {
             if (minionTargeting?.BlocksInput == true) return;
-            if (powerPending) { if (gameManager.TryUseHeroPower(playerOne, new Target(minion))) CancelPendingInput(); return; }
+            if (PowerTargetPending) { ConfirmPower(new Target(minion)); return; }
             combatInputController.OnMinionClicked(minion, owner);
         }
         private void OnDragBegan(CardInstance card,CardView view){CancelPendingInput();cardDragResolver.OnCardDragBegan(card,view);}
@@ -315,7 +356,7 @@ namespace HearthstoneClone.UI
         // every piece of UI teardown a finished game leaves behind (mulligan panel/button
         // hidden at confirm, game-over text/button shown at end) so a restarted game starts
         // from the same visual state Start() does, not wherever the last game left off.
-        private void BeginNewGame()
+        private void BeginNewGame(HeroKind one, HeroKind two)
         {
             StopTurnClock();CancelPendingInput();ResetPresentation();
             // Restore the old match before setting the new owners and mulligan visibility.
@@ -380,8 +421,10 @@ namespace HearthstoneClone.UI
             }
             if(opponentHeroPowerButton!=null)opponentHeroPowerButton.gameObject.SetActive(false);
 
-            playerOne = new Player("Player One");
-            playerTwo = new Player("Player Two");
+            playerOne = new Player("Player One", hero: one);
+            playerTwo = new Player("Player Two", hero: two);
+            (one == HeroKind.Jaina ? jaina : garrosh).Apply(faceView, heroPowerButton);
+            (two == HeroKind.Jaina ? jaina : garrosh).Apply(opponentFaceView, opponentHeroPowerButton);
             board = new Board(playerOne, playerTwo);
             context = new GameContext(board);
 
@@ -483,13 +526,10 @@ namespace HearthstoneClone.UI
             openingSequence?.Begin(first==playerOne);
         }
 
-        // playAgainButton's only listener (wired once in Start()). Restart is a composition-
-        // root concern - rebuilding the whole Player/Board/Hand/controller graph - not a
-        // GameManager concern, so this calls StartNewGame() directly rather than routing
-        // through GameManager, which has no reason to know how to reconstruct a Board.
+        // A rematch retains the current heroes even if the next match's settings changed.
         private void OnPlayAgainClicked()
         {
-            StartNewGame(selectedDeck);
+            StartMatch(selectedDeck, playerOne.Hero, playerTwo.Hero);
         }
 
         private void SetRandomBoardBackground()

@@ -174,7 +174,7 @@ namespace HearthstoneClone.Cards
                 UnityEngine.Debug.Log($"{CorePlayer.PlayerName} cannot play {card.Data.cardName} - invalid target.");
                 return false;
             }
-            return board.TryResolveCard(CorePlayer, () => ResolveCard(card, context, resolvedTarget, insertionPosition));
+            return board.TryResolveAction(CorePlayer, () => ResolveCard(card, context, resolvedTarget, insertionPosition));
         }
 
         private void ResolveCard(CardInstance card, GameContext context, Target effectTarget, int insertionPosition)

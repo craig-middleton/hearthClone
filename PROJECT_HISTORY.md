@@ -2031,3 +2031,11 @@ A copied Editor cache had unresolved card references. A fresh import restored th
 The [review](Docs/Recovery/Phase-3-readiness.md) supports starting hero and power ownership on the existing mixed pool. Both scenes matched. Verified Mage plus Neutral can supply 22 cards, Warrior plus Neutral only 8. A two-slot memory test showed that a v2 save drops extra fields even on another resolved slot. Keep current saves playable and plan persistence before storing hero choices.
 
 Both powers worked at the rule level from either seat. The current Player Two self-target would damage the caster with Fireblast. Deliberately injected HeroPowerUsed callbacks also demonstrated interrupted cleanup and a nested card play before cleanup. Address both in the first Phase 4 power changes. Ten isolated Play mode checks passed, including ordinary power inputs and AI armour. The listener probes ran separately in batch mode. No runtime or asset changes.
+
+## 27 December 2026 — Phase 4 batch 1, hero and power ownership
+
+[Player now owns a fixed hero and power](Docs/Recovery/Phase-4-hero-ownership.md) so the AI can use Fireblast without hitting itself and either manual seat can aim it. The original Jaina and Garrosh defaults remain. New matches accept swapped and mirror settings, reuse the authored portraits and power materials and reject invalid heroes before reset. Play Again retains the match choices. Menus and deck storage are unchanged.
+
+The [Phase 3 probes](Docs/Recovery/Phase-3-readiness.md#protect-power-cleanup-before-adding-listeners) exposed a dead Taunt left behind by a throwing listener and a nested play before cleanup. Cards and powers now share Board.TryResolveAction. GameManager logs each failing power observer and continues through lethal capture and cleanup.
+
+All 15 isolated Editor checks passed across runs, including deliberately interrupted notifications. A virtual drag cancellation missed after placement and passed unchanged in a fresh session. The Linux build and standalone probe passed swapped AI play, both mirror bindings and invalid assignment rejection. Editor Search, shader and ComputeBuffer diagnostics recurred. Personal deck preferences were untouched. Player-facing selection and archive compatibility remain separate work.

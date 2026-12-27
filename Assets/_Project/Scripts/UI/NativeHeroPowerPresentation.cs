@@ -19,7 +19,12 @@ namespace HearthstoneClone.UI
         Player player;bool available,previousUsed,initialized;
         AnimationClip motion;float started;bool highlightSeeded;
         public void SetPlayer(Player owner,bool canUse){player=owner;available=canUse;}
-        void OnEnable(){initialized=false;motion=null;}
+        void OnEnable()
+        {
+            initialized = false;
+            motion = null;
+            if (cost != null) cost.text = HeroPower.Cost.ToString();
+        }
         void OnDisable(){if(stage!=null)stage.gameObject.SetActive(false);}
         void Sample(Curve[] curves,float time)
         {
@@ -63,7 +68,7 @@ namespace HearthstoneClone.UI
                 paint.SetFloat("_Seed",Random.value);highlight.SetPropertyBlock(paint);highlightSeeded=true;
             }
             highlight.enabled=available&&!used;
-            cost.rectTransform.position=boardCamera.WorldToScreenPoint(gem.position);cost.text="2";
+            cost.rectTransform.position=boardCamera.WorldToScreenPoint(gem.position);
         }
     }
 }

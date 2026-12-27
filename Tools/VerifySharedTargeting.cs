@@ -178,9 +178,9 @@ public static class VerifySharedTargeting
     {
         await Begin(e);var combat=Field<CombatInputController>(e,"combatInputController");var drag=Field<CardDragResolver>(e,"cardDragResolver");
         var board=Field<Board>(e,"board");
-        Check(HeroPower.IsValidTarget(HeroPowerKind.Fireblast,new Target(e.faceView.Player),board)&&
-            !HeroPower.IsValidTarget(HeroPowerKind.Fireblast,new Target(new Player("Off-match target")),board)&&
-            !HeroPower.IsValidTarget(HeroPowerKind.Fireblast,new Target(new Minion("Off-board target",1,1)),board),
+        Check(HeroPower.IsValidTarget(e.faceView.Player,new Target(e.faceView.Player),board)&&
+            !HeroPower.IsValidTarget(e.faceView.Player,new Target(new Player("Off-match target")),board)&&
+            !HeroPower.IsValidTarget(e.faceView.Player,new Target(new Minion("Off-board target",1,1)),board),
             "Power feedback no longer shares the accepted power target boundary");
         e.heroPowerButton.onClick.Invoke();Aim(e,e.opponentFaceView.transform,true);
         combat.ClearSelection();drag.CancelDrag();Check(e.targetingRibbon.Visible,"Unrelated owner cleanup cleared the power arrow");

@@ -118,7 +118,7 @@ public static class VerifyTurnTimer
             e.faceView.Player.CurrentMana = 10; Refresh(e); e.heroPowerButton.onClick.Invoke();
             Check(e.targetingRibbon.Visible, "Fixture did not arm hero targeting");
             Expire(e);
-            Check(e.TimedTurnNumber == 2 && !e.targetingRibbon.Visible && !Field<bool>(e, "powerPending"), "Expiry failed to clear aim or advance manual turn");
+            Check(e.TimedTurnNumber == 2 && !e.targetingRibbon.Visible && !e.PowerTargetPending, "Expiry failed to clear aim or advance manual turn");
             Check(e.TurnTimeRemaining == e.turnDurationSeconds, "Manual turn inherited the expired deadline");
             // Each injected Update advances by the full unscaled frame, even in a throttled Editor.
             float expectedRemaining = e.turnDurationSeconds - 2 * Time.unscaledDeltaTime;

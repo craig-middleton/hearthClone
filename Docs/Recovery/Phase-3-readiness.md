@@ -2,6 +2,8 @@
 
 27 December 2026 · Reviewed main `88a03a0` · [Nine-phase roadmap](../ROADMAP.md)
 
+**Follow-up.** [Phase 4 batch 1](Phase-4-hero-ownership.md) implemented ownership and fixed both listener failures. The seat mappings and probes below describe the reviewed checkpoint.
+
 **Ready to start Phase 4 with hero and power ownership. Keep the current mixed decks playable.** Neither class has enough identified cards for a legal 30-card deck. A saved hero choice also needs a compatibility design before it can be persisted. This review changes documentation only.
 
 ## What Phase 3 supplies

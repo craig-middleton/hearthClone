@@ -197,7 +197,7 @@ public static class VerifyTargetedMinions
             stale = Press(opponent ? e.opponentHeroPowerButton : e.heroPowerButton);
             ribbon.CancelRequested.Invoke();
             Release(stale);
-            Check(!e.MinionTargetPending && !ribbon.Visible && !Field<bool>(e, "powerPending"),
+            Check(!e.MinionTargetPending && !ribbon.Visible && !e.PowerTargetPending,
                 "Cancelled power press started targeting");
             Unspent("A stale power press spent mana");
 
@@ -223,7 +223,7 @@ public static class VerifyTargetedMinions
             Release(Press(foe.button));
             (opponent ? e.opponentHeroPowerButton : e.heroPowerButton).onClick.Invoke();
             await Settle();
-            Check(e.MinionTargetPending && !Field<bool>(e, "powerPending") && victim.CurrentHealth == 1,
+            Check(e.MinionTargetPending && !e.PowerTargetPending && victim.CurrentHealth == 1,
                 "Stale press, foreign pointer, invalid hero or competing power hijacked targeting");
             Unspent("Invalid choice consumed resources");
             actor.BoardMinions.Reverse();

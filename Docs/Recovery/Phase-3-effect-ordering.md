@@ -77,7 +77,9 @@ Run [VerifyGameManagerLifecycle.InterruptedCleanup()](../../Tools/VerifyGameMana
 
 ### Batch 10 fix
 
-A card must finish resolving before another play can begin on that board. [PlayerHand](../../Assets/_Project/Scripts/Cards/PlayerHand.cs#L154-L205) validates the copy, position and target first. [Board.TryResolveCard](../../Assets/_Project/Scripts/Core/Board.cs#L28-L46) then blocks new actions on that board from payment through the effect, `CardResolved` and `CardPlayed`. During that interval both legal-play queries and any nested `PlayCard` return false. There is no payment, insertion, event or queue for the rejected play. A different hand or context on the same board shares the restriction. Other matches remain independent.
+[Phase 4 batch 1](Phase-4-hero-ownership.md#safe-resolution) extended this guard to powers and renamed `TryResolveCard` to `TryResolveAction`.
+
+A card must finish resolving before another play can begin on that board. [PlayerHand](../../Assets/_Project/Scripts/Cards/PlayerHand.cs#L154-L205) validates the copy, position and target first. [Board.TryResolveAction](../../Assets/_Project/Scripts/Core/Board.cs#L28-L46) then blocks new actions on that board from payment through the effect, `CardResolved` and `CardPlayed`. During that interval both legal-play queries and any nested `PlayCard` return false. There is no payment, insertion, event or queue for the rejected play. A different hand or context on the same board shares the restriction. Other matches remain independent.
 
 Using `CanAct` also prevents a listener from reentering the AI turn, attacking, using a power or ending the turn during a card play. Otherwise an inner AI turn could sweep the board before the outer cast had published its hits. The guard releases in `finally`, including on a rule exception. A failed effect still propagates and any earlier payment stands.
 

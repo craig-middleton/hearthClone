@@ -18,7 +18,7 @@ public static class VerifyGameManagerLifecycle
     static void Verify(bool simultaneous)
     {
         var one = new Player("Lifecycle One");
-        var two = new Player("Lifecycle Two");
+        var two = new Player("Lifecycle Two", hero: HeroKind.Garrosh);
         var board = new Board(one, two);
         var context = new GameContext(board);
         var turns = new TurnManager(board);
@@ -72,7 +72,7 @@ public static class VerifyGameManagerLifecycle
     static void VerifyTurnOwnership()
     {
         var one = new Player("Mage") { MaxMana = 3 };
-        var two = new Player("Warrior") { CurrentMana = 4, MaxMana = 3 };
+        var two = new Player("Warrior", hero: HeroKind.Garrosh) { CurrentMana = 4, MaxMana = 3 };
         var board = new Board(one, two);
         var turns = new TurnManager(board);
         turns.EndTurn();
@@ -105,6 +105,101 @@ public static class VerifyGameManagerLifecycle
             powers == 2 && refreshes == 3, "Manual Player Two power or event count changed");
     }
 
+    static void ThrowFromPower(Player owner, HeroPowerKind kind, Target target) =>
+        throw new InvalidOperationException("Injected power listener failure");
+
+    static void VerifySwappedPowers(bool interrupt = false)
+    {
+        var body = ScriptableObject.CreateInstance<CardData>();
+        try
+        {
+            body.cardName = "Next"; body.cardType = CardType.Minion;
+            body.manaCost = 2; body.attack = 1; body.health = 2;
+            var one = new Player("One", hero: HeroKind.Garrosh) { MaxMana = 1 };
+            var two = new Player("Two", hero: HeroKind.Jaina) { MaxMana = 3 };
+            var board = new Board(one, two);
+            var context = new GameContext(board);
+            var turns = new TurnManager(board);
+            turns.StartGame();
+            var first = new PlayerHand(one, new List<CardData>());
+            var second = new PlayerHand(two, new List<CardData> { body });
+            var combat = new CombatInputController(board, turns, one, two,
+                () => board.GameOver, () => true, () => true, null, null);
+            int refreshes = 0;
+            var manager = new GameManager(board, turns, one, two, first, second, new AIController(second, context, board),
+                combat, null, null, () => true, () => true, () => refreshes++);
+            Check(manager.TryUseHeroPower(one, new Target(one)) && one.Armor == 2 &&
+                one.Health == 30 && one.CurrentMana == 0, "Player One did not use Armor Up");
+            manager.OnEndTurnClicked();
+            var copy = second.Hand[0];
+            var taunt = new Minion("Last Taunt", 1, 1, true);
+            one.BoardMinions.Add(taunt);
+            int before = refreshes, events = 0;
+            bool captured = false, nestedRejected = false;
+            if (interrupt) manager.HeroPowerUsed += ThrowFromPower;
+            manager.HeroPowerUsed += (owner, kind, target) =>
+            {
+                events++;
+                captured = owner == two && kind == HeroPowerKind.Fireblast && target.TargetMinion == taunt &&
+                    taunt.IsDead && board.GetOwnerOf(taunt) == one && two.HasUsedHeroPowerThisTurn && two.CurrentMana == 2;
+                nestedRejected = !second.HasLegalPlay(copy, context) && !second.PlayCard(copy, context);
+            };
+            Check(second.HasLegalPlay(copy, context) && manager.TryUseHeroPower(two, new Target(taunt)) &&
+                captured && nestedRejected && events == 1, "Fireblast lost lethal capture or allowed a nested play");
+            Check(refreshes == before + 1 && board.GetOwnerOf(taunt) == null && two.CurrentMana == 2 &&
+                second.Hand.Count == 1 && second.Hand[0] == copy && two.BoardMinions.Count == 0 &&
+                !manager.CanUseHeroPower(two), "Interrupted power changed cleanup, payment or repeat eligibility");
+            Check(second.PlayCard(copy, context) && two.CurrentMana == 0 && two.BoardMinions.Count == 1,
+                "Power resolution blocked the follow-up play");
+        }
+        finally { UnityEngine.Object.DestroyImmediate(body); }
+    }
+
+    static void VerifyAIFireblast(bool lethal, bool interrupt = false)
+    {
+        var one = new Player("One", lethal ? 1 : 30, HeroKind.Garrosh);
+        var two = new Player("Two", hero: HeroKind.Jaina) { MaxMana = 1 };
+        var board = new Board(one, two);
+        var turns = new TurnManager(board);
+        turns.StartGame(two);
+        var first = new PlayerHand(one, new List<CardData>());
+        var second = new PlayerHand(two, new List<CardData>());
+        var combat = new CombatInputController(board, turns, one, two,
+            () => board.GameOver, () => true, () => false, null, null);
+        var manager = new GameManager(board, turns, one, two, first, second,
+            new AIController(second, new GameContext(board), board), combat, null, null, () => true, () => false, null);
+        int events = 0;
+        bool aimed = false, busy = false;
+        manager.IsPresentationBusy = () => busy;
+        if (interrupt) manager.HeroPowerUsed += ThrowFromPower;
+        manager.HeroPowerUsed += (owner, kind, target) =>
+        {
+            events++;
+            aimed = owner == two && kind == HeroPowerKind.Fireblast && target.TargetPlayer == one;
+            busy = true;
+        };
+        // Both decks are empty. The opening draw costs the AI one health. The return draw must wait.
+        manager.BeginFirstTurn();
+        Check(aimed && events == 1 && two.CurrentMana == 0 && two.HasUsedHeroPowerThisTurn && two.Health == 29 &&
+            one.Health == (lethal ? 0 : 29) && turns.CurrentPlayer == two && one.FatigueDamage == 0,
+            "AI failed to hit the opposing hero once or advanced during presentation");
+        busy = false;
+        if (lethal)
+            Check(manager.GameOver && !board.TryCommitResult() && !manager.OpponentTurnPendingCompletion &&
+                !manager.TryCompleteOpponentTurn() && turns.TurnNumber == 1, "AI power lethal failed to stop the turn");
+        else
+            Check(manager.TryCompleteOpponentTurn() && !manager.TryCompleteOpponentTurn() &&
+                turns.CurrentPlayer == one && turns.TurnNumber == 2 && one.FatigueDamage == 1, "AI handoff count changed");
+    }
+
+    // Opt in separately because each case deliberately logs one listener exception.
+    public static string InterruptedPower()
+    {
+        VerifySwappedPowers(interrupt: true);
+        VerifyAIFireblast(lethal: true, interrupt: true);
+        return "Throwing listeners preserved later observers, lethal capture, cleanup, the next play and the AI result.";
+    }
+
     static void VerifyAIStopsAtLethal(bool interrupt = false)
     {
         var damage = ScriptableObject.CreateInstance<DealDamageEffect>();
@@ -117,7 +212,7 @@ public static class VerifyGameManagerLifecycle
             lethal.targetRequirement = TargetRequirement.Any;
             lethal.onPlayEffect = damage;
             var one = new Player("Lifecycle victim", 1);
-            var two = new Player("Lifecycle AI") { MaxMana = 3 };
+            var two = new Player("Lifecycle AI", hero: HeroKind.Garrosh) { MaxMana = 3 };
             var board = new Board(one, two);
             var turns = new TurnManager(board);
             turns.StartGame();
@@ -149,7 +244,7 @@ public static class VerifyGameManagerLifecycle
     static void VerifyInterruptedSweep(CardData spell, bool second, bool ai)
     {
         var one = new Player("One");
-        var two = new Player("Two");
+        var two = new Player("Two", hero: HeroKind.Garrosh);
         var board = new Board(one, two);
         var context = new GameContext(board);
         var turns = new TurnManager(board);
@@ -236,9 +331,12 @@ public static class VerifyGameManagerLifecycle
     public static string Main()
     {
         VerifyTurnOwnership();
+        VerifySwappedPowers();
+        VerifyAIFireblast(lethal: false);
+        VerifyAIFireblast(lethal: true);
         Verify(false);
         Verify(true);
         VerifyAIStopsAtLethal();
-        return "Single turn owner, manual powers and event counts, terminal win/draw, cleanup before HUD refresh and AI lethal without a power or extra turn passed.";
+        return "Single turn owner, default and swapped powers, nested rejection, AI handoff, cleanup, win/draw and lethal stops passed.";
     }
 }

@@ -19,7 +19,7 @@ public static class VerifyPowersAndBattle
     {var timer=System.Diagnostics.Stopwatch.StartNew();while(effects.IsBusy){if(timer.Elapsed.TotalSeconds>25)throw new Exception("Combat effects did not complete");await Task.Delay(40);}await Frame();Check(effects.overlay.GetComponentsInChildren<Graphic>().All(g=>g.name!="NativeSpellProjectile"&&g.name!="NativeImpact"&&g.name!="ImpactDamage"),"Temporary graphics leaked");}
     public static async Task<string[]> Main()
     {
-        var a=new Player("Mage"){MaxMana=1};var b=new Player("Warrior"){MaxMana=1};var model=new Board(a,b);
+        var a=new Player("Mage"){MaxMana=1};var b=new Player("Warrior", hero: HeroKind.Garrosh){MaxMana=1};var model=new Board(a,b);
         var turns=new TurnManager(model);turns.StartGame(a);
         var missing=new Minion("Off board",1,1);
         Check(!HeroPower.TryUse(a,HeroPowerKind.Fireblast,new Target(missing),model)&&a.CurrentMana==2,"Off-board target spent mana");
@@ -40,6 +40,110 @@ public static class VerifyPowersAndBattle
             return await VerifyBattle(e);
         }
         finally { e.startingPlayer=first;e.manualControlMode=manual; }
+    }
+
+    static Texture PowerArt(Button button) => button.GetComponent<HeroPowerPresentation>().native.actor
+        .GetComponentsInChildren<MeshRenderer>(true).Single(r => r.name == "Mesh").sharedMaterials[1].mainTexture;
+
+    // Run from the default table in an isolated Play mode project.
+    public static async Task<string> Swapped()
+    {
+        Check(EditorApplication.isPlaying, "Play mode required");
+        var e = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
+        var first = e.startingPlayer;
+        var manual = e.manualControlMode;
+        var random = UnityEngine.Random.state;
+        var heroOne = e.playerOneHero;
+        var heroTwo = e.playerTwoHero;
+        var jaina = e.faceView.avatarImage.sprite;
+        var garrosh = e.opponentFaceView.avatarImage.sprite;
+        var fire = PowerArt(e.heroPowerButton);
+        var armor = PowerArt(e.opponentHeroPowerButton);
+        Check(jaina && garrosh && jaina != garrosh && fire && armor && fire != armor, "Missing distinct source art");
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+
+        void CheckSeats(bool swapped)
+        {
+            var mage = swapped ? e.opponentFaceView : e.faceView;
+            var warrior = swapped ? e.faceView : e.opponentFaceView;
+            Check(mage.Player.Hero == HeroKind.Jaina && mage.Player.Power == HeroPowerKind.Fireblast &&
+                warrior.Player.Hero == HeroKind.Garrosh && warrior.Player.Power == HeroPowerKind.ArmorUp,
+                "Wrong heroes or powers for the match");
+            Check(mage.avatarImage.sprite == jaina && warrior.avatarImage.sprite == garrosh &&
+                PowerArt(swapped ? e.opponentHeroPowerButton : e.heroPowerButton) == fire &&
+                PowerArt(swapped ? e.heroPowerButton : e.opponentHeroPowerButton) == armor,
+                "Portrait or native power art disagrees with ownership");
+        }
+
+        void Aim()
+        {
+            Check(e.IsOpponentTurn && !e.heroPowerButton.interactable && e.opponentHeroPowerButton.interactable,
+                "Only Player Two should have a ready power");
+            Click(e.opponentHeroPowerButton);
+            Check(e.targetingRibbon.Visible && e.targetingRibbon.source == e.opponentHeroPowerButton.transform &&
+                e.opponentFaceView.Player.CurrentMana == 4, "Wrong Fireblast origin or early payment");
+        }
+
+        try
+        {
+            e.manualControlMode = true;
+            e.startingPlayer = StartingPlayerSelection.PlayerTwo;
+            e.playerOneHero = HeroKind.Garrosh;
+            e.playerTwoHero = HeroKind.Jaina;
+            await MatchReadiness.Begin(e);
+            CheckSeats(true);
+            var mage = e.opponentFaceView.Player;
+            mage.CurrentMana = mage.MaxMana = 4;
+            e.faceView.Player.Health = 1;
+            typeof(EffectTester).GetMethod("RefreshAll", flags).Invoke(e, null);
+            Aim();
+            e.targetingRibbon.CancelRequested.Invoke();
+            Check(!e.targetingRibbon.Visible && !mage.HasUsedHeroPowerThisTurn && mage.CurrentMana == 4,
+                "Cancelled Fireblast spent the power");
+            Aim();
+            Click(e.faceView.button);
+            Check(mage.HasUsedHeroPowerThisTurn && mage.CurrentMana == 2 && mage.Health == 30 &&
+                e.faceView.Player.Health == 0 && !e.targetingRibbon.Visible && e.battleEffects.IsBusy,
+                "Player Two Fireblast did not hit the chosen hero exactly once");
+            await Idle(e.battleEffects);
+
+            // Changing future choices must leave the rematch on the same heroes.
+            e.playerOneHero = HeroKind.Jaina;
+            e.playerTwoHero = HeroKind.Garrosh;
+            await MatchReadiness.PlayAgain(e);
+            await MatchReadiness.ConfirmAndSettle(e);
+            await MatchReadiness.EndTurnReady(e);
+            CheckSeats(true);
+            var warrior = e.faceView.Player;
+            mage = e.opponentFaceView.Player;
+            warrior.MaxMana = 1;
+            mage.CurrentMana = mage.MaxMana = 4;
+            typeof(EffectTester).GetMethod("RefreshAll", flags).Invoke(e, null);
+            Aim();
+            var clock = (TurnClock)typeof(EffectTester).GetField("turnClock", flags).GetValue(e);
+            clock.Advance(e.TurnTimeRemaining + 1);
+            typeof(EffectTester).GetMethod("Update", flags).Invoke(e, null);
+            await MatchReadiness.EndTurnReady(e);
+            Check(!e.IsOpponentTurn && !e.targetingRibbon.Visible && !mage.HasUsedHeroPowerThisTurn &&
+                mage.CurrentMana == 4 && warrior.Health == 30 && e.heroPowerButton.interactable,
+                "Timeout failed to cancel Player Two aim and release Player One");
+            Click(e.heroPowerButton);
+            Check(warrior.HasUsedHeroPowerThisTurn && warrior.CurrentMana == 0 && warrior.Armor == 2 &&
+                mage.Armor == 0 && !e.targetingRibbon.Visible, "Player One Armor Up was not immediate");
+            await Idle(e.battleEffects);
+            await MatchReadiness.Open(e);
+            CheckSeats(false);
+            return "Swapped heroes and art, Player Two Fireblast aim, cancel, lethal and expiry, Play Again, Player One Armor Up and fresh defaults passed.";
+        }
+        finally
+        {
+            e.playerOneHero = heroOne;
+            e.playerTwoHero = heroTwo;
+            e.manualControlMode = manual;
+            e.startingPlayer = first;
+            UnityEngine.Random.state = random;
+            await MatchReadiness.ReturnToMenu(e);
+        }
     }
 
     static async Task<string[]> VerifyBattle(EffectTester e)

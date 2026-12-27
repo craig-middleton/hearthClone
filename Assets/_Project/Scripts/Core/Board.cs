@@ -8,7 +8,7 @@ namespace HearthstoneClone.Core
         public readonly Player PlayerTwo;
         private TurnManager turns;
         private bool resultCommitted;
-        private bool resolvingCard;
+        public bool IsResolvingAction { get; private set; }
 
         public Board(Player playerOne, Player playerTwo)
         {
@@ -26,14 +26,14 @@ namespace HearthstoneClone.Core
         }
 
         public bool CanAct(Player actor) =>
-            actor != null && turns?.CurrentPlayer == actor && !GameOver && !resolvingCard;
+            actor != null && turns?.CurrentPlayer == actor && !GameOver && !IsResolvingAction;
 
-        // All hands and contexts for this match share the same action boundary.
-        // Keep it closed through the effect and both synchronous notifications.
-        public bool TryResolveCard(Player actor, System.Action resolve)
+        // Cards and powers keep the same board closed to new actions until all
+        // synchronous listeners have had a chance to capture lethal targets.
+        public bool TryResolveAction(Player actor, System.Action resolve)
         {
             if (resolve == null || !CanAct(actor)) return false;
-            resolvingCard = true;
+            IsResolvingAction = true;
             try
             {
                 resolve();
@@ -41,7 +41,7 @@ namespace HearthstoneClone.Core
             }
             finally
             {
-                resolvingCard = false;
+                IsResolvingAction = false;
             }
         }
 
@@ -51,7 +51,7 @@ namespace HearthstoneClone.Core
 
         public bool TryCommitResult()
         {
-            if (resultCommitted || !GameOver) return false;
+            if (IsResolvingAction || resultCommitted || !GameOver) return false;
             resultCommitted = true;
             return true;
         }
@@ -83,6 +83,7 @@ namespace HearthstoneClone.Core
 
         public void RemoveDeadMinions()
         {
+            if (IsResolvingAction) return;
             PlayerOne.BoardMinions.RemoveAll(m => m.IsDead);
             PlayerTwo.BoardMinions.RemoveAll(m => m.IsDead);
         }
