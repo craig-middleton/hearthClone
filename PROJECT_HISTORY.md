@@ -2039,3 +2039,11 @@ Both powers worked at the rule level from either seat. The current Player Two se
 The [Phase 3 probes](Docs/Recovery/Phase-3-readiness.md#protect-power-cleanup-before-adding-listeners) exposed a dead Taunt left behind by a throwing listener and a nested play before cleanup. Cards and powers now share Board.TryResolveAction. GameManager logs each failing power observer and continues through lethal capture and cleanup.
 
 All 15 isolated Editor checks passed across runs, including deliberately interrupted notifications. A virtual drag cancellation missed after placement and passed unchanged in a fresh session. The Linux build and standalone probe passed swapped AI play, both mirror bindings and invalid assignment rejection. Editor Search, shader and ComputeBuffer diagnostics recurred. Personal deck preferences were untouched. Player-facing selection and archive compatibility remain separate work.
+
+## 27 December 2026 — Phase 4 batch 2, hero selection and saved decks
+
+The [review](Docs/Recovery/Phase-4-hero-selection.md) recommends optional match-only choices that last through Play Again. A disposable probe changed both hero defaults during the menu transition. The opening used the later pair with the original saved composition. Capture both heroes and the deck decision when Play is accepted.
+
+Two slots can contain identical lists. Saving a healthy v2 archive stripped experimental hero fields from all resolved slots without a backup. An unresolved sibling retained its raw object. Keep hero selection separate from the archive while mixed decks remain necessary.
+
+Four isolated Unity Editor checks passed, covering migration, compatibility, frontend and a focused selection and recovery probe. The known Editor Search exception recurred. Personal primary and recovery data were untouched. This review changed documentation only.
