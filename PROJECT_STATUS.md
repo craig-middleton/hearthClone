@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 28 December 2026 — Phase 4 batch 3. Limits in HANDOFF.md._
+_Updated 28 December 2026 — Phase 4 batch 4. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -188,8 +188,8 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. Review deck management after [hero selection](Docs/Recovery/Phase-4-hero-selection.md#batch-3-implementation). Preserve all 26 cards, saves, opening, Coin, mulligan and layering.
-2. Follow the [roadmap](Docs/ROADMAP.md). Keep class limits off until both seats can build 30 cards. Define death order before triggers. Review [candidates](Docs/Recovery/Phase-2-replacement-design.md) for Phase 5.
+1. [Phase 4 review](Docs/Recovery/Phase-4-readiness.md) supports Phase 5 with mixed decks. Check the first two Neutral candidates. Preserve saved cards, opening, Coin, mulligan and layering.
+2. Follow the [roadmap](Docs/ROADMAP.md). Defer class limits until both seats can build 30 cards. Define death order before triggers.
 3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.
 5. See `NETWORKING_PREP.md` only if Phase 9 is explicitly started. Recheck its historical inventory first.
