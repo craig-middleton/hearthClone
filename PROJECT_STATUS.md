@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 27 December 2026 — Phase 4 batch 2. Limits in HANDOFF.md._
+_Updated 28 December 2026 — Phase 4 batch 3. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -188,7 +188,7 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. [Choose heroes per match](Docs/Recovery/Phase-4-hero-selection.md) before Play leaves the hub. Preserve all 26 cards, saves, opening, Coin, mulligan and moving-card layering.
+1. Review deck management after [hero selection](Docs/Recovery/Phase-4-hero-selection.md#batch-3-implementation). Preserve all 26 cards, saves, opening, Coin, mulligan and layering.
 2. Follow the [roadmap](Docs/ROADMAP.md). Keep class limits off until both seats can build 30 cards. Define death order before triggers. Review [candidates](Docs/Recovery/Phase-2-replacement-design.md) for Phase 5.
 3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.
@@ -201,7 +201,7 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - `.gitignore` excludes Library, Temp, generated solutions/projects. Never save disposable Play fixtures.
 
 ## Menu and chosen deck
-The [classic menu](Docs/Previews/Classic-box-comparison.png) follows Craig's supplied 600 × 375 reference. The disk reads Play, Solo Adventures, The Arena and Tavern Brawl in Belwe on the recovered light button faces. NativeMenuPresentation.BindClassicHub projects the captions once the disk and doors settle. BindClassicDrawer mounts the original TheBox_TrayPacksCardsV2 prefab on the existing drawer, uses TheBox_Catchup_PC for the matching faces and positions the existing Shop and QuestLog medallions at the left. The zero counter is visual. Play and My Collection remain the only interactive routes. The latter uses the V2 face vertices baked in Edit mode. Input and drawer captions wait for the complete transition.
+The [classic hub](Docs/Previews/Classic-box-comparison.png) retains Play, Solo Adventures, The Arena and Tavern Brawl in Belwe. NativeMenuPresentation projects the disk captions and mounts TheBox_TrayPacksCardsV2 with TheBox_Catchup_PC faces, Shop and QuestLog. My Collection uses baked V2 vertices. Input waits for the transition. Choose Heroes beside the drawer temporarily uses the lower disk rows for both heroes and Back. Play captures the pair and deck before the doors move. Back or returning to the hub discards the choices. No hero preferences are stored.
 
 [Collection card frames](Docs/Previews/Collection-card-frames.png) use five byte-identical copies of recovered frame, banner, attack and health PNGs. Tools/InstallCollectionCardFrames.cs binds them to DeckCollectionEntry with transparency dilation off, uncompressed colour and trilinear mipmaps. NativeCollectionWorldContent owns local copies of the mesh recipes for the open book and reuses the recovered school plate for spells with a school. [Book card details](Docs/Previews/Collection-card-details.png) use collection-only Belwe and Franklin Gothic materials. DeckCollectionEntry fits [rules and stat lettering](Docs/Previews/Collection-lettering.png) on the visible copy and uses print metadata for common or rare meshes and set marks. CollectionDetail.shader renders the [gem reflections and set marks](Docs/Previews/Collection-gem-lighting.png). It combines the set icon alpha with the second UV channel and keeps the gem atlas offset separate from the cloud reflection. Shared card imports and match rendering stay separate.
 

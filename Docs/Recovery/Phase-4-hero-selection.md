@@ -1,8 +1,31 @@
-# Phase 4 batch 2 — Hero selection and saved decks
+# Phase 4 batches 2 and 3 — Hero selection and saved decks
+
+## Batch 3 implementation
+
+28 December 2026 · Previous main `c76822d` · [Roadmap](../ROADMAP.md)
+
+**Play** on the HearthstoneTable hub still uses the configured pair, normally Jaina and Garrosh. **Choose Heroes** beside the drawer opens two clickable rows on the disk. Click either row to switch between Jaina with Fireblast and Garrosh with Armor Up. Each seat can use either hero, including the same hero as the other seat. The second row controls the AI hero in a normal game. Manual control uses P1 and P2 labels.
+
+**Back** discards the choices and restores the ordinary hub. **Play** starts with the displayed pair. **Play Again** retains the match pair and any chosen human deck. Returning to the hub restores the configured defaults. A random deck is generated afresh on each start. The choice has no effect on who starts, control mode, class filters or collection edits.
+
+- [HeroSelectionMenu](../../Assets/_Project/Scripts/UI/HeroSelectionMenu.cs) reuses the existing match MenuButton sprite and contour, Belwe lettering and drawer text material. [NativeMenuPresentation](../../Assets/_Project/Scripts/UI/NativeMenuPresentation.cs) projects the controls onto the existing lower disk faces only during selection. The normal captions remain inert. Input waits for hub readiness. The chooser is a local adaptation using original assets. The full original Play selector remains separate presentation work.
+- [FrontEndController](../../Assets/_Project/Scripts/UI/FrontEndController.cs#L103-L221) holds the temporary pair. My Collection stays locked while choosing. The first Play with an unavailable selection warns. A second press must occur on a later frame. Entering, changing or leaving the chooser clears confirmation. Back and menu reset discard the draft pair.
+- Play validates both heroes and the deck before the transition. Its callback captures the pair and an ordered copy of the selected deck, or null for random. The existing transition version rejects cancelled launches. [EffectTester](../../Assets/_Project/Scripts/UI/EffectTester.cs#L277-L292) validates again before resetting the board. [Rematches](../../Assets/_Project/Scripts/UI/EffectTester.cs#L531-L535) use the accepted pair independently of later defaults.
+- There are no new preferences, deck fields or class restrictions. The Mage title and Jaina artwork in My Decks remain legacy decoration. They do not follow match selection.
+
+### Batch 3 checks
+
+Use [VerifyHeroSelection](../../Tools/VerifyHeroSelection.cs) at the idle hub in a disposable Play mode project. It sends clicks through the EventSystem and exercises both mirror labels, competing and cancelled launches, Back and the original menu paths. With synthetic preferences it changes the selected slot during launch, checks the actual 30 cards dealt, stages a result and checks the opposite starter on Play Again. A damaged primary and valid recovery copy exercise same-frame rejection, warning reset and confirmation. The test also changes configured heroes after ordinary Play has accepted a pair. The accepted values survived both changes.
+
+All seven Editor checks passed at 1920 × 1080. Alongside hero selection, the run covered migration, archive compatibility, native menu transitions, frontend editing and play, both opening seats and swapped powers including cancellation, lethal and expiry.
+
+A separate 1200 × 900 Linux player probe checked button bounds, label fit, raycasts, Back, swapped AI play, both mirror openings with manual Player Two starting, invalid hero rejection before transition and ordinary Play after returning. The swapped AI spent Fireblast against Player One's armor and handed control back after the effects. The probe and logs are external to Git.
+
+## Batch 2 review
 
 27 December 2026 · Reviewed main `b112e1a` · [Nine-phase roadmap](../ROADMAP.md)
 
-**Ready for match-only hero selection.** Offer an optional choice for each seat before Play. Keep ordinary Play available with Jaina and Garrosh as the current defaults. Use the existing selected deck or random-deck path. Keep the choice through Play Again and discard it on return to the hub. This is a proposal. The current build still takes its heroes from [Inspector or code settings](Phase-4-hero-ownership.md).
+**Ready for match-only hero selection.** The review below describes the [Inspector and code settings](Phase-4-hero-ownership.md) at `b112e1a`. Batch 3 implemented the recommended flow and closed the late read described below.
 
 ## Where a choice can go wrong
 

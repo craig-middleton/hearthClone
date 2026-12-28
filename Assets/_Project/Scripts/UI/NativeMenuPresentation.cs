@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using HearthstoneClone.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,8 +25,9 @@ namespace HearthstoneClone.UI
         public Channel[] cameraChannels;
         public Slot[] slots;
         Slot diskSlot;
-        // The lower disk rows have source meshes and captions, but no offline actions.
-        // Keep them out of slots, which controls button routing and raycasts.
+        // The idle captions stay inert. Only the chooser uses these faces as buttons.
+        HeroSelectionMenu heroes;
+        internal void SetHeroLabels(HeroKind one, HeroKind two, bool manual) => heroes.SetHeroes(one, two, manual);
         readonly List<(Transform anchor,Vector2 size,TMP_Text label)> modeLabels=new();
         readonly List<(Transform anchor,TMP_Text label)> trayLabels=new();
         public RectTransform deckLabel;
@@ -526,6 +528,9 @@ namespace HearthstoneClone.UI
             AddMode("SecondButton","Solo Adventures",9.81f);
             AddMode("ThirdButton","The Arena",9.77f);
             AddMode("FourthButton","Tavern Brawl",6.8f);
+            var front = GetComponentInParent<FrontEndController>();
+            if (front != null && front.matchMenuButton != null)
+                heroes = new HeroSelectionMenu(front, play.label, collection.label);
 
             void AddMode(string button,string caption,float width)
             {
@@ -622,11 +627,15 @@ namespace HearthstoneClone.UI
                 showDisk=transitionTime>=Mathf.Max(t.disk.delay+t.disk.seconds,t.doors.delay+t.doors.seconds);
             }
             foreach(var slot in slots??Array.Empty<Slot>())Place(slot,showDisk);
-            foreach(var row in modeLabels)
+            heroes?.Show(InputReady);
+            bool choosing = heroes?.Choosing == true;
+            for (int i = 0; i < modeLabels.Count; i++)
             {
-                row.label.enabled=showDisk;
-                if(row.label.enabled)
-                    ProjectLabel(row.label.rectTransform,row.anchor,row.size,row.label.canvas.rootCanvas);
+                var row = modeLabels[i];
+                row.label.enabled = showDisk && !choosing;
+                var label = choosing ? heroes.RowLabel(i) : row.label;
+                if (label.isActiveAndEnabled)
+                    ProjectLabel(label.rectTransform, row.anchor, row.size, label.canvas.rootCanvas);
             }
             foreach(var row in trayLabels)
             {
@@ -647,7 +656,8 @@ namespace HearthstoneClone.UI
             slot.hitbox.position=(lo+hi)*.5f;
             var canvas=slot.hitbox.GetComponentInParent<Canvas>()?.rootCanvas;
             slot.hitbox.sizeDelta=(hi-lo)/Mathf.Max(.001f,canvas!=null?canvas.scaleFactor:1);
-            var button=slot.hitbox.GetComponent<Button>();if(button!=null)button.interactable=InputReady;
+            var button = slot.hitbox.GetComponent<Button>();
+            if (button != null) button.interactable = InputReady && (slot == diskSlot || heroes?.Choosing != true);
             if(slot.label!=null)
             {
                 slot.label.enabled=slot==diskSlot?showDisk:InputReady;

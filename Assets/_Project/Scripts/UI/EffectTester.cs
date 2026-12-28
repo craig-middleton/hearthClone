@@ -277,13 +277,15 @@ namespace HearthstoneClone.UI
         public bool StartNewGame(IReadOnlyList<CardData> deck = null)
             => StartMatch(deck, playerOneHero, playerTwoHero);
 
-        private bool StartMatch(IReadOnlyList<CardData> deck, HeroKind one, HeroKind two)
+        internal bool CanStartMatch(IReadOnlyList<CardData> deck, HeroKind one, HeroKind two)
+            => System.Enum.IsDefined(typeof(HeroKind), one) && System.Enum.IsDefined(typeof(HeroKind), two) &&
+                Database.CanBuildDeck(copiesPerCard) &&
+                (deck == null || DeckSelection.IsValid(deck, Database.Cards, copiesPerCard));
+
+        internal bool StartMatch(IReadOnlyList<CardData> deck, HeroKind one, HeroKind two)
         {
-            // The opponent always needs a random deck, even when the human
-            // selected an archived deck. Reject before changing either match.
-            if (!System.Enum.IsDefined(typeof(HeroKind), one) || !System.Enum.IsDefined(typeof(HeroKind), two) ||
-                !Database.CanBuildDeck(copiesPerCard) ||
-                (deck != null && !DeckSelection.IsValid(deck, Database.Cards, copiesPerCard))) return false;
+            // Recheck at the destination, before changing the current match.
+            if (!CanStartMatch(deck, one, two)) return false;
             selectedDeck = deck == null ? null : new List<CardData>(deck);
             BeginNewGame(one, two);
             return true;

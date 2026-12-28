@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HearthstoneClone.Cards;
+using HearthstoneClone.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,7 +24,9 @@ namespace HearthstoneClone.UI
         public const int DeckLimit = DeckArchive.Limit;
         DeckArchive archive;
         int editing = -1;
-        bool confirmRandom;
+        int randomPromptFrame = -1;
+        (HeroKind one, HeroKind two)? heroChoice;
+        internal bool ChoosingHeroes => heroChoice.HasValue;
         DeckArchive.RemovalReview review;
         int reviewFrame;
         internal bool ReviewingRemoval => review != null;
@@ -104,46 +107,89 @@ namespace HearthstoneClone.UI
             int version=++transitionVersion;leavingMenu=false;
             bool fromCollection=deckScreen.activeInHierarchy;
             var menu=mainMenu.GetComponent<NativeMenuPresentation>();var native=CollectionPresentation;
+            heroChoice = null;
             menu?.CancelTransition();
             tableSurface.SetActive(false); game.CancelPendingInput();game.ResetPresentation();
             gameObject.SetActive(true);
             if(fromCollection)native?.BeginPreview();else native?.EndPreview();
             deckScreen.SetActive(false);mainMenu.SetActive(true);returningMenu=fromCollection;
             review = null;
-            confirmRandom = false;
-            menuDeckLabel.text = HasCustomDeck ? "Your chosen deck - 30 cards" : "Random deck - 30 cards";
-            if (archive.SelectionUnavailable)
-                menuDeckLabel.text = archive.ReadOnly ? "Unsupported deck save. Read only." : "Deck unavailable. Check My Collection.";
-            menu?.SetDeckWarning(archive.SelectionUnavailable);
+            ResetDeckPrompt();
             if(fromCollection&&menu!=null)
                 menu.ReturnToHub(()=>{if(version==transitionVersion){returningMenu=false;native?.EndPreview();}});
             else{returningMenu=false;native?.EndPreview();}
         }
+        void ResetDeckPrompt()
+        {
+            randomPromptFrame = -1;
+            menuDeckLabel.text = HasCustomDeck ? "Your chosen deck - 30 cards" : "Random deck - 30 cards";
+            if (archive.SelectionUnavailable)
+                menuDeckLabel.text = archive.ReadOnly ? "Unsupported deck save. Read only." : "Deck unavailable. Check My Collection.";
+            mainMenu.GetComponent<NativeMenuPresentation>()?.SetDeckWarning(archive.SelectionUnavailable);
+        }
+        internal void ChooseHeroes()
+        {
+            if (!CanLeaveMenu() || ChoosingHeroes || !game.CanStartMatch(SavedDeck, game.playerOneHero, game.playerTwoHero)) return;
+            SetHeroChoice((game.playerOneHero, game.playerTwoHero));
+        }
+        internal void ChangeHero(bool opponent)
+        {
+            if (!CanLeaveMenu() || !heroChoice.HasValue) return;
+            var (one, two) = heroChoice.Value;
+            static HeroKind Other(HeroKind hero) => hero == HeroKind.Jaina ? HeroKind.Garrosh : HeroKind.Jaina;
+            SetHeroChoice(opponent ? (one, Other(two)) : (Other(one), two));
+        }
+        internal void BackFromHeroes()
+        {
+            if (CanLeaveMenu() && ChoosingHeroes) SetHeroChoice(null);
+        }
+        void SetHeroChoice((HeroKind one, HeroKind two)? choice)
+        {
+            heroChoice = choice;
+            ResetDeckPrompt();
+            var menu = mainMenu.GetComponent<NativeMenuPresentation>();
+            if (choice.HasValue) menu.SetHeroLabels(choice.Value.one, choice.Value.two, game.manualControlMode);
+            menu.RefreshLayout();
+        }
         void OnDisable()
-        {transitionVersion++;leavingMenu=false;returningMenu=false;review=null;CollectionPresentation?.EndPreview();}
+        {
+            transitionVersion++;
+            heroChoice = null;
+            randomPromptFrame = -1;
+            leavingMenu = returningMenu = false;
+            review = null;
+            CollectionPresentation?.EndPreview();
+        }
         void PromptRandomDeck()
         {
             menuDeckLabel.text = "Press Play again for a random deck.";
-            confirmRandom = true;
+            randomPromptFrame = Time.frameCount;
         }
 
         public void Play()
         {
-            if (!CanLeaveMenu() || !game.Database.CanBuildDeck(game.copiesPerCard)) return;
-            if (archive?.SelectionUnavailable == true && !confirmRandom)
+            if (!CanLeaveMenu()) return;
+            var (one, two) = heroChoice ?? (game.playerOneHero, game.playerTwoHero);
+            var saved = SavedDeck;
+            if (!game.CanStartMatch(saved, one, two)) return;
+            if (archive.SelectionUnavailable)
             {
-                PromptRandomDeck();
-                return;
+                if (randomPromptFrame < 0) PromptRandomDeck();
+                if (randomPromptFrame == Time.frameCount) return;
             }
+            // Freeze the accepted choices before the doors move. A null deck
+            // explicitly requests random cards, including on Play Again.
+            var deck = saved?.ToArray();
             LeaveMenu(()=>
             {
                 tableSurface.SetActive(true);
-                if(game.StartNewGame(SavedDeck)){gameObject.SetActive(false);}
+                if(game.StartMatch(deck, one, two)){gameObject.SetActive(false);}
                 else{tableSurface.SetActive(false);ShowMenu();}
             });
         }
         public void ChooseDeck()
         {
+            if (ChoosingHeroes) return;
             LeaveMenu(()=>
             {mainMenu.SetActive(false);deckScreen.SetActive(true);},()=>
             {
@@ -156,13 +202,13 @@ namespace HearthstoneClone.UI
                 CollectionPresentation?.BeginPreview();deckScreen.SetActive(false);
             });
         }
-        bool CanLeaveMenu() => initialized && !leavingMenu && !returningMenu && mainMenu.activeInHierarchy &&
+        bool CanLeaveMenu() => initialized && isActiveAndEnabled && !leavingMenu && !returningMenu && mainMenu.activeInHierarchy &&
             (mainMenu.GetComponent<NativeMenuPresentation>()?.InputReady ?? true);
 
         void LeaveMenu(Action completed,Action prepareDestination=null)
         {
             if (!CanLeaveMenu()) return;
-            confirmRandom = false;
+            randomPromptFrame = -1;
             var presentation=mainMenu.GetComponent<NativeMenuPresentation>();
             int version=++transitionVersion;leavingMenu=true;
             Action finish=()=>
@@ -280,12 +326,12 @@ namespace HearthstoneClone.UI
         public async System.Threading.Tasks.Task<T> VerifyWithDeckPreferences<T>(
             Dictionary<string, string> preferences, Func<Action, System.Threading.Tasks.Task<T>> verify)
         {
-            if (!initialized || !mainMenu.activeInHierarchy || tableSurface.activeSelf ||
+            if (!initialized || ChoosingHeroes || !mainMenu.activeInHierarchy || tableSurface.activeSelf ||
                 leavingMenu || returningMenu || verificationPreferences != null)
                 throw new InvalidOperationException("Deck verification requires an idle main menu.");
 
             var previousArchive = archive;
-            bool previousConfirmRandom = confirmRandom;
+            bool previousConfirmRandom = randomPromptFrame >= 0;
             var previousDraft = draft;
             int previousEditing = editing;
             bool previousBrowsing = BrowsingDecks;

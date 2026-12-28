@@ -2047,3 +2047,11 @@ The [review](Docs/Recovery/Phase-4-hero-selection.md) recommends optional match-
 Two slots can contain identical lists. Saving a healthy v2 archive stripped experimental hero fields from all resolved slots without a backup. An unresolved sibling retained its raw object. Keep hero selection separate from the archive while mixed decks remain necessary.
 
 Four isolated Unity Editor checks passed, covering migration, compatibility, frontend and a focused selection and recovery probe. The known Editor Search exception recurred. Personal primary and recovery data were untouched. This review changed documentation only.
+
+## 28 December 2026 — Phase 4 batch 3, player-facing hero selection
+
+[Choose Heroes](Docs/Recovery/Phase-4-hero-selection.md#batch-3-implementation) uses the existing drawer area and lower menu faces to choose either seat independently. Ordinary Play keeps its defaults. A temporary pair lasts through Play Again and is discarded on return to the hub. Keeping it outside the archive avoids the metadata loss and duplicate-slot ambiguity found in batch 2.
+
+The frontend now captures the accepted pair and selected cards before opening the doors. An isolated test changed the archive during the transition and the original 30 still reached both the opening and rematch. A duplicate dispatch on the warning frame cannot approve a random deck. Changing a choice resets that warning. Existing primary and recovery formats are unchanged.
+
+The isolated Linux player exercised the chooser at 1200 × 900, both mirror openings, AI Fireblast into armor and fresh defaults. Unity Search and ComputeBuffer diagnostics recurred. The button and lettering reuse original assets in a compatibility layout.
