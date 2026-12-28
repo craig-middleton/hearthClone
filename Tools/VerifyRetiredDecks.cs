@@ -9,8 +9,8 @@ using Newtonsoft.Json.Linq;
 using TMPro;
 using UnityEngine;
 
-// Run only in a disposable Play mode copy with the last 15 of the original
-// 26 references active. The scene and personal preferences are never edited here.
+// Run in a disposable Play mode copy of the release, or the original catalogue
+// with only its last 15 references active. All deck storage here is in memory.
 public static class VerifyRetiredDecks
 {
     const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
@@ -31,12 +31,20 @@ public static class VerifyRetiredDecks
         var game = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
         Check(Application.isPlaying && game != null, "Requires the disposable retirement scene");
         var db = game.Database;
-        Check(db.Cards.Count == 26 && db.ActiveCards.SequenceEqual(db.Cards.Skip(11)) && game.copiesPerCard == 2,
-            "Set only the copy's activeCardPool to the last 15 cards before entering Play mode");
+        bool simulated = db.Cards.Count == 26 && db.ActiveCards.SequenceEqual(db.Cards.Skip(11));
+        var retired = simulated ? db.Cards.Take(11).ToArray() :
+            new[] { db.ByLegacyName("TestCard_AncientColossus"), db.ByLegacyName("ShieldedGuardian") };
+        var additions = simulated ? new[] { db.ActiveCards[0] } :
+            new[] { db.BySourceId("CS2_186"), db.BySourceId("CS2_179") };
+        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 28 && db.ActiveCards.Count == 26) &&
+            db.Cards.Where(c => !db.IsActive(c)).SequenceEqual(retired) && additions.All(db.IsActive),
+            "Unexpected retirement fixture");
         var front = game.frontEnd;
         var native = front.deckScreen.GetComponent<NativeCollectionPresentation>();
-        var old = db.Cards.Concat(db.Cards.Take(4)).ToArray();
-        var fresh = db.ActiveCards.Concat(db.ActiveCards).ToArray();
+        // Include all original cards and repeat both retired cards for a partial removal.
+        var repeats = simulated ? retired.Take(4) : retired.Concat(db.Cards.Take(2));
+        var old = db.Cards.Take(26).Concat(repeats).ToArray();
+        var fresh = db.ActiveCards.Concat(db.ActiveCards).Take(30).ToArray();
         const string key = DeckArchive.CurrentKey;
         string bytes = new JObject { ["version"] = 2, ["selected"] = 0,
             ["slots"] = new JArray(new JObject { ["cards"] = new JArray(old.Select(c => c.DeckId)) }) }.ToString();
@@ -68,20 +76,38 @@ public static class VerifyRetiredDecks
                 await Task.Delay(20);
             }
             await Settle();
-            Check(front.BrowsingDecks && front.ClassCount(-1) == 15 &&
-                front.ClassCount(4) == db.ActiveCards.Count(c => db.PrintFor(c).cardClass == CardClass.Mage),
+            Check(front.BrowsingDecks && front.ClassCount(-1) == db.ActiveCards.Count &&
+                front.ClassCount(4) == db.ActiveCards.Count(c => db.PrintFor(c).cardClass == CardClass.Mage) &&
+                front.ClassCount(11) == db.ActiveCards.Count(c => db.PrintFor(c).cardClass == CardClass.Neutral),
                 "Retired card counted in the book");
-            front.AddCard(old[0]);
+            foreach (var card in retired) front.AddCard(card);
             Check(front.BrowsingDecks, "Retired first click opened a draft");
             front.NewDeck();
-            front.AddCard(old[0]);
+            foreach (var card in retired) front.AddCard(card);
             Check(front.Draft.Count == 0, "Retired card entered a new deck");
+            if (!simulated)
+            {
+                foreach (var card in additions)
+                {
+                    front.FilterCollection(11, card.manaCost, card.cardName);
+                    await Settle();
+                    var entry = front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().Single();
+                    Check(entry.view.Card.Data == card && entry.view.button.interactable, "Missing Neutral addition");
+                    entry.view.button.onClick.Invoke();
+                }
+                Check(front.Draft.Cards.SequenceEqual(additions), "Wrong new deck identities");
+            }
             front.backButton.onClick.Invoke();
             front.EditDeck(0);
-            front.FilterCollection(-1, -1, "Fireball");
+            // Full names are substring searches. The first two synthetic names are
+            // unambiguous, unlike "Bear" which also matches the active Shieldbearer.
+            foreach (var card in retired.Take(2))
+            {
+                front.FilterCollection(-1, -1, card.cardName);
+                Check(front.ResultCount == 0, "Retired card searchable: " + card.cardName);
+            }
             await Settle();
-            Check(front.ResultCount == 0 && front.Draft.Cards.SequenceEqual(old) &&
-                native.LiveContent.GetComponentsInChildren<DeckListEntry>().Length == 26, "Search lost retained rows");
+            Check(front.Draft.Cards.SequenceEqual(old) && TrayMatches(old), "Search lost retained rows");
             front.clearButton.onClick.Invoke();
             front.backButton.onClick.Invoke();
             front.EditDeck(0);
@@ -91,13 +117,11 @@ public static class VerifyRetiredDecks
             foreach (var card in fresh) front.AddCard(card);
             front.saveButton.onClick.Invoke();
             await Settle();
-            var shown = native.LiveContent.GetComponentsInChildren<DeckListEntry>();
-            Check(shown.Length == 11 && shown.All(row => old.Any(c => !db.IsActive(c) &&
-                c.cardName == row.cardName.text && row.quantity.text == "x" + old.Count(x => x == c))),
-                "Review disagreed with the actual losses");
+            var losses = old.Where(c => retired.Contains(c)).ToArray();
+            Check(TrayMatches(losses), "Review disagreed with the actual losses");
             var labels = native.LiveContent.GetComponentsInChildren<TMP_Text>();
             var count = labels.Single(t => t.name == "Original collection live " + front.deckCount.name);
-            Check(count.text == "15" && !count.canvasRenderer.cull && count.mesh.vertexCount > 0 && !count.isTextOverflowing,
+            Check(count.text == losses.Length.ToString() && !count.canvasRenderer.cull && count.mesh.vertexCount > 0 && !count.isTextOverflowing,
                 $"Removal count '{count.text}' in {count.rectTransform.rect}, overflow={count.isTextOverflowing}, culled={count.canvasRenderer.cull}, vertices={count.mesh.vertexCount}");
             foreach (string label in new[] { "Cards to remove", "Remove & Save", "Cancel" })
                 Check(labels.Any(t => t.text == label &&
@@ -106,20 +130,32 @@ public static class VerifyRetiredDecks
             Check(data[key] == bytes && data.Count == 2 && front.Draft.Cards.SequenceEqual(fresh), "Cancel saved or lost draft");
             front.backButton.onClick.Invoke();
             front.EditDeck(0);
-            front.RemoveCard(old[0]);
-            front.AddCard(old[0]);
-            Check(front.Draft.Count == 29, "Removed copy could be added again");
-            front.AddCard(fresh[0]);
-            var edited = front.Draft.Copy();
+            var edited = old.ToList();
+            for (int i = 0; i < additions.Length; i++)
+            {
+                front.RemoveCard(retired[i]);
+                front.AddCard(retired[i]);
+                Check(front.Draft.Count == 29, "Removed copy could be added again");
+                front.AddCard(additions[i]);
+                edited.Remove(retired[i]);
+                edited.Add(additions[i]);
+            }
+            Check(front.Draft.Cards.SequenceEqual(edited), "Mixed draft lost a saved identity");
             front.saveButton.onClick.Invoke();
             await Settle();
-            Check(native.LiveContent.GetComponentsInChildren<DeckListEntry>().Single().quantity.text == "x1" &&
+            Check(TrayMatches(retired.Take(additions.Length)) &&
                 data[key] == bytes, "Review was stale or saved early");
             front.clearButton.onClick.Invoke();
             await MatchReadiness.MenuReady(front);
             reload();
             Check(front.SavedDeck.SequenceEqual(edited) && data[key + ".recovery"] == "prior" &&
                 data[key + ".recovery.1"] == bytes, "Confirmed edit lost the original or altered selection");
+            var current = data[key];
+            data[key] = data[key + ".recovery.1"];
+            reload();
+            Check(front.SavedDeck.SequenceEqual(old), "Recovered deck lost its exact original cards");
+            data[key] = current;
+            reload();
 
             await MatchReadiness.Open(game);
             CheckMatch();
@@ -139,6 +175,15 @@ public static class VerifyRetiredDecks
             return new[] { "Retired cards excluded from book, restored in tray, cancellation, exact review and backup",
                 "Mixed selection, active-only opponent, short capacity rejection and Play Again" };
 
+            bool TrayMatches(IEnumerable<CardData> cards)
+            {
+                var rows = native.LiveContent.GetComponentsInChildren<DeckListEntry>();
+                var groups = cards.GroupBy(c => c).ToArray();
+                return rows.Length == groups.Length && groups.All(g => rows.Any(row =>
+                    row.cardName.text == g.Key.cardName && row.artwork.sprite == g.Key.artwork &&
+                    row.quantity.text == "x" + g.Count()));
+            }
+
             void CheckMatch()
             {
                 CardData[] Cards(string field)
@@ -148,9 +193,8 @@ public static class VerifyRetiredDecks
                 }
                 var one = Cards("playerOneHand");
                 var two = Cards("playerTwoHand");
-                Check(one.Length == 30 && two.Length == 30 && db.Cards.All(c =>
-                    one.Count(x => x == c) == edited.Count(x => x == c) &&
-                    two.Count(x => x == c) == (db.IsActive(c) ? 2 : 0)), "Saved or opponent composition drifted");
+                Check(one.Length == 30 && DeckSelection.IsValid(two, db.ActiveCards, 2) && db.Cards.All(c =>
+                    one.Count(x => x == c) == edited.Count(x => x == c)), "Saved or opponent composition drifted");
             }
         }
     }

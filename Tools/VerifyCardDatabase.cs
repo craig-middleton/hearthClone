@@ -42,6 +42,14 @@ public static class VerifyCardDatabase
         ("ConeofCold", "0eab61cbc1dc32c4bb7b1d2f27f08c00"),
     };
 
+    // Appended identities have no v1 alias. Positions refer only to the active release.
+    static readonly (int index, string id, string source, int dbf, string name, string portrait,
+        int cost, int attack, int health, bool taunt)[] Additions =
+    {
+        (6, "d54afda68d5442b6b3ab2cd7108d1a05", "CS2_186", 712, "War Golem", "WOW_LEAD_043_D", 7, 7, 7, false),
+        (20, "001b8ca30a2e4087b653cb2f6be2b6d3", "CS2_179", 635, "Sen'jin Shieldmasta", "W3_018_D", 4, 3, 5, true),
+    };
+
     // Exact normal collectible variants from the 14 October 2026 DBF export.
     static readonly (string legacy, string source, int dbf, CardClass hero, CardSet set,
         CardRarity rarity, CardTribe tribe)[] Prints =
@@ -70,9 +78,12 @@ public static class VerifyCardDatabase
         Check(Application.isPlaying && game != null, "Use the playable scene in Play mode");
         var db = game.Database;
         Check(db.Issues.Count == 0, string.Join("\n", db.Issues));
-        Check(db.Cards.Count >= Baseline.Length && db.Cards.SequenceEqual(game.cardPool), "Changed catalogue order or membership");
-        // This release still offers the original 26. Change only the active expectation on retirement.
-        Check(db.ActiveCards.Select(c => c.DeckId).SequenceEqual(Baseline.Select(b => b.id)) &&
+        var catalogue = Baseline.Select(b => b.id).Concat(Additions.Select(a => a.id));
+        Check(db.Cards.SequenceEqual(game.cardPool) && db.Cards.Select(c => c.DeckId).SequenceEqual(catalogue),
+            "Changed catalogue order or membership");
+        var active = Baseline.Select(b => b.id).ToArray();
+        foreach (var addition in Additions) active[addition.index] = addition.id;
+        Check(db.ActiveCards.Select(c => c.DeckId).SequenceEqual(active) &&
             db.ActiveCards.All(db.IsActive), "Changed active release or shuffle input order");
         Check(game.coinCard != null && db.IdentityOf(game.coinCard) == CardIdentity.OutsidePool &&
             !db.Cards.Contains(game.coinCard) && !db.IsActive(game.coinCard), "Coin entered the collectible pool");
@@ -111,10 +122,48 @@ public static class VerifyCardDatabase
             db.Cards.Take(Baseline.Length).Count(c => c.cardType == CardType.Minion) == 16, "Changed baseline breakdown");
         Check(db.ByDeckId(null) == null && db.ByLegacyName("") == null && db.BySourceId("cs2_029") == null &&
             db.BySourceId("Fireball") == null && db.ByDbfId(0) == null, "Missing key or name resolved as an identity");
+        CheckAdditions(game);
         CheckSavedDecks(db);
         CheckInvalidData(db, game.coinCard);
-        return new[] { "26 stable deck identities in order, 11 exact prints, 15 prototypes and separate Coin",
+        return new[] { "28 catalogue entries, 26 active, 13 exact prints, 2 retired prototypes and separate Coin",
             "Frozen v1/v2 fixtures, active order, simulated retirement, rejected lists and lookup collisions passed" };
+    }
+
+    static void CheckAdditions(EffectTester game)
+    {
+        var db = game.Database;
+        Check(game.copiesPerCard == 2, "Changed copy limit");
+        var draft = new DeckSelection(db, game.copiesPerCard);
+        var library = game.cardViewPrefab.GetComponent<NativeCardFace>().library;
+        foreach (var expected in Additions)
+        {
+            var card = db.ByDeckId(expected.id);
+            var print = db.PrintFor(card);
+            Check(card != null && card.cardName == expected.name && db.BySourceId(expected.source) == card &&
+                db.ByDbfId(expected.dbf) == card && print.cardClass == CardClass.Neutral &&
+                print.set == CardSet.Basic && print.rarity == CardRarity.Free && print.tribe == CardTribe.None,
+                "Wrong print for " + expected.source);
+            var retired = db.ByDeckId(Baseline[expected.index].id);
+            Check(!db.IsActive(retired) && !draft.Add(retired) && draft.Add(card) && draft.Add(card) &&
+                !draft.Add(card), "Wrong availability or copy limit for " + expected.source);
+            Check(card.artwork.texture.name == expected.portrait && retired.artwork != card.artwork,
+                "Wrong portrait for " + expected.source);
+            foreach (var minion in new[] { card, retired })
+            {
+                var title = library.NameFor(minion);
+                Check(title != null && title.name.EndsWith("_" + minion.DeckId.Substring(0, 8), StringComparison.Ordinal),
+                    "Missing or mismatched native title for " + minion.name);
+                Check(minion.cardType == CardType.Minion && minion.manaCost == expected.cost &&
+                    minion.attack == expected.attack && minion.health == expected.health &&
+                    minion.hasTaunt == expected.taunt && !minion.hasCharge && minion.onPlayEffect == null &&
+                    minion.targetRequirement == TargetRequirement.None &&
+                    (expected.taunt ? minion.description == "<b>Taunt</b>" : string.IsNullOrEmpty(minion.description)),
+                    "Wrong minion rules for " + minion.name);
+            }
+        }
+        // Alternate prints have distinct keys and would otherwise grant another copy allowance.
+        foreach (var (source, dbf) in new[] { ("VAN_CS2_186", 68401), ("VAN_CS2_179", 68399), ("CORE_CS2_179", 69542) })
+            Check(db.BySourceId(source) == null && db.ByDbfId(dbf) == null, "Alternate print in catalogue: " + source);
     }
 
     static void CheckSavedDecks(CardDatabase db)

@@ -29,6 +29,9 @@ public static class VerifyStartingDecks
             two.Hand.Count==(oneFirst?(mulligan?4:5):(mulligan?3:4)),"Random starter's 3/4 opening, first draw or Coin hand count is wrong");
         Check(mulligan||a.Count(c=>c.Data==e.coinCard)==(oneFirst?0:1),"Coin was granted to the starter");
         Check(a.Concat(b).Distinct().Count()==a.Length+b.Length,"A CardInstance was shared between slots or players");
+        bool ActiveOrCoin(CardInstance c) => c.Data == e.coinCard || e.Database.IsActive(c.Data);
+        Check(b.All(ActiveOrCoin) && (e.frontEnd.HasCustomDeck || a.All(ActiveOrCoin)),
+            "Generated deck contains a retired card");
         Check(a.Where(c=>c.Data!=e.coinCard).GroupBy(c=>c.Data).All(g=>g.Count()<=e.copiesPerCard)&&b.Where(c=>c.Data!=e.coinCard).GroupBy(c=>c.Data).All(g=>g.Count()<=e.copiesPerCard),"Deck exceeds the per-card copy limit");
         Check((oneFirst?one:two).CorePlayer.MaxMana==1&&(oneFirst?two:one).CorePlayer.MaxMana==0,"Opening mana did not follow the actual starter");
         return $"starter={(oneFirst?"P1":"P2")}; P1={one.Deck.Count} deck + {one.Hand.Count} hand; P2={two.Deck.Count} deck + {two.Hand.Count} hand; Coin={coinCount}";

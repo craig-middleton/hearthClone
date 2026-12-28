@@ -11,6 +11,55 @@ using UnityEngine;
 public static class VerifyBoardsAndCharge
 {
     static void Check(bool condition,string message){if(!condition)throw new InvalidOperationException(message);}
+    static void CheckNeutralPair(CardData humanCard, CardData botCard)
+    {
+        var human = new Player("Human");
+        var bot = new Player("AI");
+        var board = new Board(human, bot);
+        var turns = new TurnManager(board);
+        var context = new GameContext(board);
+        turns.StartGame(human);
+        var hand = new PlayerHand(human, new List<CardData>());
+        hand.AddCardToHand(humanCard);
+        var copy = hand.Hand.Single();
+        human.CurrentMana = humanCard.manaCost - 1;
+        Check(!hand.HasLegalPlay(copy, context), "Unaffordable minion marked playable");
+        human.CurrentMana++;
+        Check(hand.HasLegalPlay(copy, context) && !hand.PlayCard(copy, context, new Target(bot)) &&
+            hand.Hand.Single() == copy && human.CurrentMana == humanCard.manaCost && human.BoardMinions.Count == 0,
+            "Enemy target accepted or rejected play consumed resources");
+        Check(hand.PlayCard(copy, context) && hand.Hand.Count == 0 && human.CurrentMana == 0,
+            "Untargeted summon failed for " + humanCard.cardName);
+        var friendly = human.BoardMinions.Single();
+        Check(!friendly.CanAttack && friendly.Artwork == humanCard.artwork, "Wrong summon state or portrait");
+
+        turns.EndTurn();
+        bot.CurrentMana = botCard.manaCost;
+        var aiHand = new PlayerHand(bot, new List<CardData>());
+        aiHand.AddCardToHand(botCard);
+        var ai = new AIController(aiHand, context, board);
+        ai.TakeTurn();
+        var enemy = bot.BoardMinions.Single();
+        Check(aiHand.Hand.Count == 0 && bot.CurrentMana == 0 && !enemy.CanAttack &&
+            enemy.Artwork == botCard.artwork && enemy.MinionName == botCard.cardName,
+            "AI summon failed for " + botCard.cardName);
+        turns.EndTurn();
+        if (botCard.hasTaunt)
+        {
+            Check(!Combat.TryAttack(friendly, new Target(bot), board, out _) && friendly.CanAttack &&
+                Combat.TryAttack(friendly, new Target(enemy), board, out _), "Sen'jin failed to block the hero");
+            board.RemoveDeadMinions();
+        }
+        else
+        {
+            turns.EndTurn();
+            ai.TakeTurn();
+        }
+        var golem = botCard.hasTaunt ? friendly : enemy;
+        Check(human.Health == 30 && bot.Health == 30 && golem.CurrentHealth == 4 && golem.HasAttackedThisTurn &&
+            board.GetOwnerOf(botCard.hasTaunt ? enemy : friendly) == null, "Wrong Taunt trade or cleanup");
+    }
+
     public static string[] Main()
     {
         var results=new List<string>();
@@ -37,7 +86,13 @@ public static class VerifyBoardsAndCharge
         Check(p1.Health==27&&p2.BoardMinions[0].HasAttackedThisTurn,"AI did not use Charge on the summon turn");
         results.Add("AI: a newly summoned Charge minion attacks during that same turn");
         var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
-        Check(e.cardPool.Count==26&&e.cardPool.Count(c=>c.hasTaunt)>=3&&e.cardPool.Count(c=>c.hasCharge)>=3,"Keyword cards missing from pool");
+        var golem = e.Database.BySourceId("CS2_186");
+        var senjin = e.Database.BySourceId("CS2_179");
+        CheckNeutralPair(golem, senjin);
+        CheckNeutralPair(senjin, golem);
+        results.Add("War Golem and Sen'jin on both sides, mana, targeting, AI play and Taunt trades");
+        var active = e.Database.ActiveCards;
+        Check(active.Count==26&&active.Count(c=>c.hasTaunt)>=3&&active.Count(c=>c.hasCharge)>=3,"Keyword cards missing from active pool");
         Check(e.cardPool.All(c=>c.artwork!=null),"Missing artwork in expanded card pool");
         var themes=e.boardThemes;Check(themes.boards.Count>0,"No board variants available");int old=themes.CurrentIndex;var random=UnityEngine.Random.state;var seen=new HashSet<int>();int last=-1;
         for(int i=0;i<100;i++)

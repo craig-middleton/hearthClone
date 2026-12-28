@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 28 December 2026 — Phase 4 batch 4. Limits in HANDOFF.md._
+_Updated 28 December 2026 — Phase 5 batch 1. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -130,7 +130,7 @@ Constraint notes live above; these rows say what each file does.
 | `AICombatEvaluator.cs` | `Scripts/AI/` | Stateless favorable/unfavorable trade evaluation. Taunt, lethal through armor, changing board state and effect target selection remain AIController responsibilities; no claim of comprehensive competitive strategy. |
 
 ## Card Pool
-The styled scene has **26 playable CardData assets: 16 minions and 10 spells**. Both regular decks contain 30 cards, with the second player receiving one additional Coin after mulligan. First/second is randomized by default; forced starter settings support deterministic tests. Eleven entries have source IDs. All [15 prototypes](Docs/Recovery/Phase-2-prototype-review.md) remain unidentified. Standard legality is unverified. See [current card evidence](Docs/Recovery/Current-card-parity-source.md) and [all 26 baseline/current rows](Docs/Recovery/Current-live-parity-audit.md). Historical TestScene/shared effect assets remain separate.
+Both frontend scenes have **28 catalogue entries and 26 active cards** (16 minions, 10 spells). [War Golem and Sen'jin](Docs/Recovery/Phase-5-neutral-minions.md) are active. Ancient Colossus and Shielded Guardian remain playable from saved decks only. The active pool has 13 identified prints and 13 prototypes. Both decks contain 30 regular cards. The nonstarter receives an extra Coin after mulligan. Random starter by default, forced starters for tests. TestScene remains separate.
 
 | Minion | Cost | A/H | Note |
 |---|---|---|---|
@@ -145,9 +145,9 @@ The styled scene has **26 playable CardData assets: 16 minions and 10 spells**. 
 | Boulderfist | 5 | 4/4 | |
 | Charging Rhino | 6 | 5/5 | Charge |
 | Stone Guardian | 6 | 4/8 | |
-| Ancient Colossus | 7 | 7/7 | |
+| War Golem | 7 | 7/7 | CS2_186 |
 | Ironfur Grizzly | 3 | 3/3 | Taunt |
-| Shielded Guardian | 4 | 3/5 | Taunt |
+| Sen'jin Shieldmasta | 4 | 3/5 | Taunt · CS2_179 |
 | Wolf Rider | 3 | 3/1 | Charge |
 | Stormwind Rider | 5 | 5/2 | Charge |
 
@@ -180,15 +180,15 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - Previous verified checkpoints include resource-lifetime regression, native spells/rope/input/snapshots and all seven source-attack scenarios. These historical passes are not a claim that every original presentation verifier was rerun after this batch. Durable results/limits are in HANDOFF, Code-audit and the attack integration notes.
 
 ## Known Issues — real, not fixed
-- Craig remains dissatisfied with broad gameplay and graphics. Current-live scope/evidence, all 26 card identities and whole-client omissions are detailed in [Current-live-parity-audit.md](Docs/Recovery/Current-live-parity-audit.md); this checkpoint fixes selected mechanics rather than certifying full Hearthstone parity.
-- Eleven cards have class, rarity, set and tribe metadata. Fifteen playable prototypes remain unidentified. Format and class legality, broad modern rules/cards, weapons/hero attacks, trigger systems, multiplayer and whole-client progression/modes are not implemented.
+- Craig remains dissatisfied with broad gameplay and graphics. See the [26-card baseline audit](Docs/Recovery/Current-live-parity-audit.md) for whole-client gaps and [source evidence](Docs/Recovery/Current-card-parity-source.md) for earlier balance decisions.
+- All 15 prototype identities remain unverified. Format and class legality, broad modern rules and cards, weapons, hero attacks, triggers, multiplayer and progression are unimplemented.
 - Shared native aiming now covers attacks, targeted spell drags and Fireblast, but original dynamic link motion/perspective/held-card positioning and board/power/keyword inspection remain incomplete. Original hand-play/placement/summon/death sequences, power/area VFX and per-card audio remain major gaps. Hero idle/flash and hand hover still contain custom motion. Only Fireball/Frostbolt have installed original spell effects. Small/medium/mega impact bindings are installed; the original 6–7 large visual is missing and deliberately omitted. Source splats are integrated across attacks/spells/Fireblast/area damage, with readable numbers and all eleven focused feedback cases verified; broader aesthetic parity remains open.
 - Rendering/shader/lighting/bloom/distortion/shake/mixer compatibility limits remain. Current remote official imagery is reference only; fixes must use original assets on the laptop. Missing dependencies cannot be invented or replaced with generic substitutes.
 - The rope is a local configurable 75-second policy, not recovered server opening/AFK/card-modified timing. No performance profile, current-client matched-resolution visual approval or physical audio review is claimed.
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. [Phase 4 review](Docs/Recovery/Phase-4-readiness.md) supports Phase 5 with mixed decks. Check the first two Neutral candidates. Preserve saved cards, opening, Coin, mulligan and layering.
+1. Stop after [Phase 5 batch 1](Docs/Recovery/Phase-5-neutral-minions.md). Confirm the next batch with Craig. Keep mixed decks, saved IDs, opening, Coin, mulligan and layering.
 2. Follow the [roadmap](Docs/ROADMAP.md). Defer class limits until both seats can build 30 cards. Define death order before triggers.
 3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.
@@ -253,7 +253,7 @@ InstallNativeMatchControls authors source-geometry targeting Graphics (original 
 
 TableCard keeps its original root RectTransform/Button/fan/drag machinery. Optional NativeCardFace binds source-derived mesh-layer Graphics and source fonts after legacy field writes; old fields retain their values for fallback/debugging, while their visible Graphics are suppressed. Face-down cards keep the existing classic backs and hide every front layer. Original source shapes share one native reference rectangle; geometric upward winding and depth order preserve the gems. NativeCardPaint ignores source paint alpha (a reflection mask) while retaining UI tint, clipping and stencil behavior. Card names use editor-baked source-font textures on original curved-name geometry; frames/portraits remain individual meshes and data-bound artwork. No runtime per-card camera or RenderTexture.
 
-NativeCardLibrary holds mesh recipes and name textures for47 existing CardData assets (including historical assets); the playable pool remains26. New unbaked CardData names have a flat native-font fallback until rerunning Tools/InstallNativeCards.cs. Editor-only NativeCardTextBaker is shared by the old proof tool. Tools/VerifyNativeCards covers native values, type changes, concealment, selection tint, raycasts, hover, ghost cloning/cleanup, collection and manual reveal. The prefab is saved with all17 native CanvasRenderers present. Remaining visual tuning includes hover clearance, font metrics/material richness and the school-less spell description variant; no pixel-identical/full3D card-lighting claim.
+NativeCardLibrary has 49 title bindings including historical assets. Use PrototypeCardTypographyBaker with recovered Belwe for new titles. Append only the new bindings. Unbaked names fall back to flat text. The card prefab has 17 native CanvasRenderers. Tools/VerifyNativeCards covers native values, concealment, tint, raycasts, hover, ghost cloning and manual reveal. Hover clearance, type, materials and school-less spell descriptions remain open.
 
 Source adapters include NativeMenuPresentation (layer30 source camera/original camera clip), NativeMulliganPresentation (projected StartingHandZone/wrapper), NativeMinionPresentation (world meshes), NativeHandCardPresentation (explicit owner/panel), NativeSpellPresentation (isolated source captures), NativeAttackImpacts (independent world tails) and NativeDamageSplatPresentation (source mesh/font/matrix projection). SourceMaterialProperties reads saved values without unavailable shaders. New impact materials are separate compatible bindings; original assets/GUIDs remain intact. Menu vertices stay baked in Edit; never read non-readable meshes at runtime. Only Fireball/Frostbolt have original spell VFX. Gloss/bloom/noise/distortion/lighting/shake/mixer and menu scrolling remain compatibility gaps; current number rendering/feedback verification is pending.
 
