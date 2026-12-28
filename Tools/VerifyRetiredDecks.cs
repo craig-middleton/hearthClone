@@ -33,17 +33,17 @@ public static class VerifyRetiredDecks
         var db = game.Database;
         bool simulated = db.Cards.Count == 26 && db.ActiveCards.SequenceEqual(db.Cards.Skip(11));
         var retired = simulated ? db.Cards.Take(11).ToArray() :
-            new[] { db.ByLegacyName("TestCard_AncientColossus"), db.ByLegacyName("ShieldedGuardian") };
+            new[] { db.ByLegacyName("TestCard_Boulderfist"), db.ByLegacyName("TestCard_RiverCroc"),
+                db.ByLegacyName("TestCard_AncientColossus"), db.ByLegacyName("ShieldedGuardian") };
         var additions = simulated ? new[] { db.ActiveCards[0] } :
-            new[] { db.BySourceId("CS2_186"), db.BySourceId("CS2_179") };
-        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 28 && db.ActiveCards.Count == 26) &&
+            new[] { db.BySourceId("CS2_200"), db.BySourceId("CS2_120"), db.BySourceId("CS2_186"), db.BySourceId("CS2_179") };
+        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 30 && db.ActiveCards.Count == 26) &&
             db.Cards.Where(c => !db.IsActive(c)).SequenceEqual(retired) && additions.All(db.IsActive),
             "Unexpected retirement fixture");
         var front = game.frontEnd;
         var native = front.deckScreen.GetComponent<NativeCollectionPresentation>();
-        // Include all original cards and repeat both retired cards for a partial removal.
-        var repeats = simulated ? retired.Take(4) : retired.Concat(db.Cards.Take(2));
-        var old = db.Cards.Take(26).Concat(repeats).ToArray();
+        // Include all original cards and repeat four retired cards for a partial removal.
+        var old = db.Cards.Take(26).Concat(retired.Take(4)).ToArray();
         var fresh = db.ActiveCards.Concat(db.ActiveCards).Take(30).ToArray();
         const string key = DeckArchive.CurrentKey;
         string bytes = new JObject { ["version"] = 2, ["selected"] = 0,
@@ -99,14 +99,17 @@ public static class VerifyRetiredDecks
             }
             front.backButton.onClick.Invoke();
             front.EditDeck(0);
-            // Full names are substring searches. The first two synthetic names are
-            // unambiguous, unlike "Bear" which also matches the active Shieldbearer.
-            foreach (var card in retired.Take(2))
+            // Substring searches may still find an active card such as Boulderfist Ogre.
+            foreach (var card in retired)
             {
                 front.FilterCollection(-1, -1, card.cardName);
-                Check(front.ResultCount == 0, "Retired card searchable: " + card.cardName);
+                await Settle();
+                var hits = front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>();
+                Check(hits.Length == front.ResultCount && hits.All(e => db.IsActive(e.view.Card.Data)),
+                    "Retired card searchable: " + card.cardName);
+                if (!simulated && card == db.ByLegacyName("TestCard_Boulderfist"))
+                    Check(hits.Single().view.Card.Data == db.BySourceId("CS2_200"), "Wrong Boulderfist result");
             }
-            await Settle();
             Check(front.Draft.Cards.SequenceEqual(old) && TrayMatches(old), "Search lost retained rows");
             front.clearButton.onClick.Invoke();
             front.backButton.onClick.Invoke();

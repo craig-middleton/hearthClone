@@ -44,10 +44,17 @@ public static class VerifyCardDatabase
 
     // Appended identities have no v1 alias. Positions refer only to the active release.
     static readonly (int index, string id, string source, int dbf, string name, string portrait,
-        int cost, int attack, int health, bool taunt)[] Additions =
+        CardTribe tribe, (int cost, int attack, int health, bool taunt) rules,
+        (int cost, int attack, int health, bool taunt) original)[] Additions =
     {
-        (6, "d54afda68d5442b6b3ab2cd7108d1a05", "CS2_186", 712, "War Golem", "WOW_LEAD_043_D", 7, 7, 7, false),
-        (20, "001b8ca30a2e4087b653cb2f6be2b6d3", "CS2_179", 635, "Sen'jin Shieldmasta", "W3_018_D", 4, 3, 5, true),
+        (6, "d54afda68d5442b6b3ab2cd7108d1a05", "CS2_186", 712, "War Golem", "WOW_LEAD_043_D",
+            CardTribe.None, (7, 7, 7, false), (7, 7, 7, false)),
+        (20, "001b8ca30a2e4087b653cb2f6be2b6d3", "CS2_179", 635, "Sen'jin Shieldmasta", "W3_018_D",
+            CardTribe.None, (4, 3, 5, true), (4, 3, 5, true)),
+        (3, "6ed55c23d3394ab19f3ae2532a1d0ec6", "CS2_120", 1369, "River Crocolisk", "W9_A160_D",
+            CardTribe.Beast, (2, 2, 3, false), (3, 2, 3, false)),
+        (0, "7fa47a88c17b4ecb820fde66eccfaeed", "CS2_200", 1686, "Boulderfist Ogre", "W17_a123_D",
+            CardTribe.None, (6, 6, 7, false), (5, 4, 4, false)),
     };
 
     // Exact normal collectible variants from the 14 October 2026 DBF export.
@@ -125,7 +132,7 @@ public static class VerifyCardDatabase
         CheckAdditions(game);
         CheckSavedDecks(db);
         CheckInvalidData(db, game.coinCard);
-        return new[] { "28 catalogue entries, 26 active, 13 exact prints, 2 retired prototypes and separate Coin",
+        return new[] { "30 catalogue entries, 26 active, 15 exact prints, 4 retired prototypes and separate Coin",
             "Frozen v1/v2 fixtures, active order, simulated retirement, rejected lists and lookup collisions passed" };
     }
 
@@ -134,55 +141,66 @@ public static class VerifyCardDatabase
         var db = game.Database;
         Check(game.copiesPerCard == 2, "Changed copy limit");
         var draft = new DeckSelection(db, game.copiesPerCard);
-        var library = game.cardViewPrefab.GetComponent<NativeCardFace>().library;
+        var face = game.cardViewPrefab.GetComponent<NativeCardFace>();
         foreach (var expected in Additions)
         {
             var card = db.ByDeckId(expected.id);
             var print = db.PrintFor(card);
             Check(card != null && card.cardName == expected.name && db.BySourceId(expected.source) == card &&
                 db.ByDbfId(expected.dbf) == card && print.cardClass == CardClass.Neutral &&
-                print.set == CardSet.Basic && print.rarity == CardRarity.Free && print.tribe == CardTribe.None,
+                print.set == CardSet.Basic && print.rarity == CardRarity.Free && print.tribe == expected.tribe,
                 "Wrong print for " + expected.source);
             var retired = db.ByDeckId(Baseline[expected.index].id);
             Check(!db.IsActive(retired) && !draft.Add(retired) && draft.Add(card) && draft.Add(card) &&
                 !draft.Add(card), "Wrong availability or copy limit for " + expected.source);
             Check(card.artwork.texture.name == expected.portrait && retired.artwork != card.artwork,
                 "Wrong portrait for " + expected.source);
-            foreach (var minion in new[] { card, retired })
+            foreach (var (minion, rules) in new[] { (card, expected.rules), (retired, expected.original) })
             {
-                var title = library.NameFor(minion);
+                var title = face.library.NameFor(minion);
+                var entry = face.study.Find(minion);
+                Check((entry?.library ?? face.library).NameFor(minion) == title, "Wrong native title for " + minion.name);
                 Check(title != null && title.name.EndsWith("_" + minion.DeckId.Substring(0, 8), StringComparison.Ordinal),
                     "Missing or mismatched native title for " + minion.name);
-                Check(minion.cardType == CardType.Minion && minion.manaCost == expected.cost &&
-                    minion.attack == expected.attack && minion.health == expected.health &&
-                    minion.hasTaunt == expected.taunt && !minion.hasCharge && minion.onPlayEffect == null &&
+                Check(minion.cardType == CardType.Minion && minion.manaCost == rules.cost &&
+                    minion.attack == rules.attack && minion.health == rules.health &&
+                    minion.hasTaunt == rules.taunt && !minion.hasCharge && minion.onPlayEffect == null &&
                     minion.targetRequirement == TargetRequirement.None &&
-                    (expected.taunt ? minion.description == "<b>Taunt</b>" : string.IsNullOrEmpty(minion.description)),
+                    (rules.taunt ? minion.description == "<b>Taunt</b>" : string.IsNullOrEmpty(minion.description)),
                     "Wrong minion rules for " + minion.name);
             }
         }
         // Alternate prints have distinct keys and would otherwise grant another copy allowance.
-        foreach (var (source, dbf) in new[] { ("VAN_CS2_186", 68401), ("VAN_CS2_179", 68399), ("CORE_CS2_179", 69542) })
+        foreach (var (source, dbf) in new[] { ("VAN_CS2_186", 68401), ("VAN_CS2_179", 68399), ("CORE_CS2_179", 69542),
+            ("VAN_CS2_120", 68381), ("CORE_CS2_120", 69536), ("VAN_CS2_200", 68406), ("Core_CS2_200", 112924) })
             Check(db.BySourceId(source) == null && db.ByDbfId(dbf) == null, "Alternate print in catalogue: " + source);
     }
 
     static void CheckSavedDecks(CardDatabase db)
     {
-        // Include every prototype and four duplicate copies. Both versions must
-        // retain order even if the database was built from the reversed roster.
+        // Include all original IDs and a separate deck built from the batch 1 release.
         var deck = Baseline.Concat(Baseline.Take(4)).ToArray();
         var v1 = new JObject { ["cards"] = new JArray(deck.Select(row => row.legacy)) };
-        var v2 = new JObject
+        var original = deck.Select(row => row.id).ToArray();
+        var batchOne = (string[])original.Clone();
+        foreach (var addition in Additions.Take(2)) batchOne[addition.index] = addition.id;
+        CheckLoad("HearthClone.SelectedDeck.v1", v1, original);
+        foreach (var ids in new[] { original, batchOne })
         {
-            ["version"] = 2, ["selected"] = 0,
-            ["slots"] = new JArray(new JObject { ["cards"] = new JArray(deck.Select(row => row.id)) })
-        };
-        foreach (var fixture in new[] { ("HearthClone.SelectedDeck.v1", v1), ("HearthClone.SelectedDeck.v2", v2) })
+            var v2 = new JObject
+            {
+                ["version"] = 2, ["selected"] = 0,
+                ["slots"] = new JArray(new JObject { ["cards"] = new JArray(ids) })
+            };
+            CheckLoad("HearthClone.SelectedDeck.v2", v2, ids);
+        }
+
+        void CheckLoad(string storageKey, JObject fixture, string[] expected)
         {
-            var archive = new DeckArchive(db, 2, key => key == fixture.Item1 ? fixture.Item2.ToString() : null,
+            var archive = new DeckArchive(db, 2, key => key == storageKey ? fixture.ToString() : null,
                 (_, _) => throw new InvalidOperationException("Loading attempted a write"));
-            Check(archive.SelectedIndex == 0 && archive.Selected.Select(c => c.DeckId).SequenceEqual(deck.Select(c => c.id)),
-                "Stored deck failed to resolve in order for " + fixture.Item1);
+            Check(archive.SelectedIndex == 0 && archive.Selected.Select(c => c.DeckId).SequenceEqual(expected),
+                "Stored deck failed to resolve in order for " + storageKey);
         }
     }
 

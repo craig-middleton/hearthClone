@@ -31,7 +31,9 @@ public static class VerifyMenuContentHandoffs
     public static async Task<string> Main()
     {
         Check(EditorApplication.isPlaying,"Play required");float oldScale=Time.timeScale;
-        var front=UnityEngine.Object.FindAnyObjectByType<EffectTester>().frontEnd;
+        var game=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
+        var front=game.frontEnd;
+        var active=game.Database.ActiveCards[0];
         var menu=front.mainMenu.GetComponent<NativeMenuPresentation>();var collection=front.deckScreen.GetComponent<NativeCollectionPresentation>();
         const string key="HearthClone.SelectedDeck.v1";bool had=PlayerPrefs.HasKey(key);string saved=PlayerPrefs.GetString(key,"");
         try
@@ -45,7 +47,7 @@ public static class VerifyMenuContentHandoffs
             Time.timeScale=0;await Frame();Preview(front,menu,collection);float readyAge=menu.TransitionTime;var pausedPhase=menu.CurrentPhase;
             Check(menu.menuCamera.transform.position==camera&&menu.drawer.position==drawer,"Readiness moved camera/drawer");
             await Frame();Check(menu.CurrentPhase==pausedPhase&&menu.TransitionTime==readyAge,"Paused scene-ready delay advanced");
-            int count=front.Draft.Count;front.AddCard(UnityEngine.Object.FindAnyObjectByType<EffectTester>().cardPool[0]);front.RemoveCard(UnityEngine.Object.FindAnyObjectByType<EffectTester>().cardPool[0]);front.clearButton.onClick.Invoke();front.nextButton.onClick.Invoke();
+            int count=front.Draft.Count;front.AddCard(active);front.RemoveCard(active);front.clearButton.onClick.Invoke();front.nextButton.onClick.Invoke();
             Check(front.Draft.Count==count&&!front.SaveDeck(),"Direct collection mutation bypassed transition lock");
             front.Play();front.ChooseDeck();Preview(front,menu,collection);
             Time.timeScale=1;await Until(()=>menu.CurrentPhase==NativeMenuPresentation.Phase.Opening&&menu.TransitionTime>=.18f,"OPEN not reached");
@@ -56,7 +58,8 @@ public static class VerifyMenuContentHandoffs
             Check(!collection.PreviewVisible&&collection.backgroundRoot.activeInHierarchy&&!menu.menuRoot.activeInHierarchy,"Settled collection camera handoff failed");
             Check(Mathf.Abs(collection.sourceCamera.fieldOfView-20.7f)<.001f,"Desktop source FOV changed");
             front.NewDeck();
-            front.AddCard(UnityEngine.Object.FindAnyObjectByType<EffectTester>().cardPool[0]);
+            front.AddCard(active);
+            Check(front.Draft.Cards.Single()==active,"Active card missing from draft before return");
             front.nextButton.onClick.Invoke();
             // Return in the same frame as the draft and page changes.
             front.ShowMenu();Time.timeScale=0;await Frame();Preview(front,menu,collection);await Frame();Preview(front,menu,collection);

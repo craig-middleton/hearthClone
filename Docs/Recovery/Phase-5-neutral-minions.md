@@ -1,13 +1,15 @@
-# Phase 5 batch 1 — two Neutral minions
+# Phase 5 — Neutral minions
 
-28 December 2026. Baseline `765ecbe`. Both frontend scenes now contain 28 permanent definitions and 26 active choices. New decks and random draws use the active list. Existing slots keep every original reference through loading, play and rematch.
+## Batch 1
+
+28 December 2026. Baseline `765ecbe`. Both frontend scenes at batch 1 contained 28 permanent definitions and 26 active choices. New decks and random draws use the active list. Existing slots keep every original reference through loading, play and rematch.
 
 | Active position (one-based) | Available now | Print and DBF ID | Cost · stats | Permanent deck ID | Retained for existing decks |
 | ---: | --- | --- | --- | --- | --- |
 | 7 | [War Golem](../../Assets/_Project/ScriptableObjects/KeywordMinions/WarGolem.asset) | CS2_186 · 712 | 7 · 7/7 | `d54afda68d5442b6b3ab2cd7108d1a05` | Ancient Colossus · `71271437ff2b4c8ec9d2f0bc5e5b97e6` |
 | 21 | [Sen'jin Shieldmasta](../../Assets/_Project/ScriptableObjects/KeywordMinions/SenjinShieldmasta.asset) | CS2_179 · 635 | 4 · 3/5 Taunt | `001b8ca30a2e4087b653cb2f6be2b6d3` | Shielded Guardian · `908ccdb689e8b651293079ea61486a43` |
 
-## Evidence
+### Evidence
 
 I checked the first two records in the [candidate evidence](Phase-2-candidate-evidence.json) against the local 14 October DBF export, including the full JSON hash, collectible CSV, exact IDs, class, cost, stats, rarity, type, tribe, keywords and English rules. Neither card requires a chosen target, Charge or an on-play effect. Only Sen'jin has Taunt. Both are Free Neutral minions with no gameplay tribe. The [War Golem](https://hearthstone.wiki.gg/wiki/War_Golem) and [Sen'jin](https://hearthstone.wiki.gg/wiki/Sen%27jin_Shieldmasta) public records for these DBF IDs agree on stats and rules. [Blizzard's Sen'jin listing](https://hearthstone.blizzard.com/en-us/cards/635/) also confirms Taunt. The public set label is Legacy. The project records the export's BASIC set tag, consistent with its other Free Basic cards. This establishes neither Standard legality nor a specific live server build.
 
@@ -15,7 +17,7 @@ The installed bundle hash matched. Each recorded CardDef resolved through its ow
 
 Only the two new names were baked with [PrototypeCardTypographyBaker](../../Assets/_Project/Editor/PrototypeCardTypographyBaker.cs) and the recovered Belwe font. Both captures contained lettering with no ink touching the border. The [library](../../Assets/_Project/Art/NativeCards/NativeCards.asset) keeps all 47 earlier title bindings. The existing compatibility renderer supplies the plain Free Basic panel and the board's Taunt presentation. No new card audio, effects or visual changes to existing cards.
 
-## Compatibility and repeatable checks
+### Compatibility and repeatable checks
 
 The 26 original catalogue references remain first, including the Ancient Colossus under Art/HearthstoneTable. Each addition has a fresh GUID-seeded ID and an empty v1 alias. The Coin stays separate. Only the two active references changed. Neither stats nor positions translate saved cards. Keep every published definition on rollback. The [slot protections](Phase-2-deck-compatibility.md) apply to both retired IDs independently. No format, migration, class restriction or runtime rule changed.
 
@@ -25,4 +27,21 @@ Use a disposable Unity project with its own company, product and preferences. Ru
 - [VerifyRetiredDecks](../../Tools/VerifyRetiredDecks.cs) runs against this release with in-memory data. It covers book searches, saved tray rows, declined and confirmed removals, original recovery bytes, mixed play and rematch. For the older stress case in a separate copy, use the first 26 catalogue entries and only original entries 12–26 as active.
 - [VerifyBoardsAndCharge](../../Tools/VerifyBoardsAndCharge.cs) exercises both new cards on either side, including mana, targeting, summoning sickness, the AI and the forced Taunt trade. [VerifyStartingDecks](../../Tools/VerifyStartingDecks.cs) checks active-only random decks and the separate Coin. Keep the existing collection, frontend, hero and moving-card checks.
 
-See [HANDOFF](../../HANDOFF.md) for this checkpoint's test results and limits.
+## Batch 2
+
+28 December 2026. Baseline `e244ea7`. Both scenes retain all 28 previously published references in order and append River Crocolisk and Boulderfist Ogre. The 26 active choices still include War Golem and Sen'jin. Each new card has its own GUID-seeded deck ID and no legacy alias.
+
+| Active position | New choice | Print · DBF | Mana · stats | Permanent deck ID | Retained in existing decks |
+| ---: | --- | --- | --- | --- | --- |
+| 4 | [River Crocolisk](../../Assets/_Project/ScriptableObjects/KeywordMinions/RiverCrocolisk.asset) | CS2_120 · 1369 | 2 · 2/3 Beast | `6ed55c23d3394ab19f3ae2532a1d0ec6` | River Crocodile · 3 mana 2/3 · `08a61c6f602a6aad195117d738ec06ac` |
+| 1 | [Boulderfist Ogre](../../Assets/_Project/ScriptableObjects/KeywordMinions/BoulderfistOgre.asset) | CS2_200 · 1686 | 6 · 6/7 | `7fa47a88c17b4ecb820fde66eccfaeed` | Boulderfist · 5 mana 4/4 · `074cc6e1a87b97819a3281154b8c5296` |
+
+The [local records](Phase-2-candidate-evidence.json) matched the full JSON hash, collectible CSV, installed CardDef bundle hash, owning objects and exact portrait keys. The [Crocolisk](../../Assets/_Project/Art/VerifiedCardPortraits/W9_A160_D.png) and [Ogre](../../Assets/_Project/Art/VerifiedCardPortraits/W17_a123_D.png) match the supplied PNGs byte for byte. Blizzard lists [1369](https://hearthstone.blizzard.com/en-us/cards/1369/) and [1686](https://hearthstone.blizzard.com/en-us/cards/1686/). The public [Crocolisk](https://hearthstone.wiki.gg/wiki/River_Crocolisk) and [Ogre](https://hearthstone.wiki.gg/wiki/Boulderfist_Ogre) records agree on cost, stats and tribe. We retain the export's Free BASIC tags for these Legacy prints. Neither requires a target or an on-play effect. Exclude the alternate Core and VANILLA IDs from copy allowances.
+
+Both titles use the recovered Belwe baker. Crocolisk's [study entry](../../Assets/_Project/Art/CardStudy/Study.asset) reuses Ironfur Grizzly's original Beast plate, label bounds and [material library](../../Assets/_Project/Art/CardStudy/GrizzlyFireball.asset). That library needs its own reference to the same baked title because the face looks up the name there. Ogre uses the existing plain panel. No runtime code, geometry, save format, menu, AI policy or class restrictions changed.
+
+### Regression coverage
+
+Run the checks above on the current release. The database fixtures now pin different original and replacement rules and load original v1, original v2 and batch 1 v2 saves. The four-retirement case starts with a 30-card deck containing two of each retired identity. Check cancellation, confirmation, byte-exact recovery, retained single copies and rematch. A search for “Boulderfist” should return only the active Ogre. The [collection check](../../Tools/VerifyNativeCollection.cs) verifies both titles, portraits, the Beast plate and the two-mana Neutral result. The [menu transition check](../../Tools/VerifyMenuContentHandoffs.cs) uses an active card so a blocked retired addition cannot mask a broken input lock. Combat tests cover both assignments of the new cards to human and AI, including a trade that leaves Ogre at five health.
+
+See [HANDOFF](../../HANDOFF.md) for the latest verification and limits.

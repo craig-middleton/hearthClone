@@ -7399,3 +7399,7 @@ MonoBehaviour:
     texture: {fileID: 2800000, guid: 58c25d3da8e836977b546eb3eecac8bc, type: 3}
   - card: {fileID: 11400000, guid: 001b8ca30a2e4087b653cb2f6be2b6d3, type: 2}
     texture: {fileID: 2800000, guid: 8ea7393ab67ac80929b07b0af990ff50, type: 3}
+  - card: {fileID: 11400000, guid: 6ed55c23d3394ab19f3ae2532a1d0ec6, type: 2}
+    texture: {fileID: 2800000, guid: 42d87e5ccbf6917a29d2c65f706dde18, type: 3}
+  - card: {fileID: 11400000, guid: 7fa47a88c17b4ecb820fde66eccfaeed, type: 2}
+    texture: {fileID: 2800000, guid: f28005ee36d4c1cbf960fc7c1e95af5b, type: 3}

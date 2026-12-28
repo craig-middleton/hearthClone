@@ -44,6 +44,17 @@ public static class VerifyBoardsAndCharge
             enemy.Artwork == botCard.artwork && enemy.MinionName == botCard.cardName,
             "AI summon failed for " + botCard.cardName);
         turns.EndTurn();
+        if (!humanCard.hasTaunt && !botCard.hasTaunt)
+        {
+            Check(Combat.TryAttack(friendly, new Target(enemy), board, out _), "Ordinary trade rejected");
+            board.RemoveDeadMinions();
+            var ogre = humanCard.sourceCardId == "CS2_200" ? friendly : enemy;
+            var crocolisk = ogre == friendly ? enemy : friendly;
+            Check(ogre.CurrentHealth == 5 && ogre.CurrentAttack == 6 && board.GetOwnerOf(ogre) != null &&
+                board.GetOwnerOf(crocolisk) == null && human.Health == 30 && bot.Health == 30,
+                "Wrong Crocolisk / Ogre trade or cleanup");
+            return;
+        }
         if (botCard.hasTaunt)
         {
             Check(!Combat.TryAttack(friendly, new Target(bot), board, out _) && friendly.CanAttack &&
@@ -91,6 +102,11 @@ public static class VerifyBoardsAndCharge
         CheckNeutralPair(golem, senjin);
         CheckNeutralPair(senjin, golem);
         results.Add("War Golem and Sen'jin on both sides, mana, targeting, AI play and Taunt trades");
+        var crocolisk = e.Database.BySourceId("CS2_120");
+        var ogre = e.Database.BySourceId("CS2_200");
+        CheckNeutralPair(crocolisk, ogre);
+        CheckNeutralPair(ogre, crocolisk);
+        results.Add("Crocolisk and Ogre on both sides, mana, targeting, AI play and ordinary trades");
         var active = e.Database.ActiveCards;
         Check(active.Count==26&&active.Count(c=>c.hasTaunt)>=3&&active.Count(c=>c.hasCharge)>=3,"Keyword cards missing from active pool");
         Check(e.cardPool.All(c=>c.artwork!=null),"Missing artwork in expanded card pool");
