@@ -1,6 +1,7 @@
 using System;
 using HearthstoneClone.Cards;
 using TMPro;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using Object=UnityEngine.Object;
@@ -13,6 +14,7 @@ namespace HearthstoneClone.UI
     {
         // CollectionPageManager.s_classTextureOffsets, in desktop tab order.
         // ClassHeaderQuad already spans a single cell of the 2 by 8 atlas.
+        [NoAutoStaticsCleanup] // Fixed atlas data shared across Play sessions.
         static readonly (CardClass cardClass,string name,float u,float v,int header)[] Classes={
             (CardClass.DeathKnight,"Death Knight",.392f,-.4f,14), (CardClass.DemonHunter,"Demon Hunter",.205f,-.4f,12),
             (CardClass.Druid,"Druid",.392f,-.2f,4), (CardClass.Hunter,"Hunter",.58f,-.2f,5),

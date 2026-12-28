@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using System.Threading.Tasks;
 using HearthstoneClone.UI;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -11,7 +12,10 @@ using UnityEngine.UI;
 public static class MatchReadiness
 {
     const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
+    // Cache field metadata only. GetValue reads the current match each time.
+    [NoAutoStaticsCleanup]
     static readonly FieldInfo Mulligan = typeof(EffectTester).GetField("mulliganController", Private);
+    [NoAutoStaticsCleanup]
     static readonly FieldInfo Manager = typeof(EffectTester).GetField("gameManager", Private);
 
     static async Task Until(Func<bool> ready, string stage, int seconds = 60)

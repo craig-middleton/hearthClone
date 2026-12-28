@@ -2055,3 +2055,9 @@ Four isolated Unity Editor checks passed, covering migration, compatibility, fro
 The frontend now captures the accepted pair and selected cards before opening the doors. An isolated test changed the archive during the transition and the original 30 still reached both the opening and rematch. A duplicate dispatch on the warning frame cannot approve a random deck. Changing a choice resets that warning. Existing primary and recovery formats are unchanged.
 
 The isolated Linux player exercised the chooser at 1200 × 900, both mirror openings, AI Fireblast into armor and fresh defaults. Unity Search and ComputeBuffer diagnostics recurred. The button and lettering reuse original assets in a compatibility layout.
+
+## 28 December 2026 — Unity 6.7 startup warnings
+
+The Editor logs on both sides of Phase 4 batch 3 contained the same eight warnings. Unity reported UAL0010 once for each of three types and UAL0013 once for each of five static fields. With domain reload disabled, the collection atlas table, two MatchReadiness reflection descriptors and two reusable yield caches in the imported TextMesh Pro example can stay available across Play sessions. Each field now declares `NoAutoStaticsCleanup`. Both example references are readonly. The analyzer remains active for new fields.
+
+A fresh isolated copy reproduced all eight messages. After recompiling the three assemblies, the Editor Console had zero warnings and zero errors at idle startup and again with HearthstoneTable open. Two consecutive Play sessions with domain reload disabled retained the five caches and passed collection and match startup checks. A Linux player build also passed. Reimporting TextMesh Pro Examples & Extras can overwrite the local sample change. This maintenance commit leaves Phase 4 batch 4 pending.
