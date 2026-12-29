@@ -2079,3 +2079,9 @@ The real release and the 15-active-card stress fixture passed removal review, ca
 [River Crocolisk and Boulderfist Ogre](Docs/Recovery/Phase-5-neutral-minions.md#batch-2) enter new construction with distinct permanent IDs. River Crocodile still costs three and Boulderfist is still a five-mana 4/4 in existing slots. Matching by position, partial name or comparable stats would lose that distinction. Release tests now check each side independently and include decks from before Phase 5 and from batch 1.
 
 Crocolisk reuses Ironfur Grizzly's Beast entry settings. Its title is registered in both libraries because the face switches libraries when it finds a study entry. The active pool remains mixed. With eight identified Neutral cards, Warrior has only 16 identified copies and Mage would have to take all 15 pairs.
+
+## 28–29 December 2026 — Phase 5 batch 3, early Taunt and Beast
+
+[Frostwolf Grunt and Bloodfen Raptor](Docs/Recovery/Phase-5-neutral-minions.md#batch-3) keep the two-mana curve while adding a blocker and a second point of health respectively. Saved Goblins have no Taunt and saved Watchmen still have one health. Raptor reuses the same Beast plate and title lookup as Crocolisk.
+
+The Grunt and Raptor trade kills both minions. The combat test now specifies each participant's expected remaining health and checks removal for either side. The retirement fixture includes two copies of each of the six retired identities within a legal 30-card deck. Collection filtering checks all three verified two-mana Neutral cards by source ID.

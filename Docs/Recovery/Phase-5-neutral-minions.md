@@ -44,4 +44,25 @@ Both titles use the recovered Belwe baker. Crocolisk's [study entry](../../Asset
 
 Run the checks above on the current release. The database fixtures now pin different original and replacement rules and load original v1, original v2 and batch 1 v2 saves. The four-retirement case starts with a 30-card deck containing two of each retired identity. Check cancellation, confirmation, byte-exact recovery, retained single copies and rematch. A search for “Boulderfist” should return only the active Ogre. The [collection check](../../Tools/VerifyNativeCollection.cs) verifies both titles, portraits, the Beast plate and the two-mana Neutral result. The [menu transition check](../../Tools/VerifyMenuContentHandoffs.cs) uses an active card so a blocked retired addition cannot mask a broken input lock. Combat tests cover both assignments of the new cards to human and AI, including a trade that leaves Ogre at five health.
 
+## Batch 3
+
+28–29 December 2026. Baseline `925efa0`. Both scenes preserve the first 30 catalogue entries and append the two new definitions. Only active positions 3 and 6 change. Both new cards cost two mana. Each has a fresh GUID-seeded deck ID and no v1 alias.
+
+| Active position | New choice | Print · DBF | Stats | Permanent deck ID | Retained in existing decks |
+| ---: | --- | --- | --- | --- | --- |
+| 3 | [Frostwolf Grunt](../../Assets/_Project/ScriptableObjects/KeywordMinions/FrostwolfGrunt.asset) | CS2_121 · 41 | 2/2 Taunt | `1e1b84293513425584429317511701b4` | Goblin · 2/2 without Taunt · `71d4bd64d513a9bd9acdb32061088605` |
+| 6 | [Bloodfen Raptor](../../Assets/_Project/ScriptableObjects/KeywordMinions/BloodfenRaptor.asset) | CS2_172 · 216 | 3/2 Beast | `605d853c86ab4953b0a276c0d53895e4` | Watchman · 3/1 · `0e31a5bd274baf95999c5260d703a119` |
+
+### Evidence and presentation
+
+The [candidate records](Phase-2-candidate-evidence.json) matched the local JSON and collectible CSV rows, the full JSON and installed bundle hashes, and both CardDef owning objects and portrait keys. The [Grunt](../../Assets/_Project/Art/VerifiedCardPortraits/W15_A233_D.png) and [Raptor](../../Assets/_Project/Art/VerifiedCardPortraits/WOW_SPE_004_D.png) PNGs match the supplied exports byte for byte. The public [Frostwolf Grunt](https://hearthstone.wiki.gg/wiki/Frostwolf_Grunt) and [Bloodfen Raptor](https://hearthstone.wiki.gg/wiki/Bloodfen_Raptor) records agree on the exact IDs, cost, stats, Taunt and Beast. The local snapshot records Free BASIC for these Legacy cards. The separate VANILLA prints 68382 and 68397 stay outside the catalogue.
+
+Both cards summon without a target or on-play effect. Grunt uses the existing Taunt rules and board shield. Raptor inherits the same Beast presentation as River Crocolisk through a separate [study entry](../../Assets/_Project/Art/CardStudy/Study.asset). Both Belwe titles are in the base library and the study library also references Raptor's title. No runtime or save-format changes.
+
+### Regression coverage
+
+- [Database fixtures](../../Tools/VerifyCardDatabase.cs) load the original v1 and v2 decks and v2 decks for each Phase 5 release, including duplicated entries at the two changing positions. Each saved card must resolve by its own identity in the original order without a write.
+- [Retirement checks](../../Tools/VerifyRetiredDecks.cs) start with two copies of each of the six retired cards. Cancelling a complete removal keeps the save. Confirming one removal per identity leaves a mixed deck with all six originals, all six additions and a byte-exact recovery copy.
+- [Collection checks](../../Tools/VerifyNativeCollection.cs) require exactly Crocolisk, Grunt and Raptor in the two-mana Neutral filter. [Combat checks](../../Tools/VerifyBoardsAndCharge.cs) cover both human and AI assignments, Grunt blocking hero damage and both minions dying in a trade. The earlier Golem and Ogre scenarios still check their surviving health.
+
 See [HANDOFF](../../HANDOFF.md) for the latest verification and limits.

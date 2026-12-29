@@ -31,9 +31,9 @@ public static class VerifyNativeCollection
     var gems=layers.Where(l=>l.library==entry.rarity).ToArray();
     var panel=layers.Single(l=>l.Definition.source.EndsWith("/Description_mesh [0]",StringComparison.Ordinal));
     string id=data.sourceCardId;
-    if(id=="CS2_120"||id=="CS2_200")
+    if(id=="CS2_120"||id=="CS2_200"||id=="CS2_121"||id=="CS2_172")
     {
-     bool beast=id=="CS2_120";
+     bool beast=id=="CS2_120"||id=="CS2_172";
      Check(!face.fallbackName.gameObject.activeSelf&&layers.Any(l=>l.Definition.role==NativeCardRole.Name&&
       l.enabled&&l.mainTexture==face.library.NameFor(data))&&layers.Any(l=>l.Definition.role==NativeCardRole.Artwork&&
       l.mainTexture==data.artwork.texture),"Wrong native title or portrait on "+id);
@@ -118,7 +118,9 @@ public static class VerifyNativeCollection
   Click(Control("Clear search"));await Settle();
   Check(field.text==""&&Cards().Length==2,"Search reset disturbed class or mana");
   Click(Control("Class Neutral"));await Settle();
-  Check(Cards().Single().view.Card.Data==db.BySourceId("CS2_120")&&front.Draft.Count==1,"Neutral two-mana search");
+  var neutralTwos=Cards().Select(e=>e.view.Card.Data.sourceCardId).ToArray();
+  Check(neutralTwos.Length==3&&new HashSet<string>(neutralTwos).SetEquals(new[]{"CS2_120","CS2_121","CS2_172"})&&
+   front.ResultCount==3&&front.Draft.Count==1,"Neutral two-mana search");
   Click(Control("Class Warrior"));await Settle();
   Check(front.ResultCount==0&&Cards().Length==0&&!front.previousButton.interactable&&!front.nextButton.interactable&&
    native.page.Find("NoMatchFound").gameObject.activeInHierarchy&&front.Draft.Count==1,"Empty state or draft failed");

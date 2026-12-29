@@ -55,6 +55,10 @@ public static class VerifyCardDatabase
             CardTribe.Beast, (2, 2, 3, false), (3, 2, 3, false)),
         (0, "7fa47a88c17b4ecb820fde66eccfaeed", "CS2_200", 1686, "Boulderfist Ogre", "W17_a123_D",
             CardTribe.None, (6, 6, 7, false), (5, 4, 4, false)),
+        (2, "1e1b84293513425584429317511701b4", "CS2_121", 41, "Frostwolf Grunt", "W15_A233_D",
+            CardTribe.None, (2, 2, 2, true), (2, 2, 2, false)),
+        (5, "605d853c86ab4953b0a276c0d53895e4", "CS2_172", 216, "Bloodfen Raptor", "WOW_SPE_004_D",
+            CardTribe.Beast, (2, 3, 2, false), (2, 3, 1, false)),
     };
 
     // Exact normal collectible variants from the 14 October 2026 DBF export.
@@ -132,7 +136,7 @@ public static class VerifyCardDatabase
         CheckAdditions(game);
         CheckSavedDecks(db);
         CheckInvalidData(db, game.coinCard);
-        return new[] { "30 catalogue entries, 26 active, 15 exact prints, 4 retired prototypes and separate Coin",
+        return new[] { "32 catalogue entries, 26 active, 17 exact prints, 6 retired prototypes and separate Coin",
             "Frozen v1/v2 fixtures, active order, simulated retirement, rejected lists and lookup collisions passed" };
     }
 
@@ -172,20 +176,26 @@ public static class VerifyCardDatabase
         }
         // Alternate prints have distinct keys and would otherwise grant another copy allowance.
         foreach (var (source, dbf) in new[] { ("VAN_CS2_186", 68401), ("VAN_CS2_179", 68399), ("CORE_CS2_179", 69542),
-            ("VAN_CS2_120", 68381), ("CORE_CS2_120", 69536), ("VAN_CS2_200", 68406), ("Core_CS2_200", 112924) })
+            ("VAN_CS2_120", 68381), ("CORE_CS2_120", 69536), ("VAN_CS2_200", 68406), ("Core_CS2_200", 112924),
+            ("VAN_CS2_121", 68382), ("VAN_CS2_172", 68397) })
             Check(db.BySourceId(source) == null && db.ByDbfId(dbf) == null, "Alternate print in catalogue: " + source);
     }
 
     static void CheckSavedDecks(CardDatabase db)
     {
-        // Include all original IDs and a separate deck built from the batch 1 release.
+        // Include all original IDs and valid v2 decks from each published release.
         var deck = Baseline.Concat(Baseline.Take(4)).ToArray();
         var v1 = new JObject { ["cards"] = new JArray(deck.Select(row => row.legacy)) };
         var original = deck.Select(row => row.id).ToArray();
-        var batchOne = (string[])original.Clone();
-        foreach (var addition in Additions.Take(2)) batchOne[addition.index] = addition.id;
+        string[] ReleaseDeck(int additionCount)
+        {
+            var active = Baseline.Select(row => row.id).ToArray();
+            foreach (var addition in Additions.Take(additionCount)) active[addition.index] = addition.id;
+            // Repeat Goblin, Watchman and two other active entries, even when their IDs change.
+            return active.Concat(new[] { active[2], active[5], active[0], active[3] }).ToArray();
+        }
         CheckLoad("HearthClone.SelectedDeck.v1", v1, original);
-        foreach (var ids in new[] { original, batchOne })
+        foreach (var ids in new[] { original, ReleaseDeck(2), ReleaseDeck(4), ReleaseDeck(6) })
         {
             var v2 = new JObject
             {

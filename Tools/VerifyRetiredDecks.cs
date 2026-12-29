@@ -33,17 +33,21 @@ public static class VerifyRetiredDecks
         var db = game.Database;
         bool simulated = db.Cards.Count == 26 && db.ActiveCards.SequenceEqual(db.Cards.Skip(11));
         var retired = simulated ? db.Cards.Take(11).ToArray() :
-            new[] { db.ByLegacyName("TestCard_Boulderfist"), db.ByLegacyName("TestCard_RiverCroc"),
+            new[] { db.ByLegacyName("TestCard_Boulderfist"), db.ByLegacyName("TestCard_Goblin"),
+                db.ByLegacyName("TestCard_RiverCroc"), db.ByLegacyName("TestCard_Watchman"),
                 db.ByLegacyName("TestCard_AncientColossus"), db.ByLegacyName("ShieldedGuardian") };
         var additions = simulated ? new[] { db.ActiveCards[0] } :
-            new[] { db.BySourceId("CS2_200"), db.BySourceId("CS2_120"), db.BySourceId("CS2_186"), db.BySourceId("CS2_179") };
-        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 30 && db.ActiveCards.Count == 26) &&
+            new[] { db.BySourceId("CS2_200"), db.BySourceId("CS2_121"), db.BySourceId("CS2_120"),
+                db.BySourceId("CS2_172"), db.BySourceId("CS2_186"), db.BySourceId("CS2_179") };
+        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 32 && db.ActiveCards.Count == 26) &&
             db.Cards.Where(c => !db.IsActive(c)).SequenceEqual(retired) && additions.All(db.IsActive),
             "Unexpected retirement fixture");
         var front = game.frontEnd;
         var native = front.deckScreen.GetComponent<NativeCollectionPresentation>();
-        // Include all original cards and repeat four retired cards for a partial removal.
-        var old = db.Cards.Take(26).Concat(retired.Take(4)).ToArray();
+        // Keep two copies of every real retirement so the mixed deck retains one of each.
+        var repeats = simulated ? retired.Take(4).ToArray() : retired;
+        var old = db.Cards.Take(DeckSelection.DeckSize - repeats.Length).Concat(repeats).ToArray();
+        Check(repeats.All(c => old.Count(x => x == c) == 2), "Missing retired pair in old deck");
         var fresh = db.ActiveCards.Concat(db.ActiveCards).Take(30).ToArray();
         const string key = DeckArchive.CurrentKey;
         string bytes = new JObject { ["version"] = 2, ["selected"] = 0,

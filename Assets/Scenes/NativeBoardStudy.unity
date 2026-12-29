@@ -17683,13 +17683,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 001b8ca30a2e4087b653cb2f6be2b6d3, type: 2}
   - {fileID: 11400000, guid: 6ed55c23d3394ab19f3ae2532a1d0ec6, type: 2}
   - {fileID: 11400000, guid: 7fa47a88c17b4ecb820fde66eccfaeed, type: 2}
+  - {fileID: 11400000, guid: 1e1b84293513425584429317511701b4, type: 2}
+  - {fileID: 11400000, guid: 605d853c86ab4953b0a276c0d53895e4, type: 2}
   activeCardPool:
   - {fileID: 11400000, guid: 7fa47a88c17b4ecb820fde66eccfaeed, type: 2}
   - {fileID: 11400000, guid: e3e0e00adbadf8a608b8a14585cd50a5, type: 2}
-  - {fileID: 11400000, guid: 71d4bd64d513a9bd9acdb32061088605, type: 2}
+  - {fileID: 11400000, guid: 1e1b84293513425584429317511701b4, type: 2}
   - {fileID: 11400000, guid: 6ed55c23d3394ab19f3ae2532a1d0ec6, type: 2}
   - {fileID: 11400000, guid: f50943cea328e13299c7446665bc5f1a, type: 2}
-  - {fileID: 11400000, guid: 0e31a5bd274baf95999c5260d703a119, type: 2}
+  - {fileID: 11400000, guid: 605d853c86ab4953b0a276c0d53895e4, type: 2}
   - {fileID: 11400000, guid: d54afda68d5442b6b3ab2cd7108d1a05, type: 2}
   - {fileID: 11400000, guid: c303905c56b41d1448995ab3a98ea96f, type: 2}
   - {fileID: 11400000, guid: 894287c84a5563b40b0fd3cdddd92712, type: 2}

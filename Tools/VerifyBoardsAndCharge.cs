@@ -11,7 +11,7 @@ using UnityEngine;
 public static class VerifyBoardsAndCharge
 {
     static void Check(bool condition,string message){if(!condition)throw new InvalidOperationException(message);}
-    static void CheckNeutralPair(CardData humanCard, CardData botCard)
+    static void CheckNeutralPair(CardData humanCard, CardData botCard, int friendlyHealth, int enemyHealth)
     {
         var human = new Player("Human");
         var bot = new Player("AI");
@@ -44,31 +44,29 @@ public static class VerifyBoardsAndCharge
             enemy.Artwork == botCard.artwork && enemy.MinionName == botCard.cardName,
             "AI summon failed for " + botCard.cardName);
         turns.EndTurn();
-        if (!humanCard.hasTaunt && !botCard.hasTaunt)
-        {
-            Check(Combat.TryAttack(friendly, new Target(enemy), board, out _), "Ordinary trade rejected");
-            board.RemoveDeadMinions();
-            var ogre = humanCard.sourceCardId == "CS2_200" ? friendly : enemy;
-            var crocolisk = ogre == friendly ? enemy : friendly;
-            Check(ogre.CurrentHealth == 5 && ogre.CurrentAttack == 6 && board.GetOwnerOf(ogre) != null &&
-                board.GetOwnerOf(crocolisk) == null && human.Health == 30 && bot.Health == 30,
-                "Wrong Crocolisk / Ogre trade or cleanup");
-            return;
-        }
-        if (botCard.hasTaunt)
-        {
-            Check(!Combat.TryAttack(friendly, new Target(bot), board, out _) && friendly.CanAttack &&
-                Combat.TryAttack(friendly, new Target(enemy), board, out _), "Sen'jin failed to block the hero");
-            board.RemoveDeadMinions();
-        }
-        else
+        // Let the AI attack into a friendly Taunt. Otherwise exercise player targeting.
+        if (humanCard.hasTaunt)
         {
             turns.EndTurn();
             ai.TakeTurn();
         }
-        var golem = botCard.hasTaunt ? friendly : enemy;
-        Check(human.Health == 30 && bot.Health == 30 && golem.CurrentHealth == 4 && golem.HasAttackedThisTurn &&
-            board.GetOwnerOf(botCard.hasTaunt ? enemy : friendly) == null, "Wrong Taunt trade or cleanup");
+        else
+        {
+            if (botCard.hasTaunt)
+                Check(!Combat.TryAttack(friendly, new Target(bot), board, out _) && friendly.CanAttack,
+                    botCard.cardName + " failed to block the hero");
+            Check(Combat.TryAttack(friendly, new Target(enemy), board, out _), "Legal trade rejected");
+            board.RemoveDeadMinions();
+        }
+
+        bool Matches(Minion minion, Player owner, CardData data, int health) =>
+            minion.CurrentAttack == data.attack && minion.HasTaunt == data.hasTaunt &&
+            (health == 0 ? minion.IsDead && board.GetOwnerOf(minion) == null :
+                minion.CurrentHealth == health && board.GetOwnerOf(minion) == owner);
+
+        Check(human.Health == 30 && bot.Health == 30 && (humanCard.hasTaunt ? enemy : friendly).HasAttackedThisTurn &&
+            Matches(friendly, human, humanCard, friendlyHealth) && Matches(enemy, bot, botCard, enemyHealth),
+            "Wrong trade or cleanup for " + humanCard.cardName + " against " + botCard.cardName);
     }
 
     public static string[] Main()
@@ -99,16 +97,21 @@ public static class VerifyBoardsAndCharge
         var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
         var golem = e.Database.BySourceId("CS2_186");
         var senjin = e.Database.BySourceId("CS2_179");
-        CheckNeutralPair(golem, senjin);
-        CheckNeutralPair(senjin, golem);
+        CheckNeutralPair(golem, senjin, 4, 0);
+        CheckNeutralPair(senjin, golem, 0, 4);
         results.Add("War Golem and Sen'jin on both sides, mana, targeting, AI play and Taunt trades");
         var crocolisk = e.Database.BySourceId("CS2_120");
         var ogre = e.Database.BySourceId("CS2_200");
-        CheckNeutralPair(crocolisk, ogre);
-        CheckNeutralPair(ogre, crocolisk);
+        CheckNeutralPair(crocolisk, ogre, 0, 5);
+        CheckNeutralPair(ogre, crocolisk, 5, 0);
         results.Add("Crocolisk and Ogre on both sides, mana, targeting, AI play and ordinary trades");
+        var grunt = e.Database.BySourceId("CS2_121");
+        var raptor = e.Database.BySourceId("CS2_172");
+        CheckNeutralPair(raptor, grunt, 0, 0);
+        CheckNeutralPair(grunt, raptor, 0, 0);
+        results.Add("Frostwolf Grunt blocks hero attacks and both minions die in the Raptor trade on either side");
         var active = e.Database.ActiveCards;
-        Check(active.Count==26&&active.Count(c=>c.hasTaunt)>=3&&active.Count(c=>c.hasCharge)>=3,"Keyword cards missing from active pool");
+        Check(active.Count==26&&active.Count(c=>c.hasTaunt)==4&&active.Count(c=>c.hasCharge)>=3,"Keyword cards missing from active pool");
         Check(e.cardPool.All(c=>c.artwork!=null),"Missing artwork in expanded card pool");
         var themes=e.boardThemes;Check(themes.boards.Count>0,"No board variants available");int old=themes.CurrentIndex;var random=UnityEngine.Random.state;var seen=new HashSet<int>();int last=-1;
         for(int i=0;i<100;i++)

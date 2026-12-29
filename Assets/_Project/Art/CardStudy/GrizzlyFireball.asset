@@ -13061,3 +13061,5 @@ MonoBehaviour:
     texture: {fileID: 2800000, guid: cb036d64e21ac09b3aa82e207e6cfd2b, type: 3}
   - card: {fileID: 11400000, guid: 6ed55c23d3394ab19f3ae2532a1d0ec6, type: 2}
     texture: {fileID: 2800000, guid: 42d87e5ccbf6917a29d2c65f706dde18, type: 3}
+  - card: {fileID: 11400000, guid: 605d853c86ab4953b0a276c0d53895e4, type: 2}
+    texture: {fileID: 2800000, guid: 0b84e5811705e2901adfa21f3f682d43, type: 3}
