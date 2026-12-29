@@ -2091,3 +2091,9 @@ The Grunt and Raptor trade kills both minions. The combat test now specifies eac
 [Oasis Snapjaw and Chillwind Yeti](Docs/Recovery/Phase-5-neutral-minions.md#batch-4) replace Bear and Warhorse in the active pool. The saved three-mana Warhorse stays below the AI mulligan threshold. The new four-mana Yeti crosses it. A controlled hand now tests the distinction without changing AI policy. Both new minions survive their first trade at three health.
 
 The retirement fixture puts both copies of each retired identity into the 30-card deck before filling the remaining slots. This keeps partial-removal coverage independent of the original catalogue positions. Searching for Bear still finds the active Shieldbearer, and the retired Bear keeps its own artwork and stats in existing slots.
+
+## 29 December 2026 — Phase 5 batch 5, Murloc and Common print support
+
+[Murloc Raider and Fen Creeper](Docs/Recovery/Phase-5-neutral-minions.md#batch-5) keep separate identities from the original Murloc and Stone Guardian. The new tribe is explicitly serialized as project value 5, leaving Unknown and all earlier values unchanged. Raider uses the recovered race plate with the Murloc label. Fen Creeper uses the existing collection fittings for Common Expert1 cards. Its CardDef comes from a different bundle, so both bundle hashes and owners were checked independently.
+
+Release checks now pin the set and rarity per addition. A search for Murloc should return the active Raider while an existing deck can retain its original 1/1 Murloc. Ten saved-only identities fit twice within the 30-card retirement fixture.

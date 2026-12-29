@@ -86,4 +86,25 @@ Both titles use the recovered Belwe baker. Snapjaw reuses the existing [Beast pl
 - [Collection checks](../../Tools/VerifyNativeCollection.cs) cover the three four-mana Neutral choices, Snapjaw, Yeti and Sen'jin. Searching the full book for “Bear” should find only Shieldbearer, while a saved Bear remains in its original tray row.
 - [Combat and AI checks](../../Tools/VerifyBoardsAndCharge.cs) verify both assignments of the new pair. After trading, both minions remain on the board with three health. A controlled hand checks the existing four-mana mulligan threshold. The AI keeps the same Warhorse instance and returns Yeti and Snapjaw to the deck after drawing replacements.
 
+## Batch 5
+
+29 December 2026. Baseline `186c571`. Both frontend scenes retain the first 34 catalogue entries in order and append the two new definitions with fresh GUID-seeded IDs and empty v1 aliases. Only active positions 12 and 14 change.
+
+| Active position | New choice | Print · DBF | Mana · stats | Permanent deck ID | Retained in existing decks |
+| ---: | --- | --- | --- | --- | --- |
+| 12 | [Murloc Raider](../../Assets/_Project/ScriptableObjects/KeywordMinions/MurlocRaider.asset) | CS2_168 · 191 | 1 · 2/1 Murloc | `df6ab831489e44a8aeacfccc1db99ecd` | Murloc · 1 mana 1/1 · `1ea897791c11a2b5a948fcdd40eb56aa` |
+| 14 | [Fen Creeper](../../Assets/_Project/ScriptableObjects/KeywordMinions/FenCreeper.asset) | CS1_069 · 602 | 5 · 3/6 Taunt | `b9090ebc4a6e472fa7d2aef80a9cfd6b` | Stone Guardian · 6 mana 4/8 without Taunt · `8b58af1dc1876d75a817af5164034c92` |
+
+### Evidence and presentation
+
+The [candidate evidence](Phase-2-candidate-evidence.json) matched the local JSON hash and both collectible CSV records. Raider and Creeper reside in different CardDef bundles. Each bundle hash, owning GameObject ID and portrait key matched independently. The supplied [Raider](../../Assets/_Project/Art/VerifiedCardPortraits/Bestiary-final_D.png) and [Creeper](../../Assets/_Project/Art/VerifiedCardPortraits/W3_269_D.png) exports match the imported PNGs byte for byte. Public [Murloc Raider](https://hearthstone.wiki.gg/wiki/Murloc_Raider) and [Fen Creeper](https://hearthstone.wiki.gg/wiki/Fen_Creeper) records agree on costs, stats and rules. Keep the original Free BASIC and Common EXPERT1 classifications respectively. The VANILLA IDs 68395 and 69745 remain excluded.
+
+[CardTribe](../../Assets/_Project/Scripts/Cards/CardPrint.cs) appends Murloc at project value 5, preserving every existing serialized value including Unknown at zero. Raider uses the recovered [tribe plate](../../Assets/_Project/Art/CardStudy/Study.asset) with its own Murloc label and Belwe title in both name libraries. Fen Creeper has no tribe. It uses the existing Common gem, Expert1 mark and Taunt shield. Neither minion requires a target or on-play effect. The save format, AI and combat rules stay unchanged.
+
+### Regression coverage
+
+- [Database fixtures](../../Tools/VerifyCardDatabase.cs) pin tribe values and each print's set and rarity. They retain all prior saves and check two copies of the changing positions on both sides of this release.
+- [Retirement checks](../../Tools/VerifyRetiredDecks.cs) start with two copies of all ten retired definitions within a 30-card deck. Confirming partial removal keeps one copy of each alongside its new counterpart. Searching the active book for “Murloc” should find only Raider while the old Murloc retains its own tray row.
+- [Collection checks](../../Tools/VerifyNativeCollection.cs) cover the Murloc label, both native titles and portraits, six marked cards including Creeper, and the one- and five-mana Neutral filters. [Combat checks](../../Tools/VerifyBoardsAndCharge.cs) cover both seat assignments. Creeper blocks a hero attack, Raider dies in the trade and Creeper survives with four health.
+
 See [HANDOFF](../../HANDOFF.md) for the latest verification and limits.

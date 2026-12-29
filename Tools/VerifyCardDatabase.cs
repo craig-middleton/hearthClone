@@ -44,25 +44,29 @@ public static class VerifyCardDatabase
 
     // Appended identities have no v1 alias. Positions refer only to the active release.
     static readonly (int index, string id, string source, int dbf, string name, string portrait,
-        CardTribe tribe, (int cost, int attack, int health, bool taunt) rules,
+        CardSet set, CardRarity rarity, CardTribe tribe, (int cost, int attack, int health, bool taunt) rules,
         (int cost, int attack, int health, bool taunt) original)[] Additions =
     {
         (6, "d54afda68d5442b6b3ab2cd7108d1a05", "CS2_186", 712, "War Golem", "WOW_LEAD_043_D",
-            CardTribe.None, (7, 7, 7, false), (7, 7, 7, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (7, 7, 7, false), (7, 7, 7, false)),
         (20, "001b8ca30a2e4087b653cb2f6be2b6d3", "CS2_179", 635, "Sen'jin Shieldmasta", "W3_018_D",
-            CardTribe.None, (4, 3, 5, true), (4, 3, 5, true)),
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (4, 3, 5, true), (4, 3, 5, true)),
         (3, "6ed55c23d3394ab19f3ae2532a1d0ec6", "CS2_120", 1369, "River Crocolisk", "W9_A160_D",
-            CardTribe.Beast, (2, 2, 3, false), (3, 2, 3, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.Beast, (2, 2, 3, false), (3, 2, 3, false)),
         (0, "7fa47a88c17b4ecb820fde66eccfaeed", "CS2_200", 1686, "Boulderfist Ogre", "W17_a123_D",
-            CardTribe.None, (6, 6, 7, false), (5, 4, 4, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (6, 6, 7, false), (5, 4, 4, false)),
         (2, "1e1b84293513425584429317511701b4", "CS2_121", 41, "Frostwolf Grunt", "W15_A233_D",
-            CardTribe.None, (2, 2, 2, true), (2, 2, 2, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (2, 2, 2, true), (2, 2, 2, false)),
         (5, "605d853c86ab4953b0a276c0d53895e4", "CS2_172", 216, "Bloodfen Raptor", "WOW_SPE_004_D",
-            CardTribe.Beast, (2, 3, 2, false), (2, 3, 1, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.Beast, (2, 3, 2, false), (2, 3, 1, false)),
         (8, "374de764fc0b4937b7655496a0866f96", "CS2_119", 1370, "Oasis Snapjaw", "W14_a012_D",
-            CardTribe.Beast, (4, 2, 7, false), (4, 3, 6, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.Beast, (4, 2, 7, false), (4, 3, 6, false)),
         (14, "bb923f23d2584a0798b933cdb8fe924c", "CS2_182", 90, "Chillwind Yeti", "WOW_ACT_105_D",
-            CardTribe.None, (4, 4, 5, false), (3, 3, 3, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (4, 4, 5, false), (3, 3, 3, false)),
+        (11, "df6ab831489e44a8aeacfccc1db99ecd", "CS2_168", 191, "Murloc Raider", "Bestiary-final_D",
+            CardSet.Basic, CardRarity.Free, CardTribe.Murloc, (1, 2, 1, false), (1, 1, 1, false)),
+        (13, "b9090ebc4a6e472fa7d2aef80a9cfd6b", "CS1_069", 602, "Fen Creeper", "W3_269_D",
+            CardSet.Expert1, CardRarity.Common, CardTribe.None, (5, 3, 6, true), (6, 4, 8, false)),
     };
 
     // Exact normal collectible variants from the 14 October 2026 DBF export.
@@ -140,13 +144,16 @@ public static class VerifyCardDatabase
         CheckAdditions(game);
         CheckSavedDecks(db);
         CheckInvalidData(db, game.coinCard);
-        return new[] { "34 catalogue entries, 26 active, 19 exact prints, 8 retired prototypes and separate Coin",
+        return new[] { "36 catalogue entries, 26 active, 21 exact prints, 10 retired prototypes and separate Coin",
             "Frozen v1/v2 fixtures, active order, simulated retirement, rejected lists and lookup collisions passed" };
     }
 
     static void CheckAdditions(EffectTester game)
     {
         var db = game.Database;
+        Check((int)CardTribe.Unknown == 0 && (int)CardTribe.None == 1 && (int)CardTribe.Beast == 2 &&
+            (int)CardTribe.Draenei == 3 && (int)CardTribe.Undead == 4 && (int)CardTribe.Murloc == 5,
+            "Serialized tribe values changed");
         Check(game.copiesPerCard == 2, "Changed copy limit");
         var draft = new DeckSelection(db, game.copiesPerCard);
         var face = game.cardViewPrefab.GetComponent<NativeCardFace>();
@@ -156,7 +163,7 @@ public static class VerifyCardDatabase
             var print = db.PrintFor(card);
             Check(card != null && card.cardName == expected.name && db.BySourceId(expected.source) == card &&
                 db.ByDbfId(expected.dbf) == card && print.cardClass == CardClass.Neutral &&
-                print.set == CardSet.Basic && print.rarity == CardRarity.Free && print.tribe == expected.tribe,
+                print.set == expected.set && print.rarity == expected.rarity && print.tribe == expected.tribe,
                 "Wrong print for " + expected.source);
             var retired = db.ByDeckId(Baseline[expected.index].id);
             Check(!db.IsActive(retired) && !draft.Add(retired) && draft.Add(card) && draft.Add(card) &&
@@ -182,7 +189,8 @@ public static class VerifyCardDatabase
         foreach (var (source, dbf) in new[] { ("VAN_CS2_186", 68401), ("VAN_CS2_179", 68399), ("CORE_CS2_179", 69542),
             ("VAN_CS2_120", 68381), ("CORE_CS2_120", 69536), ("VAN_CS2_200", 68406), ("Core_CS2_200", 112924),
             ("VAN_CS2_121", 68382), ("VAN_CS2_172", 68397),
-            ("VAN_CS2_119", 68380), ("VAN_CS2_182", 68400), ("CORE_CS2_182", 69543) })
+            ("VAN_CS2_119", 68380), ("VAN_CS2_182", 68400), ("CORE_CS2_182", 69543),
+            ("VAN_CS2_168", 68395), ("VAN_CS1_069", 69745) })
             Check(db.BySourceId(source) == null && db.ByDbfId(dbf) == null, "Alternate print in catalogue: " + source);
     }
 
@@ -201,7 +209,7 @@ public static class VerifyCardDatabase
         }
         CheckLoad("HearthClone.SelectedDeck.v1", v1, original);
         foreach (var ids in new[] { original, ReleaseDeck(2), ReleaseDeck(4), ReleaseDeck(6),
-            ReleaseDeck(6, 8, 14), ReleaseDeck(8, 8, 14) })
+            ReleaseDeck(6, 8, 14), ReleaseDeck(8, 8, 14), ReleaseDeck(8, 11, 13), ReleaseDeck(10, 11, 13) })
         {
             var v2 = new JObject
             {

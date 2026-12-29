@@ -36,12 +36,13 @@ public static class VerifyRetiredDecks
             new[] { db.ByLegacyName("TestCard_Boulderfist"), db.ByLegacyName("TestCard_Goblin"),
                 db.ByLegacyName("TestCard_RiverCroc"), db.ByLegacyName("TestCard_Watchman"),
                 db.ByLegacyName("TestCard_AncientColossus"), db.ByLegacyName("TestCard_Bear"),
+                db.ByLegacyName("TestCard_Murloc"), db.ByLegacyName("TestCard_StoneGuardian"),
                 db.ByLegacyName("TestCard_Warhorse"), db.ByLegacyName("ShieldedGuardian") };
         var additions = simulated ? new[] { db.ActiveCards[0] } :
             new[] { db.BySourceId("CS2_200"), db.BySourceId("CS2_121"), db.BySourceId("CS2_120"),
                 db.BySourceId("CS2_172"), db.BySourceId("CS2_186"), db.BySourceId("CS2_119"),
-                db.BySourceId("CS2_182"), db.BySourceId("CS2_179") };
-        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 34 && db.ActiveCards.Count == 26) &&
+                db.BySourceId("CS2_168"), db.BySourceId("CS1_069"), db.BySourceId("CS2_182"), db.BySourceId("CS2_179") };
+        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 36 && db.ActiveCards.Count == 26) &&
             db.Cards.Where(c => !db.IsActive(c)).SequenceEqual(retired) && additions.All(db.IsActive),
             "Unexpected retirement fixture");
         var front = game.frontEnd;
@@ -116,6 +117,8 @@ public static class VerifyRetiredDecks
                     "Retired card searchable: " + card.cardName);
                 if (!simulated && card == db.ByLegacyName("TestCard_Boulderfist"))
                     Check(hits.Single().view.Card.Data == db.BySourceId("CS2_200"), "Wrong Boulderfist result");
+                if (!simulated && card == db.ByLegacyName("TestCard_Murloc"))
+                    Check(hits.Single().view.Card.Data == db.BySourceId("CS2_168"), "Murloc should only match Raider");
                 if (card == db.ByLegacyName("TestCard_Bear"))
                     Check(hits.Single().view.Card.Data == db.BySourceId("EX1_405"), "Bear should only match Shieldbearer");
             }

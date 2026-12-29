@@ -7411,3 +7411,7 @@ MonoBehaviour:
     texture: {fileID: 2800000, guid: c1137ee50fa0161dbb96a8440a09edfa, type: 3}
   - card: {fileID: 11400000, guid: bb923f23d2584a0798b933cdb8fe924c, type: 2}
     texture: {fileID: 2800000, guid: 5ead81e15232bacaf8f946520e134a10, type: 3}
+  - card: {fileID: 11400000, guid: df6ab831489e44a8aeacfccc1db99ecd, type: 2}
+    texture: {fileID: 2800000, guid: e0a9834615ef7bf778b6056750d164a8, type: 3}
+  - card: {fileID: 11400000, guid: b9090ebc4a6e472fa7d2aef80a9cfd6b, type: 2}
+    texture: {fileID: 2800000, guid: 7c0da1661f77b9fcaa155c7b11d7c685, type: 3}

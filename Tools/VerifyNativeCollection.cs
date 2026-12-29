@@ -31,17 +31,25 @@ public static class VerifyNativeCollection
     var gems=layers.Where(l=>l.library==entry.rarity).ToArray();
     var panel=layers.Single(l=>l.Definition.source.EndsWith("/Description_mesh [0]",StringComparison.Ordinal));
     string id=data.sourceCardId;
-    if(id=="CS2_120"||id=="CS2_200"||id=="CS2_121"||id=="CS2_172"||id=="CS2_119"||id=="CS2_182")
+    if(string.IsNullOrEmpty(data.LegacyDeckName))
     {
-     bool beast=id=="CS2_120"||id=="CS2_172"||id=="CS2_119";
+     string tribe=db.PrintFor(data).tribe switch
+     {
+      CardTribe.None=>null,
+      CardTribe.Beast=>"Beast",
+      CardTribe.Murloc=>"Murloc",
+      _=>throw new Exception("Unverified tribe for "+id)
+     };
      Check(!face.fallbackName.gameObject.activeSelf&&layers.Any(l=>l.Definition.role==NativeCardRole.Name&&
       l.enabled&&l.mainTexture==face.library.NameFor(data))&&layers.Any(l=>l.Definition.role==NativeCardRole.Artwork&&
       l.mainTexture==data.artwork.texture),"Wrong native title or portrait on "+id);
-     Check(face.studyTribe.gameObject.activeInHierarchy==beast&&face.studyDecorations.Single().gameObject.activeInHierarchy==beast&&
-      (!beast||face.studyTribe.text=="Beast"&&!face.studyTribe.isTextOverflowing),"Wrong tribe on "+id);
+     Check(face.studyTribe.gameObject.activeInHierarchy==(tribe!=null)&&
+      face.studyDecorations.Single().gameObject.activeInHierarchy==(tribe!=null)&&
+      (tribe==null||face.studyTribe.text==tribe&&!face.studyTribe.isTextOverflowing&&
+       !face.studyTribe.canvasRenderer.cull&&face.studyTribe.mesh.vertexCount>0),"Wrong or hidden tribe on "+id);
     }
     bool rare=id=="CS2_028",lich=id=="RLK_843";
-    if(rare||lich||id=="CS2_231"||id=="EX1_405"||id=="EX1_275")
+    if(rare||lich||id=="CS2_231"||id=="EX1_405"||id=="EX1_275"||id=="CS1_069")
     {
      Check(seen.Add(id)&&gems.Length==2&&gems.All(g=>!g.raycastTarget&&!g.canvasRenderer.cull),"Missing, duplicate or interactive rarity on "+id);
      var ribbon=layers.Single(l=>l.Definition.source.EndsWith("/NameBanner_mesh [0]",StringComparison.Ordinal));
@@ -84,7 +92,7 @@ public static class VerifyNativeCollection
     }
    }
   }
-  Check(cards.SetEquals(db.ActiveCards)&&seen.Count==5,"Expected active collection and five verified set marks");
+  Check(cards.SetEquals(db.ActiveCards)&&seen.Count==6,"Expected active collection and six verified set marks");
   for(int i=1;i<pages;i++){Click(front.previousButton);await Frame();await Frame();}
  }
 
@@ -127,6 +135,10 @@ public static class VerifyNativeCollection
   CheckNeutralCost(2,"CS2_120","CS2_121","CS2_172");
   Click(Control("Mana 4"));await Settle();
   CheckNeutralCost(4,"CS2_119","CS2_182","CS2_179");
+  Click(Control("Mana 1"));await Settle();
+  CheckNeutralCost(1,"EX1_405","CS2_168");
+  Click(Control("Mana 5"));await Settle();
+  CheckNeutralCost(5,"CS1_069");
   Click(Control("Mana 2"));await Settle();
   Click(Control("Class Warrior"));await Settle();
   Check(front.ResultCount==0&&Cards().Length==0&&!front.previousButton.interactable&&!front.nextButton.interactable&&
@@ -298,7 +310,7 @@ public static class VerifyNativeCollection
    Click(front.clearButton);await Frame();await Frame();Check(front.Draft.Count==0&&native.LiveContent.GetComponentsInChildren<DeckListEntry>().Length==0,"Clear retained live rows");
    Click(front.backButton);await Frame();await Frame();Check(front.BrowsingDecks,"Expected return to My Decks");
    Click(front.backButton);await Until(()=>menu.InputReady,"Source return did not settle");Check(!native.worldRoot.activeInHierarchy&&!native.sourceCamera.isActiveAndEnabled&&native.LiveContent==null,"Returned hub leaked collection camera/root");
-   return "Deck browser tiles, labels, raycasts, editor return, draft cancellation, all active card details, five verified sets and rarities, class, mana, search, empty state, remaining copies, draft isolation, source book/page/tray/bar geometry, 4x2 card projection, live label meshes, card/row/arrow/back/clear/save raycasts, scrolled row alignment and removal, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
+   return "Deck browser tiles, labels, raycasts, editor return, draft cancellation, all active card details, six verified set and rarity markings, class, mana, search, empty state, remaining copies, draft isolation, source book/page/tray/bar geometry, 4x2 card projection, live label meshes, card/row/arrow/back/clear/save raycasts, scrolled row alignment and removal, source row aspect, page navigation, no client behaviours/listeners, camera lifecycle and unchanged saved-deck bytes passed at "+Screen.width+"x"+Screen.height;
   }
   finally{front.ShowMenu();}
  }

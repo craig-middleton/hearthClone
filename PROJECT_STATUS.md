@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 29 December 2026 — Phase 5 batch 4. Limits in HANDOFF.md._
+_Updated 29 December 2026 — Phase 5 batch 5. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -130,11 +130,11 @@ Constraint notes live above; these rows say what each file does.
 | `AICombatEvaluator.cs` | `Scripts/AI/` | Stateless favorable/unfavorable trade evaluation. Taunt, lethal through armor, changing board state and effect target selection remain AIController responsibilities; no claim of comprehensive competitive strategy. |
 
 ## Card Pool
-Both frontend scenes have **34 catalogue entries and 26 active cards** (16 minions, 10 spells). [Phase 5 batch 4](Docs/Recovery/Phase-5-neutral-minions.md#batch-4) brings the active pool to 19 identified prints and seven prototypes. Ancient Colossus, Shielded Guardian, River Crocodile, Boulderfist, Goblin, Watchman, Bear and Warhorse remain playable from existing saves with their original rules. Both decks contain 30 regular cards. The nonstarter receives an extra Coin after mulligan. Random starter by default, forced starters for tests. TestScene remains separate.
+Both frontend scenes have **36 catalogue entries and 26 active cards** (16 minions, 10 spells). [Phase 5 batch 5](Docs/Recovery/Phase-5-neutral-minions.md#batch-5) brings the active pool to 21 identified prints and five prototypes. Ancient Colossus, Shielded Guardian, River Crocodile, Boulderfist, Goblin, Watchman, Bear, Warhorse, Murloc and Stone Guardian remain playable from existing saves with their original rules. Both decks contain 30 regular cards. The nonstarter receives an extra Coin after mulligan. Random starter by default, forced starters for tests. TestScene remains separate.
 
 | Minion | Cost | A/H | Note |
 |---|---|---|---|
-| Murloc | 1 | 1/1 | |
+| Murloc Raider | 1 | 2/1 | Murloc · CS2_168 |
 | Frostwolf Grunt | 2 | 2/2 | Taunt · CS2_121 |
 | Bloodfen Raptor | 2 | 3/2 | Beast · CS2_172 |
 | Wisp | 0 | 1/1 | CS2_231 |
@@ -144,7 +144,7 @@ Both frontend scenes have **34 catalogue entries and 26 active cards** (16 minio
 | Oasis Snapjaw | 4 | 2/7 | Beast · CS2_119 |
 | Boulderfist Ogre | 6 | 6/7 | CS2_200 |
 | Charging Rhino | 6 | 5/5 | Charge |
-| Stone Guardian | 6 | 4/8 | |
+| Fen Creeper | 5 | 3/6 | Taunt · Common Expert1 · CS1_069 |
 | War Golem | 7 | 7/7 | CS2_186 |
 | Ironfur Grizzly | 3 | 3/3 | Taunt |
 | Sen'jin Shieldmasta | 4 | 3/5 | Taunt · CS2_179 |
@@ -188,7 +188,7 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. Stop after [Phase 5 batch 4](Docs/Recovery/Phase-5-neutral-minions.md#batch-4). Confirm the next batch with Craig. Keep mixed decks, saved IDs, opening, Coin, mulligan and layering.
+1. Stop after [Phase 5 batch 5](Docs/Recovery/Phase-5-neutral-minions.md#batch-5). Confirm the next batch with Craig. Keep mixed decks, saved IDs, opening, Coin, mulligan and layering.
 2. Follow the [roadmap](Docs/ROADMAP.md). Defer class limits until both seats can build 30 cards. Define death order before triggers.
 3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.

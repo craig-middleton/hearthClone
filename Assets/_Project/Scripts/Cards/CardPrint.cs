@@ -13,7 +13,7 @@ namespace HearthstoneClone.Cards
 
     public enum CardSet { Unknown = 0, Basic = 1, Expert1 = 2, ReturnOfTheLichKing = 3 }
     public enum CardRarity { Unknown = 0, Free = 1, Common = 2, Rare = 3 }
-    public enum CardTribe { Unknown = 0, None = 1, Beast = 2, Draenei = 3, Undead = 4 }
+    public enum CardTribe { Unknown = 0, None = 1, Beast = 2, Draenei = 3, Undead = 4, Murloc = 5 }
 
     // One exact collectible print for CardData.sourceCardId. The owning CardData
     // already holds type, stats, text, targeting and executable rules.
