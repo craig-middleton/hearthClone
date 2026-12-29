@@ -2109,3 +2109,9 @@ All 16 active minions now have verified Neutral prints. Warrior could fill 30 sl
 Craig chose to retain [Verdant Growth and Rebirth’s Touch](Docs/Recovery/Phase-5-custom-spells.md) for new decks and existing saves. The two published assets now opt into a custom identity. The original names, portraits, Nature school, effects, costs, targeting, deck IDs and aliases stay intact. The separate duplicates outside the catalogue remain untouched. A custom spell has no official class or source print.
 
 The revised plan keeps all 26 choices today. Once the three Mage spells are ready, only Mage Pupil moves to saved-only use. The compatibility test now exercises 41 definitions, 28 active choices and 13 retirements with synthetic additions. The current game still has 38 definitions and 12 retirements. The mechanics review covers enemy-only Freeze, draw and fatigue, and sequential damage. No future spell entered this release.
+
+## 29 December 2026 — Phase 5 batch 8, Mage Pupil
+
+Craig chose [Mage Pupil as a two-mana 2/2](Docs/Recovery/Phase-5-custom-spells.md#batch-8--mage-pupil) with a Battlecry granting one mana this turn. Give the minion its own ID and effect asset while preserving the name and artwork. Existing saves still resolve the four-mana spell and its effect shared with the Coin. Both versions can coexist in one slot. The AI can now consider using temporary mana to fund a minion that returns mana on play.
+
+The two scenes have 39 definitions, 26 active choices and 13 saved-only prototypes. All three custom designs stay available. The proposed joint Mage spell release would bring the totals to 42 and 29 respectively for catalogue and active choices. Frost Nova mechanics remain a separate future batch.

@@ -212,8 +212,10 @@ namespace HearthstoneClone.AI
             if (aiPlayer.CurrentMana < HeroPower.Cost && after >= HeroPower.Cost && !aiPlayer.HasUsedHeroPowerThisTurn) return true;
             foreach (var candidate in aiHand.Hand)
             {
-                if (candidate?.Data == null || candidate.Data == card || candidate.Data.onPlayEffect is GainManaEffect) continue;
-                var data = candidate.Data;
+                var data = candidate?.Data;
+                if (data == null || data == card) continue;
+                // Mana spells alone are not a payoff. A minion can refund mana after entering play.
+                if (data.cardType == CardType.Spell && data.onPlayEffect is GainManaEffect) continue;
                 if (data.manaCost <= aiPlayer.CurrentMana || data.manaCost > after) continue;
                 if (data.cardType == CardType.Minion && aiPlayer.BoardMinions.Count >= 7) continue;
                 var chosen = SelectEffectTarget(data, aiPlayer, opponent);

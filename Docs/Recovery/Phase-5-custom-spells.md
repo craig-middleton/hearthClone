@@ -1,4 +1,6 @@
-# Phase 5 batch 7 — permanent custom spells
+# Phase 5 — permanent custom cards
+
+## Batch 7 — Nature spells
 
 29 December 2026 · Reviewed `1331755` · [Roadmap](../ROADMAP.md) · [Revised roster](Phase-2-replacement-design.md#proposed-roster)
 
@@ -11,16 +13,30 @@ Craig chose to keep both Nature spells permanently in the collection, new decks,
 
 [CardData](../../Assets/_Project/Scripts/Cards/CardData.cs) defaults the flag to false for older assets. [CardDatabase](../../Assets/_Project/Scripts/Cards/CardDatabase.cs) records `CardIdentity.Custom` separately from prototypes and verified prints. A custom card claiming a source ID or print is invalid. Keep its independent deck key available for recovery and reject the inconsistent release. Nature is a spell school. It assigns no class, rarity, set or official ID. Keep both spells in the unfiltered collection and mixed decks. Future class restrictions must explicitly preserve access.
 
+## Batch 8 — Mage Pupil
+
+29 December 2026 · Baseline `94e1585`. Craig selected a two-mana 2/2 with **Battlecry: Gain 1 Mana this turn.** Both scenes append the new minion at catalogue position 39 and change only active position 11. The two cards share the published portrait and displayed name. The minion has its own native title and no v1 alias, class or source print.
+
+| Card | Permanent deck ID | Availability and rules |
+| --- | --- | --- |
+| [Mage Pupil minion](../../Assets/_Project/ScriptableObjects/KeywordMinions/MagePupil.asset) | `8ecf0c9dbe0d4c8f96a7be302e8245a3` | Active custom 2/2. Requires two mana and board space, summons without a chosen target, then grants one current mana. |
+| [Mage Pupil spell](../../Assets/_Project/Art/HearthstoneTable/Cards/TestCard_MagePupil.asset) | `c8b725af26503bdbcbf028a6af6481b1` | Saved-only. Legacy alias `TestCard_MagePupil`. Costs four, returns one and summons nothing. |
+
+The minion has a [dedicated effect asset](../../Assets/_Project/ScriptableObjects/Effects/MagePupilMana.asset). It uses the existing GainManaEffect and PlayerHand summon order. Maximum mana stays unchanged. At two mana a player can summon it, then spend the remaining mana on Murloc Raider. The historical spell still shares its original effect with the separate Coin. [AIController](../../Assets/_Project/Scripts/AI/AIController.cs) can now count a minion that refunds mana as a reason to use temporary mana. It still skips other mana spells as follow-ups.
+
+Search in the unfiltered book finds the minion. An old slot can hold both versions, with distinct two- and four-mana rows. Removing a saved spell requires the usual confirmation and recovery copy. Never substitute one version for the other by name, portrait or position.
+
 ## Roster and verification boundaries
 
 | State | Catalogue | Active | Verified | Custom | Active prototype | Saved only |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Batch 7 | 38 | 26 | 23 | 2 | 1 | 12 |
-| Proposed joint spell release | 41 | 28 | 26 | 2 | 0 | 13 |
+| Batch 8 | 39 | 26 | 23 | 3 | 0 | 13 |
+| Proposed joint spell release | 42 | 29 | 26 | 3 | 0 | 13 |
 
-- Only Mage Pupil would retire from new construction. Keep its four-mana definition and the mana effect it shares with the separate Coin. All original aliases and every published ID remain resolvable.
-- The database, deck builder and collection use active references. The original 26-entry v1 fixture stays frozen. [Database checks](../../Tools/VerifyCardDatabase.cs) pin the actual release, artwork and effect references, target legality, copy limits and AI use. [Retirement checks](../../Tools/VerifyRetiredDecks.cs) search and add both spells in the book.
-- [Compatibility checks](../../Tools/VerifyDeckCompatibility.cs) simulate 28 choices with temporary clones and in-memory storage. A historical deck holds two of every retired and custom card. A fresh deck takes all 28 choices plus a second copy of each custom spell. Check selection, recovery, confirmation and the 27-slot limit. This fixture supplies no future gameplay definitions.
+- All three custom designs remain active through the proposed Mage spell release. All original aliases and every published ID remain resolvable.
+- The database, deck builder and collection use active references. The original 26-entry v1 fixture stays frozen. [Database checks](../../Tools/VerifyCardDatabase.cs) pin the actual release, artwork and effect references, target legality, copy limits and AI use. [Retirement checks](../../Tools/VerifyRetiredDecks.cs) search and add all three custom cards and distinguish mixed Mage Pupil rows by cost.
+- [Compatibility checks](../../Tools/VerifyDeckCompatibility.cs) simulate 29 choices with temporary clones and in-memory storage. A historical deck holds two of each retired card and both original Nature spells twice. A fresh deck takes all 29 choices plus a second copy of one custom spell. Check selection, recovery, confirmation and the 27-slot limit. This fixture supplies no future gameplay definitions.
 - When the three new spells ship, update the exact roster assertions in the database, [Charge](../../Tools/VerifyBoardsAndCharge.cs) and retirement checks. Separate appended spell IDs from paired minion replacements. Keep the old save fixtures intact. Check the last collection page, ten Mage choices, random generation, AI, both starters, restart and rematch against real assets. Deck size stays 30 with two copies per identity.
 
 ## Mechanics reviewed for later batches

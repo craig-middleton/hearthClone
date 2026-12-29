@@ -35,6 +35,7 @@ public static class VerifyNativeCollection
     {
      string tribe=db.PrintFor(data).tribe switch
      {
+      CardTribe.Unknown when db.IdentityOf(data)==CardIdentity.Custom=>null,
       CardTribe.None=>null,
       CardTribe.Beast=>"Beast",
       CardTribe.Murloc=>"Murloc",

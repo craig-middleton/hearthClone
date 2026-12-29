@@ -36,15 +36,17 @@ public static class VerifyRetiredDecks
             new[] { db.ByLegacyName("TestCard_Boulderfist"), db.ByLegacyName("TestCard_Goblin"),
                 db.ByLegacyName("TestCard_RiverCroc"), db.ByLegacyName("TestCard_Watchman"),
                 db.ByLegacyName("TestCard_AncientColossus"), db.ByLegacyName("TestCard_Bear"),
-                db.ByLegacyName("TestCard_ChargingRhino"), db.ByLegacyName("TestCard_Murloc"),
+                db.ByLegacyName("TestCard_ChargingRhino"), db.ByLegacyName("TestCard_MagePupil"),
+                db.ByLegacyName("TestCard_Murloc"),
                 db.ByLegacyName("TestCard_StoneGuardian"),
                 db.ByLegacyName("TestCard_Warhorse"), db.ByLegacyName("ShieldedGuardian"), db.ByLegacyName("StormwindRider") };
         var additions = simulated ? new[] { db.ActiveCards[0] } :
             new[] { db.BySourceId("CS2_200"), db.BySourceId("CS2_121"), db.BySourceId("CS2_120"),
                 db.BySourceId("CS2_172"), db.BySourceId("CS2_186"), db.BySourceId("CS2_119"),
-                db.BySourceId("CS2_213"), db.BySourceId("CS2_168"), db.BySourceId("CS1_069"),
+                db.BySourceId("CS2_213"), db.ActiveCards.Single(c => c.isCustom && c.cardType == CardType.Minion),
+                db.BySourceId("CS2_168"), db.BySourceId("CS1_069"),
                 db.BySourceId("CS2_182"), db.BySourceId("CS2_179"), db.BySourceId("CS2_131") };
-        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 38 && db.ActiveCards.Count == 26) &&
+        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 39 && db.ActiveCards.Count == 26) &&
             db.Cards.Where(c => !db.IsActive(c)).SequenceEqual(retired) && additions.All(db.IsActive),
             "Unexpected retirement fixture");
         var front = game.frontEnd;
@@ -120,6 +122,8 @@ public static class VerifyRetiredDecks
                     "Retired card searchable: " + card.cardName);
                 if (!simulated && card == db.ByLegacyName("TestCard_Boulderfist"))
                     Check(hits.Single().view.Card.Data == db.BySourceId("CS2_200"), "Wrong Boulderfist result");
+                if (!simulated && card == db.ByLegacyName("TestCard_MagePupil"))
+                    Check(hits.Single().view.Card.Data.cardType == CardType.Minion, "Search exposed the old Pupil spell");
                 if (!simulated && card == db.ByLegacyName("TestCard_Murloc"))
                     Check(hits.Single().view.Card.Data == db.BySourceId("CS2_168"), "Murloc should only match Raider");
                 if (card == db.ByLegacyName("TestCard_Bear"))
@@ -158,7 +162,8 @@ public static class VerifyRetiredDecks
                 edited.Remove(retired[i]);
                 edited.Add(additions[i]);
             }
-            Check(front.Draft.Cards.SequenceEqual(edited), "Mixed draft lost a saved identity");
+            await Settle();
+            Check(front.Draft.Cards.SequenceEqual(edited) && TrayMatches(edited), "Mixed draft lost a saved identity");
             front.saveButton.onClick.Invoke();
             await Settle();
             Check(TrayMatches(retired.Take(additions.Length)) &&
@@ -198,7 +203,8 @@ public static class VerifyRetiredDecks
                 var rows = native.LiveContent.GetComponentsInChildren<DeckListEntry>();
                 var groups = cards.GroupBy(c => c).ToArray();
                 return rows.Length == groups.Length && groups.All(g => rows.Any(row =>
-                    row.cardName.text == g.Key.cardName && row.artwork.sprite == g.Key.artwork &&
+                    row.cardName.text == g.Key.cardName && row.mana.text == g.Key.manaCost.ToString() &&
+                    row.artwork.sprite == g.Key.artwork &&
                     row.quantity.text == "x" + g.Count()));
             }
 

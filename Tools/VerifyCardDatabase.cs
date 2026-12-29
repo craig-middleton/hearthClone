@@ -4,6 +4,7 @@ using System.Linq;
 using HearthstoneClone.AI;
 using HearthstoneClone.Cards;
 using HearthstoneClone.Core;
+using HearthstoneClone.Effects;
 using HearthstoneClone.UI;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
@@ -43,6 +44,9 @@ public static class VerifyCardDatabase
         ("ArcaneExplosion", "76bd4a67d7793f7d886f019e2aaa446e"),
         ("ConeofCold", "0eab61cbc1dc32c4bb7b1d2f27f08c00"),
     };
+
+    const string PupilId = "8ecf0c9dbe0d4c8f96a7be302e8245a3";
+    const int PupilIndex = 10;
 
     enum Keyword { None, Taunt, Charge }
 
@@ -105,11 +109,12 @@ public static class VerifyCardDatabase
         Check(Application.isPlaying && game != null, "Use the playable scene in Play mode");
         var db = game.Database;
         Check(db.Issues.Count == 0, string.Join("\n", db.Issues));
-        var catalogue = Baseline.Select(b => b.id).Concat(Additions.Select(a => a.id));
+        var catalogue = Baseline.Select(b => b.id).Concat(Additions.Select(a => a.id)).Append(PupilId);
         Check(db.Cards.SequenceEqual(game.cardPool) && db.Cards.Select(c => c.DeckId).SequenceEqual(catalogue),
             "Changed catalogue order or membership");
         var active = Baseline.Select(b => b.id).ToArray();
         foreach (var addition in Additions) active[addition.index] = addition.id;
+        active[PupilIndex] = PupilId;
         Check(db.ActiveCards.Select(c => c.DeckId).SequenceEqual(active) &&
             db.ActiveCards.All(db.IsActive), "Changed active release or shuffle input order");
         Check(game.coinCard != null && db.IdentityOf(game.coinCard) == CardIdentity.OutsidePool &&
@@ -124,7 +129,7 @@ public static class VerifyCardDatabase
             if (i >= Baseline.Length)
             {
                 Check(string.IsNullOrEmpty(card.LegacyDeckName) && db.ByDeckId(card.DeckId) == card &&
-                    db.IdentityOf(card) == CardIdentity.Identified,
+                    db.IdentityOf(card) == (card.DeckId == PupilId ? CardIdentity.Custom : CardIdentity.Identified),
                     "Unexpected alias or missing identity for appended card " + card.name);
                 continue;
             }
@@ -149,21 +154,91 @@ public static class VerifyCardDatabase
                 "Wrong print or type for " + expected.source);
         }
         Check(db.Cards.Count(c => db.IdentityOf(c) == CardIdentity.Prototype) == 13 &&
-            db.ActiveCards.Single(c => db.IdentityOf(c) == CardIdentity.Prototype) == db.ByLegacyName("TestCard_MagePupil") &&
+            !db.ActiveCards.Any(c => db.IdentityOf(c) == CardIdentity.Prototype) &&
+            db.ActiveCards.Count(c => db.IdentityOf(c) == CardIdentity.Custom) == 3 &&
             db.Cards.Take(Baseline.Length).Count(c => c.cardType == CardType.Minion) == 16, "Changed baseline breakdown");
         Check(db.ByDeckId(null) == null && db.ByLegacyName("") == null && db.BySourceId("cs2_029") == null &&
             db.BySourceId("Fireball") == null && db.ByDbfId(0) == null, "Missing key or name resolved as an identity");
         Check(db.ActiveCards.Count(c => db.PrintFor(c).cardClass == CardClass.Neutral) == 16 &&
             db.ActiveCards.Count(c => db.PrintFor(c).cardClass == CardClass.Mage) == 7 &&
-            db.ActiveCards.Where(c => c.cardType == CardType.Minion).All(c =>
+            db.ActiveCards.Count(c => c.cardType == CardType.Minion) == 17 &&
+            db.ActiveCards.Where(c => c.cardType == CardType.Minion && c.DeckId != PupilId).All(c =>
                 db.PrintFor(c).cardClass == CardClass.Neutral && db.IdentityOf(c) == CardIdentity.Identified),
-            "Expected all 16 active minions to be verified Neutral prints");
+            "Expected 16 verified Neutral minions and the custom Mage Pupil");
         CheckCustomSpells(db);
+        CheckMagePupil(game);
         CheckAdditions(game);
         CheckSavedDecks(db);
         CheckInvalidData(db, game.coinCard);
-        return new[] { "38 catalogue entries, 26 active, 23 exact prints, two custom spells, one active and 12 retired prototypes and separate Coin",
+        return new[] { "39 catalogue entries, 26 active, 23 exact prints, three custom cards, 13 retired prototypes and separate Coin",
             "Frozen v1/v2 fixtures, active order, simulated retirement, rejected lists and lookup collisions passed" };
+    }
+
+    static void CheckMagePupil(EffectTester game)
+    {
+        var db = game.Database;
+        var pupil = db.ByDeckId(PupilId);
+        var spell = db.ByLegacyName("TestCard_MagePupil");
+        var coin = game.coinCard;
+        var titles = game.cardViewPrefab.GetComponent<NativeCardFace>().library;
+        var draft = new DeckSelection(db, 2);
+        Check(!db.IsActive(spell) && !draft.Add(spell) && db.IsActive(pupil) &&
+            draft.Add(pupil) && draft.Add(pupil) && !draft.Add(pupil), "Mage Pupil availability or copy limit changed");
+        Check(pupil.cardName == "Mage Pupil" && pupil.cardName == spell.cardName && pupil.artwork == spell.artwork &&
+            pupil.isCustom && string.IsNullOrEmpty(pupil.sourceCardId) && pupil.sourcePrint.Equals(default(CardPrint)) &&
+            pupil.cardType == CardType.Minion && pupil.manaCost == 2 && pupil.attack == 2 && pupil.health == 2 &&
+            !pupil.hasTaunt && !pupil.hasCharge && pupil.targetRequirement == TargetRequirement.None &&
+            pupil.description == "<b>Battlecry:</b> Gain 1 Mana this turn." &&
+            pupil.onPlayEffect is GainManaEffect refund && refund.manaAmount == 1 && refund != coin.onPlayEffect &&
+            titles.NameFor(pupil) != null && titles.NameFor(pupil) != titles.NameFor(spell), "Wrong minion or mana binding");
+        Check(spell.cardType == CardType.Spell && spell.manaCost == 4 && spell.targetRequirement == TargetRequirement.Self &&
+            spell.description == "Gain 1 Mana this turn." && spell.onPlayEffect == coin.onPlayEffect &&
+            coin.manaCost == 0 && coin.onPlayEffect is GainManaEffect gain && gain.manaAmount == 1,
+            "Historical Mage Pupil or Coin changed");
+
+        var human = new Player("Human");
+        var bot = new Player("AI");
+        var board = new Board(human, bot);
+        var turns = new TurnManager(board);
+        turns.StartGame(human);
+        var context = new GameContext(board);
+        var hand = new PlayerHand(human, new List<CardData>());
+        hand.AddCardToHand(pupil);
+        var copy = hand.Hand.Single();
+        human.MaxMana = 2;
+        human.CurrentMana = 1;
+        Check(!hand.HasLegalPlay(copy, context) && !hand.PlayCard(copy, context) && human.CurrentMana == 1,
+            "Refund paid for its own summon");
+        human.CurrentMana = 2;
+        for (int i = 0; i < 7; i++) human.BoardMinions.Add(new Minion("Blocker", 1, 1));
+        Check(!hand.PlayCard(copy, context) && human.CurrentMana == 2 && hand.Hand.Single() == copy,
+            "Full board spent resources");
+        human.BoardMinions.Clear();
+        Check(!hand.PlayCard(copy, context, new Target(bot)) && hand.PlayCard(copy, context) &&
+            hand.Hand.Count == 0 && human.CurrentMana == 1 && human.MaxMana == 2, "Incorrect Battlecry payment");
+        var body = human.BoardMinions.Single();
+        Check(body.CurrentAttack == 2 && body.CurrentHealth == 2 && !body.CanAttack && body.Artwork == spell.artwork,
+            "Wrong Mage Pupil body");
+        hand.AddCardToHand(db.BySourceId("CS2_168"));
+        Check(hand.PlayCard(hand.Hand.Single(), context) && human.CurrentMana == 0, "Refund unavailable for Murloc Raider");
+        hand.AddCardToHand(spell);
+        human.CurrentMana = human.MaxMana = 4;
+        Check(hand.PlayCard(hand.Hand.Single(), context) && human.CurrentMana == 1 && human.BoardMinions.Count == 2,
+            "Saved spell stopped resolving for its original cost or summoned a minion");
+
+        turns.EndTurn();
+        // Isolate the Coin decision from the alternative of funding a hero power.
+        bot.HasUsedHeroPowerThisTurn = true;
+        bot.CurrentMana = bot.MaxMana = 1;
+        var aiHand = new PlayerHand(bot, new List<CardData>());
+        aiHand.AddCardToHand(coin);
+        aiHand.AddCardToHand(pupil);
+        new AIController(aiHand, context, board).TakeTurn();
+        Check(aiHand.Hand.Count == 0 && bot.CurrentMana == 1 && bot.MaxMana == 1 &&
+            bot.BoardMinions.Single().MinionName == pupil.cardName, "AI did not fund the minion and resolve the refund");
+        turns.EndTurn();
+        turns.EndTurn();
+        Check(bot.MaxMana == 2 && bot.CurrentMana == 2, "Temporary mana persisted across turns");
     }
 
     static void CheckCustomSpells(CardDatabase db)
@@ -288,9 +363,14 @@ public static class VerifyCardDatabase
             return active.Concat(new[] { active[first], active[second], active[0], active[3] }).ToArray();
         }
         CheckLoad("HearthClone.SelectedDeck.v1", v1, original);
+        var oldPupils = ReleaseDeck(12, PupilIndex, 17);
+        var mixedPupils = oldPupils.ToArray();
+        mixedPupils[PupilIndex] = PupilId;
+        var newPupils = mixedPupils.ToArray();
+        newPupils[Baseline.Length] = PupilId;
         foreach (var ids in new[] { original, ReleaseDeck(2), ReleaseDeck(4), ReleaseDeck(6),
             ReleaseDeck(6, 8, 14), ReleaseDeck(8, 8, 14), ReleaseDeck(8, 11, 13), ReleaseDeck(10, 11, 13),
-            ReleaseDeck(10, 9, 22), ReleaseDeck(12, 9, 22) })
+            ReleaseDeck(10, 9, 22), ReleaseDeck(12, 9, 22), oldPupils, mixedPupils, newPupils })
         {
             var v2 = new JObject
             {
