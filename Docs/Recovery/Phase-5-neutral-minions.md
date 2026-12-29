@@ -107,4 +107,25 @@ The [candidate evidence](Phase-2-candidate-evidence.json) matched the local JSON
 - [Retirement checks](../../Tools/VerifyRetiredDecks.cs) start with two copies of all ten retired definitions within a 30-card deck. Confirming partial removal keeps one copy of each alongside its new counterpart. Searching the active book for “Murloc” should find only Raider while the old Murloc retains its own tray row.
 - [Collection checks](../../Tools/VerifyNativeCollection.cs) cover the Murloc label, both native titles and portraits, six marked cards including Creeper, and the one- and five-mana Neutral filters. [Combat checks](../../Tools/VerifyBoardsAndCharge.cs) cover both seat assignments. Creeper blocks a hero attack, Raider dies in the trade and Creeper survives with four health.
 
+## Batch 6
+
+29 December 2026. Baseline `f404967`. Both frontend scenes keep the first 36 catalogue entries in order. Each addition has a new GUID-seeded deck ID and an empty legacy alias. Only active positions 10 and 23 change. Positions are one-based and apply only to new construction.
+
+| Active position | New choice | Print · DBF | Mana · stats | Permanent deck ID | Retained in existing decks |
+| ---: | --- | --- | --- | --- | --- |
+| 10 | [Reckless Rocketeer](../../Assets/_Project/ScriptableObjects/KeywordMinions/RecklessRocketeer.asset) | CS2_213 · 445 | 6 · 5/2 Charge | `bc03645ce5744b3fbbf5e0f15036225d` | Charging Rhino · 6 mana 5/5 Charge · `9b0d6fd720829fbf5b18c46f49f74d6d` |
+| 23 | [Stormwind Knight](../../Assets/_Project/ScriptableObjects/KeywordMinions/StormwindKnight.asset) | CS2_131 · 622 | 4 · 2/5 Charge | `a235fda690864979ac6900d0dbbd0f0a` | Stormwind Rider · 5 mana 5/2 Charge · `b9c2b1fe77034685d9563239ec8d878b` |
+
+### Evidence and presentation
+
+The [candidate evidence](Phase-2-candidate-evidence.json) matched the local JSON hash, both collectible CSV records, installed bundle hashes, CardDef owners and portrait keys. The supplied [Rocketeer](../../Assets/_Project/Art/VerifiedCardPortraits/Goblinrocket2_D.png) and [Knight](../../Assets/_Project/Art/VerifiedCardPortraits/WOW_CHE_027_D.png) portraits match the original PNG hashes. Public records for [Reckless Rocketeer](https://hearthstone.wiki.gg/wiki/Reckless_Rocketeer) and [Stormwind Knight](https://hearthstone.wiki.gg/wiki/Stormwind_Knight) agree on cost, stats and Charge. Both prints use the local Free BASIC Neutral classification with no tribe. Exclude VANILLA IDs 68408 and 68388.
+
+Both cards use the existing Charge flag, untargeted placement, bold rules text and their own Belwe titles. Neither needs an on-play effect. Only the published Charging Rhino in the original scene catalogue resolves for old decks. Keep the other copy outside both lists.
+
+### Regression coverage
+
+- [Database fixtures](../../Tools/VerifyCardDatabase.cs) distinguish Charge, Taunt and plain minions. They check every active minion is identified and preserve duplicate copies of the changing positions in both batch 5 and batch 6 saves.
+- [Retirement checks](../../Tools/VerifyRetiredDecks.cs) exercise two copies of all twelve retired cards, then one of each alongside the twelve additions. [Collection checks](../../Tools/VerifyNativeCollection.cs) cover Neutral four- and six-mana results and the three active Charge cards by source ID.
+- [Combat checks](../../Tools/VerifyBoardsAndCharge.cs) exercise immediate hero attacks and reject a second attack with each of the three active and two retired Charge minions for both human and AI play. Rocketeer and Knight kill each other in a same-turn trade in either order.
+
 See [HANDOFF](../../HANDOFF.md) for the latest verification and limits.

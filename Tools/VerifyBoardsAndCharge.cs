@@ -5,7 +5,6 @@ using HearthstoneClone.AI;
 using HearthstoneClone.Cards;
 using HearthstoneClone.Core;
 using HearthstoneClone.UI;
-using UnityEditor;
 using UnityEngine;
 
 public static class VerifyBoardsAndCharge
@@ -69,6 +68,61 @@ public static class VerifyBoardsAndCharge
             "Wrong trade or cleanup for " + humanCard.cardName + " against " + botCard.cardName);
     }
 
+    static void CheckCharge(CardData card, bool ai)
+    {
+        var owner = new Player(ai ? "AI" : "Human");
+        var opponent = new Player("Opponent");
+        var board = ai ? new Board(opponent, owner) : new Board(owner, opponent);
+        new TurnManager(board).StartGame(owner);
+        var context = new GameContext(board);
+        var hand = new PlayerHand(owner, new List<CardData>());
+        hand.AddCardToHand(card);
+        var copy = hand.Hand.Single();
+        owner.CurrentMana = card.manaCost - 1;
+        Check(!hand.HasLegalPlay(copy, context), "Unaffordable " + card.cardName);
+        owner.CurrentMana++;
+        Check(hand.HasLegalPlay(copy, context), "No legal play for " + card.cardName);
+        if (ai)
+            new AIController(hand, context, board).TakeTurn();
+        else
+        {
+            Check(hand.PlayCard(copy, context, new Target(owner)), "Charge summon failed for " + card.cardName);
+            var attacker = owner.BoardMinions.Single();
+            Check(attacker.CanAttack && Combat.TryAttack(attacker, new Target(opponent), board, out _),
+                "Could not attack immediately with " + card.cardName);
+        }
+
+        var body = owner.BoardMinions.Single();
+        Check(hand.Hand.Count == 0 && owner.CurrentMana == 0 && body.HasCharge && body.HasAttackedThisTurn &&
+            body.Artwork == card.artwork && body.CurrentHealth == card.health && opponent.Health == 30 - card.attack &&
+            !body.CanAttack && !Combat.TryAttack(body, new Target(opponent), board, out _),
+            "Wrong resources, summon or same-turn attack for " + card.cardName);
+    }
+
+    static void CheckChargeTrade(CardData first, CardData second)
+    {
+        var defender = new Player("Defender");
+        var attacker = new Player("Attacker");
+        var board = new Board(defender, attacker);
+        var turns = new TurnManager(board);
+        turns.StartGame(defender);
+        Minion Summon(Player owner, CardData card)
+        {
+            var hand = new PlayerHand(owner, new List<CardData>());
+            hand.AddCardToHand(card);
+            owner.CurrentMana = card.manaCost;
+            Check(hand.PlayCard(hand.Hand.Single(), new GameContext(board)), "Untargeted summon failed for " + card.cardName);
+            return owner.BoardMinions.Single();
+        }
+        var target = Summon(defender, first);
+        turns.EndTurn();
+        var body = Summon(attacker, second);
+        Check(Combat.TryAttack(body, new Target(target), board, out _), "Same-turn trade rejected for " + second.cardName);
+        board.RemoveDeadMinions();
+        Check(body.IsDead && target.IsDead && attacker.BoardMinions.Count == 0 && defender.BoardMinions.Count == 0,
+            "Both Charge minions should die in the trade");
+    }
+
     static void CheckFourManaMulligan(CardDatabase db)
     {
         var bot = new Player("Mulligan AI");
@@ -104,18 +158,18 @@ public static class VerifyBoardsAndCharge
         Check(!Combat.TryAttack(charge,new Target(p2),board,out _),"Charge attacked twice");
         var frozen=new Minion("Frozen Charge",3,5,false,null,true);frozen.Freeze();Check(!frozen.CanAttack,"Charge bypassed Freeze");
         results.Add("Charge: immediate attack, one attack per turn, with Taunt and Freeze still enforced");
-        var wolf=AssetDatabase.LoadAssetAtPath<CardData>("Assets/_Project/ScriptableObjects/KeywordMinions/WolfRider.asset");
-        p1=new Player("Hand owner");p2=new Player("Opponent");board=new Board(p1,p2);
-        new TurnManager(board).StartGame(p1);p1.CurrentMana=3;
-        var hand=new PlayerHand(p1,new List<CardData>());hand.AddCardToHand(wolf);Check(hand.PlayCard(hand.Hand[0],new GameContext(board),new Target(p1)),"Charge card failed to summon");
-        Check(p1.BoardMinions[0].HasCharge&&p1.BoardMinions[0].CanAttack&&p1.CurrentMana==0,"Card Charge flag did not reach runtime minion");
-        results.Add("Card-to-model binding: Wolf Rider spends 3 mana and arrives ready to attack");
-        p1=new Player("Human");p2=new Player("AI");board=new Board(p1,p2);
-        new TurnManager(board).StartGame(p2);p2.CurrentMana=3;
-        var aiHand=new PlayerHand(p2,new List<CardData>());aiHand.AddCardToHand(wolf);new AIController(aiHand,new GameContext(board),board).TakeTurn();
-        Check(p1.Health==27&&p2.BoardMinions[0].HasAttackedThisTurn,"AI did not use Charge on the summon turn");
-        results.Add("AI: a newly summoned Charge minion attacks during that same turn");
         var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
+        var rocketeer = e.Database.BySourceId("CS2_213");
+        var knight = e.Database.BySourceId("CS2_131");
+        foreach (var card in new[] { rocketeer, knight, e.Database.BySourceId("CS2_124"),
+            e.Database.ByLegacyName("TestCard_ChargingRhino"), e.Database.ByLegacyName("StormwindRider") })
+        {
+            CheckCharge(card, false);
+            CheckCharge(card, true);
+        }
+        CheckChargeTrade(rocketeer, knight);
+        CheckChargeTrade(knight, rocketeer);
+        results.Add("Human and AI same-turn attacks with all five Charge cards, Rocketeer and Knight trades in both orders");
         var golem = e.Database.BySourceId("CS2_186");
         var senjin = e.Database.BySourceId("CS2_179");
         CheckNeutralPair(golem, senjin, 4, 0);
@@ -143,7 +197,7 @@ public static class VerifyBoardsAndCharge
         CheckNeutralPair(creeper, raider, 4, 0);
         results.Add("Fen Creeper blocks hero damage and survives Murloc Raider at four health on either side");
         var active = e.Database.ActiveCards;
-        Check(active.Count==26&&active.Count(c=>c.hasTaunt)==5&&active.Count(c=>c.hasCharge)>=3,"Keyword cards missing from active pool");
+        Check(active.Count==26&&active.Count(c=>c.hasTaunt)==5&&active.Count(c=>c.hasCharge)==3,"Keyword cards missing from active pool");
         Check(e.cardPool.All(c=>c.artwork!=null),"Missing artwork in expanded card pool");
         var themes=e.boardThemes;Check(themes.boards.Count>0,"No board variants available");int old=themes.CurrentIndex;var random=UnityEngine.Random.state;var seen=new HashSet<int>();int last=-1;
         for(int i=0;i<100;i++)

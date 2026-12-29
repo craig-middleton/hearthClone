@@ -36,13 +36,15 @@ public static class VerifyRetiredDecks
             new[] { db.ByLegacyName("TestCard_Boulderfist"), db.ByLegacyName("TestCard_Goblin"),
                 db.ByLegacyName("TestCard_RiverCroc"), db.ByLegacyName("TestCard_Watchman"),
                 db.ByLegacyName("TestCard_AncientColossus"), db.ByLegacyName("TestCard_Bear"),
-                db.ByLegacyName("TestCard_Murloc"), db.ByLegacyName("TestCard_StoneGuardian"),
-                db.ByLegacyName("TestCard_Warhorse"), db.ByLegacyName("ShieldedGuardian") };
+                db.ByLegacyName("TestCard_ChargingRhino"), db.ByLegacyName("TestCard_Murloc"),
+                db.ByLegacyName("TestCard_StoneGuardian"),
+                db.ByLegacyName("TestCard_Warhorse"), db.ByLegacyName("ShieldedGuardian"), db.ByLegacyName("StormwindRider") };
         var additions = simulated ? new[] { db.ActiveCards[0] } :
             new[] { db.BySourceId("CS2_200"), db.BySourceId("CS2_121"), db.BySourceId("CS2_120"),
                 db.BySourceId("CS2_172"), db.BySourceId("CS2_186"), db.BySourceId("CS2_119"),
-                db.BySourceId("CS2_168"), db.BySourceId("CS1_069"), db.BySourceId("CS2_182"), db.BySourceId("CS2_179") };
-        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 36 && db.ActiveCards.Count == 26) &&
+                db.BySourceId("CS2_213"), db.BySourceId("CS2_168"), db.BySourceId("CS1_069"),
+                db.BySourceId("CS2_182"), db.BySourceId("CS2_179"), db.BySourceId("CS2_131") };
+        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 38 && db.ActiveCards.Count == 26) &&
             db.Cards.Where(c => !db.IsActive(c)).SequenceEqual(retired) && additions.All(db.IsActive),
             "Unexpected retirement fixture");
         var front = game.frontEnd;

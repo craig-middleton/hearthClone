@@ -2097,3 +2097,9 @@ The retirement fixture puts both copies of each retired identity into the 30-car
 [Murloc Raider and Fen Creeper](Docs/Recovery/Phase-5-neutral-minions.md#batch-5) keep separate identities from the original Murloc and Stone Guardian. The new tribe is explicitly serialized as project value 5, leaving Unknown and all earlier values unchanged. Raider uses the recovered race plate with the Murloc label. Fen Creeper uses the existing collection fittings for Common Expert1 cards. Its CardDef comes from a different bundle, so both bundle hashes and owners were checked independently.
 
 Release checks now pin the set and rarity per addition. A search for Murloc should return the active Raider while an existing deck can retain its original 1/1 Murloc. Ten saved-only identities fit twice within the 30-card retirement fixture.
+
+## 29 December 2026 — Phase 5 batch 6, final Neutral pair
+
+[Reckless Rocketeer and Stormwind Knight](Docs/Recovery/Phase-5-neutral-minions.md#batch-6) complete the twelve proposed Neutral additions. Charging Rhino and Stormwind Rider retain their own IDs, stats and costs for existing decks. Rocketeer has less health than Rhino. Knight costs one less than Rider and trades attack for health. All four use the existing Charge rules. Tests cover both seats, the older Wolf Rider and immediate trades in both orders.
+
+All 16 active minions now have verified Neutral prints. Warrior could fill 30 slots but has only 32 eligible copies, all Neutral. Mixed decks remain enabled. The three proposed Mage spells depend on verified freeze, draw and random hit behaviour before a joint release. Preserve the old effects, including the one shared with the Coin.

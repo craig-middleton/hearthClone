@@ -42,31 +42,37 @@ public static class VerifyCardDatabase
         ("ConeofCold", "0eab61cbc1dc32c4bb7b1d2f27f08c00"),
     };
 
+    enum Keyword { None, Taunt, Charge }
+
     // Appended identities have no v1 alias. Positions refer only to the active release.
     static readonly (int index, string id, string source, int dbf, string name, string portrait,
-        CardSet set, CardRarity rarity, CardTribe tribe, (int cost, int attack, int health, bool taunt) rules,
-        (int cost, int attack, int health, bool taunt) original)[] Additions =
+        CardSet set, CardRarity rarity, CardTribe tribe, (int cost, int attack, int health, Keyword keyword) rules,
+        (int cost, int attack, int health, Keyword keyword) original)[] Additions =
     {
         (6, "d54afda68d5442b6b3ab2cd7108d1a05", "CS2_186", 712, "War Golem", "WOW_LEAD_043_D",
-            CardSet.Basic, CardRarity.Free, CardTribe.None, (7, 7, 7, false), (7, 7, 7, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (7, 7, 7, Keyword.None), (7, 7, 7, Keyword.None)),
         (20, "001b8ca30a2e4087b653cb2f6be2b6d3", "CS2_179", 635, "Sen'jin Shieldmasta", "W3_018_D",
-            CardSet.Basic, CardRarity.Free, CardTribe.None, (4, 3, 5, true), (4, 3, 5, true)),
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (4, 3, 5, Keyword.Taunt), (4, 3, 5, Keyword.Taunt)),
         (3, "6ed55c23d3394ab19f3ae2532a1d0ec6", "CS2_120", 1369, "River Crocolisk", "W9_A160_D",
-            CardSet.Basic, CardRarity.Free, CardTribe.Beast, (2, 2, 3, false), (3, 2, 3, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.Beast, (2, 2, 3, Keyword.None), (3, 2, 3, Keyword.None)),
         (0, "7fa47a88c17b4ecb820fde66eccfaeed", "CS2_200", 1686, "Boulderfist Ogre", "W17_a123_D",
-            CardSet.Basic, CardRarity.Free, CardTribe.None, (6, 6, 7, false), (5, 4, 4, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (6, 6, 7, Keyword.None), (5, 4, 4, Keyword.None)),
         (2, "1e1b84293513425584429317511701b4", "CS2_121", 41, "Frostwolf Grunt", "W15_A233_D",
-            CardSet.Basic, CardRarity.Free, CardTribe.None, (2, 2, 2, true), (2, 2, 2, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (2, 2, 2, Keyword.Taunt), (2, 2, 2, Keyword.None)),
         (5, "605d853c86ab4953b0a276c0d53895e4", "CS2_172", 216, "Bloodfen Raptor", "WOW_SPE_004_D",
-            CardSet.Basic, CardRarity.Free, CardTribe.Beast, (2, 3, 2, false), (2, 3, 1, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.Beast, (2, 3, 2, Keyword.None), (2, 3, 1, Keyword.None)),
         (8, "374de764fc0b4937b7655496a0866f96", "CS2_119", 1370, "Oasis Snapjaw", "W14_a012_D",
-            CardSet.Basic, CardRarity.Free, CardTribe.Beast, (4, 2, 7, false), (4, 3, 6, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.Beast, (4, 2, 7, Keyword.None), (4, 3, 6, Keyword.None)),
         (14, "bb923f23d2584a0798b933cdb8fe924c", "CS2_182", 90, "Chillwind Yeti", "WOW_ACT_105_D",
-            CardSet.Basic, CardRarity.Free, CardTribe.None, (4, 4, 5, false), (3, 3, 3, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (4, 4, 5, Keyword.None), (3, 3, 3, Keyword.None)),
         (11, "df6ab831489e44a8aeacfccc1db99ecd", "CS2_168", 191, "Murloc Raider", "Bestiary-final_D",
-            CardSet.Basic, CardRarity.Free, CardTribe.Murloc, (1, 2, 1, false), (1, 1, 1, false)),
+            CardSet.Basic, CardRarity.Free, CardTribe.Murloc, (1, 2, 1, Keyword.None), (1, 1, 1, Keyword.None)),
         (13, "b9090ebc4a6e472fa7d2aef80a9cfd6b", "CS1_069", 602, "Fen Creeper", "W3_269_D",
-            CardSet.Expert1, CardRarity.Common, CardTribe.None, (5, 3, 6, true), (6, 4, 8, false)),
+            CardSet.Expert1, CardRarity.Common, CardTribe.None, (5, 3, 6, Keyword.Taunt), (6, 4, 8, Keyword.None)),
+        (9, "bc03645ce5744b3fbbf5e0f15036225d", "CS2_213", 445, "Reckless Rocketeer", "Goblinrocket2_D",
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (6, 5, 2, Keyword.Charge), (6, 5, 5, Keyword.Charge)),
+        (22, "a235fda690864979ac6900d0dbbd0f0a", "CS2_131", 622, "Stormwind Knight", "WOW_CHE_027_D",
+            CardSet.Basic, CardRarity.Free, CardTribe.None, (4, 2, 5, Keyword.Charge), (5, 5, 2, Keyword.Charge)),
     };
 
     // Exact normal collectible variants from the 14 October 2026 DBF export.
@@ -141,10 +147,15 @@ public static class VerifyCardDatabase
             db.Cards.Take(Baseline.Length).Count(c => c.cardType == CardType.Minion) == 16, "Changed baseline breakdown");
         Check(db.ByDeckId(null) == null && db.ByLegacyName("") == null && db.BySourceId("cs2_029") == null &&
             db.BySourceId("Fireball") == null && db.ByDbfId(0) == null, "Missing key or name resolved as an identity");
+        Check(db.ActiveCards.Count(c => db.PrintFor(c).cardClass == CardClass.Neutral) == 16 &&
+            db.ActiveCards.Count(c => db.PrintFor(c).cardClass == CardClass.Mage) == 7 &&
+            db.ActiveCards.Where(c => c.cardType == CardType.Minion).All(c =>
+                db.PrintFor(c).cardClass == CardClass.Neutral && db.IdentityOf(c) == CardIdentity.Identified),
+            "Expected all 16 active minions to be verified Neutral prints");
         CheckAdditions(game);
         CheckSavedDecks(db);
         CheckInvalidData(db, game.coinCard);
-        return new[] { "36 catalogue entries, 26 active, 21 exact prints, 10 retired prototypes and separate Coin",
+        return new[] { "38 catalogue entries, 26 active, 23 exact prints, 12 retired prototypes and separate Coin",
             "Frozen v1/v2 fixtures, active order, simulated retirement, rejected lists and lookup collisions passed" };
     }
 
@@ -179,9 +190,11 @@ public static class VerifyCardDatabase
                     "Missing or mismatched native title for " + minion.name);
                 Check(minion.cardType == CardType.Minion && minion.manaCost == rules.cost &&
                     minion.attack == rules.attack && minion.health == rules.health &&
-                    minion.hasTaunt == rules.taunt && !minion.hasCharge && minion.onPlayEffect == null &&
+                    minion.hasTaunt == (rules.keyword == Keyword.Taunt) &&
+                    minion.hasCharge == (rules.keyword == Keyword.Charge) && minion.onPlayEffect == null &&
                     minion.targetRequirement == TargetRequirement.None &&
-                    (rules.taunt ? minion.description == "<b>Taunt</b>" : string.IsNullOrEmpty(minion.description)),
+                    (rules.keyword == Keyword.None ? string.IsNullOrEmpty(minion.description) :
+                        minion.description == $"<b>{rules.keyword}</b>"),
                     "Wrong minion rules for " + minion.name);
             }
         }
@@ -190,7 +203,8 @@ public static class VerifyCardDatabase
             ("VAN_CS2_120", 68381), ("CORE_CS2_120", 69536), ("VAN_CS2_200", 68406), ("Core_CS2_200", 112924),
             ("VAN_CS2_121", 68382), ("VAN_CS2_172", 68397),
             ("VAN_CS2_119", 68380), ("VAN_CS2_182", 68400), ("CORE_CS2_182", 69543),
-            ("VAN_CS2_168", 68395), ("VAN_CS1_069", 69745) })
+            ("VAN_CS2_168", 68395), ("VAN_CS1_069", 69745),
+            ("VAN_CS2_213", 68408), ("VAN_CS2_131", 68388) })
             Check(db.BySourceId(source) == null && db.ByDbfId(dbf) == null, "Alternate print in catalogue: " + source);
     }
 
@@ -209,7 +223,8 @@ public static class VerifyCardDatabase
         }
         CheckLoad("HearthClone.SelectedDeck.v1", v1, original);
         foreach (var ids in new[] { original, ReleaseDeck(2), ReleaseDeck(4), ReleaseDeck(6),
-            ReleaseDeck(6, 8, 14), ReleaseDeck(8, 8, 14), ReleaseDeck(8, 11, 13), ReleaseDeck(10, 11, 13) })
+            ReleaseDeck(6, 8, 14), ReleaseDeck(8, 8, 14), ReleaseDeck(8, 11, 13), ReleaseDeck(10, 11, 13),
+            ReleaseDeck(10, 9, 22), ReleaseDeck(12, 9, 22) })
         {
             var v2 = new JObject
             {

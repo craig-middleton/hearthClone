@@ -134,11 +134,17 @@ public static class VerifyNativeCollection
   }
   CheckNeutralCost(2,"CS2_120","CS2_121","CS2_172");
   Click(Control("Mana 4"));await Settle();
-  CheckNeutralCost(4,"CS2_119","CS2_182","CS2_179");
+  CheckNeutralCost(4,"CS2_119","CS2_182","CS2_179","CS2_131");
+  Click(Control("Mana 6"));await Settle();
+  CheckNeutralCost(6,"CS2_200","CS2_213");
   Click(Control("Mana 1"));await Settle();
   CheckNeutralCost(1,"EX1_405","CS2_168");
   Click(Control("Mana 5"));await Settle();
   CheckNeutralCost(5,"CS1_069");
+  Click(Control("Mana 5"));await Settle();
+  field.text="Charge";await Settle();
+  CheckNeutralCost(-1,"CS2_124","CS2_131","CS2_213");
+  Click(Control("Clear search"));await Settle();
   Click(Control("Mana 2"));await Settle();
   Click(Control("Class Warrior"));await Settle();
   Check(front.ResultCount==0&&Cards().Length==0&&!front.previousButton.interactable&&!front.nextButton.interactable&&
