@@ -69,6 +69,27 @@ public static class VerifyBoardsAndCharge
             "Wrong trade or cleanup for " + humanCard.cardName + " against " + botCard.cardName);
     }
 
+    static void CheckFourManaMulligan(CardDatabase db)
+    {
+        var bot = new Player("Mulligan AI");
+        var board = new Board(new Player("Opponent"), bot);
+        var hand = new PlayerHand(bot, new List<CardData> {
+            db.ByLegacyName("TestCard_Warhorse"), db.BySourceId("CS2_182"), db.BySourceId("CS2_119"),
+            db.BySourceId("CS2_121"), db.BySourceId("CS2_172")
+        });
+        var cards = hand.Deck.ToArray();
+        hand.DrawOpeningHand(3);
+        var random = UnityEngine.Random.state;
+        try
+        {
+            new AIController(hand, new GameContext(board), board).PerformMulligan();
+            Check(hand.Hand.SequenceEqual(new[] { cards[0], cards[3], cards[4] }) &&
+                hand.Deck.Count == 2 && hand.Deck.Contains(cards[1]) && hand.Deck.Contains(cards[2]),
+                "AI should keep Warhorse and replace both four-mana minions");
+        }
+        finally { UnityEngine.Random.state = random; }
+    }
+
     public static string[] Main()
     {
         var results=new List<string>();
@@ -110,6 +131,12 @@ public static class VerifyBoardsAndCharge
         CheckNeutralPair(raptor, grunt, 0, 0);
         CheckNeutralPair(grunt, raptor, 0, 0);
         results.Add("Frostwolf Grunt blocks hero attacks and both minions die in the Raptor trade on either side");
+        var snapjaw = e.Database.BySourceId("CS2_119");
+        var yeti = e.Database.BySourceId("CS2_182");
+        CheckNeutralPair(snapjaw, yeti, 3, 3);
+        CheckNeutralPair(yeti, snapjaw, 3, 3);
+        CheckFourManaMulligan(e.Database);
+        results.Add("Snapjaw and Yeti both survive at three health. AI swaps both at four mana and keeps Warhorse");
         var active = e.Database.ActiveCards;
         Check(active.Count==26&&active.Count(c=>c.hasTaunt)==4&&active.Count(c=>c.hasCharge)>=3,"Keyword cards missing from active pool");
         Check(e.cardPool.All(c=>c.artwork!=null),"Missing artwork in expanded card pool");

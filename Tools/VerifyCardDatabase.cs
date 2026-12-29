@@ -59,6 +59,10 @@ public static class VerifyCardDatabase
             CardTribe.None, (2, 2, 2, true), (2, 2, 2, false)),
         (5, "605d853c86ab4953b0a276c0d53895e4", "CS2_172", 216, "Bloodfen Raptor", "WOW_SPE_004_D",
             CardTribe.Beast, (2, 3, 2, false), (2, 3, 1, false)),
+        (8, "374de764fc0b4937b7655496a0866f96", "CS2_119", 1370, "Oasis Snapjaw", "W14_a012_D",
+            CardTribe.Beast, (4, 2, 7, false), (4, 3, 6, false)),
+        (14, "bb923f23d2584a0798b933cdb8fe924c", "CS2_182", 90, "Chillwind Yeti", "WOW_ACT_105_D",
+            CardTribe.None, (4, 4, 5, false), (3, 3, 3, false)),
     };
 
     // Exact normal collectible variants from the 14 October 2026 DBF export.
@@ -136,7 +140,7 @@ public static class VerifyCardDatabase
         CheckAdditions(game);
         CheckSavedDecks(db);
         CheckInvalidData(db, game.coinCard);
-        return new[] { "32 catalogue entries, 26 active, 17 exact prints, 6 retired prototypes and separate Coin",
+        return new[] { "34 catalogue entries, 26 active, 19 exact prints, 8 retired prototypes and separate Coin",
             "Frozen v1/v2 fixtures, active order, simulated retirement, rejected lists and lookup collisions passed" };
     }
 
@@ -177,7 +181,8 @@ public static class VerifyCardDatabase
         // Alternate prints have distinct keys and would otherwise grant another copy allowance.
         foreach (var (source, dbf) in new[] { ("VAN_CS2_186", 68401), ("VAN_CS2_179", 68399), ("CORE_CS2_179", 69542),
             ("VAN_CS2_120", 68381), ("CORE_CS2_120", 69536), ("VAN_CS2_200", 68406), ("Core_CS2_200", 112924),
-            ("VAN_CS2_121", 68382), ("VAN_CS2_172", 68397) })
+            ("VAN_CS2_121", 68382), ("VAN_CS2_172", 68397),
+            ("VAN_CS2_119", 68380), ("VAN_CS2_182", 68400), ("CORE_CS2_182", 69543) })
             Check(db.BySourceId(source) == null && db.ByDbfId(dbf) == null, "Alternate print in catalogue: " + source);
     }
 
@@ -187,15 +192,16 @@ public static class VerifyCardDatabase
         var deck = Baseline.Concat(Baseline.Take(4)).ToArray();
         var v1 = new JObject { ["cards"] = new JArray(deck.Select(row => row.legacy)) };
         var original = deck.Select(row => row.id).ToArray();
-        string[] ReleaseDeck(int additionCount)
+        string[] ReleaseDeck(int additionCount, int first = 2, int second = 5)
         {
             var active = Baseline.Select(row => row.id).ToArray();
             foreach (var addition in Additions.Take(additionCount)) active[addition.index] = addition.id;
-            // Repeat Goblin, Watchman and two other active entries, even when their IDs change.
-            return active.Concat(new[] { active[2], active[5], active[0], active[3] }).ToArray();
+            // Exercise both copies of the changing slots on either side of retirement.
+            return active.Concat(new[] { active[first], active[second], active[0], active[3] }).ToArray();
         }
         CheckLoad("HearthClone.SelectedDeck.v1", v1, original);
-        foreach (var ids in new[] { original, ReleaseDeck(2), ReleaseDeck(4), ReleaseDeck(6) })
+        foreach (var ids in new[] { original, ReleaseDeck(2), ReleaseDeck(4), ReleaseDeck(6),
+            ReleaseDeck(6, 8, 14), ReleaseDeck(8, 8, 14) })
         {
             var v2 = new JObject
             {

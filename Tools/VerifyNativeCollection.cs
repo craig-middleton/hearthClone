@@ -31,9 +31,9 @@ public static class VerifyNativeCollection
     var gems=layers.Where(l=>l.library==entry.rarity).ToArray();
     var panel=layers.Single(l=>l.Definition.source.EndsWith("/Description_mesh [0]",StringComparison.Ordinal));
     string id=data.sourceCardId;
-    if(id=="CS2_120"||id=="CS2_200"||id=="CS2_121"||id=="CS2_172")
+    if(id=="CS2_120"||id=="CS2_200"||id=="CS2_121"||id=="CS2_172"||id=="CS2_119"||id=="CS2_182")
     {
-     bool beast=id=="CS2_120"||id=="CS2_172";
+     bool beast=id=="CS2_120"||id=="CS2_172"||id=="CS2_119";
      Check(!face.fallbackName.gameObject.activeSelf&&layers.Any(l=>l.Definition.role==NativeCardRole.Name&&
       l.enabled&&l.mainTexture==face.library.NameFor(data))&&layers.Any(l=>l.Definition.role==NativeCardRole.Artwork&&
       l.mainTexture==data.artwork.texture),"Wrong native title or portrait on "+id);
@@ -118,9 +118,16 @@ public static class VerifyNativeCollection
   Click(Control("Clear search"));await Settle();
   Check(field.text==""&&Cards().Length==2,"Search reset disturbed class or mana");
   Click(Control("Class Neutral"));await Settle();
-  var neutralTwos=Cards().Select(e=>e.view.Card.Data.sourceCardId).ToArray();
-  Check(neutralTwos.Length==3&&new HashSet<string>(neutralTwos).SetEquals(new[]{"CS2_120","CS2_121","CS2_172"})&&
-   front.ResultCount==3&&front.Draft.Count==1,"Neutral two-mana search");
+  void CheckNeutralCost(int mana,params string[] expected)
+  {
+   var ids=Cards().Select(e=>e.view.Card.Data.sourceCardId).ToArray();
+   Check(front.ManaFilter==mana&&ids.Length==expected.Length&&new HashSet<string>(ids).SetEquals(expected)&&
+    front.ResultCount==expected.Length&&front.Draft.Count==1,"Neutral mana filter "+mana);
+  }
+  CheckNeutralCost(2,"CS2_120","CS2_121","CS2_172");
+  Click(Control("Mana 4"));await Settle();
+  CheckNeutralCost(4,"CS2_119","CS2_182","CS2_179");
+  Click(Control("Mana 2"));await Settle();
   Click(Control("Class Warrior"));await Settle();
   Check(front.ResultCount==0&&Cards().Length==0&&!front.previousButton.interactable&&!front.nextButton.interactable&&
    native.page.Find("NoMatchFound").gameObject.activeInHierarchy&&front.Draft.Count==1,"Empty state or draft failed");

@@ -65,4 +65,25 @@ Both cards summon without a target or on-play effect. Grunt uses the existing Ta
 - [Retirement checks](../../Tools/VerifyRetiredDecks.cs) start with two copies of each of the six retired cards. Cancelling a complete removal keeps the save. Confirming one removal per identity leaves a mixed deck with all six originals, all six additions and a byte-exact recovery copy.
 - [Collection checks](../../Tools/VerifyNativeCollection.cs) require exactly Crocolisk, Grunt and Raptor in the two-mana Neutral filter. [Combat checks](../../Tools/VerifyBoardsAndCharge.cs) cover both human and AI assignments, Grunt blocking hero damage and both minions dying in a trade. The earlier Golem and Ogre scenarios still check their surviving health.
 
+## Batch 4
+
+29 December 2026. Baseline `f3c0c9f`. Both frontend scenes retain the first 32 definitions in order and append the two new cards with fresh GUID-seeded deck IDs and empty v1 aliases. Only active positions 9 and 15 change.
+
+| Active position | New choice | Print · DBF | Mana · stats | Permanent deck ID | Retained in existing decks |
+| ---: | --- | --- | --- | --- | --- |
+| 9 | [Oasis Snapjaw](../../Assets/_Project/ScriptableObjects/KeywordMinions/OasisSnapjaw.asset) | CS2_119 · 1370 | 4 · 2/7 Beast | `374de764fc0b4937b7655496a0866f96` | Bear · 4 mana 3/6 · `894287c84a5563b40b0fd3cdddd92712` |
+| 15 | [Chillwind Yeti](../../Assets/_Project/ScriptableObjects/KeywordMinions/ChillwindYeti.asset) | CS2_182 · 90 | 4 · 4/5 | `bb923f23d2584a0798b933cdb8fe924c` | Warhorse · 3 mana 3/3 · `ac0a614482f56d2669933d3ef8a841f7` |
+
+### Evidence and presentation
+
+The [candidate evidence](Phase-2-candidate-evidence.json) matched the original JSON and collectible CSV rows, the JSON and bundle hashes, and the CardDef owners and exact portrait keys. Both [Snapjaw](../../Assets/_Project/Art/VerifiedCardPortraits/W14_a012_D.png) and [Yeti](../../Assets/_Project/Art/VerifiedCardPortraits/WOW_ACT_105_D.png) portraits match the supplied PNG exports byte for byte. The public [Oasis Snapjaw](https://hearthstone.wiki.gg/wiki/Oasis_Snapjaw) and [Chillwind Yeti](https://hearthstone.wiki.gg/wiki/Chillwind_Yeti) records agree on the stats and tribe. The project retains Free BASIC from the local export for these Legacy cards. Neither card needs a target or an on-play effect. The alternate VANILLA prints 68380 and 68400 and Core Yeti 69543 remain outside the catalogue.
+
+Both titles use the recovered Belwe baker. Snapjaw reuses the existing [Beast plate](../../Assets/_Project/Art/CardStudy/Study.asset) and references its title in both libraries. Yeti uses the normal plain panel. The active mana curve shifts one choice from three to four mana. AI policy, runtime scripts, deck format and existing presentation stay unchanged.
+
+### Regression coverage
+
+- [Database fixtures](../../Tools/VerifyCardDatabase.cs) retain the earlier saves and include paired Bear and Warhorse copies in a batch 3 deck and paired Snapjaw and Yeti copies in a batch 4 deck. [Retirement checks](../../Tools/VerifyRetiredDecks.cs) include two copies of each of the eight retired identities in 30 cards and keep one of each in the mixed deck after confirmation.
+- [Collection checks](../../Tools/VerifyNativeCollection.cs) cover the three four-mana Neutral choices, Snapjaw, Yeti and Sen'jin. Searching the full book for “Bear” should find only Shieldbearer, while a saved Bear remains in its original tray row.
+- [Combat and AI checks](../../Tools/VerifyBoardsAndCharge.cs) verify both assignments of the new pair. After trading, both minions remain on the board with three health. A controlled hand checks the existing four-mana mulligan threshold. The AI keeps the same Warhorse instance and returns Yeti and Snapjaw to the deck after drawing replacements.
+
 See [HANDOFF](../../HANDOFF.md) for the latest verification and limits.

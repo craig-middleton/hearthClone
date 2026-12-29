@@ -2085,3 +2085,9 @@ Crocolisk reuses Ironfur Grizzly's Beast entry settings. Its title is registered
 [Frostwolf Grunt and Bloodfen Raptor](Docs/Recovery/Phase-5-neutral-minions.md#batch-3) keep the two-mana curve while adding a blocker and a second point of health respectively. Saved Goblins have no Taunt and saved Watchmen still have one health. Raptor reuses the same Beast plate and title lookup as Crocolisk.
 
 The Grunt and Raptor trade kills both minions. The combat test now specifies each participant's expected remaining health and checks removal for either side. The retirement fixture includes two copies of each of the six retired identities within a legal 30-card deck. Collection filtering checks all three verified two-mana Neutral cards by source ID.
+
+## 29 December 2026 — Phase 5 batch 4, four-mana Neutral minions
+
+[Oasis Snapjaw and Chillwind Yeti](Docs/Recovery/Phase-5-neutral-minions.md#batch-4) replace Bear and Warhorse in the active pool. The saved three-mana Warhorse stays below the AI mulligan threshold. The new four-mana Yeti crosses it. A controlled hand now tests the distinction without changing AI policy. Both new minions survive their first trade at three health.
+
+The retirement fixture puts both copies of each retired identity into the 30-card deck before filling the remaining slots. This keeps partial-removal coverage independent of the original catalogue positions. Searching for Bear still finds the active Shieldbearer, and the retired Bear keeps its own artwork and stats in existing slots.
