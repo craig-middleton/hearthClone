@@ -31,7 +31,7 @@ Search in the unfiltered book finds the minion. An old slot can hold both versio
 | State | Catalogue | Active | Verified | Custom | Active prototype | Saved only |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Batch 7 | 38 | 26 | 23 | 2 | 1 | 12 |
-| Batch 8 | 39 | 26 | 23 | 3 | 0 | 13 |
+| Batches 8–9 | 39 | 26 | 23 | 3 | 0 | 13 |
 | Proposed joint spell release | 42 | 29 | 26 | 3 | 0 | 13 |
 
 - All three custom designs remain active through the proposed Mage spell release. All original aliases and every published ID remain resolvable.
@@ -45,7 +45,11 @@ The [candidate manifest](Phase-2-candidate-evidence.json) supplies source record
 
 ### Frost Nova · CS2_026 · DBF 587
 
-[FreezeAllEffect](../../Assets/_Project/Scripts/Effects/FreezeAllEffect.cs) already selects opposing minions from the caster and deals no damage. [AIController](../../Assets/_Project/Scripts/AI/AIController.cs) already skips it when no living unfrozen enemy minion exists. Test this path first with self resolution and no chosen target. Keep Blizzard's separate damage effect. Check empty and already-frozen boards, dead entries, heroes, both seats and [thaw timing](../../Assets/_Project/Scripts/Core/Minion.cs) across the affected owner's attack opportunities. Distinguish legal human casts from useful AI casts.
+**Batch 9 · mechanics only.** The [three-mana Frost fixture](../../Tools/VerifyFrostNova.cs) loads the existing [freeze-only effect](../../Assets/_Project/ScriptableObjects/Effects/Effect_FreezeAll1.asset). Self resolution supplies the caster without asking for a target. [FreezeAllEffect](../../Assets/_Project/Scripts/Effects/FreezeAllEffect.cs) visits the opposing row once and counts only living minions newly frozen. It ignores missing entries, dead bodies and existing Freeze. Heroes and friendly minions are unaffected. Damage and its hit list remain exclusive to separate effects such as [Blizzard](../../Assets/_Project/Scripts/Effects/EnemyBoardFrostDamageEffect.cs).
+
+A player may spend three mana on an empty or fully frozen board. [AIController](../../Assets/_Project/Scripts/AI/AIController.cs) checks the same eligibility rule for an immediate cast and when considering the Coin. A fresh enemy makes the spell useful. No threat scoring was added. Existing [turn rules](../../Assets/_Project/Scripts/Core/Minion.cs) block attacks through the affected owner's next turn, then thaw those minions, including ones with zero attack. A later summon is unaffected.
+
+At the joint release, replace the temporary definition and absence check in VerifyFrostNova with the admitted card. Verify the print, artwork, permanent ID, school, cost, untargeted board sweep and effect binding. Keep the same both-seat cast, timing, Coin and Mage Pupil cases. Never repurpose either historical Blizzard card.
 
 ### Arcane Intellect · CS2_023 · DBF 555
 

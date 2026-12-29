@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 29 December 2026 — Phase 5 batch 8. Limits in HANDOFF.md._
+_Updated 29 December 2026 — Phase 5 batch 9. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -100,7 +100,7 @@ Constraint notes live above; these rows say what each file does.
 | `GainManaEffect.cs` | `Scripts/Effects/` | Always credits the `caster` (`new Target(caster).GainMana(manaAmount)`, keeping the `MaxManaCap` clamp in `Target.GainMana`), whatever `target` names; null `caster` → warning + skip. Logs the mana actually gained (none at the cap). Constraint 26. |
 | `EnemyBoardFrostDamageEffect.cs` | `Scripts/Effects/` | Current Blizzard: snapshot living enemy board, deal 2 and Freeze that set. Uses IAreaDamageEffect and existing area presentation. |
 | `ManathirstDamageEffect.cs` | `Scripts/Effects/` | Current Arcane Bolt: 2 damage or 3 at caster MaxMana ≥ 8; temporary or unspent mana does not change the threshold. |
-| `FreezeAllEffect.cs` | `Scripts/Effects/` | Legacy freeze-only self-target effect. Current playable Blizzard uses `EnemyBoardFrostDamageEffect` for 2 damage and Freeze; do not rebind it to the old prototype asset. |
+| `FreezeAllEffect.cs` | `Scripts/Effects/` | Frost Nova mechanics use the caster to find enemy minions. Resolution, AI and Coin planning share `CanFreeze` for living, unfrozen minions. The [three-mana test card](Tools/VerifyFrostNova.cs) stays outside both catalogues. Blizzard retains its own damage effect. |
 | `GrowthEffect.cs` | `Scripts/Effects/` | Permanent +X/+X on a minion target only (`attackBoost`/`healthBoost`, default 3/3), raising `MaxHealth`/`CurrentHealth` together. Wired to `TestCard_VerdantGrowth` (`TargetRequirement.AnyMinion`). |
 | `HealEffect.cs` | `Scripts/Effects/` | Heals a `Minion` or `Player` target (`healAmount`, default 6), clamped at `MaxHealth`. Enforces "never heal the opponent" itself — both the face and minion-ownership halves — at the `Execute` chokepoint (Constraint 26). Wired to `TestCard_RebirthsTouch` (`TargetRequirement.Friendly`). |
 | `CardData.cs` | `Scripts/Cards/` | Authored type, stats, art, text, targeting, school and effects. `CardDatabase` indexes the scene pool by permanent ID, v1 alias, source ID and DBF ID, with [print metadata](Docs/Recovery/Phase-2-card-database.md). `CardTargeting` validates one living in-match target/owner and resolves None/Self to caster before mutation. |
@@ -188,8 +188,8 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. Stop after [Phase 5 batch 8](Docs/Recovery/Phase-5-custom-spells.md#batch-8--mage-pupil). Confirm the next batch with Craig. Keep mixed decks, saved IDs, opening, Coin, mulligan and layering.
-2. Follow the [roadmap](Docs/ROADMAP.md). The 16 Neutral and seven Mage prints supply 46 eligible copies for Mage and 32 for Warrior. Warrior has no class cards. Agree on deck and hero eligibility before enforcing classes. Start with Frost Nova mechanics when approved. The [three proposed Mage spells](Docs/Recovery/Phase-2-replacement-design.md#proposed-roster) would enter together, leaving 29 active choices. Define death order before triggers.
+1. Stop after [Phase 5 batch 9](Docs/Recovery/Phase-5-custom-spells.md#frost-nova--cs2_026--dbf-587). Review Arcane Intellect with Craig before batch 10. Keep mixed decks, saved IDs, opening, Coin, mulligan and layering.
+2. Follow the [roadmap](Docs/ROADMAP.md). The 16 Neutral and seven Mage prints supply 46 eligible copies for Mage and 32 for Warrior. Warrior has no class cards. Agree on deck and hero eligibility before enforcing classes. The [three proposed Mage spells](Docs/Recovery/Phase-2-replacement-design.md#proposed-roster) would enter together, leaving 29 active choices. Define death order before triggers.
 3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.
 5. See `NETWORKING_PREP.md` only if Phase 9 is explicitly started. Recheck its historical inventory first.

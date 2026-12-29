@@ -2115,3 +2115,9 @@ The revised plan keeps all 26 choices today. Once the three Mage spells are read
 Craig chose [Mage Pupil as a two-mana 2/2](Docs/Recovery/Phase-5-custom-spells.md#batch-8--mage-pupil) with a Battlecry granting one mana this turn. Give the minion its own ID and effect asset while preserving the name and artwork. Existing saves still resolve the four-mana spell and its effect shared with the Coin. Both versions can coexist in one slot. The AI can now consider using temporary mana to fund a minion that returns mana on play.
 
 The two scenes have 39 definitions, 26 active choices and 13 saved-only prototypes. All three custom designs stay available. The proposed joint Mage spell release would bring the totals to 42 and 29 respectively for catalogue and active choices. Frost Nova mechanics remain a separate future batch.
+
+## 29 December 2026 — Phase 5 batch 9, Frost Nova mechanics
+
+[FreezeAllEffect](Assets/_Project/Scripts/Effects/FreezeAllEffect.cs) used to freeze every entry in the opposing row. It now shares the AI’s living, unfrozen check and reports how many minions changed. This keeps a paid empty cast legal and avoids wasting the Coin on a redundant cast. Blizzard still deals two damage and freezes its own captured set.
+
+A [temporary three-mana card](Tools/VerifyFrostNova.cs) exercises the existing rules for both seats. Frost Nova stays outside the catalogue until the joint Mage spell release. All 39 definitions, 26 active choices, three permanent custom designs and 13 saved-only identities remain unchanged.
