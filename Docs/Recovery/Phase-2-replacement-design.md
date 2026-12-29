@@ -1,8 +1,8 @@
 # Phase 2 batch 3 — replacing prototypes without changing saved decks
 
-22 December 2026 · Design proposal based on `f0cdec0`. The shipped game still offers all 26 cards. This checkpoint adds documentation and source evidence only.
+22 December 2026 · Original proposal based on `f0cdec0`. Revised 29 December in [Phase 5 batch 7](Phase-5-custom-spells.md) to retain two custom spells permanently. The verification notes below describe the original Phase 2 work.
 
-**Change which cards a player can add. Preserve every card they already saved.** Keep the 15 prototypes in the [database](Phase-2-card-database.md) permanently. As each authentic card passes review, give it a fresh identity and retire a prototype from new decks and random generation. An old deck still opens, plays and restarts with the exact cards its owner chose. Installing an update causes zero deck writes.
+**Change which cards a player can add. Preserve every card they already saved.** Keep all 15 original local definitions in the [database](Phase-2-card-database.md) permanently. Twelve minions are saved-only. Verdant Growth and Rebirth’s Touch remain active custom cards. Mage Pupil stays active until the three Mage spells are ready. Installing an update causes zero deck writes.
 
 For example, a saved pair of Ancient Colossus cards stays a pair of Ancient Colossus cards. A new deck could instead choose War Golem. Both are plain 7-mana 7/7 minions. The [prototype review](Phase-2-prototype-review.md) found no evidence that they are the same card. Even this closest match requires a separate asset, name, portrait and permanent ID.
 
@@ -25,7 +25,7 @@ Start with War Golem and Sen'jin Shieldmasta. They exercise the identity change 
 | Charging Rhino | Reckless Rocketeer | `CS2_213` | 445 | 6 · 5/2 Charge | Keeps immediate damage, loses three health |
 | Stormwind Rider | Stormwind Knight | `CS2_131` | 622 | 4 · 2/5 Charge | Keeps Charge with a different attack and health split |
 
-Replace **Mage Pupil, Verdant Growth and Rebirth's Touch** as a group after the spell mechanics are ready. This keeps all ten active spells within the existing Mage class and avoids assigning a class to an unknown. The proposed Mage package trades temporary mana, buffing and healing for control, draw and damage. Existing decks retain every old effect. Mage Pupil and the Coin share an effect asset that must remain unchanged.
+Keep **Verdant Growth and Rebirth’s Touch** available to new and existing mixed decks with their original rules, artwork, IDs and aliases. Their Nature school assigns no class. Release the three proposed Mage spells together after verifying their mechanics. Retire **only Mage Pupil** from new construction then. Preserve its definition and the mana effect shared with the Coin.
 
 | Proposed Mage spell | Source ID | DBF ID | Original cost and school | Required behaviour before admission |
 | --- | --- | ---: | --- | --- |
@@ -33,7 +33,7 @@ Replace **Mage Pupil, Verdant Growth and Rebirth's Touch** as a group after the 
 | Arcane Intellect | `CS2_023` | 555 | 3 · Arcane | Draw twice in order through PlayerHand. Test hand overflow, burn, fatigue, lethal handling and draw presentation |
 | Arcane Missiles | `EX1_277` | 564 | 1 · Arcane | Resolve three one-damage hits among eligible enemies. Confirm target updates, deaths and ordering. Test deterministic choices independently of visual randomness |
 
-The proposal keeps 16 minions and 10 spells. At the export values the number of distinct cards at costs 0 through 7 changes from **1, 3, 4, 7, 4, 2, 3, 2** to **1, 4, 5, 5, 5, 1, 3, 2**. Taunt rises from three to five cards. Charge stays at three. Check early pressure, survivability and spell utility before accepting this trade. No balance or current format claim follows from these counts.
+The revised proposal has 16 minions and 12 spells, including both custom spells. At the export values and current custom costs the number of distinct cards at costs 0 through 7 changes from the original **1, 3, 4, 7, 4, 2, 3, 2** to **1, 4, 5, 7, 5, 1, 3, 2**. Taunt rises from three to five cards. Charge stays at three. Check early pressure, survivability and spell utility. No balance or current format claim follows from these counts.
 
 ### Evidence required for each addition
 
@@ -49,14 +49,15 @@ Keep `EffectTester.cardPool` as the ordered catalogue. Append approved assets on
 
 | State | Catalogue for lookup and play | Active for new decks and random play | Identified active copies at two each |
 | --- | ---: | ---: | ---: |
-| Today | 26 | 26 | 22 |
+| Phase 2 baseline | 26 | 26 | 22 |
 | First two replacements | 28 | 26 | 26 |
 | Four replacements | 30 | 26 | 30 |
-| All 15 replacements | 41 | 26 | 52 |
+| Phase 5 batch 7 | 38 | 26 | 46 |
+| Proposed three-spell release | 41 | 28 | 52 |
 
-Ship each addition and matching retirement together. Validate before activation that every active reference occurs once in the catalogue, keys and print pairs are unambiguous, required assets resolve and the intended roster matches the reviewed release. Reject duplicate or missing references. Keep the previous approved list on failed validation. Pin the original 26 keys and verify the whole catalogue against the release manifest before shipping. Never infer the active list from all available assets. Default to the existing list only with the unchanged baseline. If no valid active list exists, block new construction and random starts without writing preferences.
+Ship each group of additions and its agreed retirements together. Validate before activation that every active reference occurs once in the catalogue, keys and print pairs are unambiguous, required assets resolve and the intended roster matches the reviewed release. Reject duplicate or missing references. Keep the previous approved list on failed validation. Pin the original 26 keys and verify the whole catalogue against the release manifest before shipping. Never infer the active list from all available assets. Default to the existing list only with the unchanged baseline. If no valid active list exists, block new construction and random starts without writing preferences.
 
-Check capacity **for each generated deck** before resetting a match. Sum allowed copies of distinct eligible cards. Require at least 30 without the Coin. At four replacements the 15 identified choices would force exactly two of each. Keep the remaining prototypes active. The final proposal has ten Mage and sixteen Neutral cards, zero Warrior cards. That gives Mage plus Neutral 52 copies and Warrior plus Neutral only 32, all Neutral. Class rules still belong to Phase 4 and broader card supply to Phase 5.
+Check capacity **for each generated deck** before resetting a match. Sum allowed copies of distinct eligible cards. Require at least 30 without the Coin. At four replacements the 15 identified choices would force exactly two of each. Keep the remaining prototypes active. The final proposal has ten Mage, sixteen Neutral, two unclassified custom cards and zero Warrior cards. That gives Mage plus Neutral 52 copies and Warrior plus Neutral only 32, all Neutral. Class rules still belong to Phase 4 and broader card supply to Phase 5.
 
 ### Saved decks and editing
 
@@ -74,7 +75,7 @@ No new save version or migration on startup is needed. Keep the current v1-to-v2
 
 Roll back availability by restoring the previous active list while retaining every published definition and ID. A binary predating an addition cannot resolve it. Preserve the affected slot and restore a compatible catalogue. Do not rewrite the deck from an older backup just because a new ID is unavailable.
 
-## Verification and next work
+## Historical Phase 2 verification and next work
 
 **Checked for this design.** All 15 proposals matched the original JSON and collectible CSV. Each had a unique installed CardDef matching the card ID and an exported PNG at the expected stem. Recorded hashes allow rechecking the files. No portraits were imported. Local exports, bundle readers and a disposable Unity 6000.6.9f1 project remain outside Git.
 

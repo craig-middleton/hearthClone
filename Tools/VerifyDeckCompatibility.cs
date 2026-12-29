@@ -26,38 +26,45 @@ public static class VerifyDeckCompatibility
         Check(Application.isPlaying && game != null, "Use the playable scene in Play mode");
         var original = game.cardPool.Where(c => !string.IsNullOrEmpty(c.LegacyDeckName)).ToArray();
         var retired = original.Where(c => game.Database.IdentityOf(c) == CardIdentity.Prototype).ToArray();
-        Check(original.Length == 26 && retired.Length == 15, "Expected the original 26-card catalogue");
+        var custom = original.Where(c => game.Database.IdentityOf(c) == CardIdentity.Custom).ToArray();
+        Check(original.Length == 26 && retired.Length == 13 && custom.Length == 2 &&
+            custom.All(game.Database.IsActive), "Unexpected original or custom identities");
         var additions = new List<CardData>();
         try
         {
             // Preserve display names deliberately. No added card may claim a v1 alias.
             const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
-            foreach (var card in retired)
+            // Simulate 12 replacement minions and three spells for one remaining prototype.
+            // The two extra clones exercise expansion without shipping future spell data.
+            var pupil = game.Database.ByLegacyName("TestCard_MagePupil");
+            foreach (var card in retired.Concat(new[] { pupil, pupil }))
             {
                 var clone = Object.Instantiate(card);
                 additions.Add(clone);
-                typeof(CardData).GetField("deckId", flags).SetValue(clone, "fixture-" + card.DeckId);
+                typeof(CardData).GetField("deckId", flags).SetValue(clone, "fixture-" + additions.Count);
                 typeof(CardData).GetField("legacyDeckName", flags).SetValue(clone, "");
                 clone.sourceCardId = "fixture-" + additions.Count;
-                clone.sourcePrint = new CardPrint { dbfId = 1000000 + additions.Count, cardClass = CardClass.Neutral,
+                clone.sourcePrint = new CardPrint { dbfId = 1000000 + additions.Count, cardClass =
+                    card.cardType == CardType.Spell ? CardClass.Mage : CardClass.Neutral,
                     set = CardSet.Basic, rarity = CardRarity.Free, tribe = CardTribe.None };
             }
             var active = original.Except(retired).Concat(additions).ToArray();
             var db = new CardDatabase(original.Concat(additions).Reverse().ToArray(), game.coinCard, active);
-            Check(db.Issues.Count == 0 && db.Cards.Count == 41 && db.ActiveCards.SequenceEqual(active) &&
+            Check(db.Issues.Count == 0 && db.Cards.Count == 41 && db.ActiveCards.Count == 28 &&
+                db.ActiveCards.SequenceEqual(active) && custom.All(db.IsActive) &&
                 retired.All(c => !db.IsActive(c)) && additions.All(c => db.IsActive(c)), "Invalid simulated release");
-            VerifySlots(db, retired, additions, game.coinCard);
+            VerifySlots(db, retired, custom, additions, game.coinCard);
         }
         finally { foreach (var clone in additions) Object.Destroy(clone); }
         return new[]
         {
-            "41 catalogue entries, 26 active, 15 retired and same-name additions without legacy aliases",
+            "41 catalogue entries, 28 active including two custom spells, 13 retired and same-name additions without legacy aliases",
             "Atomic restore, v1/v2 selection at 27 slots, destination limits and exact removal review passed",
             "Backup and primary interruption, retry, stale writer and retired deck recovery passed"
         };
     }
 
-    static void VerifySlots(CardDatabase db, CardData[] retired, List<CardData> additions, CardData coin)
+    static void VerifySlots(CardDatabase db, CardData[] retired, CardData[] custom, List<CardData> additions, CardData coin)
     {
         var data = new Dictionary<string, string>();
         var writes = new List<string>();
@@ -68,8 +75,9 @@ public static class VerifyDeckCompatibility
             if (k == fail) throw new OperationCanceledException();
             data[k] = s;
         });
-        var old = retired.Concat(retired.Reverse()).ToArray();
-        var fresh = additions.Concat(additions).ToArray();
+        var half = retired.Concat(custom).ToArray();
+        var old = half.Concat(half.Reverse()).ToArray();
+        var fresh = db.ActiveCards.Concat(custom).ToArray();
         var draft = new DeckSelection(db, 2);
         Check(!draft.Add(old[0]) && draft.TryRestore(old) && draft.Cards.SequenceEqual(old), "Retired draft restore");
         Check(!draft.TryRestore(old.Take(29).Append(coin).ToArray()) && draft.Cards.SequenceEqual(old),

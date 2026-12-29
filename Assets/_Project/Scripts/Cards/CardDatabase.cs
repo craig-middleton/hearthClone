@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace HearthstoneClone.Cards
 {
-    public enum CardIdentity { OutsidePool, Prototype, Identified, InvalidPrint }
+    public enum CardIdentity { OutsidePool, Prototype, Identified, InvalidPrint, Custom }
 
     // One index per authored pool. Membership, keys and print metadata are captured together.
     // Keep the actual assets so deck references, effect bindings and card art stay intact.
@@ -43,7 +43,8 @@ namespace HearthstoneClone.Cards
                     issues.Add($"Pool entry {i} is missing or references the separate Coin.");
                     continue;
                 }
-                if (!entries.TryAdd(card, (CardIdentity.Prototype, default)))
+                var identity = card.isCustom ? CardIdentity.Custom : CardIdentity.Prototype;
+                if (!entries.TryAdd(card, (identity, default)))
                 {
                     issues.Add($"Pool entry {i} repeats {card.name}.");
                     continue;
@@ -68,7 +69,12 @@ namespace HearthstoneClone.Cards
             // no trusted metadata, but its independent deck ID can still load.
             foreach (var card in cards)
             {
-                if (entries[card].identity == CardIdentity.Prototype) continue;
+                if (entries[card].identity != CardIdentity.InvalidPrint) continue;
+                if (card.isCustom)
+                {
+                    issues.Add($"Custom card {card.name} cannot claim a source print.");
+                    continue;
+                }
                 if (string.IsNullOrWhiteSpace(card.sourceCardId) || !card.sourcePrint.IsComplete ||
                     (card.cardType == CardType.Spell && card.sourcePrint.tribe != CardTribe.None))
                 {

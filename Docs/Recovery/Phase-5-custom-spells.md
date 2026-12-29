@@ -1,0 +1,40 @@
+# Phase 5 batch 7 — permanent custom spells
+
+29 December 2026 · Reviewed `1331755` · [Roadmap](../ROADMAP.md) · [Revised roster](Phase-2-replacement-design.md#proposed-roster)
+
+Craig chose to keep both Nature spells permanently in the collection, new decks, random play and existing saves. The only change to each published asset is `isCustom: 1`. The similarly named assets outside the catalogue stay outside it.
+
+| Published card | Rule at three mana | v1 alias | Permanent v2 ID |
+| --- | --- | --- | --- |
+| [Verdant Growth](../../Assets/_Project/Art/HearthstoneTable/Cards/TestCard_VerdantGrowth.asset) | Give any living minion +3 Attack, +3 current Health and +3 maximum Health | `TestCard_VerdantGrowth` | `342e832d65be02aad803a40a07f4dd84` |
+| [Rebirth's Touch](../../Assets/_Project/Art/HearthstoneTable/Cards/TestCard_RebirthsTouch.asset) | Restore 6 Health to a friendly minion or the caster's hero, capped at maximum Health | `TestCard_RebirthsTouch` | `461273fa7667c075dae8b80f1348240e` |
+
+[CardData](../../Assets/_Project/Scripts/Cards/CardData.cs) defaults the flag to false for older assets. [CardDatabase](../../Assets/_Project/Scripts/Cards/CardDatabase.cs) records `CardIdentity.Custom` separately from prototypes and verified prints. A custom card claiming a source ID or print is invalid. Keep its independent deck key available for recovery and reject the inconsistent release. Nature is a spell school. It assigns no class, rarity, set or official ID. Keep both spells in the unfiltered collection and mixed decks. Future class restrictions must explicitly preserve access.
+
+## Roster and verification boundaries
+
+| State | Catalogue | Active | Verified | Custom | Active prototype | Saved only |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Batch 7 | 38 | 26 | 23 | 2 | 1 | 12 |
+| Proposed joint spell release | 41 | 28 | 26 | 2 | 0 | 13 |
+
+- Only Mage Pupil would retire from new construction. Keep its four-mana definition and the mana effect it shares with the separate Coin. All original aliases and every published ID remain resolvable.
+- The database, deck builder and collection use active references. The original 26-entry v1 fixture stays frozen. [Database checks](../../Tools/VerifyCardDatabase.cs) pin the actual release, artwork and effect references, target legality, copy limits and AI use. [Retirement checks](../../Tools/VerifyRetiredDecks.cs) search and add both spells in the book.
+- [Compatibility checks](../../Tools/VerifyDeckCompatibility.cs) simulate 28 choices with temporary clones and in-memory storage. A historical deck holds two of every retired and custom card. A fresh deck takes all 28 choices plus a second copy of each custom spell. Check selection, recovery, confirmation and the 27-slot limit. This fixture supplies no future gameplay definitions.
+- When the three new spells ship, update the exact roster assertions in the database, [Charge](../../Tools/VerifyBoardsAndCharge.cs) and retirement checks. Separate appended spell IDs from paired minion replacements. Keep the old save fixtures intact. Check the last collection page, ten Mage choices, random generation, AI, both starters, restart and rematch against real assets. Deck size stays 30 with two copies per identity.
+
+## Mechanics reviewed for later batches
+
+The [candidate manifest](Phase-2-candidate-evidence.json) supplies source records and portrait hashes. All three external PNGs matched those hashes in this review. Recheck the selected print, source ownership and supported bindings before admission. No new spell or artwork entered the game in batch 7.
+
+### Frost Nova · CS2_026 · DBF 587
+
+[FreezeAllEffect](../../Assets/_Project/Scripts/Effects/FreezeAllEffect.cs) already selects opposing minions from the caster and deals no damage. [AIController](../../Assets/_Project/Scripts/AI/AIController.cs) already skips it when no living unfrozen enemy minion exists. Test this path first with self resolution and no chosen target. Keep Blizzard's separate damage effect. Check empty and already-frozen boards, dead entries, heroes, both seats and [thaw timing](../../Assets/_Project/Scripts/Core/Minion.cs) across the affected owner's attack opportunities. Distinguish legal human casts from useful AI casts.
+
+### Arcane Intellect · CS2_023 · DBF 555
+
+[PlayerHand](../../Assets/_Project/Scripts/Cards/PlayerHand.cs) removes the spell before executing it. DrawCard already removes the top card, burns at ten cards, increments fatigue on an empty deck and sends CardDrawn only for a successful draw. [GameContext](../../Assets/_Project/Scripts/Core/GameContext.cs) exposes only the board. Plan a narrow route to the acting hand and reuse DrawCard twice in order. Test the first draw filling the hand, a burned second draw, one or zero cards left, armour, lethal and the rule for stopping resolution. Protect the second draw from a failing presentation listener. Check both [draw queues](../../Assets/_Project/Scripts/UI/NativeCardDrawPresentation.cs) and opponent visibility.
+
+### Arcane Missiles · EX1_277 · DBF 564
+
+Use three separate one-damage choices. Select among the living enemy hero and living enemy minions again for every hit. [Board](../../Assets/_Project/Scripts/Core/Board.cs) deliberately defers removal during an action, so dead minions can remain in the list. Filter them out between hits. Preserve hit order and repeats for observers. Resolve the lethal cutoff explicitly before implementation. Test deterministic choices independently of visual randomness, single targets, armour and repeated hits. Keep the existing [action and cleanup boundaries](Phase-3-effect-ordering.md). Define death ordering before adding triggers.

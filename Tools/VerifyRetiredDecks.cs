@@ -97,15 +97,16 @@ public static class VerifyRetiredDecks
             Check(front.Draft.Count == 0, "Retired card entered a new deck");
             if (!simulated)
             {
-                foreach (var card in additions)
+                var custom = new[] { db.ByLegacyName("TestCard_VerdantGrowth"), db.ByLegacyName("TestCard_RebirthsTouch") };
+                foreach (var card in additions.Concat(custom))
                 {
-                    front.FilterCollection(11, card.manaCost, card.cardName);
+                    front.FilterCollection(card.isCustom ? -1 : 11, card.manaCost, card.cardName);
                     await Settle();
                     var entry = front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().Single();
-                    Check(entry.view.Card.Data == card && entry.view.button.interactable, "Missing Neutral addition");
+                    Check(entry.view.Card.Data == card && entry.view.button.interactable, "Missing active choice " + card.cardName);
                     entry.view.button.onClick.Invoke();
                 }
-                Check(front.Draft.Cards.SequenceEqual(additions), "Wrong new deck identities");
+                Check(front.Draft.Cards.SequenceEqual(additions.Concat(custom)), "Wrong new deck identities");
             }
             front.backButton.onClick.Invoke();
             front.EditDeck(0);

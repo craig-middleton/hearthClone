@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HearthstoneClone.AI;
 using HearthstoneClone.Cards;
+using HearthstoneClone.Core;
 using HearthstoneClone.UI;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
@@ -129,8 +131,11 @@ public static class VerifyCardDatabase
             var (legacy, id) = Baseline[i];
             Check(db.ByDeckId(id) == card && db.ByLegacyName(legacy) == card, "Wrong deck identity for " + legacy);
             if (Prints.Any(p => p.legacy == legacy)) continue;
-            Check(db.IdentityOf(card) == CardIdentity.Prototype && string.IsNullOrEmpty(card.sourceCardId) &&
-                db.PrintFor(card).cardClass == CardClass.Unknown, "Guessed identity for " + legacy);
+            var expected = legacy == "TestCard_VerdantGrowth" || legacy == "TestCard_RebirthsTouch"
+                ? CardIdentity.Custom : CardIdentity.Prototype;
+            Check(db.IdentityOf(card) == expected && string.IsNullOrEmpty(card.sourceCardId) &&
+                card.sourcePrint.Equals(default(CardPrint)) && db.PrintFor(card).Equals(default(CardPrint)),
+                "Wrong local identity or unexpected source metadata for " + legacy);
         }
         foreach (var expected in Prints)
         {
@@ -143,7 +148,8 @@ public static class VerifyCardDatabase
                 card.cardType == (expected.hero == CardClass.Mage ? CardType.Spell : CardType.Minion),
                 "Wrong print or type for " + expected.source);
         }
-        Check(db.Cards.Count(c => db.IdentityOf(c) == CardIdentity.Prototype) == 15 &&
+        Check(db.Cards.Count(c => db.IdentityOf(c) == CardIdentity.Prototype) == 13 &&
+            db.ActiveCards.Single(c => db.IdentityOf(c) == CardIdentity.Prototype) == db.ByLegacyName("TestCard_MagePupil") &&
             db.Cards.Take(Baseline.Length).Count(c => c.cardType == CardType.Minion) == 16, "Changed baseline breakdown");
         Check(db.ByDeckId(null) == null && db.ByLegacyName("") == null && db.BySourceId("cs2_029") == null &&
             db.BySourceId("Fireball") == null && db.ByDbfId(0) == null, "Missing key or name resolved as an identity");
@@ -152,11 +158,71 @@ public static class VerifyCardDatabase
             db.ActiveCards.Where(c => c.cardType == CardType.Minion).All(c =>
                 db.PrintFor(c).cardClass == CardClass.Neutral && db.IdentityOf(c) == CardIdentity.Identified),
             "Expected all 16 active minions to be verified Neutral prints");
+        CheckCustomSpells(db);
         CheckAdditions(game);
         CheckSavedDecks(db);
         CheckInvalidData(db, game.coinCard);
-        return new[] { "38 catalogue entries, 26 active, 23 exact prints, 12 retired prototypes and separate Coin",
+        return new[] { "38 catalogue entries, 26 active, 23 exact prints, two custom spells, one active and 12 retired prototypes and separate Coin",
             "Frozen v1/v2 fixtures, active order, simulated retirement, rejected lists and lookup collisions passed" };
+    }
+
+    static void CheckCustomSpells(CardDatabase db)
+    {
+        var growth = db.ByLegacyName("TestCard_VerdantGrowth");
+        var heal = db.ByLegacyName("TestCard_RebirthsTouch");
+        var draft = new DeckSelection(db, 2);
+        void CheckSpell(CardData card, string name, string text, TargetRequirement target, string portrait, string effect)
+        {
+            Check(db.IsActive(card) && card.isCustom && card.cardName == name && card.description == text &&
+                card.cardType == CardType.Spell && card.manaCost == 3 && card.spellSchool == SpellSchool.Nature &&
+                card.visualShape == SpellVisualShape.SingleTarget && card.targetRequirement == target &&
+                UnityEditor.AssetDatabase.AssetPathToGUID(UnityEditor.AssetDatabase.GetAssetPath(card.artwork)) == portrait &&
+                UnityEditor.AssetDatabase.AssetPathToGUID(UnityEditor.AssetDatabase.GetAssetPath(card.onPlayEffect)) == effect,
+                "Custom card definition changed for " + name);
+            Check(draft.Add(card) && draft.Add(card) && !draft.Add(card) && draft.Remove(card) && draft.Add(card),
+                "Custom card unavailable or exceeded copy limit for " + name);
+        }
+        CheckSpell(growth, "Verdant Growth", "Give a minion +3/+3.", TargetRequirement.AnyMinion,
+            "e26548295d98fb4948e8baa5c27084cf", "1733404f905e4c82a73da00a8c0b6c68");
+        CheckSpell(heal, "Rebirth's Touch", "Restore 6 Health to a friendly minion or your hero.", TargetRequirement.Friendly,
+            "194c44ac55f64b96f97313e703a2f59e", "8030a61aa43e430d8e0ea82acf29e135");
+
+        var human = new Player("Human");
+        var ai = new Player("AI");
+        var board = new Board(human, ai);
+        var turns = new TurnManager(board);
+        turns.StartGame(human);
+        var context = new GameContext(board);
+        var friendly = new Minion("Friendly", 1, 10) { CurrentHealth = 2 };
+        var enemy = new Minion("Enemy", 2, 5);
+        human.BoardMinions.Add(friendly);
+        ai.BoardMinions.Add(enemy);
+        var hand = new PlayerHand(human, new List<CardData>());
+        human.CurrentMana = 9;
+        human.Health = 28;
+        hand.AddCardToHand(growth);
+        hand.AddCardToHand(heal);
+        hand.AddCardToHand(heal);
+        Check(!hand.PlayCard(hand.Hand[0], context, new Target(human)) &&
+            !hand.PlayCard(hand.Hand[1], context, new Target(ai)) &&
+            !hand.PlayCard(hand.Hand[1], context, new Target(enemy)) && hand.Hand.Count == 3 && human.CurrentMana == 9,
+            "Illegal custom targets accepted or spent resources");
+        Check(hand.PlayCard(hand.Hand[0], context, new Target(enemy)) && enemy.CurrentAttack == 5 &&
+            enemy.CurrentHealth == 8 && enemy.MaxHealth == 8, "Growth failed on an opposing minion");
+        Check(hand.PlayCard(hand.Hand[0], context, new Target(friendly)) && friendly.CurrentHealth == 8 &&
+            hand.PlayCard(hand.Hand.Single(), context, new Target(human)) && human.Health == human.MaxHealth &&
+            hand.Hand.Count == 0 && human.CurrentMana == 0, "Friendly heal amount, cap or cost changed");
+
+        turns.EndTurn();
+        ai.CurrentMana = 6;
+        ai.Health = 20;
+        enemy.CurrentHealth = 7;
+        var bot = new PlayerHand(ai, new List<CardData>());
+        bot.AddCardToHand(growth);
+        bot.AddCardToHand(heal);
+        new AIController(bot, context, board).TakeTurn();
+        Check(bot.Hand.Count == 0 && ai.CurrentMana == 0 && ai.Health == 26 &&
+            enemy.CurrentAttack == 8 && enemy.MaxHealth == 11, "AI failed to use both custom spells");
     }
 
     static void CheckAdditions(EffectTester game)
@@ -285,6 +351,13 @@ public static class VerifyCardDatabase
             copy.name = original.name;
             copy.cardName = original.cardName;
             var snapshot = new CardDatabase(list);
+            copy.isCustom = true;
+            var conflict = new CardDatabase(list, coin, list);
+            Check(conflict.Issues.Count > 0 && conflict.ActiveCards.Count == 0 &&
+                conflict.IdentityOf(copy) == CardIdentity.InvalidPrint && conflict.ByDeckId(copy.DeckId) == copy &&
+                conflict.BySourceId(copy.sourceCardId) == null && conflict.ByDbfId(copy.sourcePrint.dbfId) == null,
+                "A custom card claimed a source print or lost its saved identity");
+            copy.isCustom = false;
             copy.sourcePrint.dbfId = 0;
             Check(snapshot.PrintFor(copy).dbfId == other.sourcePrint.dbfId &&
                 snapshot.ByDbfId(other.sourcePrint.dbfId) == copy, "Metadata drifted from its index");

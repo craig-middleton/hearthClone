@@ -2103,3 +2103,9 @@ Release checks now pin the set and rarity per addition. A search for Murloc shou
 [Reckless Rocketeer and Stormwind Knight](Docs/Recovery/Phase-5-neutral-minions.md#batch-6) complete the twelve proposed Neutral additions. Charging Rhino and Stormwind Rider retain their own IDs, stats and costs for existing decks. Rocketeer has less health than Rhino. Knight costs one less than Rider and trades attack for health. All four use the existing Charge rules. Tests cover both seats, the older Wolf Rider and immediate trades in both orders.
 
 All 16 active minions now have verified Neutral prints. Warrior could fill 30 slots but has only 32 eligible copies, all Neutral. Mixed decks remain enabled. The three proposed Mage spells depend on verified freeze, draw and random hit behaviour before a joint release. Preserve the old effects, including the one shared with the Coin.
+
+## 29 December 2026 — Phase 5 batch 7, two permanent custom spells
+
+Craig chose to retain [Verdant Growth and Rebirth’s Touch](Docs/Recovery/Phase-5-custom-spells.md) for new decks and existing saves. The two published assets now opt into a custom identity. The original names, portraits, Nature school, effects, costs, targeting, deck IDs and aliases stay intact. The separate duplicates outside the catalogue remain untouched. A custom spell has no official class or source print.
+
+The revised plan keeps all 26 choices today. Once the three Mage spells are ready, only Mage Pupil moves to saved-only use. The compatibility test now exercises 41 definitions, 28 active choices and 13 retirements with synthetic additions. The current game still has 38 definitions and 12 retirements. The mechanics review covers enemy-only Freeze, draw and fatigue, and sequential damage. No future spell entered this release.

@@ -162,8 +162,10 @@ namespace HearthstoneClone.Cards
 
         [Header("Identity")]
         public string cardName;
+        // Custom designs keep their deck keys and leave both source fields empty.
+        // Older assets default to false, including unmapped prototypes.
+        public bool isCustom;
         // Original stable CardID, independent of translated names or local asset filenames.
-        // Empty means this prototype has not been mapped to an original collectible card.
         public string sourceCardId;
         public CardPrint sourcePrint;
         [TextArea] public string description;

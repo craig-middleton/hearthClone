@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 29 December 2026 — Phase 5 batch 6. Limits in HANDOFF.md._
+_Updated 29 December 2026 — Phase 5 batch 7. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -130,7 +130,7 @@ Constraint notes live above; these rows say what each file does.
 | `AICombatEvaluator.cs` | `Scripts/AI/` | Stateless favorable/unfavorable trade evaluation. Taunt, lethal through armor, changing board state and effect target selection remain AIController responsibilities; no claim of comprehensive competitive strategy. |
 
 ## Card Pool
-Both frontend scenes have **38 catalogue entries and 26 active cards** (16 minions, 10 spells). [Phase 5 batch 6](Docs/Recovery/Phase-5-neutral-minions.md#batch-6) brings the active pool to 23 identified prints and three prototype spells. Ancient Colossus, Shielded Guardian, River Crocodile, Boulderfist, Goblin, Watchman, Bear, Warhorse, Murloc, Stone Guardian, Charging Rhino and Stormwind Rider remain playable from existing saves with their original rules. Both decks contain 30 regular cards. The nonstarter receives an extra Coin after mulligan. Random starter by default, forced starters for tests. TestScene remains separate.
+Both frontend scenes have **38 catalogue entries and 26 active cards** (16 minions, 10 spells). [Phase 5 batch 7](Docs/Recovery/Phase-5-custom-spells.md) keeps 23 identified prints, two permanent custom spells and one active prototype. Ancient Colossus, Shielded Guardian, River Crocodile, Boulderfist, Goblin, Watchman, Bear, Warhorse, Murloc, Stone Guardian, Charging Rhino and Stormwind Rider remain playable from existing saves with their original rules. Both decks contain 30 regular cards. The nonstarter receives an extra Coin after mulligan. Random starter by default, forced starters for tests. TestScene remains separate.
 
 | Minion | Cost | A/H | Note |
 |---|---|---|---|
@@ -167,7 +167,7 @@ Spells:
 | Cone of Cold | 3 | ConeOfColdEffect: 1 + Freeze to target and living neighbours | AnyMinion |
 | The Coin | 0 | `Effect_GainMana1` | Self — **not in the pool**, granted via `EffectTester.coinCard` |
 
-Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/Arcane Bolt no longer share a globally rewritten historical effect. Mage Pupil, Verdant Growth and Rebirth’s Touch remain unmapped prototype effects. Original laptop data and current official references are distinguished in the source audit. Native cost/stats/rich descriptions bind live; approved names, artwork and fonts were preserved.
+Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/Arcane Bolt no longer share a globally rewritten historical effect. Verdant Growth and Rebirth’s Touch are permanent custom Nature spells. Their catalogue assets carry `isCustom` and keep their empty source fields, IDs and v1 aliases. Mage Pupil is the last active prototype. Its mana effect is shared with the Coin. Original laptop data and current official references are distinguished in the source audit. Native cost/stats/rich descriptions bind live; approved names, artwork and fonts were preserved.
 
 **`targetsSelf: bool` → `TargetRequirement` enum (session 31).** Not a Constraint-12-style silent flip: the field was renamed, not just added, so Unity doesn't fall back to a C# initializer for existing assets — it just drops the old serialized `targetsSelf` key. All four spell assets (plus every other `CardData` asset that still had a stray `targetsSelf: 0` from Constraint 12's re-serialization hazard) were hand-edited in this session to carry the new `targetRequirement` key directly in their YAML, so no *spell* relies on a default fallback — the 12 minion assets still omit `targetRequirement` and read `None` (see Constraint 12).
 
@@ -181,15 +181,15 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 
 ## Known Issues — real, not fixed
 - Craig remains dissatisfied with broad gameplay and graphics. See the [26-card baseline audit](Docs/Recovery/Current-live-parity-audit.md) for whole-client gaps and [source evidence](Docs/Recovery/Current-card-parity-source.md) for earlier balance decisions.
-- All 15 prototype identities remain unverified. Format and class legality, broad modern rules and cards, weapons, hero attacks, triggers, multiplayer and progression are unimplemented.
+- Thirteen prototypes have no verified source print. The two custom cards intentionally have no official print or class. Format and class legality, broad modern rules and cards, weapons, hero attacks, triggers, multiplayer and progression are unimplemented.
 - Shared native aiming now covers attacks, targeted spell drags and Fireblast, but original dynamic link motion/perspective/held-card positioning and board/power/keyword inspection remain incomplete. Original hand-play/placement/summon/death sequences, power/area VFX and per-card audio remain major gaps. Hero idle/flash and hand hover still contain custom motion. Only Fireball/Frostbolt have installed original spell effects. Small/medium/mega impact bindings are installed; the original 6–7 large visual is missing and deliberately omitted. Source splats are integrated across attacks/spells/Fireblast/area damage, with readable numbers and all eleven focused feedback cases verified; broader aesthetic parity remains open.
 - Rendering/shader/lighting/bloom/distortion/shake/mixer compatibility limits remain. Current remote official imagery is reference only; fixes must use original assets on the laptop. Missing dependencies cannot be invented or replaced with generic substitutes.
 - The rope is a local configurable 75-second policy, not recovered server opening/AFK/card-modified timing. No performance profile, current-client matched-resolution visual approval or physical audio review is claimed.
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. Stop after [Phase 5 batch 6](Docs/Recovery/Phase-5-neutral-minions.md#batch-6). Confirm the next batch with Craig. Keep mixed decks, saved IDs, opening, Coin, mulligan and layering.
-2. Follow the [roadmap](Docs/ROADMAP.md). The 16 Neutral and seven Mage prints supply 46 eligible copies for Mage and 32 for Warrior. Warrior has no class cards. Agree on deck and hero eligibility before enforcing classes. Review the [three proposed Mage spells](Docs/Recovery/Phase-2-replacement-design.md#proposed-roster) together. Define death order before triggers.
+1. Stop after [Phase 5 batch 7](Docs/Recovery/Phase-5-custom-spells.md). Confirm the next batch with Craig. Keep mixed decks, saved IDs, opening, Coin, mulligan and layering.
+2. Follow the [roadmap](Docs/ROADMAP.md). The 16 Neutral and seven Mage prints supply 46 eligible copies for Mage and 32 for Warrior. Warrior has no class cards. Agree on deck and hero eligibility before enforcing classes. Start with Frost Nova mechanics when approved. The [three proposed Mage spells](Docs/Recovery/Phase-2-replacement-design.md#proposed-roster) would enter together and retire only Mage Pupil, leaving 28 active choices. Define death order before triggers.
 3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.
 5. See `NETWORKING_PREP.md` only if Phase 9 is explicitly started. Recheck its historical inventory first.

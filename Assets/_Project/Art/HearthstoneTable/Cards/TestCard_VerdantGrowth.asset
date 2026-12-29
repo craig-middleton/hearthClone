@@ -15,6 +15,7 @@ MonoBehaviour:
   deckId: 342e832d65be02aad803a40a07f4dd84
   legacyDeckName: TestCard_VerdantGrowth
   cardName: Verdant Growth
+  isCustom: 1
   description: Give a minion +3/+3.
   artwork: {fileID: 21300000, guid: e26548295d98fb4948e8baa5c27084cf, type: 2}
   manaCost: 3
