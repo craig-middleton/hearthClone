@@ -11,6 +11,8 @@ namespace HearthstoneClone.Cards
         public event System.Action<CardInstance, IReadOnlyList<Minion>> CardPlayed;
         public event System.Action<CardInstance, Target> CardResolved;
         public event System.Action<CardInstance, int> CardDrawn;
+        // Repeats and hero hits cannot be represented by the area minion list.
+        public event System.Action<CardInstance, IReadOnlyList<MissileHit>> MissilesResolved;
         public readonly Player CorePlayer;
         public List<CardInstance> Deck = new List<CardInstance>();
         public List<CardInstance> Hand = new List<CardInstance>();
@@ -194,15 +196,19 @@ namespace HearthstoneClone.Cards
             // Insertion can change adjacency. Publish the exact members the effect
             // used, even when a newly summoned minion dies before it gets a view.
             IReadOnlyList<Minion> affectedMinions = null;
+            IReadOnlyList<MissileHit> hits = null;
             var effect = card.Data.onPlayEffect;
             if (effect is IAreaDamageEffect area)
                 affectedMinions = area.ExecuteArea(context, effectTarget, CorePlayer);
+            else if (effect is RandomMissileEffect missiles)
+                hits = missiles.ExecuteMissiles(context, CorePlayer);
             else if (effect is DrawCardsEffect)
                 effect.Execute(new GameContext(context.Board, CorePlayer, DrawCard), effectTarget, CorePlayer);
             else if (effect != null)
                 effect.Execute(context, effectTarget, CorePlayer);
 
             NotifyObservers(CardResolved, card, effectTarget);
+            if (hits != null) NotifyObservers(MissilesResolved, card, hits);
             NotifyObservers(CardPlayed, card, affectedMinions);
         }
 

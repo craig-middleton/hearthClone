@@ -299,8 +299,8 @@ namespace HearthstoneClone.UI
             if (spellAnimationSequencer == null) return;
             if (spellAnimationSequencer.nativeEffects != null) return; // Both players are observed through CardResolved.
             if (card.Data.onPlayEffect == null) return;
-            // Area damage and draws are presented through CardPlayed and CardDrawn.
-            if (card.Data.onPlayEffect is IAreaDamageEffect or DrawCardsEffect) return;
+            // Area damage, draws and missiles have dedicated hand notifications.
+            if (card.Data.onPlayEffect is IAreaDamageEffect or DrawCardsEffect or RandomMissileEffect) return;
 
             // BoardSweep has no single target Transform to travel to - ResolveViewTransform
             // was never the right tool for it (for a Self-target card like Blizzard it

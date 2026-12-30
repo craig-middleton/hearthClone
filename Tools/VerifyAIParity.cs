@@ -19,12 +19,13 @@ public static class VerifyAIParity
         public readonly Board Board;
         public readonly PlayerHand Hand;
         public readonly AIController AI;
-        public Match()
+        public Match(Func<int, int> chooseIndex = null)
         {
             Board = new Board(Human, Bot);
             new TurnManager(Board).StartGame(Bot);
             Hand = new PlayerHand(Bot, new List<CardData>());
-            AI = new AIController(Hand, new GameContext(Board), Board);
+            var context = chooseIndex == null ? new GameContext(Board) : new GameContext(Board, chooseIndex);
+            AI = new AIController(Hand, context, Board);
         }
         public Minion Add(Player owner, string name, int attack, int health, bool taunt = false, bool ready = false)
         {
@@ -59,6 +60,57 @@ public static class VerifyAIParity
         Check(m.Hand.Hand.Count == 1 && m.Hand.Hand[0].Data == body && m.Bot.CurrentMana == 8 && m.Bot.BoardMinions.Count == 0,
             "AI spent an earlier hand entry before winning or continued playing after lethal");
         results.Add("Immediate spell lethal through Armor precedes hand-order spending and killable decoys; no actions after the win");
+    }
+    static void Missiles(List<UnityEngine.Object> created, List<string> results)
+    {
+        var spell = Card(created, "Arcane Missiles", Effect<RandomMissileEffect>(created), TargetRequirement.Self);
+        spell.spellSchool = SpellSchool.Arcane;
+        var body = Card(created, "Earlier body", null, TargetRequirement.None, 1, CardType.Minion);
+        var coin = Card(created, "The Coin", Effect<GainManaEffect>(created), TargetRequirement.Self, 0);
+        var bounds = new List<int>();
+        Match Setup(int mana, params CardData[] cards)
+        {
+            bounds.Clear();
+            var m = new Match(limit => { bounds.Add(limit); return limit - 1; });
+            m.Bot.CurrentMana = mana;
+            m.Human.Health = 2; m.Human.Armor = 1;
+            foreach (var card in cards) m.Hand.AddCardToHand(card);
+            return m;
+        }
+
+        var win = Setup(2, body, spell);
+        win.Add(win.Human, "Dead", 2, 0);
+        var spare = win.Add(win.Bot, "Ready", 2, 2, ready: true);
+        win.AI.TakeTurn();
+        Check(win.Human.Health == 0 && win.Human.Armor == 0 && win.Hand.Hand.Single().Data == body &&
+            win.Bot.CurrentMana == 1 && !spare.HasAttackedThisTurn && bounds.SequenceEqual(new[] { 1, 1, 1 }),
+            "AI missed certain missile lethal, sampled extra hits or continued after the win");
+
+        foreach (bool protectedByArmor in new[] { false, true })
+        {
+            var m = Setup(1, body, spell);
+            if (protectedByArmor) m.Human.Armor++;
+            else m.Add(m.Human, "Another possible target", 2, 4);
+            m.AI.TakeTurn();
+            Check(m.Hand.Hand.Single().Data == spell && m.Bot.BoardMinions.Single().MinionName == body.cardName &&
+                bounds.Count == 0, "AI predicted random hits or ignored armour when planning lethal");
+        }
+
+        var enabled = Setup(0, spell, coin);
+        enabled.AI.TakeTurn();
+        Check(enabled.Hand.Hand.Count == 0 && enabled.Bot.CurrentMana == 0 && enabled.Human.Health == 0 &&
+            bounds.Count == 3, "AI missed a Coin-enabled volley or rolled during Coin planning");
+
+        var follow = Setup(2, spell, body, spell);
+        follow.Human.Health = 4;
+        var victim = follow.Add(follow.Human, "Cleared Taunt", 1, 1, taunt: true);
+        var rows = new List<int>();
+        follow.Hand.CardResolved += (_, _) => rows.Add(follow.Human.BoardMinions.Count);
+        follow.AI.TakeTurn();
+        Check(rows.SequenceEqual(new[] { 1, 0 }) && bounds.SequenceEqual(new[] { 2, 1, 1, 1, 1, 1 }) &&
+            victim.IsDead && follow.Hand.Hand.Single().Data == body && follow.Human.Health == 0,
+            "AI failed to clear the first victim before reprioritising a second lethal volley");
+        results.Add("Missiles prioritise certain hero lethal through armour, avoid speculative rolls and recheck after cleanup");
     }
     static void ConditionalDamage(List<UnityEngine.Object> created, List<string> results)
     {
@@ -270,7 +322,7 @@ public static class VerifyAIParity
         var created = new List<UnityEngine.Object>(); var results = new List<string>();
         try
         {
-            SpellLethal(created, results); ConditionalDamage(created, results); Healing(created, results);
+            SpellLethal(created, results); Missiles(created, results); ConditionalDamage(created, results); Healing(created, results);
             Freeze(created, results); Mana(created, results); Draw(created, results); TauntLethal(results);
             Cone(created, results, CardType.Spell); Cone(created, results, CardType.Minion);
             TargetedMinion(created, results);

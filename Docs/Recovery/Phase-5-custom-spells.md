@@ -31,7 +31,7 @@ Search in the unfiltered book finds the minion. An old slot can hold both versio
 | State | Catalogue | Active | Verified | Custom | Active prototype | Saved only |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Batch 7 | 38 | 26 | 23 | 2 | 1 | 12 |
-| Batches 8–10 | 39 | 26 | 23 | 3 | 0 | 13 |
+| Batches 8–11 | 39 | 26 | 23 | 3 | 0 | 13 |
 | Proposed joint spell release | 42 | 29 | 26 | 3 | 0 | 13 |
 
 - All three custom designs remain active through the proposed Mage spell release. All original aliases and every published ID remain resolvable.
@@ -65,4 +65,10 @@ Run VerifyArcaneIntellect, VerifyAIParity and VerifyArcaneDrawPresentation in is
 
 ### Arcane Missiles · EX1_277 · DBF 564
 
-Use three separate one-damage choices. Select among the living enemy hero and living enemy minions again for every hit. [Board](../../Assets/_Project/Scripts/Core/Board.cs) deliberately defers removal during an action, so dead minions can remain in the list. Filter them out between hits. Preserve hit order and repeats for observers. Resolve the lethal cutoff explicitly before implementation. Test deterministic choices independently of visual randomness, single targets, armour and repeated hits. Keep the existing [action and cleanup boundaries](Phase-3-effect-ordering.md). Define death ordering before adding triggers.
+**Batch 11 · mechanics only.** The [temporary Arcane spell](../../Tools/VerifyArcaneMissiles.cs) costs one mana. Self resolution supplies the caster without requiring a chosen target. [RandomMissileEffect](../../Assets/_Project/Scripts/Effects/RandomMissileEffect.cs) resolves three one-damage hits. Before each hit, the enemy hero occupies slot zero and each living enemy minion gets one equally likely slot in board order. Taunt has no influence. A survivor can be hit again. Dead minions stay on the board until the existing [action cleanup](Phase-3-effect-ordering.md) but leave the next selection. Armour absorbs damage first. Hero death ends the cast immediately, with no unused rolls.
+
+[GameContext](../../Assets/_Project/Scripts/Core/GameContext.cs) owns the missile choices. Production uses a separate System.Random instance. Tests supply an index function and check the size of each target pool. No future choices are sampled by previews or the [AI](../../Assets/_Project/Scripts/AI/AIController.cs). The bot gives an affordable spell lethal priority only if the hero is the sole living enemy and the total damage covers health and armour. The normal loop can still cast it against a mixed board or enable it with the Coin.
+
+[PlayerHand](../../Assets/_Project/Scripts/Cards/PlayerHand.cs) publishes CardResolved, then MissilesResolved, then CardPlayed inside one action. Each entry in the read-only missile list preserves the struck character’s identity, damage, health and armour after that hit, and whether it killed the character. The separate area list stays null. [BattleEffects](../../Assets/_Project/Scripts/UI/BattleEffects.cs) captures views before cleanup and queues the existing Arcane projectile and damage feedback in order. Only the killing hit owns a defeated minion snapshot. The ordinary spell path skips the caster projectile. This uses existing compatibility playback. Dedicated source motion and audio are deferred.
+
+Run VerifyArcaneMissiles, [VerifyAIParity](../../Tools/VerifyAIParity.cs) and [VerifyMissilePresentation](../../Tools/VerifyMissilePresentation.cs) in isolated Play mode. Run VerifyArcaneMissiles.Interrupted separately and expect two intentional listener errors. At the joint release, verify the actual print, portrait, title, permanent ID, cost, school, targeting and effect values. Replace the temporary spell and absence checks with the admitted asset and repeat both-seat tests.

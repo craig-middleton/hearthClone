@@ -197,9 +197,16 @@ namespace HearthstoneClone.AI
         }
 
         private static bool IsHeroLethal(CardInstance card, Player caster, Player opponent)
-            => card?.Data != null && card.Data.cardType == CardType.Spell &&
-                card.Data.targetRequirement == TargetRequirement.Any && card.Data.manaCost <= caster.CurrentMana &&
-                CardDamage.GetAmount(card.Data.onPlayEffect, caster) >= opponent.Health + opponent.Armor;
+        {
+            var data = card?.Data;
+            if (data == null || data.cardType != CardType.Spell || data.manaCost > caster.CurrentMana) return false;
+            long required = (long)opponent.Health + opponent.Armor;
+            // Never sample a future hit. Only count the whole volley when every missile must hit the hero.
+            if (data.onPlayEffect is RandomMissileEffect missiles)
+                return data.targetRequirement == TargetRequirement.Self && FirstLivingMinion(opponent) == null &&
+                    (long)missiles.missileCount * missiles.damagePerMissile >= required;
+            return data.targetRequirement == TargetRequirement.Any && CardDamage.GetAmount(data.onPlayEffect, caster) >= required;
+        }
 
         // The draw card leaves the hand before its effect. A preceding Coin frees another slot.
         private bool CanDrawAll(DrawCardsEffect draw, int cardsSpent) =>

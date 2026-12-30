@@ -183,9 +183,10 @@ namespace HearthstoneClone.UI
         }
         public void PlaySpell(CardData card,Player caster,Target target)
         {
-            // Draws have their own hand presentation. Self resolution must not
-            // launch a projectile at the caster or lock input for a combat effect.
-            if(card.cardType!=CardType.Spell||card.onPlayEffect is IAreaDamageEffect or DrawCardsEffect)return;
+            // These effects publish their own presentation data. Self resolution
+            // must not also launch a generic projectile at the caster.
+            if (card.cardType != CardType.Spell ||
+                card.onPlayEffect is IAreaDamageEffect or DrawCardsEffect or RandomMissileEffect) return;
             var destination=View(target);
             int damage=CardDamage.GetAmount(card.onPlayEffect,caster);
             if(originalSpells!=null&&destination!=null)
@@ -208,15 +209,27 @@ namespace HearthstoneClone.UI
             }
             PlayProjectile((caster==board.PlayerOne?oneFace:twoFace).transform.position,target,card.spellSchool,damage);
         }
+        public void PlayMissiles(Player caster, SpellSchool school, IReadOnlyList<MissileHit> hits)
+        {
+            var source = (caster == board.PlayerOne ? oneFace : twoFace).transform.position;
+            // Capture positions before cleanup. Only the killing hit owns a
+            // snapshot, even if earlier hits struck the same now-dead minion.
+            foreach (var hit in hits)
+            {
+                var target = hit.Hero != null ? new Target(hit.Hero) : new Target(hit.Minion);
+                PlayProjectile(source, target, school, hit.Damage, hit.Lethal);
+            }
+        }
+
         public void PlayPower(Player caster,HeroPowerKind kind,Target target,Transform button)
         {
             if(kind==HeroPowerKind.ArmorUp)Enqueue(Burst((caster==board.PlayerOne?oneFace:twoFace).transform.position,arcane,new Color(.65f,.8f,1),0,.7f));
             else PlayProjectile(button.position,target,SpellSchool.Fire,1);
         }
-        void PlayProjectile(Vector3 source,Target target,SpellSchool school,int damage)
+        void PlayProjectile(Vector3 source, Target target, SpellSchool school, int damage, bool? lethal = null)
         {
             var view=View(target);if(view==null)return;
-            var victim=target.TargetMinion!=null&&target.TargetMinion.IsDead?Ghost(view):null;
+            var victim = target.TargetMinion != null && (lethal ?? target.TargetMinion.IsDead) ? Ghost(view) : null;
             Enqueue(Projectile(source,target,view.position,school,damage,victim,CaptureActorPose(target,victim)));
         }
         IEnumerator Projectile(Vector3 source,Target target,Vector3 destination,SpellSchool school,int damage,GameObject victim,Func<Matrix4x4?> actorPose)

@@ -496,6 +496,8 @@ namespace HearthstoneClone.UI
                 gameManager.HeroPowerUsed+=(caster,kind,target)=>battleEffects.PlayPower(caster,kind,target,caster==playerOne?heroPowerButton.transform:opponentHeroPowerButton.transform);
                 playerOneHand.CardResolved+=(card,target)=>battleEffects.PlaySpell(card.Data,playerOne,target);
                 playerTwoHand.CardResolved+=(card,target)=>battleEffects.PlaySpell(card.Data,playerTwo,target);
+                playerOneHand.MissilesResolved += (card, hits) => battleEffects.PlayMissiles(playerOne, card.Data.spellSchool, hits);
+                playerTwoHand.MissilesResolved += (card, hits) => battleEffects.PlayMissiles(playerTwo, card.Data.spellSchool, hits);
             }
 
             if (areaSpellAnimator != null)
