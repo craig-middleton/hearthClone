@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 30 December 2026 — Phase 5 batch 12. Limits in HANDOFF.md._
+_Updated 30 December 2026 — Phase 5 batch 13 planning. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -193,9 +193,9 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. Stop after [Phase 5 batch 12](Docs/Recovery/Phase-5-custom-spells.md#batch-12--joint-mage-release). Review the roster and Phase 6 readiness with Craig in batch 13. Preserve mixed decks, saved IDs, opening, Coin, mulligan and layering.
-2. Follow the [roadmap](Docs/ROADMAP.md). The 16 Neutral and ten Mage prints supply 52 eligible copies for Mage and 32 for Warrior. Warrior has no class cards. Agree on deck and hero eligibility before enforcing classes. Define death order before triggers.
-3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
+1. Stop after [Phase 5 batch 13](Docs/Recovery/Phase-5-expansion.md). Two heroes and 29 active cards are live. Six heroes and [100 choices](Docs/Recovery/Phase-5-roster.csv) are the goal. Keep mixed decks, historical IDs and custom cards.
+2. Review [Coin audio](Docs/Recovery/Phase-5-presentation.md) next. Then address card appearance, movement, targeting and frame pacing before more heroes. Preserve the opening, mulligan, layering, approved menus, board and collection.
+3. Follow the [roadmap](Docs/ROADMAP.md). Verify graphics, spell effects and audio alongside each release. Agree on class eligibility before enforcement and death order before triggers. Phase 8 retains final polish, menu transitions and archived page turns. The 6–7 impact still needs its own source.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.
 5. See `NETWORKING_PREP.md` only if Phase 9 is explicitly started. Recheck its historical inventory first.
 

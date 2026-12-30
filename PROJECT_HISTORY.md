@@ -2145,3 +2145,9 @@ The five unfinished page-turn files, including both Unity identifiers, are toget
 [Frost Nova, Arcane Intellect and Arcane Missiles](Docs/Recovery/Phase-5-custom-spells.md#batch-12--joint-mage-release) now have permanent definitions. The previous three batches exercised the mechanics with disposable cards. Batch 12 switched rules, presentation and AI checks to the published cards. Both scenes append the same three IDs to the catalogue and active list. No saved alias, earlier position or effect changed.
 
 The ten Mage prints now span two collection pages. The collection test visits both and searches for each new spell under its mana filter. Deck compatibility checks now exercise the live catalogue as well as the reordered same-name scenario. The Linux test edited a deck holding two copies of each retired identity and each original custom spell, verified cancellation and recovery, then selected a fresh deck and reloaded both slots.
+
+## 30 December 2026 — Phase 5 batch 13, roster and presentation review
+
+Craig set a six-hero, 100-card goal and brought visual and audio work forward. The [expansion plan](Docs/Recovery/Phase-5-expansion.md) records 29 live choices, 71 candidates with source and portrait evidence, four proposed heroes and why mixed opening hands need monitoring. Existing decks retain their exact identities. Class restrictions remain undecided.
+
+The [presentation plan](Docs/Recovery/Phase-5-presentation.md) starts with Craig's reports of a silent Coin, odd card appearance, clunky movement and awkward aiming. The opening flip clip exists but the binding and playback call are missing. Receipt and spending use separate paths. Address these issues and existing effects before new heroes, then check presentation at each release. Phase 8 keeps the final review and archived page turns. This batch changed documentation only.

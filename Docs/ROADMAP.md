@@ -1,6 +1,6 @@
 # HearthClone development roadmap
 
-Agreed with Craig on 21 December 2026. Use these nine phases as a guide for planning. Craig chooses the scope of each batch. Visual polish is deferred to Phase 8.
+Agreed with Craig on 21 December 2026. Use these nine phases as a guide for planning. Craig chooses the scope of each batch. On 30 December Craig moved graphics, sound, spell effects and smoothness into Phase 5 alongside roster expansion. Phase 8 remains the final presentation review.
 
 Read the [rolling handoff](../HANDOFF.md) for the current task and the [full Phase 1 code review](Recovery/Phase-1-code-review.md) for the evidence behind this plan. The review covers the game at `c020445`.
 
@@ -12,13 +12,30 @@ Read the [rolling handoff](../HANDOFF.md) for the current task and the [full Pha
 | 2 | Proper card database | [Batch 5 review](Recovery/Phase-2-readiness.md) found the [database](Recovery/Phase-2-card-database.md) and [saved-deck protections](Recovery/Phase-2-deck-compatibility.md) ready for Phase 3. Phase 2 kept the original 26 active and documented [15 prototypes](Recovery/Phase-2-prototype-review.md) and the [replacement plan](Recovery/Phase-2-replacement-design.md). |
 | 3 | Gameplay mechanics and rules expansion | Batches 1 and 2 share turn ownership, game-over checks and [legal card choices](../Assets/_Project/Scripts/Cards/PlayerHand.cs). Batches 3 and 4 added [targeted minion placement and cancellation](Recovery/Phase-3-targeted-minions.md). Batches 5 and 6 [reviewed death resolution and fixed area hit reporting](Recovery/Phase-3-effect-ordering.md). Batches 7 and 8 fixed [Player Two opening End Turn availability](../Assets/_Project/Scripts/UI/NativeOpeningSequence.cs) and [collection shutdown](../Assets/_Project/Scripts/UI/FrontEndController.cs). Batch 9 [isolated failing card listeners](Recovery/Phase-3-effect-ordering.md#batch-9-fix). Batch 10 [blocked nested card plays](Recovery/Phase-3-effect-ordering.md#batch-10-fix). [Batch 11 review](Recovery/Phase-3-readiness.md) supports starting Phase 4 with hero and power ownership. Define death ordering before adding triggers. Keep the Core, Cards and Effects assemblies. |
 | 4 | Heroes, classes and deck management | [Batch 1](Recovery/Phase-4-hero-ownership.md) binds each power to its hero and protects resolution. [Batches 2 and 3](Recovery/Phase-4-hero-selection.md#batch-3-implementation) reviewed saves and added optional hero selection for either seat. [Batch 4](Recovery/Phase-4-readiness.md) found mixed decks ready for Phase 5. Keep Save Deck and Clear Deck. Revisit misleading Mage labels and class limits as the pool grows. |
-| 5 | Playable card expansion | [Batch 1](Recovery/Phase-5-neutral-minions.md) added War Golem and Sen'jin Shieldmasta. [Batch 2](Recovery/Phase-5-neutral-minions.md#batch-2) added River Crocolisk and Boulderfist Ogre. [Batch 3](Recovery/Phase-5-neutral-minions.md#batch-3) added Frostwolf Grunt and Bloodfen Raptor. [Batch 4](Recovery/Phase-5-neutral-minions.md#batch-4) added Oasis Snapjaw and Chillwind Yeti. [Batch 5](Recovery/Phase-5-neutral-minions.md#batch-5) added Murloc Raider and Fen Creeper. [Batch 6](Recovery/Phase-5-neutral-minions.md#batch-6) added Reckless Rocketeer and Stormwind Knight. [Batch 7](Recovery/Phase-5-custom-spells.md) keeps Verdant Growth and Rebirth’s Touch permanently as custom cards. [Batch 8](Recovery/Phase-5-custom-spells.md#batch-8--mage-pupil) adds Mage Pupil as a custom 2/2 minion and keeps the old spell in saved decks alongside the twelve retired minions. [Batch 9](Recovery/Phase-5-custom-spells.md#frost-nova--cs2_026--dbf-587) prepares Frost Nova’s three-mana Freeze and AI checks with a temporary card. [Batch 10](Recovery/Phase-5-custom-spells.md#arcane-intellect--cs2_023--dbf-555) prepares Arcane Intellect’s two ordered draws, fatigue handling and hand presentation. [Batch 11](Recovery/Phase-5-custom-spells.md#arcane-missiles--ex1_277--dbf-564) prepares Arcane Missiles with separate random hits and ordered playback. [Batch 12](Recovery/Phase-5-custom-spells.md#batch-12--joint-mage-release) adds all three spells to both scenes and the collection with independent permanent IDs. Review roster balance and Phase 6 readiness next. |
+| 5 | Playable roster and presentation | [Batches 1–6](Recovery/Phase-5-neutral-minions.md) replaced prototypes. [Batches 7–12](Recovery/Phase-5-custom-spells.md) kept three custom cards and released three Mage spells. [Batch 13](Recovery/Phase-5-expansion.md) plans six playable heroes and 100 active cards with sound, effects and smoothness checks throughout. |
 | 6 | AI improvements | Improve combined lethal decisions, target choices, trading and mana use. Add reproducible decision scenarios. |
 | 7 | Single-player completion and Linux release | Validate the complete offline experience in a standalone player, including persistence, full matches, rematches, performance and packaging. |
-| 8 | Visual polish and presentation refinement | Revisit deferred presentation issues using original assets and verified source evidence. Preserve approved rendering, geometry and interactions. |
+| 8 | Final visual and audio polish | Review consistency, mix, frame pacing and remaining gaps across the game. Revisit the archived collection page turns and menu transitions. Preserve approved geometry and interaction. |
 | 9 | Optional multiplayer | Reassess with Craig after single-player play is stable. Revisit action authority, deterministic simulation and hidden information before networking. |
 
 The 42-card catalogue has 29 active choices, including 16 identified Neutral minions, ten identified Mage spells, two custom Nature spells and the custom Mage Pupil minion. At two copies per identified card, Mage plus Neutral supplies 52 cards and Warrior plus Neutral supplies 32. Both clear the 30-card minimum, but Warrior has only Neutral choices. Keep mixed decks playable pending [class and deck decisions](Recovery/Phase-4-readiness.md#when-can-classes-work).
+
+## Phase 5 milestones
+
+[Batch 13](Recovery/Phase-5-expansion.md) is a planning checkpoint. The [roster](Recovery/Phase-5-roster.csv) lists the 29 live and 71 proposed identities. The proposed batches below stay within Phase 5. Review each before implementation.
+
+| Batches | Focus | Playable heroes / active cards at end |
+| --- | --- | --- |
+| 14–18 | [Coin sound, card appearance, motion, targeting arrow and frame pacing](Recovery/Phase-5-presentation.md), in that order | 2 / 29 |
+| 19–22 | Verify existing spell effects, powers, minions, custom cards and audio. Apply the same checks to every new release. | 2 / 29 |
+| 23–33 | Hero and power support, deck decisions, Neutral additions, Warrior and weapons | 2 / 47 |
+| 34–38 | Rexxar and Hunter | 3 / 59 |
+| 39–42 | Anduin and Priest | 4 / 71 |
+| 43–47 | Uther, Paladin and two Neutral minions | 5 / 85 |
+| 48–52 | Gul'dan, Warlock and final Neutral and Mage additions | 6 / 100 |
+| 53–54 | Check all pairings and both starters, saves, balance, presentation and Phase 6 readiness | 6 / 100 |
+
+Protect exact saved identities, the approved menus and collection, opening, mulligan and moving-card layering. Check visible and audible results separately from rules tests. Start with a focused Coin audio review on High. Recommend Ultra for complex sequence, shader or motion work.
 
 ## Recommended work after the Phase 1 review
 
