@@ -2121,3 +2121,9 @@ The two scenes have 39 definitions, 26 active choices and 13 saved-only prototyp
 [FreezeAllEffect](Assets/_Project/Scripts/Effects/FreezeAllEffect.cs) used to freeze every entry in the opposing row. It now shares the AI’s living, unfrozen check and reports how many minions changed. This keeps a paid empty cast legal and avoids wasting the Coin on a redundant cast. Blizzard still deals two damage and freezes its own captured set.
 
 A [temporary three-mana card](Tools/VerifyFrostNova.cs) exercises the existing rules for both seats. Frost Nova stays outside the catalogue until the joint Mage spell release. All 39 definitions, 26 active choices, three permanent custom designs and 13 saved-only identities remain unchanged.
+
+## 30 December 2026 — Phase 5 batch 10, Arcane Intellect mechanics
+
+[Arcane Intellect](Docs/Recovery/Phase-5-custom-spells.md#arcane-intellect--cs2_023--dbf-555) reuses the acting hand’s normal draw operation twice after payment. A context created for the effect keeps the hand out of Core and prevents a shared effect asset retaining a previous match. Stop immediately if fatigue kills a hero. Draw listeners now have the same exception isolation as play listeners. The AI preserves the spell and Coin if it cannot keep both draws safely.
+
+Both draws used to start moving on the same frame when a single refresh received two cards. The [draw presenter](Assets/_Project/Scripts/UI/NativeCardDrawPresentation.cs) now shows each side’s surviving copies in order while the game rules resolve synchronously. A waiting copy stays hidden during hand rebuilds. The caster receives no generic projectile. Manual opponent control retains immediate reveal. The temporary definition stays outside the catalogue until the joint spell release.

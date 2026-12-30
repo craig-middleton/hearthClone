@@ -39,6 +39,8 @@ The source `draw_card_1.prefab` and related numbered prefabs are audio definitio
 
 `PlayerHand.DrawCard` emits `CardDrawn(card, remaining)` only after a card is successfully added to the hand. `EffectTester` forwards that event once mulligan is complete. `HandDisplay.RenderHand` lays out the new views and binds the presentation to their card-instance identities.
 
+Multiple successful draws on the same side travel one at a time in event order. Each copy retains its own remaining count. The hand hides both waiting and flying destinations and keeps other cards available. A refresh retargets both groups and drops copies already spent, including cards the AI played before the first refresh. The two hands run independently. This scheduling is local to the presentation and does not delay draw rules, change the recovered motion or extend the turn.
+
 The presentation temporarily hides the real hand view and creates noninteractive front/back snapshots on a world-space Canvas rendered by the board camera. Every snapshot vertex follows the 3D pose. Friendly cards switch between front and back according to their facing; concealed opponent cards remain face down. The existing overlay hand still owns interaction and final layout.
 
 Rebuilding the hand during a flight rebinds its destination to the replacement view. Finishing restores the destination view's prior alpha/interactivity and destroys the transient Canvas. Removing a card, resetting a match, disabling the presenter, or destroying it cleans up pending flights. A missing camera does not leave hidden hand cards behind.

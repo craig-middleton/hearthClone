@@ -15,7 +15,7 @@ namespace HearthstoneClone.Cards
         public List<CardInstance> Deck = new List<CardInstance>();
         public List<CardInstance> Hand = new List<CardInstance>();
 
-        private const int MaxHandSize = 10;
+        public const int MaxHandSize = 10;
         private const int MaxBoardSize = 7;
 
         // startingDeck may contain the same CardData reference multiple times (BuildDeck adds
@@ -52,7 +52,7 @@ namespace HearthstoneClone.Cards
             }
 
             Hand.Add(drawn);
-            CardDrawn?.Invoke(drawn, Deck.Count);
+            NotifyObservers(CardDrawn, drawn, Deck.Count);
             UnityEngine.Debug.Log($"{CorePlayer.PlayerName} drew {drawn.Data.cardName}. Hand size: {Hand.Count}, Deck remaining: {Deck.Count}");
         }
 
@@ -197,16 +197,18 @@ namespace HearthstoneClone.Cards
             var effect = card.Data.onPlayEffect;
             if (effect is IAreaDamageEffect area)
                 affectedMinions = area.ExecuteArea(context, effectTarget, CorePlayer);
+            else if (effect is DrawCardsEffect)
+                effect.Execute(new GameContext(context.Board, CorePlayer, DrawCard), effectTarget, CorePlayer);
             else if (effect != null)
                 effect.Execute(context, effectTarget, CorePlayer);
 
-            NotifyPlayObservers(CardResolved, card, effectTarget);
-            NotifyPlayObservers(CardPlayed, card, affectedMinions);
+            NotifyObservers(CardResolved, card, effectTarget);
+            NotifyObservers(CardPlayed, card, affectedMinions);
         }
 
-        // The play is already paid for and resolved. A broken presentation listener
-        // must not skip later lethal-view captures or the caller's death sweep.
-        private static void NotifyPlayObservers<T>(System.Action<CardInstance, T> observers, CardInstance card, T payload)
+        // A failing listener must not interrupt a second draw, later observers
+        // of the same card, or the caller's death and result processing.
+        private static void NotifyObservers<T>(System.Action<CardInstance, T> observers, CardInstance card, T payload)
         {
             if (observers == null) return;
             foreach (System.Action<CardInstance, T> observer in observers.GetInvocationList())

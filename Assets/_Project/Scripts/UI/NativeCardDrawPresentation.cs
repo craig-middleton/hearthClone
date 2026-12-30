@@ -27,12 +27,13 @@ namespace HearthstoneClone.UI
         static readonly Vector3 FriendlyReveal = new Vector3(-4.3f, 8, -5.303798f);
         static readonly Vector3 OpponentReveal = new Vector3(-3.598883f, 2.072181f, -2.346226f);
         static readonly Vector3 InitialEuler = new Vector3(270, 270, 0);
-        readonly Dictionary<CardInstance, int> pending = new Dictionary<CardInstance, int>();
+        readonly List<Flight> pending = new List<Flight>();
         readonly Dictionary<CardInstance, Flight> flights = new Dictionary<CardInstance, Flight>();
 
         sealed class Flight
         {
             public CardInstance card;
+            public int remaining;
             public CardView target;
             public CanvasGroup hidden;
             public float alpha;
@@ -51,28 +52,51 @@ namespace HearthstoneClone.UI
         // cards and initial/mulligan hands must not masquerade as deck draws.
         public void Queue(CardInstance card, int remaining)
         {
-            if (card != null && boardCamera != null && isActiveAndEnabled) pending[card] = remaining;
+            if (card == null || boardCamera == null || !isActiveAndEnabled ||
+                flights.ContainsKey(card) || pending.Exists(f => f.card == card)) return;
+            pending.Add(new Flight { card = card, remaining = remaining });
         }
 
         public void Bind(IReadOnlyList<CardView> views, bool faceDown)
         {
-            var present = new HashSet<CardInstance>(views.Select(v => v.Card));
-            foreach (var card in pending.Keys.Where(c => !present.Contains(c)).ToArray()) pending.Remove(card);
-            foreach (var card in flights.Keys.Where(c => !present.Contains(c)).ToArray()) Finish(card);
-            foreach (var view in views)
+            if (!IsBusy) return;
+            var present = views.ToDictionary(view => view.Card);
+            // Bind and hide every destination now, including cards still waiting
+            // their turn. The AI may already have played a draw before refresh.
+            for (int i = pending.Count - 1; i >= 0; i--)
             {
-                if (flights.TryGetValue(view.Card, out var running)) Hide(running, view);
-                else if (pending.TryGetValue(view.Card, out int remaining))
+                var f = pending[i];
+                // Manual opponent control retains its immediate, revealed hand.
+                if ((opponent && !faceDown) || !present.TryGetValue(f.card, out var view))
                 {
-                    pending.Remove(view.Card);
-                    // Manual opponent control reveals its hand; that separate source draw
-                    // override is not recovered, so keep its existing immediate presentation.
-                    if (opponent && !faceDown) continue;
-                    var f = Create(view, remaining);
-                    flights.Add(view.Card, f);
-                    Hide(f, view);
-                    Sample(f, 0);
+                    Restore(f);
+                    pending.RemoveAt(i);
                 }
+                else Hide(f, view);
+            }
+            foreach (var f in flights.Values.ToArray())
+            {
+                if (present.TryGetValue(f.card, out var view)) Hide(f, view);
+                else Finish(f.card);
+            }
+            StartNextDraw();
+        }
+
+        // Rules finish synchronously. Only the presentation waits for the
+        // preceding draw on this side, using the original motion for each copy.
+        void StartNextDraw()
+        {
+            if (IsOpeningBusy || flights.Count != 0) return;
+            while (pending.Count > 0)
+            {
+                var f = pending[0];
+                if (ReferenceEquals(f.target, null)) return; // Awaiting the first hand refresh.
+                pending.RemoveAt(0);
+                if (f.target == null) continue; // Unity destroyed the bound view.
+                Create(f, f.target, f.remaining);
+                flights.Add(f.card, f);
+                Sample(f, 0);
+                break;
             }
         }
 
@@ -88,7 +112,9 @@ namespace HearthstoneClone.UI
                 for(int i=0;i<origins.Count;i++)
                 {
                     var origin=origins[i];var target=targets.Single(t=>t.Card==origin.Card);
-                    var f=Create(target,0);f.opening=true;f.started=Time.time;
+                    var f = new Flight { card = target.Card, opening = true };
+                    Create(f, target, 0);
+                    f.started = Time.time;
                     float depth=boardCamera.WorldToScreenPoint(layout.SourceCardPosition(i,origins.Count)).z;
                     PoseForRect((RectTransform)origin.transform,depth,out f.openingPosition,out f.openingRotation,out f.openingScale);
                     flights.Add(target.Card,f);Hide(f,target);Sample(f,0);
@@ -101,11 +127,12 @@ namespace HearthstoneClone.UI
             }
         }
 
-        Flight Create(CardView view, int remaining)
+        void Create(Flight f, CardView view, int remaining)
         {
             var root = new GameObject("Original card draw — " + (opponent ? "opponent" : view.Card.Data.cardName), typeof(RectTransform), typeof(Canvas));
             var rect = (RectTransform)root.transform; rect.sizeDelta = new Vector2(180, 270);
-            var f = new Flight { card = view.Card, root = root, started = Time.unscaledTime };
+            f.root = root;
+            f.started = Time.unscaledTime;
             f.front = Snapshot(view, root.transform, false);
             f.back = Snapshot(view, root.transform, true);
             f.back.transform.localRotation = Quaternion.Euler(0, 180, 0);
@@ -114,7 +141,6 @@ namespace HearthstoneClone.UI
             Vector3 deck = opponent ? NativeCardMotionMath.OpponentDeckTop(remaining + 1) : NativeCardMotionMath.FriendlyDeckTop(remaining + 1);
             f.nodes = opponent ? new[] { deck, deck + new Vector3(-.3f, 3.6f, 0), OpponentReveal, Vector3.zero } :
                 new[] { deck, deck + new Vector3(-.3f, 3.6f, 0), FriendlyReveal };
-            return f;
         }
 
         GameObject Snapshot(CardView original, Transform parent, bool back)
@@ -170,6 +196,7 @@ namespace HearthstoneClone.UI
             {
                 var done=openingCompleted;openingCompleted=null;done();
             }
+            StartNextDraw();
             if (wasBusy && !IsBusy) Completed?.Invoke();
         }
 
@@ -250,6 +277,7 @@ namespace HearthstoneClone.UI
         public void ResetDraws()
         {
             openingCompleted=null;
+            foreach (var f in pending) Restore(f);
             pending.Clear();
             foreach (var f in flights.Values) { Restore(f); if (f.root != null) { f.root.SetActive(false); Destroy(f.root); } }
             flights.Clear();Stage?.Dispose();Stage=null;

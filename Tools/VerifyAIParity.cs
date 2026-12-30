@@ -131,6 +131,52 @@ public static class VerifyAIParity
         Check(m.Hand.Hand.Count == 0 && m.Bot.CurrentMana == 2, "AI retained temporary mana that enables its unused hero power");
         results.Add("Temporary mana is retained at cap/without a legal follow-up, enables a valid card/power, and respects the full board");
     }
+    static void Draw(List<UnityEngine.Object> created, List<string> results)
+    {
+        var spell = Card(created, "Arcane Intellect", Effect<DrawCardsEffect>(created), TargetRequirement.Self, 3);
+        var coin = Card(created, "The Coin", Effect<GainManaEffect>(created), TargetRequirement.Self, 0);
+        var pupil = Card(created, "Mage Pupil", Effect<GainManaEffect>(created), TargetRequirement.None, 2, CardType.Minion);
+        pupil.health = 2;
+        var filler = Card(created, "Expensive body", null, TargetRequirement.None, 8, CardType.Minion);
+
+        Match Setup(int mana, int handSize, int deckSize, CardData first = null)
+        {
+            var m = new Match();
+            m.Bot.CurrentMana = m.Bot.MaxMana = mana;
+            if (first != null) m.Hand.AddCardToHand(first);
+            m.Hand.AddCardToHand(spell);
+            for (int i = m.Hand.Hand.Count; i < handSize; i++) m.Hand.AddCardToHand(filler);
+            for (int i = 0; i < deckSize; i++) m.Hand.Deck.Add(new CardInstance(filler));
+            return m;
+        }
+
+        foreach (var m in new[] { Setup(3, 10, 2), Setup(3, 1, 0), Setup(3, 1, 1), Setup(2, 2, 1, coin) })
+        {
+            var held = m.Hand.Hand.ToArray();
+            var deck = m.Hand.Deck.ToArray();
+            m.AI.TakeTurn();
+            Check(m.Hand.Hand.SequenceEqual(held) && m.Hand.Deck.SequenceEqual(deck) &&
+                m.Bot.CurrentMana == m.Bot.MaxMana && m.Bot.FatigueDamage == 0,
+                "AI risked a burn or fatigue, or wasted the Coin on an unsafe draw");
+        }
+
+        foreach (var m in new[] { Setup(3, 9, 2), Setup(2, 10, 2, coin), Setup(4, 10, 2, pupil) })
+        {
+            var draws = m.Hand.Deck.ToArray();
+            m.AI.TakeTurn();
+            Check(m.Hand.Hand.Count == 10 && m.Hand.Hand.Skip(8).SequenceEqual(draws) &&
+                m.Hand.Deck.Count == 0 && m.Bot.CurrentMana == 0 && m.Bot.FatigueDamage == 0,
+                "AI missed a safe draw after paying for the spell, Coin or Mage Pupil");
+        }
+
+        var followUp = Setup(4, 1, 1);
+        var body = Card(created, "Fresh body", null, TargetRequirement.None, 1, CardType.Minion);
+        followUp.Hand.Deck.Add(new CardInstance(body));
+        followUp.AI.TakeTurn();
+        Check(followUp.Hand.Hand.Single().Data == filler && followUp.Bot.CurrentMana == 0 &&
+            followUp.Bot.BoardMinions.Single().MinionName == body.cardName, "AI missed a newly drawn play");
+        results.Add("AI avoids burn and fatigue, counts slots freed by the Coin or Mage Pupil and plays a fresh draw");
+    }
     static void TargetedMinion(List<UnityEngine.Object> created, List<string> results)
     {
         var damage = Effect<DealDamageEffect>(created); damage.damageAmount = 1;
@@ -225,7 +271,7 @@ public static class VerifyAIParity
         try
         {
             SpellLethal(created, results); ConditionalDamage(created, results); Healing(created, results);
-            Freeze(created, results); Mana(created, results); TauntLethal(results);
+            Freeze(created, results); Mana(created, results); Draw(created, results); TauntLethal(results);
             Cone(created, results, CardType.Spell); Cone(created, results, CardType.Minion);
             TargetedMinion(created, results);
             NestedTurn(created, results);

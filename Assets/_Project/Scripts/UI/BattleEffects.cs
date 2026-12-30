@@ -183,7 +183,9 @@ namespace HearthstoneClone.UI
         }
         public void PlaySpell(CardData card,Player caster,Target target)
         {
-            if(card.cardType!=CardType.Spell||card.onPlayEffect is IAreaDamageEffect)return;
+            // Draws have their own hand presentation. Self resolution must not
+            // launch a projectile at the caster or lock input for a combat effect.
+            if(card.cardType!=CardType.Spell||card.onPlayEffect is IAreaDamageEffect or DrawCardsEffect)return;
             var destination=View(target);
             int damage=CardDamage.GetAmount(card.onPlayEffect,caster);
             if(originalSpells!=null&&destination!=null)

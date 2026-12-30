@@ -31,7 +31,7 @@ Search in the unfiltered book finds the minion. An old slot can hold both versio
 | State | Catalogue | Active | Verified | Custom | Active prototype | Saved only |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Batch 7 | 38 | 26 | 23 | 2 | 1 | 12 |
-| Batches 8–9 | 39 | 26 | 23 | 3 | 0 | 13 |
+| Batches 8–10 | 39 | 26 | 23 | 3 | 0 | 13 |
 | Proposed joint spell release | 42 | 29 | 26 | 3 | 0 | 13 |
 
 - All three custom designs remain active through the proposed Mage spell release. All original aliases and every published ID remain resolvable.
@@ -53,7 +53,15 @@ At the joint release, replace the temporary definition and absence check in Veri
 
 ### Arcane Intellect · CS2_023 · DBF 555
 
-[PlayerHand](../../Assets/_Project/Scripts/Cards/PlayerHand.cs) removes the spell before executing it. DrawCard already removes the top card, burns at ten cards, increments fatigue on an empty deck and sends CardDrawn only for a successful draw. [GameContext](../../Assets/_Project/Scripts/Core/GameContext.cs) exposes only the board. Plan a narrow route to the acting hand and reuse DrawCard twice in order. Test the first draw filling the hand, a burned second draw, one or zero cards left, armour, lethal and the rule for stopping resolution. Protect the second draw from a failing presentation listener. Check both [draw queues](../../Assets/_Project/Scripts/UI/NativeCardDrawPresentation.cs) and opponent visibility.
+**Batch 10 · mechanics only.** The [temporary Arcane spell](../../Tools/VerifyArcaneIntellect.cs) costs three mana and takes no chosen target. [PlayerHand](../../Assets/_Project/Scripts/Cards/PlayerHand.cs) spends the mana and removes the spell first. The [draw effect](../../Assets/_Project/Scripts/Effects/DrawCardsEffect.cs) receives a [GameContext](../../Assets/_Project/Scripts/Core/GameContext.cs) bound to that hand’s DrawCard method for this cast. It attempts two draws in deck order within the same board action. The shared match context keeps no hand reference.
+
+- Each successful draw moves the exact top copy and publishes CardDrawn with the remaining count. A throwing subscriber is logged separately so later subscribers and the next draw still run. CardResolved and CardPlayed follow the attempts, before result commitment.
+- Nine cards including the spell leave room for both draws. At ten, the first draw fills the freed slot and a second available card burns. A burn removes that copy without a successful draw event.
+- An empty deck increments fatigue on each attempt. Armour absorbs damage first. If either hero dies, stop immediately and let the existing action cleanup publish the result. With one card left, the first attempt draws and the second causes fatigue.
+- [AI](../../Assets/_Project/Scripts/AI/AIController.cs) requires enough deck cards and room to keep both draws after spending the spell. Coin planning counts its freed slot too. A human can still accept a burn or fatigue. The normal AI loop can spend newly drawn copies this turn.
+- [Presentation checks](../../Tools/VerifyArcaneDrawPresentation.cs) exercise both sides, refresh, concealed opponent cards, skipped copies already spent by the AI and menu cleanup. [Draw motion](ORIGINAL_CARD_MOTION.md#trigger-and-lifecycle) is serialized per hand while rules remain synchronous. Draw effects bypass the generic projectile aimed at the caster.
+
+Run VerifyArcaneIntellect, VerifyAIParity and VerifyArcaneDrawPresentation in isolated Play mode. Run VerifyArcaneIntellect.Interrupted separately and expect two intentional listener errors. At the joint release, verify the actual print, art, permanent ID, Arcane school, cost, target and draw count. Switch the temporary cards and absence checks to the admitted asset and repeat these cases.
 
 ### Arcane Missiles · EX1_277 · DBF 564
 

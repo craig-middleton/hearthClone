@@ -201,8 +201,15 @@ namespace HearthstoneClone.AI
                 card.Data.targetRequirement == TargetRequirement.Any && card.Data.manaCost <= caster.CurrentMana &&
                 CardDamage.GetAmount(card.Data.onPlayEffect, caster) >= opponent.Health + opponent.Armor;
 
+        // The draw card leaves the hand before its effect. A preceding Coin frees another slot.
+        private bool CanDrawAll(DrawCardsEffect draw, int cardsSpent) =>
+            draw.count > 0 && draw.count <= aiHand.Deck.Count &&
+            draw.count <= PlayerHand.MaxHandSize - aiHand.Hand.Count + cardsSpent;
+
         private bool UsefulEffect(CardData card, Target target, Player aiPlayer, Player opponent)
         {
+            if (card.onPlayEffect is DrawCardsEffect draw)
+                return CanDrawAll(draw, cardsSpent: 1);
             if (card.onPlayEffect is FreezeAllEffect)
                 return opponent.BoardMinions.Exists(FreezeAllEffect.CanFreeze);
             if (!(card.onPlayEffect is GainManaEffect gain) || card.cardType != CardType.Spell) return true;
@@ -221,6 +228,7 @@ namespace HearthstoneClone.AI
                 var chosen = SelectEffectTarget(data, aiPlayer, opponent);
                 if (!CardTargeting.TryResolveTarget(data, aiPlayer, board, chosen, out _)) continue;
                 if (data.onPlayEffect is HealEffect && chosen == null) continue;
+                if (data.onPlayEffect is DrawCardsEffect followUp && !CanDrawAll(followUp, cardsSpent: 2)) continue;
                 if (data.onPlayEffect is FreezeAllEffect && !opponent.BoardMinions.Exists(FreezeAllEffect.CanFreeze)) continue;
                 if (data.onPlayEffect is IAreaDamageEffect area && area.GetAffectedMinions(context, chosen, aiPlayer).Count == 0) continue;
                 return true;
