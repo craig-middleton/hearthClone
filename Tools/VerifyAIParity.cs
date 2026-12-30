@@ -7,7 +7,7 @@ using HearthstoneClone.Core;
 using HearthstoneClone.Effects;
 using UnityEngine;
 
-// Isolated model scenarios: no live scene, source assets or saved preferences touched.
+// Isolated model scenarios. Published spells are read-only and never enter the disposable list.
 // Checks outcome/retained resources, not the implementation's scoring formula.
 public static class VerifyAIParity
 {
@@ -61,10 +61,17 @@ public static class VerifyAIParity
             "AI spent an earlier hand entry before winning or continued playing after lethal");
         results.Add("Immediate spell lethal through Armor precedes hand-order spending and killable decoys; no actions after the win");
     }
+    static CardData PublishedSpell(string name)
+    {
+        var card = UnityEditor.AssetDatabase.LoadAssetAtPath<CardData>(
+            "Assets/_Project/ScriptableObjects/MageSpells/" + name + ".asset");
+        Check(card != null && card.cardType == CardType.Spell, "Missing spell " + name);
+        return card;
+    }
+
     static void Missiles(List<UnityEngine.Object> created, List<string> results)
     {
-        var spell = Card(created, "Arcane Missiles", Effect<RandomMissileEffect>(created), TargetRequirement.Self);
-        spell.spellSchool = SpellSchool.Arcane;
+        var spell = PublishedSpell("ArcaneMissiles");
         var body = Card(created, "Earlier body", null, TargetRequirement.None, 1, CardType.Minion);
         var coin = Card(created, "The Coin", Effect<GainManaEffect>(created), TargetRequirement.Self, 0);
         var bounds = new List<int>();
@@ -146,10 +153,9 @@ public static class VerifyAIParity
         Check(m.Hand.Hand.Count == 1 && m.Bot.CurrentMana == 10, "AI wasted healing with no injured friendly character");
         results.Add("Healing restores injured hero/minion health and retains the card/mana when every friendly character is healthy");
     }
-    static void Freeze(List<UnityEngine.Object> created, List<string> results)
+    static void Freeze(List<string> results)
     {
-        var effect = Effect<FreezeAllEffect>(created);
-        var card = Card(created, "Freeze usefulness", effect, TargetRequirement.Self, 4);
+        var card = PublishedSpell("FrostNova");
         var m = new Match(); m.Hand.AddCardToHand(card); m.AI.TakeTurn();
         Check(m.Hand.Hand.Count == 1 && m.Bot.CurrentMana == 10, "AI froze an empty board");
         var frozen = m.Add(m.Human, "Already frozen", 2, 3); frozen.Freeze();
@@ -157,7 +163,7 @@ public static class VerifyAIParity
         Check(m.Hand.Hand.Count == 1 && m.Bot.CurrentMana == 10, "AI spent a redundant all-frozen effect");
         var fresh = m.Add(m.Human, "New freeze target", 2, 3);
         m.AI.TakeTurn();
-        Check(fresh.IsFrozen && m.Hand.Hand.Count == 0 && m.Bot.CurrentMana == 6, "AI retained freeze despite an unfrozen enemy");
+        Check(fresh.IsFrozen && m.Hand.Hand.Count == 0 && m.Bot.CurrentMana == 7, "AI retained freeze despite an unfrozen enemy");
         results.Add("Freeze-only cards are retained on empty/already-frozen boards and used on a fresh enemy");
     }
     static void Mana(List<UnityEngine.Object> created, List<string> results)
@@ -185,7 +191,7 @@ public static class VerifyAIParity
     }
     static void Draw(List<UnityEngine.Object> created, List<string> results)
     {
-        var spell = Card(created, "Arcane Intellect", Effect<DrawCardsEffect>(created), TargetRequirement.Self, 3);
+        var spell = PublishedSpell("ArcaneIntellect");
         var coin = Card(created, "The Coin", Effect<GainManaEffect>(created), TargetRequirement.Self, 0);
         var pupil = Card(created, "Mage Pupil", Effect<GainManaEffect>(created), TargetRequirement.None, 2, CardType.Minion);
         pupil.health = 2;
@@ -323,7 +329,7 @@ public static class VerifyAIParity
         try
         {
             SpellLethal(created, results); Missiles(created, results); ConditionalDamage(created, results); Healing(created, results);
-            Freeze(created, results); Mana(created, results); Draw(created, results); TauntLethal(results);
+            Freeze(results); Mana(created, results); Draw(created, results); TauntLethal(results);
             Cone(created, results, CardType.Spell); Cone(created, results, CardType.Minion);
             TargetedMinion(created, results);
             NestedTurn(created, results);

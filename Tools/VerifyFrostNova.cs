@@ -6,10 +6,9 @@ using HearthstoneClone.Cards;
 using HearthstoneClone.Core;
 using HearthstoneClone.Effects;
 using HearthstoneClone.UI;
-using UnityEditor;
 using UnityEngine;
 
-// Play mode. Keep this temporary definition out of the catalogue until the Mage spell release.
+// Play mode. Exercise the published spell on isolated boards.
 public static class VerifyFrostNova
 {
     static void Check(bool ok, string reason)
@@ -111,37 +110,25 @@ public static class VerifyFrostNova
     {
         var game = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
         var db = game.Database;
-        var effect = AssetDatabase.LoadAssetAtPath<FreezeAllEffect>(
-            "Assets/_Project/ScriptableObjects/Effects/Effect_FreezeAll1.asset");
-        Check(effect != null && db.BySourceId("CS2_026") == null && db.ByDbfId(587) == null &&
-            db.BySourceId("CS2_028").onPlayEffect is EnemyBoardFrostDamageEffect, "Spell release or Blizzard drift");
-        var nova = ScriptableObject.CreateInstance<CardData>();
-        try
+        var nova = db.BySourceId("CS2_026");
+        Check(nova != null && db.IsActive(nova) && db.ByDbfId(587) == nova &&
+            nova.onPlayEffect is FreezeAllEffect, "Missing live FrostNova binding");
+        Check(db.BySourceId("CS2_028").onPlayEffect is EnemyBoardFrostDamageEffect, "Blizzard effect changed");
+        foreach (bool second in new[] { false, true })
         {
-            nova.cardName = "Frost Nova";
-            nova.cardType = CardType.Spell;
-            nova.manaCost = 3;
-            nova.spellSchool = SpellSchool.Frost;
-            nova.visualShape = SpellVisualShape.BoardSweep;
-            nova.targetRequirement = TargetRequirement.Self;
-            nova.onPlayEffect = effect;
-            foreach (bool second in new[] { false, true })
-            {
-                Cast(nova, second);
-                Cast(nova, second, new Minion("Charge", 2, 3, hasCharge: true));
-                Cast(nova, second, new Minion("Frozen", 2, 3) { IsFrozen = true });
-                Cast(nova, second, null, new Minion("Dead", 1, 0), new Minion("Living", 2, 1));
-                var full = Enumerable.Range(0, 7).Select(i => new Minion("Enemy " + i, i % 3, i + 1)).ToArray();
-                full[1].Freeze();
-                full[2].HasAttackedThisTurn = true;
-                Cast(nova, second, full);
-            }
-            Bot(nova, null, 3);
-            Bot(nova, game.coinCard, 2);
-            Bot(nova, db.ByDeckId("8ecf0c9dbe0d4c8f96a7be302e8245a3"), 4);
-            return new[] { "Both seats passed ten Freeze-only casts, payment, thaw and attack checks",
-                "AI retained redundant casts and used fresh targets at three mana, with the Coin and after Mage Pupil" };
+            Cast(nova, second);
+            Cast(nova, second, new Minion("Charge", 2, 3, hasCharge: true));
+            Cast(nova, second, new Minion("Frozen", 2, 3) { IsFrozen = true });
+            Cast(nova, second, null, new Minion("Dead", 1, 0), new Minion("Living", 2, 1));
+            var full = Enumerable.Range(0, 7).Select(i => new Minion("Enemy " + i, i % 3, i + 1)).ToArray();
+            full[1].Freeze();
+            full[2].HasAttackedThisTurn = true;
+            Cast(nova, second, full);
         }
-        finally { UnityEngine.Object.Destroy(nova); }
+        Bot(nova, null, 3);
+        Bot(nova, game.coinCard, 2);
+        Bot(nova, db.ByDeckId("8ecf0c9dbe0d4c8f96a7be302e8245a3"), 4);
+        return new[] { "Both seats passed ten Freeze-only casts, payment, thaw and attack checks",
+            "AI retained redundant casts and used fresh targets at three mana, with the Coin and after Mage Pupil" };
     }
 }

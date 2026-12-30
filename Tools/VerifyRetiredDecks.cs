@@ -46,7 +46,7 @@ public static class VerifyRetiredDecks
                 db.BySourceId("CS2_213"), db.ActiveCards.Single(c => c.isCustom && c.cardType == CardType.Minion),
                 db.BySourceId("CS2_168"), db.BySourceId("CS1_069"),
                 db.BySourceId("CS2_182"), db.BySourceId("CS2_179"), db.BySourceId("CS2_131") };
-        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 39 && db.ActiveCards.Count == 26) &&
+        Check(game.copiesPerCard == 2 && (simulated || db.Cards.Count == 42 && db.ActiveCards.Count == 29) &&
             db.Cards.Where(c => !db.IsActive(c)).SequenceEqual(retired) && additions.All(db.IsActive),
             "Unexpected retirement fixture");
         var front = game.frontEnd;

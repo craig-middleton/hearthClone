@@ -101,16 +101,10 @@ public static class VerifyArcaneDrawPresentation
         var starter = game.startingPlayer;
         bool manual = game.manualControlMode;
         var random = UnityEngine.Random.state;
-        var effect = ScriptableObject.CreateInstance<DrawCardsEffect>();
-        var spell = ScriptableObject.CreateInstance<CardData>();
+        var spell = game.Database.BySourceId("CS2_023");
+        Check(spell != null && game.Database.IsActive(spell), "Missing active CS2_023");
         try
         {
-            spell.cardName = "Arcane Intellect";
-            spell.cardType = CardType.Spell;
-            spell.manaCost = 3;
-            spell.spellSchool = SpellSchool.Arcane;
-            spell.targetRequirement = TargetRequirement.Self;
-            spell.onPlayEffect = effect;
             game.manualControlMode = false;
             game.startingPlayer = StartingPlayerSelection.PlayerOne;
             await MatchReadiness.Begin(game);
@@ -135,8 +129,6 @@ public static class VerifyArcaneDrawPresentation
             game.startingPlayer = starter;
             game.manualControlMode = manual;
             UnityEngine.Random.state = random;
-            Object.Destroy(spell);
-            Object.Destroy(effect);
         }
     }
 }

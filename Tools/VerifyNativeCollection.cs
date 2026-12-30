@@ -116,6 +116,21 @@ public static class VerifyNativeCollection
   Click(Control("Class Mage"));await Settle();
   Check(front.ResultCount==Expected(CardClass.Mage)&&Cards().Length==Math.Min(8,front.ResultCount)&&!front.previousButton.interactable&&front.nextButton.interactable==(front.ResultCount>8),"Class did not reset pagination");
   Check(native.LiveContent.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text=="Mage"),"Mage heading missing");
+  Check(front.ResultCount==10&&Cards().Length==8,"Wrong first Mage page");
+  var magePage=Cards().Select(e=>e.view.Card.Data).ToArray();
+  Click(front.nextButton);await Settle();
+  Check(Cards().Length==2&&!front.nextButton.interactable&&
+   magePage.Concat(Cards().Select(e=>e.view.Card.Data)).Distinct().Count()==10,"Missing or duplicated second Mage page");
+  foreach(string id in new[]{"CS2_026","CS2_023","EX1_277"})
+  {
+   var spell=db.BySourceId(id);
+   Click(Control("Mana "+spell.manaCost));await Settle();
+   field.text=spell.cardName;await Settle();
+   Check(front.ResultCount==1&&Cards().Single().view.Card.Data==spell&&front.ManaFilter==spell.manaCost,
+    "Mage spell search or mana filter "+id);
+   Click(Control("Clear search"));await Settle();
+   Click(Control("Mana "+spell.manaCost));await Settle();
+  }
   Click(Control("Mana 2"));await Settle();
   Check(Cards().Length==2&&Cards().All(e=>e.view.Card.Data.manaCost==2),"Mage + cost intersection");
   field.text="  FREEZE it  ";await Settle();

@@ -7,7 +7,7 @@ using HearthstoneClone.Effects;
 using HearthstoneClone.UI;
 using UnityEngine;
 
-// Play mode. Only temporary hands and a temporary spell until the joint Mage release.
+// Play mode. Exercise the published spell on isolated boards.
 public static class VerifyArcaneIntellect
 {
     static void Check(bool ok, string reason)
@@ -88,41 +88,27 @@ public static class VerifyArcaneIntellect
     static string[] Run(bool interrupt)
     {
         var game = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
-        Check(game.Database.BySourceId("CS2_023") == null && game.Database.ByDbfId(555) == null,
-            "Arcane Intellect entered the catalogue early");
-        var effect = ScriptableObject.CreateInstance<DrawCardsEffect>();
-        var spell = ScriptableObject.CreateInstance<CardData>();
-        try
+        var db = game.Database;
+        var spell = db.BySourceId("CS2_023");
+        Check(spell != null && db.IsActive(spell) && db.ByDbfId(555) == spell &&
+            spell.onPlayEffect is DrawCardsEffect, "Missing live ArcaneIntellect binding");
+        var normal = (30, 0, 0);
+        foreach (bool second in new[] { false, true })
         {
-            spell.cardName = "Arcane Intellect";
-            spell.cardType = CardType.Spell;
-            spell.manaCost = 3;
-            spell.spellSchool = SpellSchool.Arcane;
-            spell.targetRequirement = TargetRequirement.Self;
-            spell.onPlayEffect = effect;
-            var normal = (30, 0, 0);
-            foreach (bool second in new[] { false, true })
-            {
-                Cast(spell, game.coinCard, second, 5, 3, 2, normal, normal, interrupt);
-                if (interrupt) continue;
-                Cast(spell, game.coinCard, second, 9, 2, 2, normal, normal);
-                Cast(spell, game.coinCard, second, 10, 3, 1, normal, normal);
-                Cast(spell, game.coinCard, second, 10, 1, 1, normal, (29, 0, 1));
-                Cast(spell, game.coinCard, second, 1, 1, 1, (1, 0, 0), (0, 0, 1));
-                Cast(spell, game.coinCard, second, 1, 0, 0, normal, (27, 0, 2));
-                Cast(spell, game.coinCard, second, 1, 0, 0, (30, 4, 2), (27, 0, 4));
-                Cast(spell, game.coinCard, second, 1, 0, 0, (1, 0, 0), (0, 0, 1));
-                Cast(spell, game.coinCard, second, 1, 0, 0, (2, 1, 0), (0, 0, 2));
-            }
-            return new[] { interrupt
-                ? "Both seats completed both draws and later observers after a first-draw exception"
-                : "Both seats passed payment, ordered copies, burn, fatigue, armour, lethal cutoff and single-action checks" };
+            Cast(spell, game.coinCard, second, 5, 3, 2, normal, normal, interrupt);
+            if (interrupt) continue;
+            Cast(spell, game.coinCard, second, 9, 2, 2, normal, normal);
+            Cast(spell, game.coinCard, second, 10, 3, 1, normal, normal);
+            Cast(spell, game.coinCard, second, 10, 1, 1, normal, (29, 0, 1));
+            Cast(spell, game.coinCard, second, 1, 1, 1, (1, 0, 0), (0, 0, 1));
+            Cast(spell, game.coinCard, second, 1, 0, 0, normal, (27, 0, 2));
+            Cast(spell, game.coinCard, second, 1, 0, 0, (30, 4, 2), (27, 0, 4));
+            Cast(spell, game.coinCard, second, 1, 0, 0, (1, 0, 0), (0, 0, 1));
+            Cast(spell, game.coinCard, second, 1, 0, 0, (2, 1, 0), (0, 0, 2));
         }
-        finally
-        {
-            UnityEngine.Object.Destroy(spell);
-            UnityEngine.Object.Destroy(effect);
-        }
+        return new[] { interrupt
+            ? "Both seats completed both draws and later observers after a first-draw exception"
+            : "Both seats passed payment, ordered copies, burn, fatigue, armour, lethal cutoff and single-action checks" };
     }
 
     public static string[] Main() => Run(false);

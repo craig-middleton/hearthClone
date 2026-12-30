@@ -271751,6 +271751,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bc03645ce5744b3fbbf5e0f15036225d, type: 2}
   - {fileID: 11400000, guid: a235fda690864979ac6900d0dbbd0f0a, type: 2}
   - {fileID: 11400000, guid: 8ecf0c9dbe0d4c8f96a7be302e8245a3, type: 2}
+  - {fileID: 11400000, guid: ff07f01c5a2f4b1fb832eb130f70b3e8, type: 2}
+  - {fileID: 11400000, guid: 4b2c5b3916e24b069156f017cb3e6961, type: 2}
+  - {fileID: 11400000, guid: 90cbfd0068c046cfb3c0f0278517f700, type: 2}
   activeCardPool:
   - {fileID: 11400000, guid: 7fa47a88c17b4ecb820fde66eccfaeed, type: 2}
   - {fileID: 11400000, guid: e3e0e00adbadf8a608b8a14585cd50a5, type: 2}
@@ -271778,6 +271781,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a503b23677d3ec4e9907d09c86bcf757, type: 2}
   - {fileID: 11400000, guid: 76bd4a67d7793f7d886f019e2aaa446e, type: 2}
   - {fileID: 11400000, guid: 0eab61cbc1dc32c4bb7b1d2f27f08c00, type: 2}
+  - {fileID: 11400000, guid: ff07f01c5a2f4b1fb832eb130f70b3e8, type: 2}
+  - {fileID: 11400000, guid: 4b2c5b3916e24b069156f017cb3e6961, type: 2}
+  - {fileID: 11400000, guid: 90cbfd0068c046cfb3c0f0278517f700, type: 2}
   copiesPerCard: 2
   coinCard: {fileID: 11400000, guid: 792b9831fe9f90665a9914ab6ceba2a2, type: 2}
   startingPlayer: 0

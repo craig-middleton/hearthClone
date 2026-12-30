@@ -83,16 +83,10 @@ public static class VerifyMissilePresentation
         var game = Object.FindAnyObjectByType<EffectTester>();
         var starter = game.startingPlayer;
         bool manual = game.manualControlMode;
-        var spell = ScriptableObject.CreateInstance<CardData>();
-        var effect = ScriptableObject.CreateInstance<RandomMissileEffect>();
+        var spell = game.Database.BySourceId("EX1_277");
+        Check(spell != null && game.Database.IsActive(spell), "Missing active EX1_277");
         try
         {
-            spell.cardName = "Arcane Missiles";
-            spell.manaCost = 1;
-            spell.cardType = CardType.Spell;
-            spell.spellSchool = SpellSchool.Arcane;
-            spell.targetRequirement = TargetRequirement.Self;
-            spell.onPlayEffect = effect;
             game.startingPlayer = StartingPlayerSelection.PlayerOne;
             game.manualControlMode = false;
             await MatchReadiness.Begin(game);
@@ -127,8 +121,6 @@ public static class VerifyMissilePresentation
             if (game.frontEnd.tableSurface.activeInHierarchy) game.frontEnd.ShowMenu();
             game.startingPlayer = starter;
             game.manualControlMode = manual;
-            Object.Destroy(spell);
-            Object.Destroy(effect);
         }
     }
 }

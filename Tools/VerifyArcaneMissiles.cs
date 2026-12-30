@@ -8,7 +8,7 @@ using HearthstoneClone.UI;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-// Play mode. Isolated boards and a temporary card until the joint Mage release.
+// Play mode. Exercise the published spell on isolated boards.
 public static class VerifyArcaneMissiles
 {
     static void Check(bool ok, string message)
@@ -124,47 +124,33 @@ public static class VerifyArcaneMissiles
     static string[] Run(bool interrupt)
     {
         var game = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
-        Check(game.Database.BySourceId("EX1_277") == null && game.Database.ByDbfId(564) == null,
-            "Arcane Missiles entered the catalogue early");
-        var effect = ScriptableObject.CreateInstance<RandomMissileEffect>();
-        var spell = ScriptableObject.CreateInstance<CardData>();
-        try
+        var db = game.Database;
+        var spell = db.BySourceId("EX1_277");
+        Check(spell != null && db.IsActive(spell) && db.ByDbfId(564) == spell &&
+            spell.onPlayEffect is RandomMissileEffect, "Missing live ArcaneMissiles binding");
+        foreach (bool second in new[] { false, true })
         {
-            spell.cardName = "Arcane Missiles";
-            spell.cardType = CardType.Spell;
-            spell.manaCost = 1;
-            spell.spellSchool = SpellSchool.Arcane;
-            spell.targetRequirement = TargetRequirement.Self;
-            spell.onPlayEffect = effect;
-            foreach (bool second in new[] { false, true })
-            {
-                var guard = new Minion("Guard", 1, 2, true);
-                Cast(spell, game.coinCard, second, interrupt, 30, 0, new[] { guard },
-                    Hit(2, 1, guard, 1), Hit(2, 1, guard, 0), Hero(1, 29));
-                if (interrupt) continue;
-                var stale = new Minion("Dead", 1, 0);
-                var a = new Minion("Twin", 1, 1);
-                var b = new Minion("Twin", 1, 1);
-                Cast(spell, game.coinCard, second, false, 30, 0, new[] { stale, a, b },
-                    Hit(3, 1, a, 0), Hit(2, 1, b, 0), Hero(1, 29));
-                var full = Enumerable.Range(0, 7).Select(i => new Minion("Body " + i, 1, 4, i == 0)).ToArray();
-                Cast(spell, game.coinCard, second, false, 30, 0, full,
-                    Hit(8, 7, full[6], 3), Hero(8, 29), Hit(8, 7, full[6], 2));
-                Cast(spell, game.coinCard, second, false, 30, 2, Array.Empty<Minion>(),
-                    Hero(1, 30, 1), Hero(1, 30), Hero(1, 29));
-                Cast(spell, game.coinCard, second, false, 1, 0, full, Hero(8, 0));
-                Cast(spell, game.coinCard, second, false, 1, 1, full, Hero(8, 1), Hero(8, 0));
-                Cast(spell, game.coinCard, second, false, 1, 2, full, Hero(8, 1, 1), Hero(8, 1), Hero(8, 0));
-            }
-            if (!interrupt) CheckDefaultRandom(spell);
-            return new[] { interrupt ? "Both seats published the remaining notifications after a missile listener failed"
-                : "Both seats passed scripted pools, ordered hits, repeat victims, armour, kills, lethal cutoffs and Unity RNG isolation" };
+            var guard = new Minion("Guard", 1, 2, true);
+            Cast(spell, game.coinCard, second, interrupt, 30, 0, new[] { guard },
+                Hit(2, 1, guard, 1), Hit(2, 1, guard, 0), Hero(1, 29));
+            if (interrupt) continue;
+            var stale = new Minion("Dead", 1, 0);
+            var a = new Minion("Twin", 1, 1);
+            var b = new Minion("Twin", 1, 1);
+            Cast(spell, game.coinCard, second, false, 30, 0, new[] { stale, a, b },
+                Hit(3, 1, a, 0), Hit(2, 1, b, 0), Hero(1, 29));
+            var full = Enumerable.Range(0, 7).Select(i => new Minion("Body " + i, 1, 4, i == 0)).ToArray();
+            Cast(spell, game.coinCard, second, false, 30, 0, full,
+                Hit(8, 7, full[6], 3), Hero(8, 29), Hit(8, 7, full[6], 2));
+            Cast(spell, game.coinCard, second, false, 30, 2, Array.Empty<Minion>(),
+                Hero(1, 30, 1), Hero(1, 30), Hero(1, 29));
+            Cast(spell, game.coinCard, second, false, 1, 0, full, Hero(8, 0));
+            Cast(spell, game.coinCard, second, false, 1, 1, full, Hero(8, 1), Hero(8, 0));
+            Cast(spell, game.coinCard, second, false, 1, 2, full, Hero(8, 1, 1), Hero(8, 1), Hero(8, 0));
         }
-        finally
-        {
-            UnityEngine.Object.Destroy(spell);
-            UnityEngine.Object.Destroy(effect);
-        }
+        if (!interrupt) CheckDefaultRandom(spell);
+        return new[] { interrupt ? "Both seats published the remaining notifications after a missile listener failed"
+            : "Both seats passed scripted pools, ordered hits, repeat victims, armour, kills, lethal cutoffs and Unity RNG isolation" };
     }
 
     public static string[] Main() => Run(false);

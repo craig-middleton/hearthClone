@@ -29,12 +29,17 @@ public static class VerifyDeckCompatibility
         var originalCustom = original.Where(c => game.Database.IdentityOf(c) == CardIdentity.Custom).ToArray();
         Check(original.Length == 26 && retired.Length == 13 && originalCustom.Length == 2 &&
             originalCustom.All(game.Database.IsActive), "Unexpected original or custom identities");
+        var released = new[] { "CS2_026", "CS2_023", "EX1_277" }.Select(game.Database.BySourceId).ToList();
+        Check(game.Database.Cards.Count == 42 && game.Database.ActiveCards.Count == 29 &&
+            released.All(c => c != null && game.Database.IsActive(c)), "Missing released Mage spells");
+        VerifySlots(game.Database, retired, originalCustom, released, game.coinCard);
+
         var additions = new List<CardData>();
         try
         {
             // Preserve display names deliberately. No added card may claim a v1 alias.
             const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
-            // Model all three future spell additions alongside the published custom minion.
+            // Keep the same-name collision and reordered-catalogue stress test separate from the live run.
             var minion = game.Database.ActiveCards.Single(c => c.isCustom && c.cardType == CardType.Minion);
             var pupil = game.Database.ByLegacyName("TestCard_MagePupil");
             foreach (var card in retired.Concat(new[] { pupil, pupil }))
@@ -58,7 +63,7 @@ public static class VerifyDeckCompatibility
         finally { foreach (var clone in additions) Object.Destroy(clone); }
         return new[]
         {
-            "42 catalogue entries, 29 active including three custom cards, 13 retired and same-name additions without legacy aliases",
+            "Live and reordered catalogues passed with 42 definitions, 29 active, three custom and 13 retired",
             "Atomic restore, v1/v2 selection at 27 slots, destination limits and exact removal review passed",
             "Backup and primary interruption, retry, stale writer and retired deck recovery passed"
         };

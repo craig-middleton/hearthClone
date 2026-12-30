@@ -81,6 +81,17 @@ public static class VerifyCardDatabase
             CardSet.Basic, CardRarity.Free, CardTribe.None, (4, 2, 5, Keyword.Charge), (5, 5, 2, Keyword.Charge)),
     };
 
+    static readonly (string id, string source, int dbf, string name, int cost, SpellSchool school,
+        string portrait, string rules)[] MageSpells =
+    {
+        ("ff07f01c5a2f4b1fb832eb130f70b3e8", "CS2_026", 587, "Frost Nova", 3, SpellSchool.Frost,
+            "WoW_BLZ_004_D", "<b>Freeze</b> all enemy minions."),
+        ("4b2c5b3916e24b069156f017cb3e6961", "CS2_023", 555, "Arcane Intellect", 3, SpellSchool.Arcane,
+            "WOW_ACT_078_D", "Draw 2 cards."),
+        ("90cbfd0068c046cfb3c0f0278517f700", "EX1_277", 564, "Arcane Missiles", 1, SpellSchool.Arcane,
+            "W5_247_D", "Deal 3 damage randomly split among all enemies.")
+    };
+
     // Exact normal collectible variants from the 14 October 2026 DBF export.
     static readonly (string legacy, string source, int dbf, CardClass hero, CardSet set,
         CardRarity rarity, CardTribe tribe)[] Prints =
@@ -109,13 +120,14 @@ public static class VerifyCardDatabase
         Check(Application.isPlaying && game != null, "Use the playable scene in Play mode");
         var db = game.Database;
         Check(db.Issues.Count == 0, string.Join("\n", db.Issues));
-        var catalogue = Baseline.Select(b => b.id).Concat(Additions.Select(a => a.id)).Append(PupilId);
+        var catalogue = Baseline.Select(b => b.id).Concat(Additions.Select(a => a.id)).Append(PupilId)
+            .Concat(MageSpells.Select(s => s.id));
         Check(db.Cards.SequenceEqual(game.cardPool) && db.Cards.Select(c => c.DeckId).SequenceEqual(catalogue),
             "Changed catalogue order or membership");
         var active = Baseline.Select(b => b.id).ToArray();
         foreach (var addition in Additions) active[addition.index] = addition.id;
         active[PupilIndex] = PupilId;
-        Check(db.ActiveCards.Select(c => c.DeckId).SequenceEqual(active) &&
+        Check(db.ActiveCards.Select(c => c.DeckId).SequenceEqual(active.Concat(MageSpells.Select(s => s.id))) &&
             db.ActiveCards.All(db.IsActive), "Changed active release or shuffle input order");
         Check(game.coinCard != null && db.IdentityOf(game.coinCard) == CardIdentity.OutsidePool &&
             !db.Cards.Contains(game.coinCard) && !db.IsActive(game.coinCard), "Coin entered the collectible pool");
@@ -160,18 +172,50 @@ public static class VerifyCardDatabase
         Check(db.ByDeckId(null) == null && db.ByLegacyName("") == null && db.BySourceId("cs2_029") == null &&
             db.BySourceId("Fireball") == null && db.ByDbfId(0) == null, "Missing key or name resolved as an identity");
         Check(db.ActiveCards.Count(c => db.PrintFor(c).cardClass == CardClass.Neutral) == 16 &&
-            db.ActiveCards.Count(c => db.PrintFor(c).cardClass == CardClass.Mage) == 7 &&
+            db.ActiveCards.Count(c => db.PrintFor(c).cardClass == CardClass.Mage) == 10 &&
             db.ActiveCards.Count(c => c.cardType == CardType.Minion) == 17 &&
             db.ActiveCards.Where(c => c.cardType == CardType.Minion && c.DeckId != PupilId).All(c =>
                 db.PrintFor(c).cardClass == CardClass.Neutral && db.IdentityOf(c) == CardIdentity.Identified),
             "Expected 16 verified Neutral minions and the custom Mage Pupil");
+        CheckMageSpells(game);
         CheckCustomSpells(db);
         CheckMagePupil(game);
         CheckAdditions(game);
         CheckSavedDecks(db);
         CheckInvalidData(db, game.coinCard);
-        return new[] { "39 catalogue entries, 26 active, 23 exact prints, three custom cards, 13 retired prototypes and separate Coin",
+        return new[] { "42 catalogue entries, 29 active, 26 exact prints, three custom cards, 13 retired prototypes and separate Coin",
             "Frozen v1/v2 fixtures, active order, simulated retirement, rejected lists and lookup collisions passed" };
+    }
+
+    static void CheckMageSpells(EffectTester game)
+    {
+        var db = game.Database;
+        var titles = game.cardViewPrefab.GetComponent<NativeCardFace>().library;
+        var draft = new DeckSelection(db, 2);
+        foreach (var expected in MageSpells)
+        {
+            var card = db.ByDeckId(expected.id);
+            Check(card != null && db.IsActive(card) && db.BySourceId(expected.source) == card &&
+                db.ByDbfId(expected.dbf) == card && card.cardName == expected.name &&
+                draft.Add(card) && draft.Add(card) && !draft.Add(card), "Spell identity or limit " + expected.source);
+            var print = db.PrintFor(card);
+            Check(print.cardClass == CardClass.Mage && print.set == CardSet.Basic &&
+                print.rarity == CardRarity.Free && print.tribe == CardTribe.None &&
+                card.artwork.texture.name == expected.portrait && titles.NameFor(card) != null &&
+                titles.NameFor(card).name == card.name + "_" + expected.id.Substring(0, 8),
+                "Spell print, portrait or title " + expected.source);
+            Check(card.cardType == CardType.Spell && card.manaCost == expected.cost &&
+                card.spellSchool == expected.school && card.targetRequirement == TargetRequirement.Self &&
+                card.description == expected.rules && card.visualShape == (expected.source == "CS2_026"
+                    ? SpellVisualShape.BoardSweep : SpellVisualShape.SingleTarget), "Spell rules " + expected.source);
+            Check(expected.source switch
+            {
+                "CS2_026" => card.onPlayEffect is FreezeAllEffect,
+                "CS2_023" => card.onPlayEffect is DrawCardsEffect { count: 2 },
+                "EX1_277" => card.onPlayEffect is RandomMissileEffect { missileCount: 3, damagePerMissile: 1 },
+                _ => false
+            }, "Spell binding " + expected.source);
+        }
     }
 
     static void CheckMagePupil(EffectTester game)

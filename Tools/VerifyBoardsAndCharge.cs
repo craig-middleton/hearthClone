@@ -197,7 +197,7 @@ public static class VerifyBoardsAndCharge
         CheckNeutralPair(creeper, raider, 4, 0);
         results.Add("Fen Creeper blocks hero damage and survives Murloc Raider at four health on either side");
         var active = e.Database.ActiveCards;
-        Check(active.Count==26&&active.Count(c=>c.hasTaunt)==5&&active.Count(c=>c.hasCharge)==3,"Keyword cards missing from active pool");
+        Check(active.Count==29&&active.Count(c=>c.hasTaunt)==5&&active.Count(c=>c.hasCharge)==3,"Keyword cards missing from active pool");
         Check(e.cardPool.All(c=>c.artwork!=null),"Missing artwork in expanded card pool");
         var themes=e.boardThemes;Check(themes.boards.Count>0,"No board variants available");int old=themes.CurrentIndex;var random=UnityEngine.Random.state;var seen=new HashSet<int>();int last=-1;
         for(int i=0;i<100;i++)

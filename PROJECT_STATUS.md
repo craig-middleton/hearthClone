@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 30 December 2026 — Phase 5 batch 11. Limits in HANDOFF.md._
+_Updated 30 December 2026 — Phase 5 batch 12. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -100,9 +100,9 @@ Constraint notes live above; these rows say what each file does.
 | `GainManaEffect.cs` | `Scripts/Effects/` | Always credits the `caster` (`new Target(caster).GainMana(manaAmount)`, keeping the `MaxManaCap` clamp in `Target.GainMana`), whatever `target` names; null `caster` → warning + skip. Logs the mana actually gained (none at the cap). Constraint 26. |
 | `EnemyBoardFrostDamageEffect.cs` | `Scripts/Effects/` | Current Blizzard: snapshot living enemy board, deal 2 and Freeze that set. Uses IAreaDamageEffect and existing area presentation. |
 | `ManathirstDamageEffect.cs` | `Scripts/Effects/` | Current Arcane Bolt: 2 damage or 3 at caster MaxMana ≥ 8; temporary or unspent mana does not change the threshold. |
-| `FreezeAllEffect.cs` | `Scripts/Effects/` | Frost Nova mechanics use the caster to find enemy minions. Resolution, AI and Coin planning share `CanFreeze` for living, unfrozen minions. The [three-mana test card](Tools/VerifyFrostNova.cs) stays outside both catalogues. Blizzard retains its own damage effect. |
-| `DrawCardsEffect.cs` | `Scripts/Effects/` | [Arcane Intellect mechanics](Docs/Recovery/Phase-5-custom-spells.md#arcane-intellect--cs2_023--dbf-555) use two ordered attempts after payment and spell removal. Stop at lethal. The temporary card stays outside both catalogues. |
-| `RandomMissileEffect.cs` | `Scripts/Effects/` | [Arcane Missiles mechanics](Docs/Recovery/Phase-5-custom-spells.md#arcane-missiles--ex1_277--dbf-564) reselect among living enemies for each one-damage hit. Keep repeat hits, stop on hero death and defer removal to action cleanup. The spell is a test fixture until the joint release. |
+| `FreezeAllEffect.cs` | `Scripts/Effects/` | Frost Nova mechanics use the caster to find enemy minions. Resolution, AI and Coin planning share `CanFreeze` for living, unfrozen minions. The [three-mana spell](Tools/VerifyFrostNova.cs) uses the existing board sweep. Blizzard retains its own damage effect. |
+| `DrawCardsEffect.cs` | `Scripts/Effects/` | [Arcane Intellect mechanics](Docs/Recovery/Phase-5-custom-spells.md#arcane-intellect--cs2_023--dbf-555) use two ordered attempts after payment and spell removal. Stop at lethal. |
+| `RandomMissileEffect.cs` | `Scripts/Effects/` | [Arcane Missiles mechanics](Docs/Recovery/Phase-5-custom-spells.md#arcane-missiles--ex1_277--dbf-564) reselect among living enemies for each one-damage hit. Keep repeat hits, stop on hero death and defer removal to action cleanup. |
 | `GrowthEffect.cs` | `Scripts/Effects/` | Permanent +X/+X on a minion target only (`attackBoost`/`healthBoost`, default 3/3), raising `MaxHealth`/`CurrentHealth` together. Wired to `TestCard_VerdantGrowth` (`TargetRequirement.AnyMinion`). |
 | `HealEffect.cs` | `Scripts/Effects/` | Heals a `Minion` or `Player` target (`healAmount`, default 6), clamped at `MaxHealth`. Enforces "never heal the opponent" itself — both the face and minion-ownership halves — at the `Execute` chokepoint (Constraint 26). Wired to `TestCard_RebirthsTouch` (`TargetRequirement.Friendly`). |
 | `CardData.cs` | `Scripts/Cards/` | Authored type, stats, art, text, targeting, school and effects. `CardDatabase` indexes the scene pool by permanent ID, v1 alias, source ID and DBF ID, with [print metadata](Docs/Recovery/Phase-2-card-database.md). `CardTargeting` validates one living in-match target/owner and resolves None/Self to caster before mutation. |
@@ -132,7 +132,7 @@ Constraint notes live above; these rows say what each file does.
 | `AICombatEvaluator.cs` | `Scripts/AI/` | Stateless favorable/unfavorable trade evaluation. Taunt, lethal through armor, changing board state and effect target selection remain AIController responsibilities; no claim of comprehensive competitive strategy. |
 
 ## Card Pool
-Both frontend scenes have **39 catalogue entries and 26 active cards** (17 minions, 9 spells). [Phase 5 batch 8](Docs/Recovery/Phase-5-custom-spells.md#batch-8--mage-pupil) keeps 23 identified prints and three permanent custom cards. Ancient Colossus, Shielded Guardian, River Crocodile, Boulderfist, Goblin, Watchman, Bear, Warhorse, Murloc, Stone Guardian, Charging Rhino, Stormwind Rider and the original Mage Pupil spell remain playable from existing saves with their original rules. Both decks contain 30 regular cards. The nonstarter receives an extra Coin after mulligan. Random starter by default, forced starters for tests. TestScene remains separate.
+Both frontend scenes have **42 catalogue entries and 29 active cards** (17 minions, 12 spells). [Phase 5 batch 12](Docs/Recovery/Phase-5-custom-spells.md#batch-12--joint-mage-release) has 26 identified prints and three permanent custom cards. Ancient Colossus, Shielded Guardian, River Crocodile, Boulderfist, Goblin, Watchman, Bear, Warhorse, Murloc, Stone Guardian, Charging Rhino, Stormwind Rider and the original Mage Pupil spell remain playable from existing saves with their original rules. Both decks contain 30 regular cards. The nonstarter receives an extra Coin after mulligan. Random starter by default, forced starters for tests. TestScene remains separate.
 
 | Minion | Cost | A/H | Note |
 |---|---|---|---|
@@ -167,6 +167,9 @@ Spells:
 | Flamestrike | 7 | FlamestrikeDamage: 5 to enemy minions | None |
 | Arcane Explosion | 2 | EnemyBoardDamageEffect: 1 to all enemy minions | None |
 | Cone of Cold | 3 | ConeOfColdEffect: 1 + Freeze to target and living neighbours | AnyMinion |
+| Frost Nova | 3 | Freeze all enemy minions | Self |
+| Arcane Intellect | 3 | Draw two cards in order | Self |
+| Arcane Missiles | 1 | Three random one-damage hits against living enemies | Self |
 | The Coin | 0 | `Effect_GainMana1` | Self — **not in the pool**, granted via `EffectTester.coinCard` |
 
 Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/Arcane Bolt no longer share a globally rewritten historical effect. Verdant Growth and Rebirth’s Touch are permanent custom Nature spells. Their catalogue assets carry `isCustom` and keep their empty source fields, IDs and v1 aliases. The custom Mage Pupil minion uses its own MagePupilMana asset. The saved four-mana Mage Pupil spell keeps Effect_GainMana1 shared with the Coin. Original laptop data and current official references are distinguished in the source audit. Native cost/stats/rich descriptions bind live; approved names, artwork and fonts were preserved.
@@ -190,8 +193,8 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. Stop after [Phase 5 batch 11](Docs/Recovery/Phase-5-custom-spells.md#arcane-missiles--ex1_277--dbf-564). Review the three Mage spells with Craig before batch 12. Keep mixed decks, saved IDs, opening, Coin, mulligan and layering.
-2. Follow the [roadmap](Docs/ROADMAP.md). The 16 Neutral and seven Mage prints supply 46 eligible copies for Mage and 32 for Warrior. Warrior has no class cards. Agree on deck and hero eligibility before enforcing classes. The [three proposed Mage spells](Docs/Recovery/Phase-2-replacement-design.md#proposed-roster) would enter together, leaving 29 active choices. Define death order before triggers.
+1. Stop after [Phase 5 batch 12](Docs/Recovery/Phase-5-custom-spells.md#batch-12--joint-mage-release). Review the roster and Phase 6 readiness with Craig in batch 13. Preserve mixed decks, saved IDs, opening, Coin, mulligan and layering.
+2. Follow the [roadmap](Docs/ROADMAP.md). The 16 Neutral and ten Mage prints supply 52 eligible copies for Mage and 32 for Warrior. Warrior has no class cards. Agree on deck and hero eligibility before enforcing classes. Define death order before triggers.
 3. Defer visual polish to Phase 8. The tavern splash, closed box and collection visibility fixes are separate checkpoints. Current-client correspondence, cover, page turns, Play selector, targeting, inspection and action sequences with original sounds remain open. Preserve aiming feedback, board, mana recess, deck pockets and typography. Do not replace the missing 6–7 impact with another tier.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.
 5. See `NETWORKING_PREP.md` only if Phase 9 is explicitly started. Recheck its historical inventory first.
