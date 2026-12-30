@@ -64,7 +64,7 @@ public static class VerifyNativeCards
         Check(EditorApplication.isPlaying, "Play mode only");
         var game = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
         Check(game != null && game.frontEnd != null, "Open the playable game scene");
-        game.frontEnd.ShowMenu();
+        await MatchReadiness.ReturnToMenu(game);
         var minion = game.cardPool.First(c => c.cardType == CardType.Minion && c.artwork != null && !string.IsNullOrEmpty(c.description));
         var spell = game.cardPool.First(c => c.cardType == CardType.Spell && c.artwork != null && !string.IsNullOrEmpty(c.description));
         var canvas = game.frontEnd.GetComponentInParent<Canvas>().rootCanvas;
@@ -121,13 +121,23 @@ public static class VerifyNativeCards
         }
 
         var front = game.frontEnd;
-        front.ChooseDeck(); front.clearButton.onClick.Invoke(); await Frame();
+        front.ChooseDeck();
+        var wait = System.Diagnostics.Stopwatch.StartNew();
+        while (!front.deckScreen.activeInHierarchy)
+        {
+            Check(wait.Elapsed.TotalSeconds < 15, "Collection never opened");
+            await Frame();
+        }
+        if (front.BrowsingDecks) front.NewDeck();
+        await Frame(); await Frame();
+        Check(!front.BrowsingDecks, "The disposable collection needs an empty slot");
         var entry = front.collectionGrid.GetComponentsInChildren<DeckCollectionEntry>().First();
         Face(entry.view, entry.view.Card.Data);
         Check(Hits(entry.view.transform.position).FirstOrDefault().gameObject?.GetComponentInParent<CardView>() == entry.view, "Collection's native card is not the first input target");
         int before = front.Draft.Count; Click(entry.view.button); await Frame();
         Check(front.Draft.Count == before + 1, "Native collection card click no longer adds one copy");
-        front.ShowMenu(); front.Play(); game.confirmMulliganButton.onClick.Invoke(); await Frame();
+        await MatchReadiness.ReturnToMenu(game);
+        await MatchReadiness.Begin(game);
         var concealed = game.opponentHandDisplay.handPanel.GetComponentsInChildren<CardView>();
         Check(concealed.Length > 0 && concealed.All(v => !v.faceUpDetails.activeSelf && VisibleLayers(v).Length == 0 && v.nameText.text == ""), "AI hand leaks native card fronts");
         bool manual = game.manualControlMode;

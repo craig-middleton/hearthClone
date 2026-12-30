@@ -1,23 +1,23 @@
 # HearthClone — rolling handoff
 
-30 December 2026. Use `git log -1` for the containing main checkpoint. Previous verified main was `50ab64e`. Overwrite this file in every main commit.
+30 December 2026. Use `git log -1` for the containing main checkpoint. Previous verified main was `ebceff9`. Overwrite this file in every main commit.
 
-## Phase 5 batch 14 — stop here
+## Phase 5 batch 15A — stop here
 
-[Coin audio](Docs/Recovery/Phase-5-coin-audio.md) is implemented on HearthstoneTable, the enabled build scene. The physical flip plays once for both starters. Local second-player receipt already worked and keeps its original timing and gain. The accepted Coin cast now plays the supplied mana-gain start and sustain instead of the generic Arcane Explosion impact. The registered Coin reference distinguishes both Mage Pupils. The short sustain does not block input. Opening cancellation and match reset clean up their own audio.
+[Card faces](Docs/Recovery/Phase-5-card-faces.md) now use the study surfaces, collection frame textures, Belwe stat sizing, Franklin rules spacing and print-specific details on the native table. Compare [before](Docs/Previews/Phase-5-15A-before.png) and [after](Docs/Previews/Phase-5-15A-after.png). The Coin uses the supplied GAME_005 portrait. Its physical flip, mana icon and [audio](Docs/Recovery/Phase-5-coin-audio.md) are unchanged. Wisp and Shieldbearer show their tribes. School-less spells keep plain panels. Title textures still bind by card reference.
 
-The opening library, installer, runtime presentation, two WAVs with Unity metadata, [opening checks](Tools/VerifyOriginalOpening.cs) and docs belong to this checkpoint. No scene, gameplay, deck, visual timing or layering changes. Scenes without the native library retain their old fallback. The cast visual is still generic. Avoid dormant shimmer and poof events. No exact spatial mix or subjective listening sign-off.
+This checkpoint includes the face and collection code, study and texture bindings, title import settings and baker, Coin portrait and metadata, four updated checks, two player captures and documentation. No rules, saves, deck choices, camera, motion, opening, input or in-play effects changed.
 
-## Actual verification
+## Verification and limits
 
-- Unity 6000.7.1f1 used a scratch project with disposable product and company names and separate configuration directories. All six Editor suites passed for opening, Coin surface order, starting decks, nine moving-card projection cases across three viewports, native spells and AI parity.
-- Compared a Linux baseline with two updated 1200 × 900 runs. Listener recordings matched both flip routes, local receipt and both cast clips with music on and off. Checked one grant with unchanged maximum mana, human drag and controlled AI play, cancelled drag, Mage Pupil separation, mute, interrupted playback, Play Again and menu cleanup. See the [evidence and limits](Docs/Recovery/Phase-5-coin-audio.md).
-- Existing Unity Search startup exception and Linux ComputeBuffer cleanup warnings recurred. No manual speaker review, full-match run or performance assessment in this batch. Real saves and Craig's Editor were left alone.
+- Unity 6000.7.1f1 ran in a scratch project with disposable product, company and configuration directories. A reused cache caused missing scripts. Discarded that build and used a clean import for the baseline. Craig's Editor and real preferences were left alone.
+- Ten Editor suites passed, covering the catalogue and Coin, collection, native faces, layout, moving-card projection, Coin order, starting decks, drag input, original opening and deck compatibility.
+- Compared 19 matched Linux capture pairs across three sizes. No TMP overflow across 474 label samples per run. The hand and board were arranged in manual mode. The drag-start capture shows both the source and moving copy. Review that transition in 16. No full-match, exact shader, performance or subjective sign-off. Existing Editor Search startup and Linux ComputeBuffer cleanup warnings recurred.
 
 ## Next boundary
 
-Craig selected **High**. Wait for his next request. Stay on **High** to review batch 14 and plan **15A**. Start with matched captures of the same card across collection, mulligan, hand, hover, drag and board. See [presentation plan](Docs/Recovery/Phase-5-presentation.md), `NativeCardFace.cs` and `NativeMinionPresentation.cs`. Craig also flagged the effects around played cards. **15B** covers readiness, Taunt, Freeze and other in-play indicators. Movement, arrow and frame pacing follow. Recommend **Ultra** and pause before complex material, shader or motion reconstruction. Only Craig can change the setting.
+Craig selected **Ultra** for 15A. Stop and wait. Recommend **High** for the review of 15A and planning **15B**. Start with [presentation notes](Docs/Recovery/Phase-5-presentation.md), `NativeMinionPresentation.cs` and `MinionView.cs`. Compare readiness, Taunt, Freeze, selection and overlapping states on both sides before changing effects. Recommend **Ultra** and pause before complex shader, material or sequence reconstruction. Only Craig can switch. Movement, targeting and frame pacing follow in 16–18.
 
-Follow the [nine phases](Docs/ROADMAP.md). Two heroes and 29 active choices remain live. [Six heroes and 100 choices](Docs/Recovery/Phase-5-expansion.md) are the goal. Preserve mixed decks, [exact save identities](Docs/Recovery/Phase-2-deck-compatibility.md), 13 saved-only prints, 26 aliases, both permanent custom Nature spells and the two-mana Mage Pupil. Protect approved menus, collection, opening, mulligan and moving-card layering. Continue isolated tests.
+Keep the [nine phases](Docs/ROADMAP.md), [six-hero and 100-choice goal](Docs/Recovery/Phase-5-expansion.md), two currently playable heroes, 29 active cards, mixed decks and [exact save identities](Docs/Recovery/Phase-2-deck-compatibility.md). Protect the 13 saved-only prints, 26 aliases, both permanent custom Nature spells and the two-mana Mage Pupil. Preserve approved menus, collection, opening, mulligan and moving-card layering. Continue isolated tests.
 
-Craig's exports, Editor, scratch projects, recordings and logs are outside Git. Keep the private sibling archive `../HearthClone-private-8317ff0/` intact, including its manifests, five Phase 8 page-turn files, early preview and recovery copies. Both ignored recovery scenes stay in place.
+The full capture sets, local comparison HTML, scratch project, logs and Craig's source exports are outside Git. Keep the private sibling archive `../HearthClone-private-8317ff0/` intact, including its manifests, five Phase 8 page-turn files, early preview and recovery copies. Both ignored recovery scenes stay in place.

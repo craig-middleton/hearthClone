@@ -31,7 +31,6 @@ public static class VerifyNativeCollection
     var gems=layers.Where(l=>l.library==entry.rarity).ToArray();
     var panel=layers.Single(l=>l.Definition.source.EndsWith("/Description_mesh [0]",StringComparison.Ordinal));
     string id=data.sourceCardId;
-    if(string.IsNullOrEmpty(data.LegacyDeckName))
     {
      string tribe=db.PrintFor(data).tribe switch
      {
@@ -39,10 +38,12 @@ public static class VerifyNativeCollection
       CardTribe.None=>null,
       CardTribe.Beast=>"Beast",
       CardTribe.Murloc=>"Murloc",
+      CardTribe.Draenei=>"Draenei",
+      CardTribe.Undead=>"Undead",
       _=>throw new Exception("Unverified tribe for "+id)
      };
      Check(!face.fallbackName.gameObject.activeSelf&&layers.Any(l=>l.Definition.role==NativeCardRole.Name&&
-      l.enabled&&l.mainTexture==face.library.NameFor(data))&&layers.Any(l=>l.Definition.role==NativeCardRole.Artwork&&
+      l.enabled&&l.mainTexture==(face.study.Find(data)?.library??face.library).NameFor(data))&&layers.Any(l=>l.Definition.role==NativeCardRole.Artwork&&
       l.mainTexture==data.artwork.texture),"Wrong native title or portrait on "+id);
      Check(face.studyTribe.gameObject.activeInHierarchy==(tribe!=null)&&
       face.studyDecorations.Single().gameObject.activeInHierarchy==(tribe!=null)&&

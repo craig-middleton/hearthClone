@@ -22,6 +22,8 @@ Use the [audio inventory](Coin-opening-assets-source.md) and [deal timing](Openi
 
 ## 15–18 · Cards, motion and aiming
 
+[Batch 15A](Phase-5-card-faces.md) is complete. See the [before](../Previews/Phase-5-15A-before.png) and [after](../Previews/Phase-5-15A-after.png) captures. The table records the original review plan. In-play indicators are the next separate review.
+
 | Batch | Inspect | Compare and protect |
 | --- | --- | --- |
 | 15A · Card appearance | Compare the **same card** in collection, mulligan, resting hand, hover, held state and board where applicable. Start with a short minion name, a long name, a multi-line spell, both Mage Pupils and the Coin. Inspect [native faces](../../Assets/_Project/Scripts/UI/NativeCardFace.cs), masks, text padding, portrait crop, material, shadow, lighting, aspect and depth. | Use matched camera captures at 1240 × 700, 1200 × 900 and 1920 × 1080. Check distortion, clipped lettering, blurred edges, seams between layers, unreadable numbers, incorrect tribe plates and card backs. Distinguish a bad source binding from a rendering or projection issue. |

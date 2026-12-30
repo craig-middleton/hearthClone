@@ -125,9 +125,11 @@ public static class PrototypeCardTypographyBaker
             importer.textureType = TextureImporterType.Default;
             importer.alphaSource = TextureImporterAlphaSource.FromInput;
             importer.alphaIsTransparency = true;
-            importer.mipmapEnabled = false;
+            // The same curved ribbon is shown at several sizes, including the hand fan.
+            importer.mipmapEnabled = true;
+            importer.mipMapBias = -.5f;
             importer.wrapMode = TextureWrapMode.Clamp;
-            importer.filterMode = FilterMode.Bilinear;
+            importer.filterMode = FilterMode.Trilinear;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.SaveAndReimport();
             return AssetDatabase.LoadAssetAtPath<Texture2D>(path);

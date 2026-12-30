@@ -11,11 +11,12 @@ public static class VerifyNativeCardLayout
     public static async Task<string> Main()
     {
         var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
-        e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();
+
         bool manual=e.manualControlMode;var flags=BindingFlags.NonPublic|BindingFlags.Instance;
         try
         {
             e.manualControlMode=true;
+            await MatchReadiness.Begin(e);
             foreach(string field in new[]{"playerOneHand","playerTwoHand"})
             {
                 var hand=(PlayerHand)typeof(EffectTester).GetField(field,flags).GetValue(e);hand.Hand.Clear();

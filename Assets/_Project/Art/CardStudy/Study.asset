@@ -12,6 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48c3d0ff1ec1c3998ae5407cafe581cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UI::HearthstoneClone.UI.NativeCardStudy
+  surfaces: {fileID: 11400000, guid: 756881a1503eb4f1aacaf5f06c91ee65, type: 2}
+  rarity: {fileID: 11400000, guid: 3c385b72be0003767adfb4e98f2b3b64, type: 2}
+  expertMark: {fileID: 2100000, guid: 782d64ed0b173ffeca57643534d2bce8, type: 2}
+  lichKingMark: {fileID: 2100000, guid: 5ad9b3b5500e2e89ea733c0b5f392aa7, type: 2}
+  statInk: {fileID: 2100000, guid: c163659bdd94577b282d43981d1948a2, type: 2}
+  rulesInk: {fileID: 2100000, guid: 02518d4d491846fb7b940f381a93705f, type: 2}
+  schoolPosition: {x: 3.4838707, y: -105.92626}
+  tribePosition: {x: 3.5691862, y: -104.592926}
+  tribeSize: {x: 74.79374, y: 14.958747}
   baselinePaint: {fileID: 2100000, guid: 653331f5e15dd7df2bce8600eab4aea7, type: 2}
   baselineSchoolPosition: {x: 3.483871, y: -95.14285}
   entries:

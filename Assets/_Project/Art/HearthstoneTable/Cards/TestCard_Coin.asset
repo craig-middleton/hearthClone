@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Cards::HearthstoneClone.Cards.CardData
   cardName: The Coin
   description: Gain 1 Mana Crystal this turn only.
-  artwork: {fileID: 21300000, guid: 910d394dacb0e475c8329651c15aea17, type: 3}
+  artwork: {fileID: 21300000, guid: adb37de60636efea6a1068b71657bbfc, type: 3}
   manaCost: 0
   cardType: 1
   attack: 0

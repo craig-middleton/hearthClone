@@ -2157,3 +2157,9 @@ The [presentation plan](Docs/Recovery/Phase-5-presentation.md) starts with Craig
 [Coin audio](Docs/Recovery/Phase-5-coin-audio.md) now plays the supplied flip on both routes. The baseline Linux listener recording confirmed that local receipt was already playing, so its timing and gain were retained. The supplied GAME_005 effect references identified the cast start and sustain. Those replace the generic impact sound only for the granted Coin on the native table. Existing visuals, rules, saves and both Mage Pupil identities are unchanged.
 
 Six Editor checks and two updated isolated Linux runs passed. Recorded output verified the three events. The mix uses 2D playback and still needs subjective listening. Craig also reported incorrect effects around cards in play. The roadmap separates face work in 15A and in-play indicators in 15B. Neither has started.
+
+## 30 December 2026 — Phase 5 batch 15A, card appearance
+
+[Card faces](Docs/Recovery/Phase-5-card-faces.md) now share the collection's frame sampling, lettering and print fittings on the native table. The Coin used a mana icon. Its supplied definition identified the full illustration. Existing portrait crops and curved title identities were preserved. Wisp and Shieldbearer now display their recorded tribes.
+
+Ten Editor checks passed. Isolated Linux players captured 19 comparable views per build with no reported overflow in 474 label samples each. Review in-play status effects separately in 15B and the visible source copy at drag start in 16. No gameplay or save changes.

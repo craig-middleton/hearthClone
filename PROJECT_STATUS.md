@@ -2,7 +2,7 @@
 
 > **Current state only.** For *why* — session narratives, past bugs, Editor gotchas, asset pipelines, tooling setup — see `PROJECT_HISTORY.md`.
 
-_Updated 30 December 2026 — Phase 5 batch 14. Limits in HANDOFF.md._
+_Updated 30 December 2026 — Phase 5 batch 15A. Limits in HANDOFF.md._
 
 ## How to use these files
 - **`HANDOFF.md`** — read first for latest checkpoint, local/unfinished work, validation limits and next steps. Overwrite this one file in every main commit, with no dated copies. `AGENTS.md` records the rule for incoming agents.
@@ -193,8 +193,8 @@ Targeted current effects live under `ScriptableObjects/CurrentParity`; Fireball/
 - The earlier two automated normal matches passed; current presentation feedback/cleanup cases passed, and fresh two-match/restart smoke also passed on1December before the static reference layout changes. Exact live-client visual approval remains outstanding. Resolved historical bugs belong in PROJECT_HISTORY.
 
 ## Next Steps (in order)
-1. Stop after [Phase 5 batch 14](Docs/Recovery/Phase-5-coin-audio.md). Two heroes and 29 active cards are live. Six heroes and [100 choices](Docs/Recovery/Phase-5-roster.csv) are the goal. Keep mixed decks, historical IDs and custom cards.
-2. Review [card appearance and in-play effects](Docs/Recovery/Phase-5-presentation.md) in 15A and 15B. Then address movement, targeting and frame pacing before more heroes. Preserve the opening, mulligan, layering, approved menus, board and collection.
+1. Stop after [Phase 5 batch 15A](Docs/Recovery/Phase-5-card-faces.md). Two heroes and 29 active cards are live. Six heroes and [100 choices](Docs/Recovery/Phase-5-roster.csv) are the goal. Keep mixed decks, historical IDs and custom cards.
+2. Review [in-play effects](Docs/Recovery/Phase-5-presentation.md) in 15B, including readiness, Taunt and Freeze. Then address movement, targeting and frame pacing before more heroes. Preserve the opening, mulligan, layering, approved menus, board and collection.
 3. Follow the [roadmap](Docs/ROADMAP.md). Verify graphics, spell effects and audio alongside each release. Agree on class eligibility before enforcement and death order before triggers. Phase 8 retains final polish, menu transitions and archived page turns. The 6–7 impact still needs its own source.
 4. Use **High** for review and routine code. Recommend **Ultra** and pause before complex mechanics or source graphics reconstruction. Only Craig can change the setting.
 5. See `NETWORKING_PREP.md` only if Phase 9 is explicitly started. Recheck its historical inventory first.
@@ -260,7 +260,7 @@ InstallNativeMatchControls authors source-geometry targeting Graphics (original 
 
 TableCard keeps its original root RectTransform/Button/fan/drag machinery. Optional NativeCardFace binds source-derived mesh-layer Graphics and source fonts after legacy field writes; old fields retain their values for fallback/debugging, while their visible Graphics are suppressed. Face-down cards keep the existing classic backs and hide every front layer. Original source shapes share one native reference rectangle; geometric upward winding and depth order preserve the gems. NativeCardPaint ignores source paint alpha (a reflection mask) while retaining UI tint, clipping and stencil behavior. Card names use editor-baked source-font textures on original curved-name geometry; frames/portraits remain individual meshes and data-bound artwork. No runtime per-card camera or RenderTexture.
 
-NativeCardLibrary has 49 title bindings including historical assets. Use PrototypeCardTypographyBaker with recovered Belwe for new titles. Append only the new bindings. Unbaked names fall back to flat text. The card prefab has 17 native CanvasRenderers. Tools/VerifyNativeCards covers native values, concealment, tint, raycasts, hover, ghost cloning and manual reveal. Hover clearance, type, materials and school-less spell descriptions remain open.
+The baseline library has 63 title bindings and the study has 51, including historical assets. These overlap. Bind titles by card reference independently of the frame library. Use PrototypeCardTypographyBaker with recovered Belwe for new titles. Append only the new bindings. Unbaked names fall back to flat text. The card prefab has 17 native CanvasRenderers. Tools/VerifyNativeCards covers native values, concealment, tint, raycasts, hover, ghost cloning and manual reveal. The [batch 15A renderer](Docs/Recovery/Phase-5-card-faces.md) shares the book’s lettering and print details with the table. It keeps plain spell panels for the Coin and historical Mage Pupil. Tribe plates follow sourcePrint. In-play effects remain separate.
 
 Source adapters include NativeMenuPresentation (layer30 source camera/original camera clip), NativeMulliganPresentation (projected StartingHandZone/wrapper), NativeMinionPresentation (world meshes), NativeHandCardPresentation (explicit owner/panel), NativeSpellPresentation (isolated source captures), NativeAttackImpacts (independent world tails) and NativeDamageSplatPresentation (source mesh/font/matrix projection). SourceMaterialProperties reads saved values without unavailable shaders. New impact materials are separate compatible bindings; original assets/GUIDs remain intact. Menu vertices stay baked in Edit; never read non-readable meshes at runtime. Only Fireball/Frostbolt have original spell VFX. Gloss/bloom/noise/distortion/lighting/shake/mixer and menu scrolling remain compatibility gaps; current number rendering/feedback verification is pending.
 
