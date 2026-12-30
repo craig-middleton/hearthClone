@@ -107,6 +107,7 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 *.slnx
 _Recovery/
+/Assets/_Recovery.meta
 
 # Python Editor helper cache
 __pycache__/
