@@ -490,7 +490,8 @@ namespace HearthstoneClone.UI
             cardDragResolver.BindMinionTargeting(minionTargeting);
             if(battleEffects!=null)
             {
-                battleEffects.Bind(board,boardDisplay,opponentBoardDisplay,faceView,opponentFaceView);
+                battleEffects.Bind(board,boardDisplay,opponentBoardDisplay,faceView,opponentFaceView,
+                    coinCard,openingSequence!=null?openingSequence.library:null);
                 combatInputController.AttackResolved+=battleEffects.PlayAttack;
                 aiController.AttackResolved+=(attacker,target)=>{battleEffects.PlayAttack(attacker,target);RefreshBoardDisplay();Canvas.ForceUpdateCanvases();};
                 gameManager.HeroPowerUsed+=(caster,kind,target)=>battleEffects.PlayPower(caster,kind,target,caster==playerOne?heroPowerButton.transform:opponentHeroPowerButton.transform);

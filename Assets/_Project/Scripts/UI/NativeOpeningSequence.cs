@@ -110,7 +110,19 @@ namespace HearthstoneClone.UI
    coin.Play("CoinSpawn1_edit","CoinSpawn",flipStarted);
    coin.Play(friendlyFirst?"MulliganCoinDrop2_Edit":"MulliganCoinDropGo2Card","GameObject/MulliganCoinDrop1",flipStarted);
    coin.Play(friendlyFirst?"MulliganCoinDrop2Glow_Edit":"MulliganCoinDrop1Glow_Edit","GameObject/MulliganCoinDrop1_Glow",flipStarted);
+   PlayOpeningSound(library.coinFlip,.7f);
    surface.gameObject.SetActive(true);
+  }
+  void PlayOpeningSound(AudioClip clip,float volume)
+  {
+   if(clip==null)return;
+   if(audio==null)
+   {
+    audio=gameObject.AddComponent<AudioSource>();
+    audio.playOnAwake=false;
+    audio.spatialBlend=0;
+   }
+   audio.PlayOneShot(clip,volume);
   }
   public bool BeginFinish(Action grantCoin,Action completed)
   {
@@ -127,7 +139,7 @@ namespace HearthstoneClone.UI
     {
      yield return new WaitForSeconds(.5f);coin.Play("Coin2Card","GameObject",Time.time);birthStarted=Time.time;
      coin.Particles("GameObject/FX_Motes",true);coin.Particles("GameObject/FX_Motes2",true);
-     if(library.coinBirth!=null){audio=gameObject.AddComponent<AudioSource>();audio.playOnAwake=false;audio.spatialBlend=0;audio.PlayOneShot(library.coinBirth,.35f);}
+     PlayOpeningSound(library.coinBirth,.35f);
      yield return new WaitForSeconds(.1f);
     }
     grantCoin?.Invoke();StartSummon();yield return new WaitForSeconds(1);

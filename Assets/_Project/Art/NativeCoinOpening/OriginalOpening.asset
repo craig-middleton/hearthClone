@@ -11503,4 +11503,6 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
   coinBirth: {fileID: 8300000, guid: 9ff39f21b500e55cb394a2629a44ae49, type: 3}
-  coinFlip: {fileID: 0}
+  coinFlip: {fileID: 8300000, guid: addc9b48bf3c43eafc0b95c20149a7de, type: 3}
+  coinCastStart: {fileID: 8300000, guid: 61162338cc0f955140c2726b5e5be05b, type: 3}
+  coinCastLoop: {fileID: 8300000, guid: a62e4c9ba36bcbfc65c5675b7f4e45b4, type: 3}

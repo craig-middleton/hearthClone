@@ -155,6 +155,13 @@ public static class VerifyOriginalOpening
     {
         await Open(match, starter, true); await Frame();
         var sequence = Sequence(match); var deal = Deal(sequence); var controller = Controller(match);
+        var library = match.openingSequence.library;
+        Check(library.coinFlip != null && library.coinFlip.name == "FX_MulliganCoin03_CoinFlip" &&
+            library.coinBirth != null && library.coinBirth.name == "the_coin_card" &&
+            library.coinCastStart != null && library.coinCastStart.name == "Holy_Targeted_Start_01" &&
+            library.coinCastLoop != null && library.coinCastLoop.name == "Holy_Targeted_Loop_01",
+            "Missing or swapped Coin clip");
+        Check(Property<AudioSource>(sequence, "audio") == null, "Coin sound before the flip");
         var one = Hand(match); var two = Hand(match, true);
         var accepted = one.Hand.ToArray(); var oneDeck = one.Deck.ToArray(); var twoDeck = two.Deck.ToArray();
         int turn = Field<TurnManager>(match, "turnManager").TurnNumber;
@@ -167,6 +174,9 @@ public static class VerifyOriginalOpening
         Time.timeScale = 1;
         await Until(() => deal.Age >= NativeMulliganOpeningDeal.CoinFlipAge + .35f, "Physical Coin launch"); await Frame();
         var physical = Actors(sequence).Single(); SafeActor(physical);
+        var openingAudio = Property<AudioSource>(sequence, "audio");
+        Check(openingAudio != null && !openingAudio.playOnAwake && openingAudio.spatialBlend == 0,
+            "Missing flip source or incorrect routing");
         Check(Vector3.Distance(physical.Root.transform.position, new Vector3(-3.4434102f, .18274975f, -4.9946103f)) < .0001f,
             "Physical Coin ignored original board bone");
         // Second-player Go2Card has no initial emission; its motes start at Birth.
@@ -201,6 +211,7 @@ public static class VerifyOriginalOpening
             Check(Coins(one, match) == 0 && SameCards(one.Deck, oneDeck) && SameCards(two.Deck, twoDeck),
                 "Friendly Coin granted before the physical Birth continuation");
             await Until(() => Coins(one, match) == 1, "Coin-card Summon model grant");
+            Check(Property<AudioSource>(sequence, "audio") == openingAudio, "Birth orphaned the flip source");
             Check(!controller.MulliganComplete && !match.TurnTimerActive && SameCards(one.Deck, oneDeck) &&
                 SameCards(two.Deck, twoDeck) && Coins(two, match) == 0,
                 "Coin materialisation started first draw/clock or granted the wrong side");
@@ -243,7 +254,10 @@ public static class VerifyOriginalOpening
         var cancelledOne = one.Hand.ToArray(); var cancelledTwo = two.Hand.ToArray();
         var cancelledDeckOne = one.Deck.ToArray(); var cancelledDeckTwo = two.Deck.ToArray();
         int cancelledCoinsOne = Coins(one, match), cancelledCoinsTwo = Coins(two, match);
+        var openingAudio = Property<AudioSource>(sequence, "audio");
+        Check(openingAudio != null, "No Coin source to cancel");
         match.frontEnd.ShowMenu(); await Frame(); await Frame();
+        Check(openingAudio == null && Property<AudioSource>(sequence, "audio") == null, "Leaked Coin audio on menu return");
         Check(!Dealing(sequence) && !Finishing(sequence) && !old.IsConfirming && !old.MulliganComplete &&
             Actors(sequence).Length == 0 && roots.All(r => r == null) && materials.All(m => m == null) &&
             surfaces.All(s => s.Target == null) && targets.All(t => t == null || !t.IsCreated()),

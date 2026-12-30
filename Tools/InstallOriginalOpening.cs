@@ -52,6 +52,11 @@ public static class InstallOriginalOpening
   lib.summonPrefab=AssetDatabase.LoadAssetAtPath<GameObject>(Summon+"OriginalCoinSummon.prefab");
   lib.clips=AssetDatabase.FindAssets("t:AnimationClip",new[]{Coin,Summon}).Select(g=>Clip(AssetDatabase.GUIDToAssetPath(g))).ToArray();
   lib.coinBirth=AssetDatabase.LoadAssetAtPath<AudioClip>(Coin+"Source/the_coin_card.wav");
+  lib.coinFlip=AssetDatabase.LoadAssetAtPath<AudioClip>(Coin+"Source/FX_MulliganCoin03_CoinFlip.wav");
+  lib.coinCastStart=AssetDatabase.LoadAssetAtPath<AudioClip>(Coin+"Source/Holy_Targeted_Start_01.wav");
+  lib.coinCastLoop=AssetDatabase.LoadAssetAtPath<AudioClip>(Coin+"Source/Holy_Targeted_Loop_01.wav");
+  if(!lib.coinFlip||!lib.coinBirth||!lib.coinCastStart||!lib.coinCastLoop)
+   throw new System.InvalidOperationException("Missing Coin audio in "+Coin+"Source");
   EditorUtility.SetDirty(lib);AssetDatabase.SaveAssetIfDirty(lib);
   var match=UnityEngine.Object.FindAnyObjectByType<EffectTester>();var presentation=UnityEngine.Object.FindAnyObjectByType<MatchPresentation>();
   var sequence=match.GetComponent<NativeOpeningSequence>()??match.gameObject.AddComponent<NativeOpeningSequence>();

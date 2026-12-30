@@ -36,8 +36,14 @@ namespace HearthstoneClone.UI
         readonly List<HiddenView> hidden=new List<HiddenView>();
         Minion attacking;
         AudioSource audioSource;
-        public void Bind(Board model,BoardDisplay one,BoardDisplay two,FaceView a,FaceView b)
-        {ResetEffects();board=model;oneBoard=one;twoBoard=two;oneFace=a;twoFace=b;}
+        CardData coinCard;
+        NativeOpeningLibrary coinAudio;
+        public void Bind(Board model,BoardDisplay one,BoardDisplay two,FaceView a,FaceView b,
+            CardData coin=null,NativeOpeningLibrary opening=null)
+        {
+            ResetEffects();board=model;oneBoard=one;twoBoard=two;oneFace=a;twoFace=b;
+            coinCard=coin;coinAudio=opening;
+        }
         public void ResetEffects()
         {
             StopAllCoroutines();queue.Clear();IsBusy=false;
@@ -100,8 +106,34 @@ namespace HearthstoneClone.UI
             var image=go.GetComponent<Image>();image.sprite=sprite;image.material=lightMaterial;image.color=tint;image.raycastTarget=false;
             image.rectTransform.sizeDelta=Vector2.one*size;image.rectTransform.position=position;temporary.Add(go);return image;
         }
-        void Sound(AudioClip clip)
-        {if(clip==null)return;if(audioSource==null)audioSource=gameObject.AddComponent<AudioSource>();audioSource.PlayOneShot(clip,.65f);}
+        void Sound(AudioClip clip,float volume=.65f)
+        {if(clip==null)return;if(audioSource==null)audioSource=gameObject.AddComponent<AudioSource>();audioSource.PlayOneShot(clip,volume);}
+
+        // GAME_005 has its own start and sustained cues. Run the volume envelope
+        // independently so neither the action queue nor input waits for the tail.
+        IEnumerator CoinSustain(AudioClip clip)
+        {
+            var go=new GameObject("Coin cast sustain",typeof(AudioSource));
+            go.transform.SetParent(transform,false);
+            temporary.Add(go);
+            var source=go.GetComponent<AudioSource>();
+            source.playOnAwake=false;
+            source.spatialBlend=0;
+            source.clip=clip;
+            source.volume=0;
+            source.Play();
+            // ReuseFX_Holy_Untargeted_01 SoundVolume. The action ends at .7s
+            // on the quadratic rise, then ActionFadeOut starts at full gain.
+            const float hold=.7f;
+            float start=Time.time;
+            for(float age=0;age<hold+1f;age=Time.time-start)
+            {
+                source.volume=age<hold ? age*age : 1f-(age-hold);
+                yield return null;
+            }
+            source.Stop();
+            Remove(go);
+        }
         Sprite SpriteFor(SpellSchool school)=>school==SpellSchool.Fire?fire:school==SpellSchool.Frost?frost:school==SpellSchool.Arcane?arcane:impact;
         Color Tint(SpellSchool school)=>school==SpellSchool.Nature?new Color(.35f,1,.4f):school==SpellSchool.None?new Color(1,.85f,.35f):Color.white;
         void React(Target target)
@@ -207,7 +239,10 @@ namespace HearthstoneClone.UI
                 var enemy=board.GetOpponent(caster);var targets=new List<Target>();foreach(var minion in enemy.BoardMinions)if(!minion.IsDead)targets.Add(new Target(minion));
                 Enqueue(Sweep(targets,card.spellSchool));return;
             }
-            PlayProjectile((caster==board.PlayerOne?oneFace:twoFace).transform.position,target,card.spellSchool,damage);
+            // The saved Mage Pupil spell shares the mana effect with the Coin.
+            // Only the granted card itself owns this sound.
+            PlayProjectile((caster==board.PlayerOne?oneFace:twoFace).transform.position,target,card.spellSchool,damage,
+                coinCast:card==coinCard && coinAudio!=null && coinAudio.coinCastStart!=null);
         }
         public void PlayMissiles(Player caster, SpellSchool school, IReadOnlyList<MissileHit> hits)
         {
@@ -226,14 +261,19 @@ namespace HearthstoneClone.UI
             if(kind==HeroPowerKind.ArmorUp)Enqueue(Burst((caster==board.PlayerOne?oneFace:twoFace).transform.position,arcane,new Color(.65f,.8f,1),0,.7f));
             else PlayProjectile(button.position,target,SpellSchool.Fire,1);
         }
-        void PlayProjectile(Vector3 source, Target target, SpellSchool school, int damage, bool? lethal = null)
+        void PlayProjectile(Vector3 source, Target target, SpellSchool school, int damage, bool? lethal = null, bool coinCast=false)
         {
             var view=View(target);if(view==null)return;
             var victim = target.TargetMinion != null && (lethal ?? target.TargetMinion.IsDead) ? Ghost(view) : null;
-            Enqueue(Projectile(source,target,view.position,school,damage,victim,CaptureActorPose(target,victim)));
+            Enqueue(Projectile(source,target,view.position,school,damage,victim,CaptureActorPose(target,victim),coinCast));
         }
-        IEnumerator Projectile(Vector3 source,Target target,Vector3 destination,SpellSchool school,int damage,GameObject victim,Func<Matrix4x4?> actorPose)
+        IEnumerator Projectile(Vector3 source,Target target,Vector3 destination,SpellSchool school,int damage,GameObject victim,Func<Matrix4x4?> actorPose,bool coinCast)
         {
+            if(coinCast)
+            {
+                Sound(coinAudio.coinCastStart,1f);
+                if(coinAudio.coinCastLoop!=null)StartCoroutine(CoinSustain(coinAudio.coinCastLoop));
+            }
             var projectile=Image("NativeSpellProjectile",SpriteFor(school),source,95,Tint(school));
             float t=0;while(t<.38f)
             {
@@ -245,7 +285,7 @@ namespace HearthstoneClone.UI
             Remove(projectile.gameObject);
             bool nativeDamage=ShowDamage(damage,target.TargetPlayer!=null,destination,actorPose:actorPose);
             Remove(victim);if(damage>0&&!nativeDamage)React(target);
-            Sound(school==SpellSchool.Fire?fireSound:school==SpellSchool.Frost?frostSound:arcaneSound);
+            if(!coinCast)Sound(school==SpellSchool.Fire?fireSound:school==SpellSchool.Frost?frostSound:arcaneSound);
             yield return Burst(destination,SpriteFor(school),Tint(school),nativeDamage?0:damage,.65f);
         }
         IEnumerator Sweep(List<Target> targets,SpellSchool school)

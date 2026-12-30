@@ -57,12 +57,13 @@ Hunter adds direct damage, Priest adds targeted healing, Paladin needs token sum
 
 ## Proposed sequence within Phase 5
 
-Each row is a review boundary. Only batch 13 is complete in this plan. Split mechanics from publication when a dependency needs a separate test. Keep the [presentation checks](Phase-5-presentation.md) with every subsequent release. Totals count playable heroes and active deck choices after each batch.
+Each row is a review boundary. Batches 13 and 14 are complete. Split mechanics from publication when a dependency needs a separate test. Keep the [presentation checks](Phase-5-presentation.md) with every subsequent release. Totals count playable heroes and active deck choices after each batch.
 
 | Batch | Effort | Scope and acceptance focus | Heroes / cards |
 | --- | --- | --- | --- |
-| 14 | High | Verify and repair Coin audio across flip, receipt and spending. Pause for Ultra if source reconstruction is needed. | 2 / 29 |
-| 15 | Ultra | Card faces, typography, crop, materials and depth across states. | 2 / 29 |
+| 14 | High | [Coin audio](Phase-5-coin-audio.md) complete for the native table. | 2 / 29 |
+| 15A | Ultra | Card faces, typography, crop, materials and depth across states. | 2 / 29 |
+| 15B | Ultra | In-play readiness glows, Taunt, Freeze and other status effects around cards. | 2 / 29 |
 | 16 | Ultra | Draw, fan, hover, drag, return and placement continuity. | 2 / 29 |
 | 17 | Ultra | Arrow origins, tip, movement, legal ring and cancellation. | 2 / 29 |
 | 18 | High | Compare frame pacing and input with the recorded baselines. Investigate remaining spikes. | 2 / 29 |

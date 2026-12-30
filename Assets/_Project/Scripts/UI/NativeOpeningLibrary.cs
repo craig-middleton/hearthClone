@@ -15,6 +15,7 @@ namespace HearthstoneClone.UI
   public GameObject coinPrefab,summonPrefab;
   public Clip[] clips;
   public AudioClip coinBirth,coinFlip;
+  public AudioClip coinCastStart,coinCastLoop;
   public Clip Find(string name)=>Array.Find(clips,c=>c.name==name);
  }
 }

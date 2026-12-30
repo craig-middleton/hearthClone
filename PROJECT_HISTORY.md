@@ -2151,3 +2151,9 @@ The ten Mage prints now span two collection pages. The collection test visits bo
 Craig set a six-hero, 100-card goal and brought visual and audio work forward. The [expansion plan](Docs/Recovery/Phase-5-expansion.md) records 29 live choices, 71 candidates with source and portrait evidence, four proposed heroes and why mixed opening hands need monitoring. Existing decks retain their exact identities. Class restrictions remain undecided.
 
 The [presentation plan](Docs/Recovery/Phase-5-presentation.md) starts with Craig's reports of a silent Coin, odd card appearance, clunky movement and awkward aiming. The opening flip clip exists but the binding and playback call are missing. Receipt and spending use separate paths. Address these issues and existing effects before new heroes, then check presentation at each release. Phase 8 keeps the final review and archived page turns. This batch changed documentation only.
+
+## 30 December 2026 — Phase 5 batch 14, Coin audio
+
+[Coin audio](Docs/Recovery/Phase-5-coin-audio.md) now plays the supplied flip on both routes. The baseline Linux listener recording confirmed that local receipt was already playing, so its timing and gain were retained. The supplied GAME_005 effect references identified the cast start and sustain. Those replace the generic impact sound only for the granted Coin on the native table. Existing visuals, rules, saves and both Mage Pupil identities are unchanged.
+
+Six Editor checks and two updated isolated Linux runs passed. Recorded output verified the three events. The mix uses 2D playback and still needs subjective listening. Craig also reported incorrect effects around cards in play. The roadmap separates face work in 15A and in-play indicators in 15B. Neither has started.
