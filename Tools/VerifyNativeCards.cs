@@ -100,10 +100,19 @@ public static class VerifyNativeCards
             while (probe.transform.localScale.x < 1.03f && timer.Elapsed.TotalSeconds < 2) await Frame();
             Check(probe.transform.localScale.x > 1.02f, "Native card no longer scales with fan hover");
             var pointer = new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left, position = probe.transform.position };
-            ExecuteEvents.Execute(probe.gameObject, pointer, ExecuteEvents.beginDragHandler); await Frame();
+            var pickup = new Vector3[4];
+            ((RectTransform)probe.transform).GetWorldCorners(pickup);
+            ExecuteEvents.Execute(probe.gameObject, pointer, ExecuteEvents.beginDragHandler);
             var ghost = (GameObject)typeof(CardView).GetField("dragGhost", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(probe);
             Check(began && ghost != null, "Eligible drag did not create the existing ghost");
-            Check(ghost.transform.parent == canvas.transform && Quaternion.Angle(ghost.transform.localRotation, Quaternion.identity) < .01f && Vector3.Distance(ghost.transform.localScale, Vector3.one) < .01f, "Drag ghost is not upright at the root Canvas");
+            var held = new Vector3[4];
+            ((RectTransform)ghost.transform).GetWorldCorners(held);
+            Check(ghost.transform.parent == canvas.transform && held.Zip(pickup, Vector3.Distance).Max() < .1f,
+                "Root-canvas pickup jumped away from the hovered pose");
+            var sourceGroup = probe.GetComponent<CanvasGroup>();
+            Check(sourceGroup != null && sourceGroup.alpha == 0 && !sourceGroup.blocksRaycasts,
+                "Drag left a second visible or clickable card in hand");
+            await Frame();
             var ghostLayers = ghost.GetComponentsInChildren<NativeCardLayer>().Where(p => p.isActiveAndEnabled).ToArray();
             var sourceLayers = VisibleLayers(probe);
             Check(ghostLayers.Length == sourceLayers.Length && ghostLayers.All(p => p.mainTexture != null), "Cloning the native card produced blank/missing ghost layers");
@@ -111,7 +120,8 @@ public static class VerifyNativeCards
             pointer.position += new Vector2(250, 0); ExecuteEvents.Execute(probe.gameObject, pointer, ExecuteEvents.dragHandler); await Frame();
             Check(Hits(pointer.position).All(h => !h.gameObject.transform.IsChildOf(ghost.transform)), "A native ghost layer intercepts the drop target");
             ExecuteEvents.Execute(probe.gameObject, pointer, ExecuteEvents.endDragHandler); await Frame();
-            Check(ended && ghost == null, "Drop callback or ghost cleanup changed");
+            Check(ended && ghost == null && sourceGroup.alpha == 1 && sourceGroup.blocksRaycasts,
+                "Drop callback, source visibility or ghost cleanup changed");
             Face(probe, minion); Check(sourceLayers.All(p => p.mainTexture != null), "Destroying the ghost destroyed shared source paint");
         }
         finally
@@ -152,6 +162,6 @@ public static class VerifyNativeCards
             Check(game.opponentHandDisplay.handPanel.GetComponentsInChildren<CardView>().All(v => VisibleLayers(v).Length == 0), "Returning to AI control leaves native faces visible");
         }
         finally { game.manualControlMode = manual; game.frontEnd.ShowMenu(); }
-        return new[] { "Native minion/spell rebinding preserves names, descriptions, stats, artwork and curved names; face-down fronts are fully hidden", "Real mulligan clicks preserve CardInstance identity and tint native parts; first raycasts reach the card", "Fan hover and upright drag ghost preserve native geometry/paint; ghost never intercepts drops and cleanup leaves source intact", "Collection clicks still add one copy with maskable graphics; AI concealment/manual reveal/reconceal pass" };
+        return new[] { "Native minion/spell rebinding preserves names, descriptions, stats, artwork and curved names; face-down fronts are fully hidden", "Real mulligan clicks preserve CardInstance identity and tint native parts; first raycasts reach the card", "Fan hover and a single continuous pickup preserve native geometry/paint; ghost never intercepts drops and cleanup leaves source intact", "Collection clicks still add one copy with maskable graphics; AI concealment/manual reveal/reconceal pass" };
     }
 }

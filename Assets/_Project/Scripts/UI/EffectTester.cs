@@ -197,10 +197,12 @@ namespace HearthstoneClone.UI
         {
             minionTargeting?.Cancel();
             CancelPowerAim();
+            cardDragResolver?.CancelDrag();
         }
         void OnApplicationFocus(bool focused)
         {
             if (focused) return;
+            cardDragResolver?.CancelDrag();
             minionTargeting?.Cancel();
             CancelPowerAim();
         }

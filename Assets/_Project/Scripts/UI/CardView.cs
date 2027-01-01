@@ -7,7 +7,7 @@ using HearthstoneClone.Cards;
 
 namespace HearthstoneClone.UI
 {
-    public class CardView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+    public class CardView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, ICanvasRaycastFilter
     {
         [Header("UI References")]
         public TMP_Text nameText;
@@ -281,120 +281,177 @@ namespace HearthstoneClone.UI
             }
         }
 
-        // --- Drag-to-play: ghost-follows-cursor here; drop resolution lives in EffectTester ---
+        // The live view stays in its slot until the resolver has finished reading
+        // the hand. Only the root-canvas visual travels with the accepted pointer.
+        // Desktop hand ratios and transform durations from GrabCard and
+        // ZoneHand.FocusCard. See Docs/Recovery/Phase-5-hand-motion.md.
+        private const float PickupSeconds = .2f;
+        private const float HeldScale = .7f / .62f;
+        private const float ReturnMoveSeconds = .5f;
+        private const float ReturnPoseSeconds = .25f;
+
+        private HandFanLayout dragFan;
+        private Canvas dragCanvas;
+        private CanvasGroup sourceGroup;
+        private (float alpha, bool blocks, bool interactable) sourceState;
+        private Vector3 grabPoint, pickupScale, heldScale, pointerWorld;
+        private float pickupTime;
+        private (float time, Vector2 position, Vector3 rotation, Vector3 scale)? returning;
+
+        internal event Action DragInterrupted;
+        public event Action<PointerEventData> DragMoved;
 
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (eventData.button != PointerEventData.InputButton.Left || dragActive) return;
-            if (card == null) return;
+            if (eventData.button != PointerEventData.InputButton.Left || dragActive || card == null) return;
             if (canDrag != null && !canDrag()) return;
 
+            var fan = GetComponentInParent<HandFanLayout>();
+            var canvas = GetComponentInParent<Canvas>()?.rootCanvas;
+            if (canvas == null || (fan != null && fan.DragActive)) return;
+            var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            var source = (RectTransform)transform;
+            // BeginDrag can arrive several pixels after the press threshold.
+            var press = eventData.pressPosition == Vector2.zero ? eventData.position : eventData.pressPosition;
+            if (!RectTransformUtility.ScreenPointToWorldPointInRectangle(source, press, camera, out var point)) return;
+            grabPoint = source.InverseTransformPoint(point);
+            if (!source.rect.Contains(grabPoint)) grabPoint = Vector3.zero;
+
+            returning = null;
             dragActive = true;
             dragPointerId = eventData.pointerId;
+            dragFan = fan;
+            dragCanvas = canvas;
             onDragBegan?.Invoke(card, this);
-            // The accepted gesture alone owns the fan lock. Separate drag handlers
-            // would also receive rejected buttons and other pointers' release events.
-            GetComponentInParent<HandFanLayout>()?.SetDragActive(true);
+            if (!dragActive) return;
+            dragFan?.SetDragActive(true);
 
-            Canvas rootCanvas = GetComponentInParent<Canvas>()?.rootCanvas;
-            if (rootCanvas == null) return;
-
-            dragGhost = Instantiate(gameObject, rootCanvas.transform);
+            dragGhost = Instantiate(gameObject, canvas.transform, true);
             dragGhost.name = $"{name} (DragGhost)";
+            var ghost = (RectTransform)dragGhost.transform;
+            pickupTime = Time.time;
+            pickupScale = ghost.localScale;
+            heldScale = pickupScale * (HeldScale / source.localScale.x);
+            heldScale.z = pickupScale.z;
 
-            // Instantiate(original, parent) keeps the source's LOCAL rotation and scale
-            // relative to the new parent, so the clone inherits whatever HandFanLayout gave the
-            // source card - once the hand fans, an untouched ghost would drag around tilted at
-            // its slot's arc angle. Harmless before the fan existed (rotation was always
-            // identity), wrong the moment it doesn't. The ghost is a free-floating cursor
-            // follower and should read as upright and unscaled no matter where in the arc it
-            // was picked up from.
-            RectTransform ghostRect = dragGhost.transform as RectTransform;
-            if (ghostRect != null)
-            {
-                ghostRect.localRotation = Quaternion.identity;
-                ghostRect.localScale = Vector3.one;
-            }
-
-            // Ghost must never be a raycast target itself, or OnEndDrag's RaycastAll would
-            // just hit the ghost sitting under the pointer instead of the real drop target.
-            CanvasGroup ghostGroup = dragGhost.GetComponent<CanvasGroup>();
-            if (ghostGroup == null) ghostGroup = dragGhost.AddComponent<CanvasGroup>();
-            ghostGroup.blocksRaycasts = false;
-            ghostGroup.interactable = false;
+            var ghostGroup = Group(dragGhost);
+            ghostGroup.blocksRaycasts = ghostGroup.interactable = false;
             ghostGroup.alpha = dragGhostAlpha;
 
-            MoveGhostTo(eventData, rootCanvas);
-            DragMoved?.Invoke(eventData);
+            // A previously drawn card may already have its own CanvasGroup.
+            sourceGroup = Group(gameObject);
+            sourceState = (sourceGroup.alpha, sourceGroup.blocksRaycasts, sourceGroup.interactable);
+            sourceGroup.alpha = 0f;
+            sourceGroup.blocksRaycasts = sourceGroup.interactable = false;
+
+            pointerWorld = point;
+            OnDrag(eventData);
         }
 
-        // Only accepted pointer events reach presentation observers; the resolver
-        // owns the targeting session, just as it owns actual drop resolution.
-        public event Action<PointerEventData> DragMoved;
+        private static CanvasGroup Group(GameObject owner)
+        {
+            var group = owner.GetComponent<CanvasGroup>();
+            return group != null ? group : owner.AddComponent<CanvasGroup>();
+        }
+
+        private bool Owns(PointerEventData data) => dragActive &&
+            data.button == PointerEventData.InputButton.Left && data.pointerId == dragPointerId;
 
         public void OnDrag(PointerEventData eventData)
         {
-            if (!dragActive || eventData.button != PointerEventData.InputButton.Left || eventData.pointerId != dragPointerId) return;
-            if (dragGhost == null) return;
-
-            Canvas rootCanvas = GetComponentInParent<Canvas>()?.rootCanvas;
-            if (rootCanvas == null) return;
-
-            MoveGhostTo(eventData, rootCanvas);
+            if (!Owns(eventData) || dragGhost == null) return;
+            var camera = dragCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : dragCanvas.worldCamera;
+            if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                (RectTransform)dragCanvas.transform, eventData.position, camera, out var point))
+                pointerWorld = point;
+            PositionHeldCard();
             DragMoved?.Invoke(eventData);
         }
 
-        // Cancelling a timed-out turn must remove the ghost without resolving a drop.
-        // A later EventSystem OnEndDrag sees dragActive=false and is harmless.
-        public void CancelDrag()
+        // Scale continues even when the pointer stops. Never filter pointer
+        // movement or change the screen coordinates used for aiming and drops.
+        private void LateUpdate()
         {
-            dragActive = false;
-            if (dragGhost != null)
-            {
-                dragGhost.SetActive(false);
-                Destroy(dragGhost);
-            }
-            dragGhost = null;
-            GetComponentInParent<HandFanLayout>()?.SetDragActive(false);
+            if (dragActive && dragGhost != null) PositionHeldCard();
         }
+
+        private void PositionHeldCard()
+        {
+            var ghost = dragGhost.transform;
+            float t = (Time.time - pickupTime) / PickupSeconds;
+            ghost.localScale = t >= 1f ? heldScale : Vector3.Lerp(pickupScale, heldScale, NativeCardMotionMath.OutExpo(t));
+            ghost.position = pointerWorld - ghost.TransformVector(grabPoint);
+        }
+
+        public void CancelDrag() => Release(null);
 
         public void OnEndDrag(PointerEventData eventData)
         {
-            // A second mouse/touch pointer must not remove or release the card owned
-            // by the accepted left-button gesture. Cancelled gestures stay inert.
-            if (!dragActive || eventData.button != PointerEventData.InputButton.Left || eventData.pointerId != dragPointerId) return;
-            if (dragGhost != null)
-            {
-                Destroy(dragGhost);
-                dragGhost = null;
-            }
+            if (Owns(eventData)) Release(eventData);
+        }
 
+        private void Release(PointerEventData drop)
+        {
+            if (!dragActive) return;
             dragActive = false;
-            GetComponentInParent<HandFanLayout>()?.SetDragActive(false);
+            var fan = dragFan;
+            dragFan = null;
+            dragCanvas = null;
+            if (fan != null) fan.SetDragActive(false);
+            var held = dragGhost;
+            dragGhost = null;
+            if (held != null)
+            {
+                held.SetActive(false);
+                Destroy(held);
+            }
+            if (sourceGroup != null)
+            {
+                sourceGroup.alpha = sourceState.alpha;
+                sourceGroup.blocksRaycasts = sourceState.blocks;
+                sourceGroup.interactable = sourceState.interactable;
+                sourceGroup = null;
+            }
 
-            onDragEnded?.Invoke(card, this, eventData);
+            // A successful play retires this view synchronously. A pending
+            // minion target disables dragging and anchors its ribbon here.
+            var copy = card;
+            if (drop != null) onDragEnded?.Invoke(copy, this, drop);
+            if (held == null || fan == null || !isActiveAndEnabled || card != copy ||
+                (canDrag != null && !canDrag()) || !fan.TryStartReturn(this)) return;
+
+            var rect = (RectTransform)transform;
+            rect.SetPositionAndRotation(held.transform.position, held.transform.rotation);
+            float scale = held.transform.lossyScale.x / rect.parent.lossyScale.x;
+            rect.localScale = new Vector3(scale, scale, 1f);
+            returning = (Time.time, rect.anchoredPosition, rect.localEulerAngles, rect.localScale);
         }
 
-        private void MoveGhostTo(PointerEventData eventData, Canvas rootCanvas)
-        {
-            RectTransform canvasRect = rootCanvas.transform as RectTransform;
-            RectTransform ghostRect = dragGhost.transform as RectTransform;
-            if (canvasRect == null || ghostRect == null) return;
+        // The travelling face cannot intercept a board click. Once scale and
+        // tilt have settled, hover or another pickup can interrupt the tail.
+        internal bool InTransit => returning.HasValue && Time.time - returning.Value.time < ReturnPoseSeconds;
+        public bool IsRaycastLocationValid(Vector2 point, Camera camera) => !InTransit;
+        internal void StopReturn() => returning = null;
 
-            Camera cam = rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : rootCanvas.worldCamera;
-            if (RectTransformUtility.ScreenPointToWorldPointInRectangle(canvasRect, eventData.position, cam, out Vector3 worldPoint))
-            {
-                ghostRect.position = worldPoint;
-            }
+        internal bool SampleReturn(RectTransform rect, Vector2 position, Quaternion rotation, Vector3 scale)
+        {
+            if (!returning.HasValue) return false;
+            var start = returning.Value;
+            float elapsed = Time.time - start.time;
+            float move = elapsed >= ReturnMoveSeconds ? 1f : NativeCardMotionMath.OutExpo(elapsed / ReturnMoveSeconds);
+            float pose = elapsed >= ReturnPoseSeconds ? 1f : NativeCardMotionMath.OutExpo(elapsed / ReturnPoseSeconds);
+            rect.anchoredPosition = Vector2.Lerp(start.position, position, move);
+            rect.localRotation = NativeCardMotionMath.Euler(start.rotation, rotation.eulerAngles, pose);
+            rect.localScale = Vector3.Lerp(start.scale, scale, pose);
+            if (elapsed >= ReturnMoveSeconds) returning = null;
+            return true;
         }
 
-        private void OnDestroy()
+        private void OnDisable()
         {
-            if (dragGhost != null)
-            {
-                Destroy(dragGhost);
-                dragGhost = null;
-            }
+            if (dragActive) DragInterrupted?.Invoke();
+            CancelDrag();
+            StopReturn();
         }
     }
 }

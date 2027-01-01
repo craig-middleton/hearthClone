@@ -77,7 +77,10 @@ namespace HearthstoneClone.UI
         // index would silently point at a different card afterwards.
         private CardView hoveredView;
 
+        private Matrix4x4 hoverEntryInverse;
+        private PointerEventData pendingExit;
         private bool dragActive;
+        internal bool DragActive => dragActive;
 
         // Set when hover clears and cleared again if hover resumes before the delay elapses -
         // this is what makes the sibling-order restore lazy (fires once the fan is settled with
@@ -110,6 +113,8 @@ namespace HearthstoneClone.UI
             // The previously hovered card is one of the CardViews RenderHand just destroyed, so
             // carrying the reference over would leave the layout hovering a dead object.
             hoveredView = null;
+            pendingExit = null;
+            pendingSiblingRestore = false;
 
             // A rebuilt hand has no accepted drag gesture. CardView clears the flag before
             // resolving a drop/cancellation; reset it here too for a replacement set of views.
@@ -136,8 +141,11 @@ namespace HearthstoneClone.UI
             // ghost has blocksRaycasts off and never covers them.
             if (dragActive) return;
 
+            pendingExit = null;
             if (hoveredView == view) return;
+            view.StopReturn();
             hoveredView = view;
+            hoverEntryInverse = view.transform.worldToLocalMatrix;
 
             // Hover resumed before the lazy restore fired - cancel it so draw order stays put.
             pendingSiblingRestore = false;
@@ -159,21 +167,26 @@ namespace HearthstoneClone.UI
         // eventData is optional (and used) hysteresis input: neighbour spread widens the hover
         // window on the horizontal axis, so a neighbour can slide out from under a stationary
         // pointer and fire a real exit for the hovered card even though the pointer never moved.
-        // Before honouring the exit, check whether the pointer is still inside the hovered
-        // card's CURRENT on-screen rect (already lifted/scaled/spread by Update) plus a margin -
-        // only actually clear once the pointer has left that expanded rect.
+        // The top seat can lift completely away from the original pointer.
+        // Keep the entry footprint as well as the current padded rectangle.
         public void ClearHovered(CardView view, PointerEventData eventData = null)
         {
             if (!interactionEnabled) return;
             if (hoveredView != view) return;
 
-            if (eventData != null && StillWithinExpandedRect(view, eventData))
-            {
-                return;
-            }
+            // The EventSystem sends exit once, even if it occurs inside
+            // the padded margin. Keep checking that pointer until re-entry,
+            // a different card takes focus, or it really clears the margin.
+            pendingExit = eventData;
+            if (eventData != null && StillWithinExpandedRect(view, eventData)) return;
+            pendingExit = null;
 
             hoveredView = null;
+            ScheduleSiblingRestore();
+        }
 
+        private void ScheduleSiblingRestore()
+        {
             // Lazy: don't pop draw order back to hand order on every exit. A fast sweep across
             // the hand fires exit/enter repeatedly, and restoring immediately each time was
             // visible as a pop; instead the fan settles for a beat with nothing hovered before
@@ -187,18 +200,15 @@ namespace HearthstoneClone.UI
             RectTransform rect = view.transform as RectTransform;
             if (rect == null) return false;
 
-            Vector2 localPoint;
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, eventData.position, eventData.pressEventCamera, out localPoint))
-            {
-                return false;
-            }
-
+            if (!RectTransformUtility.ScreenPointToWorldPointInRectangle(rect, eventData.position,
+                    eventData.pressEventCamera, out var point)) return false;
             Rect r = rect.rect;
+            if (r.Contains(hoverEntryInverse.MultiplyPoint3x4(point))) return true;
             r.xMin -= exitHysteresisPadding;
             r.xMax += exitHysteresisPadding;
             r.yMin -= exitHysteresisPadding;
             r.yMax += exitHysteresisPadding;
-            return r.Contains(localPoint);
+            return r.Contains(rect.InverseTransformPoint(point));
         }
 
         public void SetDragActive(bool active)
@@ -206,12 +216,23 @@ namespace HearthstoneClone.UI
             if (!interactionEnabled) return;
             dragActive = active;
 
-            if (active && hoveredView != null)
+            if (active && (hoveredView != null || pendingSiblingRestore))
             {
+                pendingExit = null;
                 hoveredView = null;
                 pendingSiblingRestore = false;
                 RestoreSiblingOrder();
             }
+        }
+
+        internal bool TryStartReturn(CardView view)
+        {
+            if (!isActiveAndEnabled || !interactionEnabled || !views.Contains(view)) return false;
+            // Use the same overlap transition as a hover exit. Waiting until
+            // the card has stopped would cause a second, stationary layer pop.
+            view.transform.SetAsLastSibling();
+            ScheduleSiblingRestore();
+            return true;
         }
 
         // Eases every card toward its current target. Recomputing the target each frame rather
@@ -222,6 +243,9 @@ namespace HearthstoneClone.UI
         {
             int n = views.Count;
             if (n == 0) return;
+
+            if (pendingExit != null && hoveredView != null && !StillWithinExpandedRect(hoveredView, pendingExit))
+                ClearHovered(hoveredView);
 
             int hoveredIndex = hoveredView != null ? views.IndexOf(hoveredView) : -1;
 
@@ -310,11 +334,14 @@ namespace HearthstoneClone.UI
 
             if (snap)
             {
+                view.StopReturn();
                 rect.anchoredPosition = targetPosition;
                 rect.localRotation = targetRotation;
                 rect.localScale = targetScale;
                 return;
             }
+
+            if (view.SampleReturn(rect, targetPosition, targetRotation, targetScale)) return;
 
             // Exponential smoothing rather than a raw deltaTime multiply, so the settle rate is
             // the same at 60fps and 144fps.

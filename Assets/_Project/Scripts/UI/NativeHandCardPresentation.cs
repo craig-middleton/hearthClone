@@ -37,7 +37,7 @@ namespace HearthstoneClone.UI
 
         void LateUpdate()
         {
-            if (view == null || view.Card?.Data == null || !view.CanDragForPresentation ||
+            if (view == null || view.Card?.Data == null || view.InTransit || !view.CanDragForPresentation ||
                 minionOutline == null || spellOutline == null)
             {
                 Hide();

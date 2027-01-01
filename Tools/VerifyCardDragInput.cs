@@ -73,6 +73,13 @@ public static class VerifyCardDragInput
             InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
             InputSystem.Update();
 
+            ExecuteEvents.Execute(view.gameObject, left, ExecuteEvents.beginDragHandler);
+            Check(resolver.DragInProgress, "Focus-loss probe did not start");
+            typeof(EffectTester).GetMethod("OnApplicationFocus", Private).Invoke(fixture, new object[] { false });
+            ExecuteEvents.Execute(view.gameObject, left, ExecuteEvents.endDragHandler);
+            Check(!resolver.DragInProgress && Field<GameObject>(view, "dragGhost") == null &&
+                !Field<bool>(fan, "dragActive") && SourceVisible(view), "Focus loss left a held card or fan lock");
+
             foreach (bool escape in new[] { true, false })
             {
                 ExecuteEvents.Execute(view.gameObject, left, ExecuteEvents.beginDragHandler);
@@ -190,9 +197,17 @@ public static class VerifyCardDragInput
                 "Cancellation hid, replaced or removed the accepted source card");
             VerifyCancelKeys(root.transform, source, view, fan, resolver, left);
             Check(ended == 1 && view.Card == card, "Cancellation key allowed a late card drop or changed the source card");
+            ExecuteEvents.Execute(view.gameObject, left, ExecuteEvents.beginDragHandler);
+            Check(resolver.DragInProgress, "Deactivation probe did not start");
+            view.gameObject.SetActive(false);
+            Check(!resolver.DragInProgress && Field<GameObject>(view, "dragGhost") == null &&
+                !Field<bool>(fan, "dragActive"), "Disabled view retained a drag");
+            view.gameObject.SetActive(true);
+            ExecuteEvents.Execute(view.gameObject, left, ExecuteEvents.endDragHandler);
+            Check(ended == 1 && SourceVisible(view), "Reactivation accepted a stale release or lost the card");
             await Task.Delay(30);
             Check(root.GetComponentsInChildren<CardView>(true).Length == 1, "Input fixture leaked a drag ghost");
-            return "Right/middle drags rejected; accepted pointer owns ghost/fan/drop; foreign pointers inert; public, Escape and right-click cancellation clear resolver/card/fan and preserve source visibility; late releases inert; temporary input devices restored. Active match untouched.";
+            return "Right/middle drags rejected; accepted pointer owns ghost/fan/drop; foreign pointers inert; public, focus loss, disable, Escape and right-click cancellation clear resolver/card/fan and preserve source visibility; late releases inert; temporary input devices restored. Active match untouched.";
         }
         finally
         {

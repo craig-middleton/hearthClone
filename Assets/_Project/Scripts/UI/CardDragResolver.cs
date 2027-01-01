@@ -49,7 +49,11 @@ namespace HearthstoneClone.UI
         public void BindTargeting(TargetingRibbon ribbon){targeting=ribbon;}
         void StopTargeting()
         {
-            if(activeDragView!=null)activeDragView.DragMoved-=UpdateTargetingPointer;
+            if (activeDragView != null)
+            {
+                activeDragView.DragMoved -= UpdateTargetingPointer;
+                activeDragView.DragInterrupted -= CancelDrag;
+            }
             targeting?.HideOwned(this);
         }
         void UpdateTargetingPointer(PointerEventData pointer)=>targeting?.SetPointer(this,pointer.position);
@@ -88,6 +92,7 @@ namespace HearthstoneClone.UI
         public void OnCardDragBegan(CardInstance card, CardView cardView)
         {
             activeDragView = cardView;
+            if (cardView != null) cardView.DragInterrupted += CancelDrag;
             dragInProgress = true;
             if(targeting!=null&&card?.Data!=null&&card.Data.cardType==CardType.Spell&&CardTargeting.RequiresChosenTarget(card.Data))
             {
