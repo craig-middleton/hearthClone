@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace HearthstoneClone.UI
 {
-    // A narrowly gated original-source experiment, not a replacement for every minion.
+    // Shared Taunt settings and the separate Grizzly-only summon channels.
     public sealed class GrizzlyTauntPrototypeLibrary : ScriptableObject
     {
         [Serializable] public sealed class Channel

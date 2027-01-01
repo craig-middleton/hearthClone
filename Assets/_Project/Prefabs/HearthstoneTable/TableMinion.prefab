@@ -268,6 +268,12 @@ MonoBehaviour:
   actorPrefab: {fileID: 5865982889421422393, guid: c6eade1cccab9bdd597e5ecb5badd4e7, type: 3}
   shadowPrefab: {fileID: 7406204985367603301, guid: e17711a99efa5cb87a4d4b3c0e0d3144, type: 3}
   tauntPrefab: {fileID: 3943184632300960283, guid: dbc2b8b4146f0310380b46bae5900dfb, type: 3}
+  frozenPrefab: {fileID: 1709254077376921, guid: 6791206f1777498b97b80dac62748436, type: 3}
+  thawPrefab: {fileID: 1709254077376921, guid: 9f416b9b807d48adb09e7200e2a68855, type: 3}
+  thawSounds:
+  - {fileID: 8300000, guid: 1a10330b780c7bf49a7fcccc825faecb, type: 3}
+  - {fileID: 8300000, guid: 2360fd222712a0a4ca60dc090a1e5df4, type: 3}
+  - {fileID: 8300000, guid: 10a691bd19f5d6a49b75b4feba3f3a04, type: 3}
   normalHighlight: {fileID: 2800000, guid: 6e27fef0b6676d3a298c6fdc6903397a, type: 3}
   tauntHighlight: {fileID: 2800000, guid: 4cb51dec9794b81bfb80ded69e9e5c8c, type: 3}
   sourceCenter: {x: 0.01779518, y: 0.087567866, z: 0.021880776}

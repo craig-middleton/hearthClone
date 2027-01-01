@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84432029ce80016e99ff8999d37ee2c7, type: 3}
   m_Name: GrizzlyTaunt
   m_EditorClassIdentifier: UI::HearthstoneClone.UI.GrizzlyTauntPrototypeLibrary
-  grizzlyArtwork: {fileID: 21300000, guid: df2460857a02ceb3180b5ccba337a994, type: 2}
+  grizzlyArtwork: {fileID: 21300000, guid: 2df77e230bc1eb06593b709b703fbc8c, type: 3}
   originalSpawnClip: {fileID: 7400000, guid: aa4bb84ad5873f8438bd515f0f07f55f, type: 2}
   spawnChannels:
   - property: m_LocalRotation.x

@@ -2163,3 +2163,9 @@ Six Editor checks and two updated isolated Linux runs passed. Recorded output ve
 [Card faces](Docs/Recovery/Phase-5-card-faces.md) now share the collection's frame sampling, lettering and print fittings on the native table. The Coin used a mana icon. Its supplied definition identified the full illustration. Existing portrait crops and curved title identities were preserved. Wisp and Shieldbearer now display their recorded tribes.
 
 Ten Editor checks passed. Isolated Linux players captured 19 comparable views per build with no reported overflow in 474 label samples each. Review in-play status effects separately in 15B and the visible source copy at drag start in 16. No gameplay or save changes.
+
+## 1 January 2027 — Phase 5 batch 15B, effects around played minions
+
+[In-play effects](Docs/Recovery/Phase-5-in-play-effects.md) keep readiness stable when a view is rebuilt and apply the supplied mouse-over profile only to eligible minions. The isolated baseline showed no Grizzly shield sound because an earlier portrait correction left the study pointing to the old sprite. The reference is fixed. All Taunts share the shield spring and cue while Grizzly keeps its separate body motion.
+
+The native Freeze shell, frost, disk and mist replace a solid oval that hid artwork. A simultaneous thaw capture exposed two rendering issues. The row needed layout before world-space particles emitted, and light textures against black needed additive blending. Updated Linux captures show each burst around its own minion. Fifteen Editor checks passed across the original and resumed runs. See the evidence note for the Editor interruption, shader limits and remaining work. Stop before 16.

@@ -22,7 +22,7 @@ Use the [audio inventory](Coin-opening-assets-source.md) and [deal timing](Openi
 
 ## 15–18 · Cards, motion and aiming
 
-[Batch 15A](Phase-5-card-faces.md) is complete. See the [before](../Previews/Phase-5-15A-before.png) and [after](../Previews/Phase-5-15A-after.png) captures. The table records the original review plan. In-play indicators are the next separate review.
+[Batch 15A](Phase-5-card-faces.md) is complete. See the [before](../Previews/Phase-5-15A-before.png) and [after](../Previews/Phase-5-15A-after.png) captures. [Batch 15B](Phase-5-in-play-effects.md) is complete. Compare the in-play [baseline](../Previews/Phase-5-15B-before.png), [updated board](../Previews/Phase-5-15B-after.png) and [thaw](../Previews/Phase-5-15B-thaw.png). The table records the original review plan. Movement is next in batch 16.
 
 | Batch | Inspect | Compare and protect |
 | --- | --- | --- |

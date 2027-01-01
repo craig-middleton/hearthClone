@@ -1,12 +1,16 @@
 using System.Linq;
+using HearthstoneClone.Core;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Sprites;
 namespace HearthstoneClone.UI
 {
     // Source meshes remain world-space; existing UI owns combat input/live numbers.
-    public class NativeMinionPresentation : MonoBehaviour
+    public class NativeMinionPresentation : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        public GameObject actorPrefab,shadowPrefab,tauntPrefab;
+        public GameObject actorPrefab,shadowPrefab,tauntPrefab,frozenPrefab;
+        public GameObject thawPrefab;
+        public AudioClip[] thawSounds;
         public Texture normalHighlight,tauntHighlight;
         public Vector3 sourceCenter;
         public float sourceWidth;
@@ -16,19 +20,31 @@ namespace HearthstoneClone.UI
         MinionView view;Material portrait;MaterialPropertyBlock highlightPaint;
         Texture currentHighlight;Sprite currentArtwork;
         Texture portraitFallback;
+        NativeBoardPresentation board;
+        GrizzlyTauntPrototype tauntEffect;
+        GameObject ice;
+        Minion boundMinion;
+        NativeBoardPresentation.MinionState state;
+        bool pointerOver, hoverPaint;
         // A cloned UI view initially retains references to the source's external world
         // stage. Only the presenter that created/adopted a stage may change its lifetime.
         bool ownsStage,snapshot,presentationVisible=true,sourceAttackPose;
         public bool IsPresentationVisible=>presentationVisible;
         readonly Vector3[] corners=new Vector3[4];
-        void Awake(){view=GetComponent<MinionView>();}
+        void Awake()
+        {
+            view=GetComponent<MinionView>();
+            tauntEffect=GetComponent<GrizzlyTauntPrototype>();
+        }
+        public void OnPointerEnter(PointerEventData eventData) => pointerOver=true;
+        public void OnPointerExit(PointerEventData eventData) => pointerOver=false;
         void Initialize()
         {
             if(ownsStage&&stage!=null)return;
             stage=actor=taunt=null;highlight=null;
             var canvas=GetComponentInParent<Canvas>();if(canvas==null)return;
             // Lethal holds add a local sorting Canvas; use the actual root for composition.
-            var board=canvas.rootCanvas.GetComponentInChildren<NativeBoardPresentation>(true);
+            board=canvas.rootCanvas.GetComponentInChildren<NativeBoardPresentation>(true);
             if(board==null||board.boardCamera==null)return;
             boardCamera=board.boardCamera;
             stage=new GameObject("Original minion "+name).transform;stage.SetParent(board.boardRoot.transform,false);
@@ -40,9 +56,65 @@ namespace HearthstoneClone.UI
             var mesh=actor.Find("RootObject/Card_InPlay_Ally/Mesh").GetComponent<MeshRenderer>();
             var materials=mesh.sharedMaterials;portrait=new Material(materials[0]);portraitFallback=portrait.GetTexture("_BaseMap");materials[0]=portrait;mesh.sharedMaterials=materials;
             highlight=actor.GetComponentsInChildren<MeshRenderer>(true).Single(r=>r.name=="Highlight_Card_Plane");highlightPaint=new MaterialPropertyBlock();
-            // Original HighlightState.Setup assigns one Random.value per actor.
-            highlightPaint.SetFloat("_Seed",Random.value);highlight.SetPropertyBlock(highlightPaint);
             stage.gameObject.SetActive(presentationVisible);
+        }
+        void BindEffects()
+        {
+            if(boundMinion==view.Minion)return;
+            boundMinion=view.Minion;
+            state=board.StateFor(boundMinion);
+            currentHighlight=null;
+            if(ice!=null)ice.SetActive(false);
+        }
+        void UpdateHighlight(bool shieldVisible)
+        {
+            // Selection keeps the targeting feedback but never grants readiness.
+            bool ready=view.PresentationShowsEligibility && view.Minion.CanAttack;
+            highlight.enabled=ready;
+            var mask=shieldVisible ? tauntHighlight : normalHighlight;
+            bool hover=ready && pointerOver;
+            if(currentHighlight==mask && hoverPaint==hover)return;
+            currentHighlight=mask;
+            hoverPaint=hover;
+            highlightPaint.Clear();
+            highlightPaint.SetFloat("_Seed",state.seed);
+            highlightPaint.SetTexture("_MainTex",mask);
+            if(hover)
+            {
+                // HighlightGreenMouseOverInPlay, state 7 of Card_Play_Ally.
+                // Only override the four active differences from HighlightGreenInPlay.
+                highlightPaint.SetFloat("_ColorIntensity",1.6f);
+                highlightPaint.SetFloat("_Intensity",1.4f);
+                highlightPaint.SetFloat("_VflareSpeed",4f);
+                highlightPaint.SetVector("_Colorize",new Vector4(.52156866f,.9098039f,.48235294f,1));
+            }
+            highlight.SetPropertyBlock(highlightPaint);
+        }
+        void UpdateIce()
+        {
+            if(frozenPrefab==null)return;
+            if(view.frozenVisual!=null)view.frozenVisual.SetActive(false);
+            if(view.Minion.IsFrozen)
+            {
+                if(ice!=null && ice.activeSelf)return;
+                if(ice==null)ice=Instantiate(frozenPrefab,actor,false);
+                else ice.SetActive(true);
+                // Rebuild only the still-living part of the mist on a view refresh.
+                state.frozenSince ??= Time.time;
+                var mist=ice.GetComponentInChildren<ParticleSystem>();
+                mist.randomSeed=(uint)(state.seed*16777215)+1;
+                float age=Time.time-state.frozenSince.Value;
+                if(age>0)mist.Simulate(Mathf.Min(age,mist.main.startLifetime.constantMax),true,true,true);
+                mist.Play();
+            }
+            else
+            {
+                if(ice!=null && ice.activeSelf)ice.SetActive(false);
+                if(!state.frozenSince.HasValue)return;
+                state.frozenSince=null;
+                if(!view.Minion.IsDead && !view.IsHeld && thawPrefab!=null)
+                    NativeIceShatter.Play(thawPrefab,actor,stage.parent,thawSounds,board.iceAudio);
+            }
         }
         public void CaptureSnapshotFrom(NativeMinionPresentation source)
         {
@@ -122,10 +194,13 @@ namespace HearthstoneClone.UI
                 SetLabel(view.healthText,actor.Find("RootObject/HealthObject/Gem_Health"));
                 return;
             }
-            bool hasTaunt=view.Minion.HasTaunt;taunt.gameObject.SetActive(hasTaunt);
-            var mask=hasTaunt?tauntHighlight:normalHighlight;
-            if(mask!=currentHighlight){highlightPaint.SetTexture("_MainTex",mask);highlight.SetPropertyBlock(highlightPaint);currentHighlight=mask;}
-            highlight.enabled=view.PresentationSelected||(view.PresentationShowsEligibility&&view.Minion.CanAttack);
+            BindEffects();
+            bool shield=view.Minion.HasTaunt;
+            taunt.gameObject.SetActive(shield);
+            if(tauntEffect!=null && tauntEffect.isActiveAndEnabled && !view.Minion.IsDead && !view.IsHeld)
+                shield=tauntEffect.Apply(this,view.Minion);
+            UpdateHighlight(shield);
+            UpdateIce();
             var art=view.Minion.Artwork;if(art!=currentArtwork)
             {
                 var crop=art!=null?DataUtility.GetOuterUV(art):new Vector4(0,0,1,1);
@@ -139,7 +214,7 @@ namespace HearthstoneClone.UI
         }
         void SetLabel(TMPro.TMP_Text label,Transform gem)
         {if(label!=null&&gem!=null)label.rectTransform.position=boardCamera.WorldToScreenPoint(gem.GetComponent<Renderer>().bounds.center);}
-        void OnDisable(){if(ownsStage&&stage!=null)stage.gameObject.SetActive(false);}
+        void OnDisable(){pointerOver=false;if(ownsStage&&stage!=null)stage.gameObject.SetActive(false);}
         void OnEnable(){if(ownsStage&&stage!=null)stage.gameObject.SetActive(presentationVisible);}
         void OnDestroy(){if(ownsStage&&stage!=null)Destroy(stage.gameObject);if(portrait!=null)Destroy(portrait);}
     }

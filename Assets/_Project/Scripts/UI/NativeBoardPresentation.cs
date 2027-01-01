@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+using HearthstoneClone.Core;
 using UnityEngine;
 
 namespace HearthstoneClone.UI
@@ -12,6 +14,19 @@ namespace HearthstoneClone.UI
         public const float ReferenceAspect = 16f / 9f;
         [Tooltip("Preserve the reference board's vertical framing with a height-matched UI canvas.")]
         public bool matchReferenceHeight;
+
+        // BoardDisplay replaces views even on selection. The same played minion
+        // keeps its flare phase. Weak keys allow departed minions to be collected.
+        internal sealed class MinionState
+        {
+            public readonly float seed = Random.value;
+            public float? frozenSince;
+        }
+        readonly ConditionalWeakTable<Minion, MinionState> states = new();
+        internal MinionState StateFor(Minion minion) => states.GetValue(minion, CreateState);
+        static MinionState CreateState(Minion minion) => new MinionState();
+        // Cosmetic choices must not consume random rolls used by cards.
+        internal readonly System.Random iceAudio = new();
 
         void OnEnable()
         {

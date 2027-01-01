@@ -16,12 +16,18 @@ public static class VerifyNativeMinions
  static async Task Until(Func<bool> b,int timeout,string message){var t=System.Diagnostics.Stopwatch.StartNew();while(!b()){if(t.ElapsedMilliseconds>timeout)throw new Exception(message);await Task.Delay(20);}}
  public static async Task<string> Main()
  {
-  await Task.Delay(150);var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();e.frontEnd.ShowMenu();e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();
-  await Until(()=>!e.ActionEffectsBusy&&!e.handDisplay.drawPresentation.IsBusy,10000,"Opening presentation busy");
+  var e=UnityEngine.Object.FindAnyObjectByType<EffectTester>();
+  var starter=e.startingPlayer;
+  try
+  {
+  e.startingPlayer=StartingPlayerSelection.PlayerOne;
+  await MatchReadiness.Begin(e);
   var owner=e.faceView.Player;var opponent=e.opponentFaceView.Player;owner.BoardMinions.Clear();opponent.BoardMinions.Clear();
   var artwork=e.cardPool.First(c=>c.cardType==CardType.Minion&&c.artwork!=null).artwork;
   var ready=new Minion("Ready source minion",3,5,false,artwork,true);var shield=new Minion("Source taunt",2,7,true,artwork,true);var asleep=new Minion("Summoning sickness",4,6,false,artwork);
-  owner.BoardMinions.AddRange(new[]{ready,shield,asleep});Refresh(e);await Task.Delay(180);
+  owner.BoardMinions.AddRange(new[]{ready,shield,asleep});Refresh(e);
+  var effect=e.boardDisplay.GetViewTransform(shield).GetComponent<GrizzlyTauntPrototype>();
+  await Until(()=>effect.SourceAge>=effect.library.idleDelay+effect.library.scaleDuration,6000,"Taunt did not settle");
   foreach(var m in owner.BoardMinions)
   {
    var view=e.boardDisplay.GetViewTransform(m).GetComponent<MinionView>();var native=view.GetComponent<NativeMinionPresentation>();
@@ -49,8 +55,9 @@ public static class VerifyNativeMinions
   var held=e.boardDisplay.GetViewTransform(heldMinion).GetComponent<MinionView>();held.BeginHold(5);owner.BoardMinions.Remove(heldMinion);Refresh(e);await Task.Delay(120);
   var heldNative=held.GetComponent<NativeMinionPresentation>();Check(heldNative.stage!=null&&heldNative.stage.gameObject.activeInHierarchy,"Local hold Canvas broke source stage lookup");
   var heldStage=heldNative.stage;held.EndHold();Refresh(e);await Task.Delay(100);Check(heldStage==null,"Expired held view leaked its world model");
-  var stages=e.boardDisplay.boardPanel.GetComponentsInChildren<NativeMinionPresentation>().Select(n=>n.stage).ToArray();e.frontEnd.ShowMenu();Check(stages.All(t=>t==null||!t.gameObject.activeInHierarchy),"Menu left source minion models visible");
-  e.frontEnd.Play();e.confirmMulliganButton.onClick.Invoke();await Task.Delay(100);
+  var stages=e.boardDisplay.boardPanel.GetComponentsInChildren<NativeMinionPresentation>().Select(n=>n.stage).ToArray();await MatchReadiness.ReturnToMenu(e);Check(stages.All(t=>t==null||!t.gameObject.activeInHierarchy),"Menu left source minion models visible");
   return "Original 532-vertex oval portrait/frame, source gems/shadow/taunt settled scale, native eligibility rings, input/stat alignment, refreshed-art suppression, held-before-render rootCanvas, model disposal and menu/reset passed.";
+  }
+  finally { e.startingPlayer=starter; }
  }
 }

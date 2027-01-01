@@ -1,49 +1,48 @@
 using System.Linq;
+using HearthstoneClone.Core;
 using UnityEngine;
 
 namespace HearthstoneClone.UI
 {
-    // Runs after NativeMinionPresentation creates and positions its original model.
-    [DefaultExecutionOrder(150)]
+    // Shared shield state and a separate Grizzly-only body animation.
+    // NativeMinionPresentation evaluates both before projecting the live stats.
     public sealed class GrizzlyTauntPrototype : MonoBehaviour
     {
         public GrizzlyTauntPrototypeLibrary library;
-        MinionView view;
-        NativeMinionPresentation native;
         GrizzlyTauntPrototypeDirector director;
         Transform shield;
         Renderer shieldRenderer;
-        Transform attackGem, healthGem;
         Vector3 restingPosition, restingScale;
         Quaternion restingRotation;
         bool restingVisible;
         public bool IsPrototypeActive { get; private set; }
         public float SourceAge { get; private set; }
 
-        void Awake()
+        // Only live views call this. Combat snapshots retain their captured pose.
+        internal bool Apply(NativeMinionPresentation native, Minion minion)
         {
-            view = GetComponent<MinionView>();
-            native = GetComponent<NativeMinionPresentation>();
-        }
-        void LateUpdate()
-        {
-            var minion = view != null ? view.Minion : null;
-            bool matches = library != null && minion != null && minion.HasTaunt &&
-                minion.MinionName == "Ironfur Grizzly" && minion.Artwork == library.grizzlyArtwork;
-            if (!matches && IsPrototypeActive && native != null && native.actor != null && shield != null)
+            bool hasShield = library != null && minion.HasTaunt;
+            bool grizzly = hasShield && minion.MinionName == "Ironfur Grizzly" &&
+                minion.Artwork == library.grizzlyArtwork;
+            if (IsPrototypeActive && !grizzly && shield != null)
             {
-                // Direct SetMinion rebinding must not leave a non-study card in
-                // the source birth pose, even if future views are pooled.
                 native.actor.localPosition = restingPosition;
                 native.actor.localRotation = restingRotation;
-                shield.localScale = restingScale;
-                shieldRenderer.enabled = restingVisible;
             }
-            IsPrototypeActive = matches;
-            if (!IsPrototypeActive || native == null || native.taunt == null) return;
+            IsPrototypeActive = grizzly;
+            if (!hasShield)
+            {
+                if (shield != null)
+                {
+                    shield.localScale = restingScale;
+                    shieldRenderer.enabled = restingVisible;
+                }
+                SourceAge = 0;
+                return minion.HasTaunt;
+            }
             if (director == null)
                 director = native.stage.GetComponentInParent<GrizzlyTauntPrototypeDirector>();
-            if (director == null) return;
+            if (director == null) return true;
             if (shield == null)
             {
                 shield = native.taunt.GetComponentsInChildren<Transform>(true)
@@ -55,15 +54,20 @@ namespace HearthstoneClone.UI
                 restingVisible = shieldRenderer.enabled;
             }
             SourceAge = director.Observe(minion, library);
-            ApplyOriginalSpawn(Mathf.Min(SourceAge, library.spawnDuration));
+            if (grizzly)
+                ApplyOriginalSpawn(native.actor, Mathf.Min(SourceAge, library.spawnDuration));
+
+            // Card_Play_Ally_Taunt uses this same delay and spring for every shield.
             float progress = (SourceAge - library.idleDelay) / library.scaleDuration;
             shieldRenderer.enabled = progress >= 0;
             float scale = progress >= 1 ? library.settledScale :
                 Mathf.LerpUnclamped(library.initialScale, library.settledScale, SourceSpring(progress));
             shield.localScale = Vector3.one * scale;
+            // The baked shield silhouette only fits once the shield reaches full size.
+            return scale >= library.settledScale;
         }
 
-        void ApplyOriginalSpawn(float time)
+        void ApplyOriginalSpawn(Transform actor, float time)
         {
             if (library.spawnChannels == null || library.spawnChannels.Length == 0) return;
             var position = Vector3.zero;
@@ -75,19 +79,8 @@ namespace HearthstoneClone.UI
                 if (property.StartsWith("m_LocalPosition.")) position[axis] = channel.curve.Evaluate(time);
                 else if (property.StartsWith("m_LocalRotation.")) rotation[axis] = channel.curve.Evaluate(time);
             }
-            native.actor.localPosition = position;
-            native.actor.localRotation = rotation.normalized;
-            // Base adapter projects labels before our later source motion. Update
-            // them in this frame so original gems and live numbers travel together.
-            if (attackGem == null) attackGem = native.actor.Find("RootObject/AttackObject/Gem_Attack");
-            if (healthGem == null) healthGem = native.actor.Find("RootObject/HealthObject/Gem_Health");
-            PlaceLabel(view.attackText, attackGem);
-            PlaceLabel(view.healthText, healthGem);
-        }
-        void PlaceLabel(TMPro.TMP_Text label, Transform gem)
-        {
-            if (label != null && gem != null)
-                label.rectTransform.position = native.boardCamera.WorldToScreenPoint(gem.GetComponent<Renderer>().bounds.center);
+            actor.localPosition = position;
+            actor.localRotation = rotation.normalized;
         }
 
         // Exact installed Blizzard.T5.iTween::spring IL. Scale application snaps

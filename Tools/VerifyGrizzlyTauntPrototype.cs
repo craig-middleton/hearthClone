@@ -21,10 +21,12 @@ public static class VerifyGrizzlyTauntPrototype
     {
         var game = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
         float previousTimeScale = Time.timeScale;
+        var starter = game.startingPlayer;
         try
         {
-            game.frontEnd.ShowMenu(); game.frontEnd.Play(); game.confirmMulliganButton.onClick.Invoke();
-            await Until(() => !game.ActionEffectsBusy && !game.handDisplay.drawPresentation.IsBusy, 10000, "Opening draw did not finish");
+            // A random AI opener can play Shieldbearer before this two-cue check.
+            game.startingPlayer = StartingPlayerSelection.PlayerOne;
+            await MatchReadiness.Begin(game);
             // Slow only this disposable fixture so low-rate background Editor frames
             // cannot skip the source spring's brief overshoot. Game timing stays unchanged.
             Time.timeScale = .25f;
@@ -45,10 +47,13 @@ public static class VerifyGrizzlyTauntPrototype
             Check(control != null && !control.IsPrototypeActive, "Prototype leaked to Bear with shared artwork");
             var shield = native.taunt.GetComponentsInChildren<Transform>(true).Single(t => t.name == "Taunt_Shield_mesh");
             var view = native.GetComponent<MinionView>();
-            view.SetMinion(sameArtControl); await Task.Delay(80);
+            view.SetMinion(new Minion("Plain", 2, 3, false, data.artwork)); await Task.Delay(80);
             Check(!style.IsPrototypeActive && native.actor.localPosition.sqrMagnitude < 1e-8f &&
-                shield.GetComponent<Renderer>().enabled,
-                "Mid-birth rebind left the non-prototype card in its old pose");
+                !native.taunt.gameObject.activeSelf && shield.GetComponent<Renderer>().enabled,
+                "Mid-birth rebind left the plain card in its old pose");
+            view.SetMinion(sameArtControl); await Task.Delay(80);
+            Check(!style.IsPrototypeActive && !shield.GetComponent<Renderer>().enabled &&
+                native.actor.localPosition.sqrMagnitude < 1e-8f, "Shared shield started the Grizzly body animation");
             view.SetMinion(grizzly); await Task.Delay(80);
             Check(style.IsPrototypeActive && !shield.GetComponent<Renderer>().enabled, "Original .6s taunt wait was skipped");
             var director = native.stage.GetComponentInParent<GrizzlyTauntPrototypeDirector>();
@@ -62,20 +67,25 @@ public static class VerifyGrizzlyTauntPrototype
             Check(native.actor.localPosition.sqrMagnitude < 1e-8f, "Original summon failed to land at source origin");
             Check(overshot && Mathf.Abs(shield.localScale.x - style.library.settledScale) < 1e-6f,
                 "Original spring overshoot or final target snap absent");
-            Check(shield.GetComponent<Renderer>().enabled && director.PlayedTauntSounds == 1,
-                "Source shield visibility/exact sound did not enter once");
+            Check(shield.GetComponent<Renderer>().enabled && director.PlayedTauntSounds == 2 &&
+                director.ActiveBirths == 2, "Expected one shield cue for each Taunt instance");
             Check(style.library.tauntUpSound != null && style.library.tauntUpSound.name == "taunt_shield_up",
                 "Wrong original taunt sound binding");
             float settled = style.library.settledScale;
             Refresh(game); await Task.Delay(100);
             var rebuilt = game.boardDisplay.GetViewTransform(grizzly).GetComponent<NativeMinionPresentation>();
             var rebuiltShield = rebuilt.taunt.GetComponentsInChildren<Transform>(true).Single(t => t.name == "Taunt_Shield_mesh");
-            Check(director.PlayedTauntSounds == 1 && Mathf.Abs(rebuiltShield.localScale.x - settled) < 1e-6f,
+            Check(director.PlayedTauntSounds == 2 && Mathf.Abs(rebuiltShield.localScale.x - settled) < 1e-6f,
                 "View refresh replayed original birth or sound");
-            game.frontEnd.ShowMenu();
+            await MatchReadiness.ReturnToMenu(game);
             Check(director.ActiveBirths == 0 && director.PlayedTauntSounds == 0, "Menu retained Grizzly instance state");
             return "Grizzly-only original .4833s summon channels, source .6s delay/.4s Spring overshoot and exact final scale, source shield-up sound, shared-art isolation, refresh continuity and menu cleanup passed. Source root fade/gleam/particles/death/VO remain unported.";
         }
-        finally { Time.timeScale = previousTimeScale; game.frontEnd.ShowMenu(); }
+        finally
+        {
+            Time.timeScale = previousTimeScale;
+            game.startingPlayer = starter;
+            if (!game.frontEnd.mainMenu.activeInHierarchy) game.frontEnd.ShowMenu();
+        }
     }
 }

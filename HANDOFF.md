@@ -1,23 +1,26 @@
 # HearthClone — rolling handoff
 
-30 December 2026. Use `git log -1` for the containing main checkpoint. Previous verified main was `ebceff9`. Overwrite this file in every main commit.
+1 January 2027. Use `git log -1` for the containing main checkpoint. The previous verified main was `05e8720`. Overwrite this file in every main commit.
 
-## Phase 5 batch 15A — stop here
+## Phase 5 batch 15B — stop here
 
-[Card faces](Docs/Recovery/Phase-5-card-faces.md) now use the study surfaces, collection frame textures, Belwe stat sizing, Franklin rules spacing and print-specific details on the native table. Compare [before](Docs/Previews/Phase-5-15A-before.png) and [after](Docs/Previews/Phase-5-15A-after.png). The Coin uses the supplied GAME_005 portrait. Its physical flip, mana icon and [audio](Docs/Recovery/Phase-5-coin-audio.md) are unchanged. Wisp and Shieldbearer show their tribes. School-less spells keep plain panels. Title textures still bind by card reference.
+[In-play effects](Docs/Recovery/Phase-5-in-play-effects.md) are complete for this batch on HearthstoneTable. Compare [before](Docs/Previews/Phase-5-15B-before.png), [after](Docs/Previews/Phase-5-15B-after.png) and [thaw](Docs/Previews/Phase-5-15B-thaw.png).
 
-This checkpoint includes the face and collection code, study and texture bindings, title import settings and baker, Coin portrait and metadata, four updated checks, two player captures and documentation. No rules, saves, deck choices, camera, motion, opening, input or in-play effects changed.
+- Green readiness follows turn eligibility and CanAttack. Hover uses the supplied brighter profile. Selection preserves the minion's flare phase and existing targeting feedback.
+- The shared Taunt shield rises with the supplied timing and sound once per instance. Grizzly alone retains its body movement. Its study reference now matches the verified portrait.
+- The old solid blue oval was hiding frozen minions. Source ice geometry, mist, thaw shards and the three shatter sound choices now use the board actor. Layout resolves before first emission. Simultaneous bursts start at their own minion positions.
+- This checkpoint includes the connected table prefab and presentation code, source-derived assets, importer, regression checks, previews and documentation. No gameplay, card definitions, deck identities, hand movement, arrow, opening sequence or scene changes.
 
-## Verification and limits
+## Actual verification
 
-- Unity 6000.7.1f1 ran in a scratch project with disposable product, company and configuration directories. A reused cache caused missing scripts. Discarded that build and used a clean import for the baseline. Craig's Editor and real preferences were left alone.
-- Ten Editor suites passed, covering the catalogue and Coin, collection, native faces, layout, moving-card projection, Coin order, starting decks, drag input, original opening and deck compatibility.
-- Compared 19 matched Linux capture pairs across three sizes. No TMP overflow across 474 label samples per run. The hand and board were arranged in manual mode. The drag-start capture shows both the source and moving copy. Review that transition in 16. No full-match, exact shader, performance or subjective sign-off. Existing Editor Search startup and Linux ComputeBuffer cleanup warnings recurred.
+Unity 6000.7.1f1 used a separate project with disposable company, product and configuration paths. Linux baseline and updated players completed. Fourteen matched PNG pairs cover staged effects and three resolutions. Six Taunt instances triggered six cues, with no extra cue on selection or refresh. The updated player captured two further shatter moments. The board was arranged in manual mode for comparisons.
+
+Fifteen Editor checks passed across two runs, including the 18-case highlight shader test, owner thaw, effect cleanup, Charge, parity, native minions, Grizzly, placement, drag, moving-card projection, deck compatibility and three attack scenarios. The Editor exited unexpectedly during the first run after nine passes. All six interrupted or pending checks passed in the retry. The existing Search startup exception and Linux ComputeBuffer cleanup warnings recurred. No full-match or profiling claim. Sound bindings, pitch and dispatch were checked without a listening review. Missing original shaders required compatibility shading and blending. Taunt gleam, root fade, death effects and voices remain unverified or outside this batch.
 
 ## Next boundary
 
-Craig selected **Ultra** for 15A. Stop and wait. Recommend **High** for the review of 15A and planning **15B**. Start with [presentation notes](Docs/Recovery/Phase-5-presentation.md), `NativeMinionPresentation.cs` and `MinionView.cs`. Compare readiness, Taunt, Freeze, selection and overlapping states on both sides before changing effects. Recommend **Ultra** and pause before complex shader, material or sequence reconstruction. Only Craig can switch. Movement, targeting and frame pacing follow in 16–18.
+Craig selected **Ultra** for 15B. Stop and wait. Recommend **High** for reviewing 15B and planning [batch 16](Docs/Recovery/Phase-5-presentation.md) on draw, fan, hover, drag, return and placement continuity. Start with `HandFanLayout.cs`, `CardView.cs` and `NativeCardDrawPresentation.cs`. Revisit the [15A](Docs/Recovery/Phase-5-card-faces.md) observation of the source and moving copy visible together at drag start. Recommend **Ultra** and pause before complex motion reconstruction. Only Craig can switch. Targeting and frame pacing follow in 17 and 18.
 
-Keep the [nine phases](Docs/ROADMAP.md), [six-hero and 100-choice goal](Docs/Recovery/Phase-5-expansion.md), two currently playable heroes, 29 active cards, mixed decks and [exact save identities](Docs/Recovery/Phase-2-deck-compatibility.md). Protect the 13 saved-only prints, 26 aliases, both permanent custom Nature spells and the two-mana Mage Pupil. Preserve approved menus, collection, opening, mulligan and moving-card layering. Continue isolated tests.
+Follow the [nine phases](Docs/ROADMAP.md). Two heroes and 29 active choices remain live toward [six heroes and 100 cards](Docs/Recovery/Phase-5-expansion.md). Preserve mixed decks, [exact save identities](Docs/Recovery/Phase-2-deck-compatibility.md), 13 saved-only prints, 26 aliases, both custom Nature spells and the two-mana Mage Pupil. Protect approved menus, collection, opening, mulligan, Coin audio and layering. Continue isolated tests.
 
-The full capture sets, local comparison HTML, scratch project, logs and Craig's source exports are outside Git. Keep the private sibling archive `../HearthClone-private-8317ff0/` intact, including its manifests, five Phase 8 page-turn files, early preview and recovery copies. Both ignored recovery scenes stay in place.
+Craig's exports, Unity installation, scratch projects, test logs and local HTML comparison remain outside Git. Keep the sibling `../HearthClone-private-8317ff0/` archive intact, including manifests, five Phase 8 page-turn files, early preview and recovery copies. Leave both ignored recovery scenes in place.

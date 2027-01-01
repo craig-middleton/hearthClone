@@ -45,10 +45,9 @@ public static class VerifyNativeAttacks
     static async Task Begin(EffectTester e, bool opponent = false)
     {
         Time.timeScale = 1;
-        e.frontEnd.ShowMenu(); e.manualControlMode = true; e.turnDurationSeconds = 75;
-        e.frontEnd.Play(); e.confirmMulliganButton.onClick.Invoke();
-        await Until(() => !e.ActionEffectsBusy && !e.handDisplay.drawPresentation.IsBusy,
-            "Opening presentation did not settle");
+        e.manualControlMode = true; e.turnDurationSeconds = 75;
+        e.startingPlayer = StartingPlayerSelection.PlayerOne;
+        await MatchReadiness.Begin(e);
         if (opponent)
         {
             await Until(() => !e.endTurnButton.GetComponent<NativeTurnButtonPresentation>().IsTransitioning,
@@ -269,6 +268,7 @@ public static class VerifyNativeAttacks
         Check(EditorApplication.isPlaying, "Play mode required");
         Check(scenario >= -1 && scenario <= 6, "Scenario must be -1 (all) or 0 through 6");
         var e = UnityEngine.Object.FindAnyObjectByType<EffectTester>();
+        var oldStarter = e.startingPlayer;
         bool oldManual = e.manualControlMode; float oldDuration = e.turnDurationSeconds; float oldScale = Time.timeScale;
         try
         {
@@ -294,6 +294,7 @@ public static class VerifyNativeAttacks
         }
         finally
         {
+            e.startingPlayer = oldStarter;
             Time.timeScale = oldScale; e.manualControlMode = oldManual; e.turnDurationSeconds = oldDuration;
             if (e.frontEnd != null) e.frontEnd.ShowMenu();
         }

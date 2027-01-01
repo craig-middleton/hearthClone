@@ -119,12 +119,27 @@ public static class VerifyOriginalHighlightRendering
         for (int i = 0; i < 4; i++) Check(Finite(actual[i]) && Mathf.Abs(actual[i] - expected[i]) < .002f,
             name + " channel" + i + " expected=" + expected + " actual=" + actual);
     }
+    // The recovered plane is GPU-only in the player. Read its actual topology
+    // through the Editor API and change attributes only on a disposable mesh.
+    static Mesh TestPlane(Mesh source)
+    {
+        using var data = MeshUtility.AcquireReadOnlyMeshData(source);
+        var plane = data[0];
+        using var positions = new Unity.Collections.NativeArray<Vector3>(plane.vertexCount, Unity.Collections.Allocator.Temp);
+        using var indices = new Unity.Collections.NativeArray<int>(plane.GetSubMesh(0).indexCount, Unity.Collections.Allocator.Temp);
+        plane.GetVertices(positions);
+        plane.GetIndices(indices, 0);
+        var copy = new Mesh { hideFlags = HideFlags.HideAndDontSave };
+        copy.SetVertices(positions);
+        copy.SetIndices(indices, MeshTopology.Triangles, 0);
+        return copy;
+    }
     public static string Main()
     {
         Check(EditorApplication.isPlaying, "Play mode/current shader clock required");
         Check(SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBFloat), "Linear float render target unavailable");
         var source = AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_Project/RecoveredInterface/AssetBundles/essential_base_global-mesh-0.unity3d/pPlane2.asset");
-        Check(source != null && source.vertexCount == 32 && source.triangles.Length == 111, "Original highlight plane absent");
+        Check(source != null && source.vertexCount == 32 && source.GetIndexCount(0) == 111, "Original highlight plane absent");
         var cases = new[]
         {
             new Case { name="zero-mask",mask=0,flare=.7f,red=1,alphaWeight=1 },
@@ -150,7 +165,7 @@ public static class VerifyOriginalHighlightRendering
                 var shader = Shader.Find(ui ? "HearthClone/UI/Source Hand Silhouette" : "HearthClone/Compatibility/Source Selection Highlight");
                 Check(shader != null && shader.isSupported, "Actual highlight shader unavailable");
                 var material = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
-                var mesh = UnityEngine.Object.Instantiate(source); mesh.hideFlags = HideFlags.HideAndDontSave;
+                var mesh = TestPlane(source);
                 try
                 {
                     material.SetVector("_Color", Base); material.SetVector("_HiColor", Hot); material.SetVector("_Colorize", Colorize);

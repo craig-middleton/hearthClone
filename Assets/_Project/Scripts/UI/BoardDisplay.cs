@@ -141,6 +141,12 @@ namespace HearthstoneClone.UI
                     nextSiblingIndex++;
                 }
             }
+
+            // World-space mist and shatter emit from the first LateUpdate. The
+            // default canvas layout runs later, leaving every new view at centre.
+            if (survivorViews.Count > 0 && boardPanel is RectTransform row &&
+                survivorViews[0].TryGetComponent<NativeMinionPresentation>(out _))
+                LayoutRebuilder.ForceRebuildLayoutImmediate(row);
         }
 
         // Returns null if the minion isn't currently rendered by this display (e.g. it
