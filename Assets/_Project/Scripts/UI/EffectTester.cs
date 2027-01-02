@@ -167,7 +167,15 @@ namespace HearthstoneClone.UI
             if(targetingRibbon!=null)targetingRibbon.CancelRequested=CancelPendingInput;
             if(battleEffects!=null)battleEffects.Completed+=()=>{if(gameManager!=null&&(frontEnd==null||frontEnd.tableSurface.activeSelf))RefreshAll();};
             if(areaSpellAnimator!=null)areaSpellAnimator.Completed+=()=>{if(gameManager!=null&&(frontEnd==null||frontEnd.tableSurface.activeSelf))RefreshAll();};
-            if(handDisplay!=null&&handDisplay.drawPresentation!=null)handDisplay.drawPresentation.Completed+=()=>{if(gameManager!=null&&(frontEnd==null||frontEnd.tableSurface.activeSelf))RefreshAll();};
+            if (handDisplay != null && handDisplay.drawPresentation != null)
+                handDisplay.drawPresentation.Completed += () =>
+                {
+                    if (gameManager == null || (frontEnd != null && !frontEnd.tableSurface.activeSelf)) return;
+                    // The draw already resolved. Rebuilding the board in LateUpdate
+                    // strips minion frames for one render and invalidates live targets.
+                    RefreshHandDisplay();
+                    RefreshFaceDisplay();
+                };
 
             if (endTurnButton != null)
             {
@@ -651,9 +659,8 @@ namespace HearthstoneClone.UI
 
         private void RefreshHandDisplay()
         {
-            // See CardDragResolver.DragInProgress's declaration: a rebuild here mid-drag would
-            // destroy the CardView the EventSystem is still actively dragging. Not currently
-            // reachable, but cheap to guard against.
+            // A changed binding may replace the view owned by the EventSystem.
+            // Arrival slots can still advance in the fan during a held gesture.
             if (cardDragResolver.DragInProgress) return;
 
             if (handDisplay != null)

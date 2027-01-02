@@ -70,11 +70,12 @@ namespace HearthstoneClone.UI
 
         // Copied from the caller's list rather than aliased, so nothing outside can mutate what
         // Update is iterating between frames.
-        private readonly List<CardView> views = new List<CardView>();
+        private List<CardView> views = new();
+        private List<CardView> nextSlots = new();
+        private readonly Dictionary<CardView, (float time, Vector2 position, Vector3 rotation, Vector3 scale)> reflow = new();
         private int reservedEndSlots;
 
-        // Held as a CardView reference, not an index: a rebuild replaces every view, and an
-        // index would silently point at a different card afterwards.
+        // A surviving copy can change index when another card leaves.
         private CardView hoveredView;
 
         private Matrix4x4 hoverEntryInverse;
@@ -88,47 +89,68 @@ namespace HearthstoneClone.UI
         private bool pendingSiblingRestore;
         private float pendingSiblingRestoreTimer;
 
-        // Takes the freshly instantiated views as an explicit list rather than walking this
-        // transform's children on purpose: Destroy() is deferred to end-of-frame, so partway
-        // through HandDisplay.RenderHand the panel holds BOTH the previous hand's
-        // pending-destroy CardViews and the new ones. Indexing off children would fan the
-        // wrong count and put every card in the wrong slot for one frame.
+        // Opening, static previews and explicit resets must land immediately,
+        // including the optional empty slot for the second player's Coin.
         public void ApplyLayout(List<CardView> renderedViews, bool interactive = true, int reservedSlots = 0)
         {
-            if (renderedViews == null) return;
+            if (renderedViews != null)
+                SyncHand(renderedViews, null, interactive, false, reservedSlots);
+        }
 
+        // The model owns all copies. The visible fan omits waiting draws
+        // until their own hand movement begins. Never enumerate children
+        // for slots because Unity defers destruction and hover changes order.
+        internal void SyncHand(List<CardView> hand, NativeCardDrawPresentation draws,
+            bool interactive, bool retain, int reservedSlots = 0)
+        {
             WarnIfLayoutGroupEnabled();
-
-            interactionEnabled = interactive;
-            // Opening-only reservation for the second player's later Coin. No
-            // model card is created and ordinary hand layouts always reset this.
-            reservedEndSlots = Mathf.Max(0,reservedSlots);
-
-            views.Clear();
-            for (int i = 0; i < renderedViews.Count; i++)
+            nextSlots.Clear();
+            int priorIndex = -1;
+            bool same = true;
+            foreach (var view in hand)
             {
-                if (renderedViews[i] != null) views.Add(renderedViews[i]);
+                if (view == null || (draws != null && draws.WaitingForSlot(view.Card))) continue;
+                int index = views.IndexOf(view);
+                if (index != nextSlots.Count) same = false;
+                // Explicit model reorders (including identical prints) must
+                // immediately agree with their new hit-test and target order.
+                if (index >= 0)
+                {
+                    if (index < priorIndex) retain = false;
+                    priorIndex = index;
+                }
+                nextSlots.Add(view);
             }
+            if (retain && same && views.Count == nextSlots.Count) return;
 
-            // The previously hovered card is one of the CardViews RenderHand just destroyed, so
-            // carrying the reference over would leave the layout hovering a dead object.
-            hoveredView = null;
-            pendingExit = null;
-            pendingSiblingRestore = false;
-
-            // A rebuilt hand has no accepted drag gesture. CardView clears the flag before
-            // resolving a drop/cancellation; reset it here too for a replacement set of views.
-            // RefreshHandDisplay is gated on CardDragResolver.DragInProgress, so a rebuild
-            // cannot interrupt an accepted gesture.
-            dragActive = false;
-
-            // Snapped, not lerped: these views were instantiated this frame and still sit at the
-            // prefab's origin, so lerping would animate the entire hand in from the centre on
-            // every draw and every card played.
+            (views, nextSlots) = (nextSlots, views);
+            interactionEnabled = interactive;
+            reservedEndSlots = Mathf.Max(0, reservedSlots);
+            reflow.Clear();
+            if (!retain || !views.Contains(hoveredView))
+            {
+                hoveredView = null;
+                pendingExit = null;
+            }
+            if (!retain)
+            {
+                dragActive = false;
+                pendingSiblingRestore = false;
+            }
+            int focus = hoveredView != null ? views.IndexOf(hoveredView) : -1;
             for (int i = 0; i < views.Count; i++)
             {
-                ApplyToCard(views[i], i, views.Count + reservedEndSlots, hoveredIndex: -1, snap: true);
+                var view = views[i];
+                if (retain && nextSlots.Contains(view))
+                {
+                    var rect = (RectTransform)view.transform;
+                    reflow.Add(view, (Time.unscaledTime, rect.anchoredPosition, rect.localEulerAngles, rect.localScale));
+                }
+                else ApplyToCard(view, i, views.Count + reservedEndSlots, focus, snap: true);
             }
+            nextSlots.Clear();
+            if (!pendingSiblingRestore) RestoreSiblingOrder();
+            if (hoveredView != null) hoveredView.transform.SetAsLastSibling();
         }
 
         public void SetHovered(CardView view)
@@ -143,6 +165,8 @@ namespace HearthstoneClone.UI
 
             pendingExit = null;
             if (hoveredView == view) return;
+            // Hover smoothing now owns the current poses, including neighbours.
+            reflow.Clear();
             view.StopReturn();
             hoveredView = view;
             hoverEntryInverse = view.transform.worldToLocalMatrix;
@@ -182,6 +206,7 @@ namespace HearthstoneClone.UI
             pendingExit = null;
 
             hoveredView = null;
+            reflow.Clear();
             ScheduleSiblingRestore();
         }
 
@@ -218,6 +243,7 @@ namespace HearthstoneClone.UI
 
             if (active && (hoveredView != null || pendingSiblingRestore))
             {
+                reflow.Clear();
                 pendingExit = null;
                 hoveredView = null;
                 pendingSiblingRestore = false;
@@ -341,7 +367,26 @@ namespace HearthstoneClone.UI
                 return;
             }
 
-            if (view.SampleReturn(rect, targetPosition, targetRotation, targetScale)) return;
+            if (view.SampleReturn(rect, targetPosition, targetRotation, targetScale))
+            {
+                reflow.Remove(view);
+                return;
+            }
+
+            // ZoneHand.FocusCard NORMAL for retained copies. The incoming
+            // visual has its own SLOW path in NativeCardDrawPresentation.
+            if (reflow.TryGetValue(view, out var start))
+            {
+                float elapsed = Time.unscaledTime - start.time;
+                float duration = invertVertical ? 1.5f : .5f;
+                float move = elapsed >= duration ? 1f : NativeCardMotionMath.OutExpo(elapsed / duration);
+                float pose = elapsed >= .25f ? 1f : NativeCardMotionMath.OutExpo(elapsed / .25f);
+                rect.anchoredPosition = Vector2.Lerp(start.position, targetPosition, move);
+                rect.localRotation = NativeCardMotionMath.Euler(start.rotation, targetRotation.eulerAngles, pose);
+                rect.localScale = Vector3.Lerp(start.scale, targetScale, pose);
+                if (elapsed >= duration) reflow.Remove(view);
+                return;
+            }
 
             // Exponential smoothing rather than a raw deltaTime multiply, so the settle rate is
             // the same at 60fps and 144fps.

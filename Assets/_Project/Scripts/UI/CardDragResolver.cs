@@ -11,12 +11,6 @@ namespace HearthstoneClone.UI
     // Owns drag-to-play card resolution: eligibility gating, the drop raycast/classification,
     // PlayCard invocation, and triggering the spell-cast animation on success. Constructed
     // once in EffectTester.Start() and lives for the whole match.
-    //
-    // Not a "finished" component even once extracted (session 33) - Next Steps 17's card
-    // lift/zoom and discard-off work will touch ResolveCardDrag/TriggerSpellAnimation again
-    // once the Constraint 15 decision (how RenderHand's synchronous CardView rebuild is
-    // handled) is made. This extraction only moved the code, it didn't change that open design
-    // question.
     public class CardDragResolver
     {
         private readonly Player playerOne;
@@ -36,11 +30,8 @@ namespace HearthstoneClone.UI
         private readonly Func<bool> isManualControlMode;
         private readonly Action onAfterAction;
 
-        // Set while a hand card is mid-drag (between CardView's OnBeginDrag and OnEndDrag).
-        // RefreshHandDisplay destroys/rebuilds every CardView, which would pull the rug out
-        // from under Unity's EventSystem mid-gesture - see slice-1 investigation notes.
-        // Nothing currently calls RefreshAll/RefreshHandDisplay during that window, but this
-        // guards against a future change accidentally introducing one.
+        // Draw completion may refresh the display during a gesture. Keep
+        // the EventSystem's active view bound until release or cancellation.
         private bool dragInProgress = false;
         private CardView activeDragView;
         private TargetingRibbon targeting;

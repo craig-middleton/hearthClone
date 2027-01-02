@@ -39,11 +39,11 @@ The source `draw_card_1.prefab` and related numbered prefabs are audio definitio
 
 `PlayerHand.DrawCard` emits `CardDrawn(card, remaining)` only after a card is successfully added to the hand. `EffectTester` forwards that event once mulligan is complete. `HandDisplay.RenderHand` lays out the new views and binds the presentation to their card-instance identities.
 
-Multiple successful draws on the same side travel one at a time in event order. Each copy retains its own remaining count. The hand hides both waiting and flying destinations and keeps other cards available. A refresh retargets both groups and drops copies already spent, including cards the AI played before the first refresh. The two hands run independently. This scheduling is local to the presentation and does not delay draw rules, change the recovered motion or extend the turn.
+Multiple successful draws on the same side travel one at a time in event order. Each copy retains its own remaining count. The hand hides both waiting and flying destinations and keeps other cards available. [Batch 16B](Phase-5-hand-reflow.md) progressively admits slots and retains compatible views. A refresh retargets both groups and drops copies already spent, including cards the AI played before the first refresh. The two hands run independently. This scheduling is local to the presentation and does not delay draw rules, change the recovered motion or extend the turn.
 
 The presentation temporarily hides the real hand view and creates noninteractive front/back snapshots on a world-space Canvas rendered by the board camera. Every snapshot vertex follows the 3D pose. Friendly cards switch between front and back according to their facing; concealed opponent cards remain face down. The existing overlay hand still owns interaction and final layout.
 
-Rebuilding the hand during a flight rebinds its destination to the replacement view. Finishing restores the destination view's prior alpha/interactivity and destroys the transient Canvas. Removing a card, resetting a match, disabling the presenter, or destroying it cleans up pending flights. A missing camera does not leave hidden hand cards behind.
+Rebuilding the hand during a flight rebinds its destination to the replacement view. Finishing restores the destination view's prior alpha and interactivity and destroys the transient Canvas. Consecutive draws share one projection stage until the last arrival. Removing a card, resetting a match, disabling the presenter, or destroying it cleans up pending flights. A missing camera does not leave hidden hand cards behind.
 
 Generated cards, the opening deal, mulligan replacements, burned draws, and fatigue do not receive a substitute deck-draw animation. Manually revealing the opponent hand retains its immediate presentation: that distinct revealed-opponent source sequence has not been integrated.
 
@@ -64,7 +64,7 @@ The source upward offset is `(-.3,3.6,0)`. Friendly reveal bone `F=(-4.3,8,-5.30
 | Final friendly hand movement | Position/rotation/scale: .5s, in-exponential, beginning at1.5s | Included in the four-node path |
 | Completion |2s|1.75s|
 
-The friendly phase at1.5..2s reproduces the source SLOW hand transition's duration and easing, with the endpoint adapted to the live UI fan. Rotation and scale channels explicitly reach their targets at completion. The hand view remains hidden and noninteractive throughout its visible draw; the friendly presentation participates in the current action-busy guard until completion.
+The friendly phase at1.5..2s reproduces the source SLOW hand transition's duration and easing, with the endpoint adapted to the live UI fan. Rotation and scale channels explicitly reach their targets at completion. The hand view remains hidden and noninteractive throughout its visible draw; ordinary draws leave other actions available. The kept opening still participates in the action lock.
 
 ## Original mathematical behavior
 

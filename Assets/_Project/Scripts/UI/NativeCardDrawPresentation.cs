@@ -18,6 +18,7 @@ namespace HearthstoneClone.UI
         public bool IsOpeningBusy => openingCompleted != null;
         public bool IsBusy => IsOpeningBusy || pending.Count != 0 || flights.Count != 0;
         Action openingCompleted;
+        Action slotsChanged;
         float openingStarted;
         public int ActiveCount => flights.Count;
         public NativeMovingCardStage Stage {get;private set;}
@@ -57,9 +58,21 @@ namespace HearthstoneClone.UI
             pending.Add(new Flight { card = card, remaining = remaining });
         }
 
-        public void Bind(IReadOnlyList<CardView> views, bool faceDown)
+        // A hidden copy still belongs to the model and has a live view.
+        // It only occupies space when its own hand movement begins.
+        internal bool WaitingForSlot(CardInstance card)
+        {
+            if (flights.TryGetValue(card, out var flight))
+                return !opponent && !flight.opening && !flight.reflow;
+            foreach (var waiting in pending)
+                if (waiting.card == card) return true;
+            return false;
+        }
+
+        public void Bind(IReadOnlyList<CardView> views, bool faceDown, Action onSlotsChanged = null)
         {
             if (!IsBusy) return;
+            slotsChanged = onSlotsChanged;
             var present = views.ToDictionary(view => view.Card);
             // Bind and hide every destination now, including cards still waiting
             // their turn. The AI may already have played a draw before refresh.
@@ -76,28 +89,34 @@ namespace HearthstoneClone.UI
             }
             foreach (var f in flights.Values.ToArray())
             {
-                if (present.TryGetValue(f.card, out var view)) Hide(f, view);
+                if ((!opponent || faceDown) && present.TryGetValue(f.card, out var view)) Hide(f, view);
                 else Finish(f.card);
             }
             StartNextDraw();
+            if (!IsBusy) slotsChanged = null;
         }
 
         // Rules finish synchronously. Only the presentation waits for the
         // preceding draw on this side, using the original motion for each copy.
-        void StartNextDraw()
+        bool StartNextDraw()
         {
-            if (IsOpeningBusy || flights.Count != 0) return;
+            if (IsOpeningBusy || flights.Count != 0) return false;
             while (pending.Count > 0)
             {
                 var f = pending[0];
-                if (ReferenceEquals(f.target, null)) return; // Awaiting the first hand refresh.
+                if (ReferenceEquals(f.target, null)) break; // Awaiting the first hand refresh.
                 pending.RemoveAt(0);
                 if (f.target == null) continue; // Unity destroyed the bound view.
                 Create(f, f.target, f.remaining);
                 flights.Add(f.card, f);
                 Sample(f, 0);
-                break;
+                return true;
             }
+            // Keep the same camera, overlay and render texture across two
+            // consecutive draws. Release them as soon as no card is flying.
+            Stage?.Dispose();
+            Stage = null;
+            return false;
         }
 
         // A kept starting card is reflowed by source ZoneHand.FocusCard(NORMAL),
@@ -141,6 +160,8 @@ namespace HearthstoneClone.UI
             Vector3 deck = opponent ? NativeCardMotionMath.OpponentDeckTop(remaining + 1) : NativeCardMotionMath.FriendlyDeckTop(remaining + 1);
             f.nodes = opponent ? new[] { deck, deck + new Vector3(-.3f, 3.6f, 0), OpponentReveal, Vector3.zero } :
                 new[] { deck, deck + new Vector3(-.3f, 3.6f, 0), FriendlyReveal };
+            if (!opponent && !f.opening)
+                f.reflowStart = NativeCardMotionMath.Spline(f.nodes, NativeCardMotionMath.OutExpo(1));
         }
 
         GameObject Snapshot(CardView original, Transform parent, bool back)
@@ -186,6 +207,11 @@ namespace HearthstoneClone.UI
                 var f = pair.Value;
                 if (f.target == null) { Finish(pair.Key); continue; }
                 float elapsed = (f.opening?Time.time:Time.unscaledTime) - f.started;
+                if (!f.opening && !opponent && !f.reflow && elapsed >= 1.5f)
+                {
+                    f.reflow = true;
+                    slotsChanged?.Invoke();
+                }
                 Sample(f, elapsed);
                 if (elapsed >= (f.opening ? .5f : opponent ? 1.75f : 2f)) Finish(pair.Key);
             }
@@ -196,8 +222,14 @@ namespace HearthstoneClone.UI
             {
                 var done=openingCompleted;openingCompleted=null;done();
             }
-            StartNextDraw();
-            if (wasBusy && !IsBusy) Completed?.Invoke();
+            // Bind is followed by layout, but a subsequent concealed draw
+            // starts here without another model refresh.
+            if (StartNextDraw() && opponent) slotsChanged?.Invoke();
+            if (wasBusy && !IsBusy)
+            {
+                slotsChanged = null;
+                Completed?.Invoke();
+            }
         }
 
         // The final slot is retargeted to the existing UI fan. Native draw bones, paths,
@@ -256,7 +288,6 @@ namespace HearthstoneClone.UI
             }
             else
             {
-                if (!f.reflow) { f.reflow = true; f.reflowStart = NativeCardMotionMath.Spline(f.nodes, NativeCardMotionMath.OutExpo(1)); }
                 float t = elapsed >= 2 ? 1 : NativeCardMotionMath.InExpo(Mathf.Clamp01((elapsed - 1.5f) / .5f));
                 p = Vector3.LerpUnclamped(f.reflowStart, target, t);
                 q = NativeCardMotionMath.Euler(new Vector3(0, 0, 357), targetRotation.eulerAngles, t);
@@ -272,7 +303,6 @@ namespace HearthstoneClone.UI
         {
             if (!flights.TryGetValue(card, out var f)) return;
             Restore(f); f.root.SetActive(false); Destroy(f.root); flights.Remove(card);
-            if(flights.Count==0){Stage?.Dispose();Stage=null;}
         }
         public void ResetDraws()
         {
@@ -281,6 +311,9 @@ namespace HearthstoneClone.UI
             pending.Clear();
             foreach (var f in flights.Values) { Restore(f); if (f.root != null) { f.root.SetActive(false); Destroy(f.root); } }
             flights.Clear();Stage?.Dispose();Stage=null;
+            var refresh = slotsChanged;
+            slotsChanged = null;
+            refresh?.Invoke();
         }
         void OnDisable() => ResetDraws();
         void OnDestroy() => ResetDraws();

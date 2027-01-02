@@ -13,7 +13,8 @@ namespace HearthstoneClone.UI
         public NativeCardDrawPresentation drawPresentation;
 
         // Keep the model order separately from sibling order, which changes on hover.
-        private readonly List<CardView> renderedViews = new();
+        private List<CardView> renderedViews = new();
+        private List<CardView> nextViews = new();
         private readonly List<(CardData data, string name, string description, Sprite artwork,
             CardType type, SpellSchool school, int cost, int attack, int health)> renderedFaces = new();
         private (GameObject prefab, Func<CardInstance, bool> highlight, bool concealed, HandFanLayout fan,
@@ -47,6 +48,26 @@ namespace HearthstoneClone.UI
             return true;
         }
 
+        // Each copy can occur once. The hand is capped at ten cards, so the
+        // existing model-order list also serves as the lookup during a change.
+        private CardView Retained(CardInstance card)
+        {
+            for (int i = 0; i < renderedViews.Count; i++)
+            {
+                var view = renderedViews[i];
+                if (view != null && view.Card == card && view.isActiveAndEnabled &&
+                    view.transform.parent == handPanel && renderedFaces[i] == Face(card.Data))
+                    return view;
+            }
+            return null;
+        }
+
+        private void RefreshDrawSlots()
+        {
+            if (binding.fan != null)
+                binding.fan.SyncHand(renderedViews, drawPresentation, binding.fan.interactionEnabled, true);
+        }
+
         // faceDown and fanInteractive both default null (treated as "never face-down" /
         // "always interactive") so the player's own HandDisplay call site is unaffected - only
         // EffectTester's opponentHandDisplay.RenderHand call passes predicates. Same
@@ -69,37 +90,38 @@ namespace HearthstoneClone.UI
             var requested = (cardViewPrefab, canHighlight, isFaceDown, fanLayout,
                 onCardDragEnded, onCardDragBegan, canDrag);
 
-            // Highlights and input read live mana, board and turn state. Reuse only identical
-            // copies with the same bindings. Kept cards temporarily disable the friendly fan
-            // and can reserve the Coin slot, so the next regular layout must still run.
-            if (hand != null && cardViewPrefab != null && binding == requested &&
-                (fanLayout == null || fanLayout.interactionEnabled == isInteractive) && MatchesHand(hand))
+            // Kept cards temporarily disable the friendly fan and reserve
+            // the Coin slot. Never carry that layout or a changed seat across.
+            bool compatible = hand != null && cardViewPrefab != null && binding == requested &&
+                (fanLayout == null || fanLayout.interactionEnabled == isInteractive);
+            if (compatible && MatchesHand(hand))
             {
                 if (drawPresentation != null && drawPresentation.IsBusy)
-                    drawPresentation.Bind(renderedViews, isFaceDown);
+                    drawPresentation.Bind(renderedViews, isFaceDown, RefreshDrawSlots);
                 return;
             }
 
-            binding = default;
-            renderedViews.Clear();
-            renderedFaces.Clear();
-            foreach (Transform child in handPanel)
+            if (hand == null || cardViewPrefab == null)
             {
-                child.gameObject.SetActive(false);
-                Destroy(child.gameObject);
-            }
-
-            if (hand == null) { drawPresentation?.ResetDraws(); return; }
-            if (cardViewPrefab == null)
-            {
-                Debug.LogWarning("HandDisplay.RenderHand has no cardViewPrefab assigned.", this);
+                binding = default;
+                renderedViews.Clear();
+                renderedFaces.Clear();
+                drawPresentation?.ResetDraws();
+                if (fanLayout != null) fanLayout.ApplyLayout(renderedViews, isInteractive);
+                foreach (Transform child in handPanel) Retire(child.gameObject);
+                if (hand != null) Debug.LogWarning("HandDisplay has no card view prefab.", this);
                 return;
             }
 
-            // Destroy is deferred. Only the new views participate in the layout below.
             foreach (CardInstance card in hand)
             {
                 if (card == null) continue;
+                var kept = compatible ? Retained(card) : null;
+                if (kept != null)
+                {
+                    nextViews.Add(kept);
+                    continue;
+                }
 
                 GameObject cardObj = Instantiate(cardViewPrefab, handPanel);
                 CardView view = cardObj.GetComponent<CardView>();
@@ -112,13 +134,32 @@ namespace HearthstoneClone.UI
 
                 view.SetCard(card, onCardDragEnded, onCardDragBegan, canDrag, isFaceDown);
                 view.GetComponent<NativeHandCardPresentation>()?.Bind(canHighlight, handPanel);
-                renderedViews.Add(view);
-                renderedFaces.Add(Face(card.Data));
+                nextViews.Add(view);
             }
 
-            if (fanLayout != null) fanLayout.ApplyLayout(renderedViews, isInteractive);
+            // Retire spent copies synchronously, before CardView decides
+            // whether the released card should return to its slot.
+            foreach (Transform child in handPanel)
+                if (!nextViews.Contains(child.GetComponent<CardView>())) Retire(child.gameObject);
+
+            (renderedViews, nextViews) = (nextViews, renderedViews);
+            nextViews.Clear();
+            renderedFaces.Clear();
+            foreach (var view in renderedViews) renderedFaces.Add(Face(view.Card.Data));
             binding = requested;
-            drawPresentation?.Bind(renderedViews, isFaceDown);
+
+            // Hide waiting destinations before choosing which cards occupy
+            // slots. Only the presenter advances the serial draw queue.
+            if (drawPresentation != null && drawPresentation.IsBusy)
+                drawPresentation.Bind(renderedViews, isFaceDown, RefreshDrawSlots);
+            if (fanLayout != null)
+                fanLayout.SyncHand(renderedViews, drawPresentation, isInteractive, compatible);
+        }
+
+        private static void Retire(GameObject view)
+        {
+            view.SetActive(false);
+            Destroy(view);
         }
     }
 }
